@@ -1,3 +1,4 @@
+import { deviceFrame } from './devices';
 import { debug } from '../core/debug';
 import { events } from '../core/events';
 import { preview, RESOLUTION_PRESETS } from '../core/preview-controller';
@@ -27,19 +28,24 @@ export const previewPanel: PanelContribution = {
     stage.append(device, overlay, placeholder);
     el.append(toolbar, stage, debugBar, consoleStrip);
     preview.attach(device);
+    const frame = deviceFrame(device,()=>{fitDevice();renderToolbar();});
 
     const fitDevice = () => {
       if (!project.isOpen) return;
       const r = preview.effectiveResolution();
-      const sw = stage.clientWidth - 8, sh = stage.clientHeight - 8;
+      const margin = frame.active ? 48 : 8;
+      stage.classList.toggle('framing', frame.active);
+      const sw = Math.max(0,stage.clientWidth-margin), sh = Math.max(0,stage.clientHeight-margin-(frame.active ? 36 : 0));
+      frame.paint();
       const s = Math.min(sw / r.width, sh / r.height);
       device.style.width = Math.floor(r.width * s) + 'px';
       device.style.height = Math.floor(r.height * s) + 'px';
     };
-    new ResizeObserver(fitDevice).observe(stage);
+    const stageObserver = new ResizeObserver(fitDevice);
+    stageObserver.observe(stage);
 
     const tb = (label: HTMLElement | string, title: string, fn: () => void, on = false) =>
-      h('button', { class: 'tb-btn' + (on ? ' on' : ''), title, onclick: fn }, label);
+      h('button', { class: 'tb-btn' + (on ? ' on' : ''), title, 'aria-label': title, onclick: fn }, label);
 
     const webOptions = (o: Record<string, unknown>) => (preview.active as any)?.options?.(o);
 
@@ -47,7 +53,7 @@ export const previewPanel: PanelContribution = {
       const st = preview.status;
       const running = st === 'running' || st === 'paused' || st === 'booting';
       const caps = project.framework?.runtime.capabilities;
-      fill(toolbar, 
+      fill(toolbar,
         running
           ? tb(icon(st === 'paused' ? 'play' : 'pause'), st === 'paused' ? 'Continuar' : 'Pausar', () => (st === 'paused' ? (debug.state.status === 'paused' ? debug.continue() : preview.resume()) : preview.pause()))
           : tb(icon('play'), 'Executar', () => void (window as any).gameide.shell.run()),
@@ -55,6 +61,7 @@ export const previewPanel: PanelContribution = {
         running && tb(icon('stop'), 'Parar', () => preview.stop()),
         tb(icon('reload'), caps?.hotReload ? 'Hot reload (ligado/desligado)' : 'Hot reload não suportado: reinicia ao salvar', () => { settings.set('preview.hotReload', !settings.get('preview.hotReload')); renderToolbar(); }, !!settings.get('preview.hotReload') && !!caps?.hotReload),
         tb(icon('phone'), 'Resolução', () => void pickResolution()),
+        tb(icon('device-frame'), 'Moldura do aparelho', frame.choose, frame.active),
         tb(icon('rotate'), 'Girar orientação', () => { const r = preview.effectiveResolution(); preview.landscape = !(r.width > r.height); preview.setResolution(preview.resolution); fitDevice(); }),
         tb(h('span', { class: 'tb-text' }, ({ fit: 'Ajustar', pixel: 'Pixel', native: '1:1' } as Record<string, string>)[settings.get<string>('preview.scaleMode')!] ?? 'Ajustar'), 'Escala', () => {
           const order = ['fit', 'pixel', 'native'];
@@ -64,22 +71,52 @@ export const previewPanel: PanelContribution = {
         tb(icon('pad'), 'Gamepad virtual', () => { const v = !settings.get('preview.virtualGamepad'); settings.set('preview.virtualGamepad', v); webOptions({ gamepad: v }); renderToolbar(); }, !!settings.get('preview.virtualGamepad')),
         tb(icon('chart'), 'Métricas', () => { settings.set('preview.showMetrics', !settings.get('preview.showMetrics')); overlay.hidden = !settings.get('preview.showMetrics'); renderToolbar(); }, !!settings.get('preview.showMetrics')),
         tb(icon('full'), 'Tela cheia', () => void fullscreen()),
+        tb(icon('qr'), 'Preview remoto', () => ctx.workbench.showPanel('remote')),
         tb(icon('info'), 'Runtime e compatibilidade', () => void info()),
       );
+      if (!toolbar.clientWidth || toolbar.scrollWidth <= toolbar.clientWidth) return;
+      const overflow: HTMLButtonElement[] = [];
+      const more = tb(icon('more'), 'Mais opções do jogo', () => {
+        ctx.workbench.sheet('Opções do jogo', (body, close) => {
+          for (const action of overflow) {
+            body.append(h('button', {
+              class: 'pick-item pv-overflow', onclick: () => { close(); action.click(); },
+            }, action.firstElementChild?.cloneNode(true), h('span', null, action.title),
+            action.classList.contains('on') && icon('check')));
+          }
+        });
+      });
+      toolbar.append(more);
+      const width = toolbar.clientWidth;
+      let used = toolbar.scrollWidth;
+      for (let b = more.previousElementSibling; b && used > width; b = b.previousElementSibling) {
+        const button = b as HTMLButtonElement;
+        used -= button.offsetWidth;
+        overflow.unshift(button);
+      }
+      for (const button of overflow) button.remove();
     };
+    const toolbarObserver = new ResizeObserver(renderToolbar);
+    toolbarObserver.observe(toolbar);
 
     const pickResolution = async () => {
-      const r = await ctx.notify.pick('Simular resolução', [
-        ...RESOLUTION_PRESETS.map((p) => ({ label: p.label, detail: p.group, value: p.width ? { width: p.width, height: p.height } : null as any })),
-        { label: 'Personalizada…', detail: 'L×A', value: 'custom' as any },
+      const choice = await ctx.notify.pick('Simular resolução', [
+        ...RESOLUTION_PRESETS.map(p => ({label:p.label, detail:p.group, value:p})),
+        {label:'Personalizada…', detail:'Largura × altura', value:{width:-1,height:-1,group:'',label:''}},
       ]);
-      if (r === undefined) return;
-      if (r === 'custom') {
-        const s = await ctx.notify.prompt('Largura×Altura', `${preview.effectiveResolution().width}x${preview.effectiveResolution().height}`);
-        const m = s && /(\d+)\s*[x×*]\s*(\d+)/.exec(s);
-        if (m) preview.setResolution({ width: +m[1], height: +m[2] });
-      } else preview.setResolution(r);
+      if (!choice) return;
+      let {width, height} = choice;
+      if (width < 0) {
+        const current = preview.effectiveResolution();
+        const text = await ctx.notify.prompt('Largura × altura', current.width + 'x' + current.height);
+        if (text == null) return;
+        const match = /^\s*(\d+)\s*[x×*]\s*(\d+)\s*$/i.exec(text);
+        if (!match || !+match[1] || !+match[2]) { ctx.notify.warn('Informe uma resolução como 390 × 844.'); return; }
+        width = +match[1]; height = +match[2];
+      }
+      frame.reset(); renderToolbar();
       preview.landscape = null;
+      preview.setResolution(width ? {width, height} : null);
       fitDevice();
     };
 
@@ -100,11 +137,10 @@ export const previewPanel: PanelContribution = {
       if (!fw) return;
       const ts = await preview.transportsFor(fw.id);
       const c = fw.runtime.capabilities;
-      const yes = (b: boolean) => (b ? '✓' : '—');
+      const yes = (b: boolean) => (b ? 'Sim' : 'Não');
       ctx.workbench.sheet('Runtime', (body) => {
         fill(body, 
-          h('h3', null, fw.name),
-          h('p', null, fw.runtime.notes ?? ''),
+          h('h3', null, 'Recursos do ' + fw.name),
           h('table', { class: 'caps' }, ...([
             ['Hot reload', c.hotReload], ['Breakpoints', c.breakpoints], ['Passo a passo', c.stepping], ['Variáveis', c.variables], ['Avaliar expressões', c.evaluate],
             ['Toque', c.touch], ['Áudio', c.audio], ['Shaders', c.shaders], ['FPS', c.profiler.fps], ['Frame time', c.profiler.frameTime],
@@ -115,15 +151,21 @@ export const previewPanel: PanelContribution = {
             h('input', { type: 'radio', name: 'tr', checked: preview.preferredTransportId() === t.id, onchange: () => settings.set('preview.transport', t.id) }),
             h('span', null, h('b', null, t.label), h('small', null, t.notes ?? '')))),
           ts.length ? null : h('p', { class: 'muted' }, 'Nenhum runtime disponível para este framework.'),
+          fw.runtime.notes && h('details',{ class:'runtime-notes' }, h('summary',null,'Notas de compatibilidade'),h('p',null,fw.runtime.notes)),
         );
       });
     };
 
     const renderPlaceholder = () => {
       const st = preview.status;
-      placeholder.hidden = st === 'running' || st === 'paused' || st === 'booting';
+      placeholder.hidden = st === 'running' || st === 'paused';
       const external = preview.active?.presentation === 'external';
+      if (st === 'booting') {
+        placeholder.replaceChildren(h('div', {role:'status'}, h('progress',{class:'runtime-progress'}), 'Carregando o motor…'));
+        return;
+      }
       placeholder.replaceChildren(h('div', null,
+        h('img',{src:'./brand/symbol.svg',alt:'',width:56}),
         external && (st === 'running' || st === 'paused') ? h('p', null, `Executando em: ${preview.active!.label}`) : null,
         h('button', { class: 'btn primary big', onclick: () => void (window as any).gameide.shell.run() }, icon('play'), 'Executar'),
         h('button', { class: 'btn', onclick: () => void (window as any).gameide.shell.run({ stopOnEntry: true }) }, icon('bug'), 'Depurar desde o início'),
@@ -164,7 +206,7 @@ export const previewPanel: PanelContribution = {
       events.on('debug:state', renderDebugBar),
       events.on('debug:metrics', renderMetrics),
       events.on('debug:logs', renderConsole),
-      events.on('project:opened', () => { preview.resolution = null; preview.landscape = null; fitDevice(); renderToolbar(); renderPlaceholder(); }),
+      events.on('project:opened', () => { frame.reset(); preview.resolution = null; preview.landscape = null; fitDevice(); renderToolbar(); renderPlaceholder(); }),
       events.on('preview:resolution', fitDevice),
       events.on('runtime:event', (ev: RuntimeEvent) => {
         if (ev.type === 'error') ctx.notify.error(ev.message.split('\n')[0], ev.file ? { label: 'Ir para', run: () => void ctx.workbench.openFile(ev.file!, { line: ev.line }) } : undefined);
@@ -174,7 +216,11 @@ export const previewPanel: PanelContribution = {
     ];
     overlay.hidden = !settings.get('preview.showMetrics');
     renderToolbar(); renderPlaceholder(); renderDebugBar(); renderConsole(); fitDevice();
-    return { dispose: () => subs.forEach((s) => s.dispose()) };
+    return { dispose: () => {
+      toolbarObserver.disconnect();
+      stageObserver.disconnect();
+      subs.forEach(s => s.dispose());
+    } };
   },
   onShow() { (preview.active as any)?.focus?.(); },
 };

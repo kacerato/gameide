@@ -1,4 +1,5 @@
 import { StreamLanguage, type LanguageSupport, type StreamParser } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
 import { lua } from '@codemirror/legacy-modes/mode/lua';
 import { csharp, shader } from '@codemirror/legacy-modes/mode/clike';
 import { json } from '@codemirror/legacy-modes/mode/javascript';
@@ -18,11 +19,33 @@ export function languageOf(path: string): LanguageId {
   return 'text';
 }
 
+function cFamily(parser: StreamParser<unknown>): StreamParser<unknown> {
+  return {
+    ...parser,
+    token(stream,state) {
+      const kind = parser.token(stream,state);
+      if (kind !== 'variable' && kind !== 'def' && kind !== 'builtin') return kind;
+      if (stream.match(/^\s*\(/,false)) return 'call';
+      if (stream.start > 0 && stream.string[stream.start - 1] === '.') return 'member';
+      return kind;
+    },
+    tokenTable: {...parser.tokenTable, call:tags.function(tags.variableName), member:tags.propertyName},
+  };
+}
 const parsers: Record<string, StreamParser<unknown> | undefined> = {
-  lua: lua as StreamParser<unknown>,
-  csharp: csharp as StreamParser<unknown>,
-  glsl: shader as StreamParser<unknown>,
-  hlsl: shader as StreamParser<unknown>,
+  lua: {
+    ...lua,
+    token(stream, state) {
+      const kind = lua.token(stream, state);
+      if (kind !== 'variable' && kind !== 'builtin') return kind;
+      if (stream.match(/^\s*\(/, false)) return 'call';
+      return stream.current().includes('.') ? 'propertyName' : kind;
+    },
+    tokenTable: { call: tags.function(tags.variableName) },
+  },
+  csharp: cFamily(csharp as StreamParser<unknown>),
+  glsl: cFamily(shader as StreamParser<unknown>),
+  hlsl: cFamily(shader as StreamParser<unknown>),
   json: json as StreamParser<unknown>,
   xml: xml as StreamParser<unknown>,
 };

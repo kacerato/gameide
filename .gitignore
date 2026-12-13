@@ -3,3 +3,6 @@ dist
 android
 ios
 *.log
+
+# entregas do agente de design (pacotes originais, mantidos fora do git)
+docs/*.zip

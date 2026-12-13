@@ -1,3 +1,4 @@
+import { previewRelay } from './scripts/preview-relay.ts';
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
@@ -10,7 +11,8 @@ const isolation = {
 
 export default defineConfig({
   base: './',
-  resolve: { alias: { '@core': resolve(__dirname, 'src/core') } },
+  plugins: [previewRelay()],
+  resolve: { alias: { '@core': resolve(import.meta.dirname, 'src/core') } },
   server: { host: true, headers: isolation },
   preview: { headers: isolation },
   // wasmoon is UMD: let Vite pre-bundle it (CJS interop). Code passes the
@@ -20,8 +22,9 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        preview: resolve(__dirname, 'preview.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        remote: resolve(import.meta.dirname, 'remote.html'),
+        preview: resolve(import.meta.dirname, 'preview.html'),
       },
     },
   },

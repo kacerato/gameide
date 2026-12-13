@@ -1,9 +1,15 @@
+import { firstVisit, startTour } from './learn';
 import JSZip from 'jszip';
 import { VFS, vfs } from '../core/fs';
 import { PROJECTS_ROOT, project } from '../core/project';
 import { registry } from '../core/registry';
-import { MANIFEST_FILE, type Notifier } from '../core/types';
-import { fill, h, icon } from './dom';
+import { MANIFEST_FILE, type Notifier, type FrameworkExtension, type ProjectTemplate } from '../core/types';
+import { fill, h, icon, onLongPress } from './dom';
+import { frameworkMark, frameworkRow, installed, tagged, thumbnail } from './frameworks';
+import { newProject } from './new-project';
+import { preferenceGroups } from '../panels/settings';
+import { themeToggle } from './theme';
+import { sheet } from './sheets';
 
 /** Start screen: recent projects, new project wizard, import/export zip. */
 export class ProjectsScreen {
@@ -13,52 +19,72 @@ export class ProjectsScreen {
 
   async render() {
     const list = await project.list();
-    const fws = [...registry.frameworks.values()];
-    const fileInput = h('input', { type: 'file', accept: '.zip,.love', hidden: true, onchange: (e: Event) => void this.importZip((e.target as HTMLInputElement).files![0]) }) as HTMLInputElement;
-    const canClone = registry.commands.some((c) => c.id === 'git.clone');
-    fill(this.el,
-      h('header', { class: 'home-head' },
-        h('div', { class: 'logo', html: LOGO }),
-        h('div', null, h('h1', null, 'GameIDE'), h('p', { class: 'muted' }, fws.length ? fws.map((f) => f.name).join(', ') : 'Nenhum framework instalado'))),
-      h('div', { class: 'home-actions' },
-        h('button', { class: 'btn primary pixel big', onclick: () => void this.wizard() }, icon('plus'), 'Novo projeto'),
-        h('div', { class: 'row gap' },
-          h('button', { class: 'btn', onclick: () => fileInput.click() }, icon('download'), 'Importar'),
-          canClone && h('button', { class: 'btn', onclick: () => void this.clone() }, icon('branch'), 'Clonar Git')),
-        fileInput),
-      h('h2', null, list.length ? `Seus projetos (${list.length})` : 'Seus projetos'),
-      list.length ? h('div', { class: 'carts' }, ...list.map((p) => {
+    const fws = installed();
+    const fileInput = h('input', { type: 'file', accept: '.zip,.love', hidden: true, onchange: async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const progress = this.notify.progress('Importando ' + file.name);
+      try {
+        await this.importZip(file, f => progress.update(f));
+      } catch (e) { this.notify.error('Falha ao importar. ' + String(e)); }
+      finally { progress.done(); fileInput.value = ''; }
+    }});
+    const canClone = registry.commands.some(c => c.id === 'git.clone');
+    const create = (fw?: FrameworkExtension, t?: ProjectTemplate, all?: boolean) => newProject(this.notify, root => this.open(root), fw, t, all);
+    const templates = ['monogame-platformer','love-topdown','solar2d-physics'].map(id => registry.templates.find(x => x.template.id === id));
+    const prefs = () => {
+      const { body } = sheet('Configurações');
+      body.append(...preferenceGroups(['ui','editor','preview']));
+    };
+    const gallery = () => create(undefined,undefined,true);
+    const shelf = h('section', {class:'shelf'},
+      h('div', {class:'home-title'}, h('h2', null, 'Seus projetos', h('span', {class:'count'}, list.length)),
+        list.length ? h('button', {class:'text-action',onclick:gallery}, icon('layers'), 'Templates') : null));
+    if (list.length) {
+      shelf.append(h('div', { class: 'carts' }, ...list.map(p => {
         const fw = registry.frameworks.get(p.framework);
-        return h('div', { class: 'cart', style: { '--fw': fw?.color ?? '#7c8597' } as any },
-          h('button', { class: 'cart-open', onclick: () => void this.open(p.root) },
-            h('span', { class: 'cart-label' }, fw?.language === 'csharp' ? icon('hash') : icon('moon')),
-            h('span', { class: 'cart-text' }, h('b', null, p.name), h('small', null, fw?.name ?? `${p.framework} (não instalado)`, p.modified ? ` · ${ago(p.modified)}` : ''))),
-          h('button', { class: 'tb-btn', onclick: () => void this.projectMenu(p.root, p.name), 'aria-label': 'Opções do projeto' }, icon('more')));
-      })) : h('div', { class: 'empty-shelf' }, h('p', null, 'Nenhum projeto ainda.'), h('p', { class: 'muted' }, 'Comece com um template: cada um já roda no preview.')),
-      fws.length ? h('h2', null, 'Frameworks') : null,
-      h('div', { class: 'fw-rows' }, ...fws.map((f) => h('div', { class: 'fw-row', style: { '--fw': f.color ?? '#7c8597' } as any },
-        h('span', { class: 'fw-swatch' }),
-        h('div', null, h('b', null, f.name, h('small', null, ` ${f.version}`)), h('p', null, f.description)),
-        h('small', { class: 'muted' }, f.language === 'csharp' ? 'C#' : 'Lua')))),
-    );
+        const menu = () => void this.projectMenu(p.root, p.name);
+        const open = h('button', {class: 'cart-open', onclick: () => void this.open(p.root)},
+          h('span', {class:'cart-label'}, frameworkMark(p.framework)),
+          h('span', {class:'cart-text'}, h('b', null, p.name),
+            h('small', null, h('span',{class:fw ? 'fw-tag' : 'err'},fw?.name ?? p.framework + ' (não instalado)'),
+            p.modified ? h('span',null,ago(p.modified)) : null)));
+        onLongPress(open, menu);
+        return tagged(h('div', {class:'cart'}, open,
+          h('button', {class:'tb-btn',onclick:menu,'aria-label':'Opções de ' + p.name}, icon('more'))), fw);
+      })));
+    } else {
+      shelf.append(h('div', {class:'intro-row'}, h('span',null,'Comece com um template'),
+        h('button',{class:'text-action',onclick:gallery},'Ver todos',icon('right'))),
+        h('div', {class:'starter-list'}, ...templates.map(x => {
+          const f = x && registry.frameworks.get(x.framework);
+          if (!x || !f) return null;
+          const t = x.template;
+          return tagged(h('button',{class:'starter',onclick:()=>create(f,t), title:t.description},
+            thumbnail(t),h('b',null,t.name.replace(' com touch','').replace(' com toque','')),
+            h('small',null,frameworkMark(f.id), f.name)),f);
+        })));
+    }
+    fill(this.el, h('div',{class:'home-shell'},
+      h('header',{class:'home-head'},
+        h('h1', null, h('img',{src:'./brand/logo.svg',alt:'GameIDE'})),
+        h('button',{class:'tb-btn',title:'Conheça o GameIDE',onclick:()=>startTour(f => create(f))},icon('tutorial')),
+        themeToggle(), h('button',{class:'tb-btn',title:'Configurações',onclick:prefs},icon('gear'))),
+      h('div',{class:'launchpad'},
+        h('picture', {class:'landscape'}, h('source',{media:'(min-width: 700px)',srcset:'./brand/valley-wide.png'}), h('img',{src:'./brand/valley.png',alt:''})),
+        h('div', {class:'home-actions'},
+          h('button',{class:'btn primary pixel big',onclick:()=>create()},icon('plus'),'Novo projeto'),
+          h('button',{class:'btn',onclick:()=>fileInput.click()},icon('download'),'Importar'),
+          canClone && h('button',{class:'btn',onclick:()=>void this.clone()},icon('branch'),'Clonar Git'), fileInput)),
+      h('main',{class:'home-main'}, shelf,
+        fws.length ? h('section',{class:'fw-rows'},
+          h('div',{class:'home-title'}, h('h2',null,'Frameworks')),
+          ...fws.map(f => frameworkRow(f,()=>create(f)))) : h('p', {class:'muted'},'Nenhum framework instalado.'))));
+    if (!list.length && firstVisit() && fws.length) startTour(f => create(f));
   }
 
   async open(root: string) {
     try { await project.open(root); this.onOpen(); } catch (e: any) { this.notify.error(`Não foi possível abrir: ${e.message}`); }
-  }
-
-  private async wizard() {
-    const fws = [...registry.frameworks.values()];
-    if (!fws.length) { this.notify.error('Nenhum framework instalado'); return; }
-    const fwId = await this.notify.pick('Framework', fws.map((f) => ({ label: f.name, detail: f.description, value: f.id })));
-    if (!fwId) return;
-    const templates = registry.templates.filter((t) => t.framework === fwId).map((t) => t.template);
-    const tpl = templates.length === 1 ? templates[0] : await this.notify.pick('Template', templates.map((t) => ({ label: t.name, detail: t.description, value: t })));
-    if (!tpl) return;
-    const name = await this.notify.prompt('Nome do projeto:', tpl.name === 'Vazio' ? 'Meu Jogo' : tpl.name);
-    if (!name) return;
-    const root = await project.create(name, fwId, tpl);
-    await this.open(root);
   }
 
   private async clone() {
@@ -72,20 +98,33 @@ export class ProjectsScreen {
     ]);
     if (c === 'open') return this.open(root);
     if (c === 'zip') return exportZip(root);
-    if (c === 'dup') { await vfs.copy(root, root + '-copia'); const m = JSON.parse(await vfs.readText(VFS.join(root + '-copia', MANIFEST_FILE))); m.name += ' (cópia)'; await vfs.write(VFS.join(root + '-copia', MANIFEST_FILE), JSON.stringify(m, null, 2)); return this.render(); }
+    if (c === 'dup') {
+      let copy = root + '-copia';
+      for (let i = 2; await vfs.exists(copy); i++) copy = root + '-copia-' + i;
+      await vfs.copy(root, copy);
+      const path = VFS.join(copy, MANIFEST_FILE);
+      const m = JSON.parse(await vfs.readText(path));
+      m.name += ' (cópia)';
+      await vfs.write(path, JSON.stringify(m, null, 2));
+      return this.render();
+    }
     if (c === 'del' && await this.notify.confirm(`Excluir o projeto "${name}" e todos os arquivos? Não pode ser desfeito.`, 'Excluir')) { await vfs.remove(root); return this.render(); }
   }
 
-  private async importZip(file: File) {
+  private async importZip(file: File, progress: (f:number) => void) {
     if (!file) return;
     const zip = await JSZip.loadAsync(await file.arrayBuffer());
     const names = Object.keys(zip.files).filter((n) => !zip.files[n].dir);
+    if (!names.length) throw new Error('O arquivo está vazio.');
     // strip a common top folder
     const top = names.every((n) => n.includes('/')) && new Set(names.map((n) => n.split('/')[0])).size === 1 ? names[0].split('/')[0] + '/' : '';
     const base = file.name.replace(/\.(zip|love)$/i, '');
     let root = VFS.join(PROJECTS_ROOT, base.replace(/[^\w-]+/g, '-'));
     for (let i = 2; await vfs.exists(root); i++) root = VFS.join(PROJECTS_ROOT, `${base}-${i}`);
-    for (const n of names) await vfs.write(VFS.join(root, n.slice(top.length)), await zip.files[n].async('uint8array'), { silent: true });
+    for (const [i,n] of names.entries()) {
+      await vfs.write(VFS.join(root, n.slice(top.length)), await zip.files[n].async('uint8array'), { silent: true });
+      progress((i + 1) / names.length);
+    }
     if (!(await vfs.exists(VFS.join(root, MANIFEST_FILE)))) {
       const rel = names.map((n) => n.slice(top.length));
       const fw = rel.includes('main.lua') && (rel.includes('config.lua') || rel.includes('build.settings')) ? 'solar2d'
@@ -121,6 +160,3 @@ function ago(t: number): string {
   const d = Math.round(hh / 24);
   return d < 30 ? `há ${d} d` : new Date(t).toLocaleDateString();
 }
-
-/** 12×12 pixel mark: a cartridge with a play notch */
-const LOGO = `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h8v1h1v11H1V1h1zM3 2v4h6V2z"/><path fill="var(--bg)" d="M4 3h1v2H4zM5 3.5h1v1H5zM3 8h2v1H3zM7 8h2v1H7zM3 10h6v1H3z"/></svg>`;

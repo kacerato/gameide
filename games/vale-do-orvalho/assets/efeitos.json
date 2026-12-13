@@ -1,0 +1,74 @@
+{
+ "image": "efeitos.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 6,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "orvalho",
+   "fps": 7,
+   "mode": "loop",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "terra",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "name": "gotas",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "name": "folhas",
+   "fps": 7,
+   "mode": "loop",
+   "frames": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "name": "colheita",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  }
+ ]
+}

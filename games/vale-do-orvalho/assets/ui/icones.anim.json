@@ -1,0 +1,295 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/ui/icones.atlas.json",
+ "clips": [
+  {
+   "name": "estacao_primavera",
+   "frames": [
+    "estacao_primavera"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "estacao_verao",
+   "frames": [
+    "estacao_verao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "estacao_outono",
+   "frames": [
+    "estacao_outono"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "estacao_inverno",
+   "frames": [
+    "estacao_inverno"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "estacao_dia",
+   "frames": [
+    "estacao_dia"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "estacao_noite",
+   "frames": [
+    "estacao_noite"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "clima_sol",
+   "frames": [
+    "clima_sol"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "clima_chuva",
+   "frames": [
+    "clima_chuva"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "clima_tempestade",
+   "frames": [
+    "clima_tempestade"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "clima_nublado",
+   "frames": [
+    "clima_nublado"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "clima_neve",
+   "frames": [
+    "clima_neve"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "clima_vento",
+   "frames": [
+    "clima_vento"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "status_moeda",
+   "frames": [
+    "status_moeda"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "status_coracao",
+   "frames": [
+    "status_coracao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "status_meio_coracao",
+   "frames": [
+    "status_meio_coracao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "status_sem_coracao",
+   "frames": [
+    "status_sem_coracao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "status_energia",
+   "frames": [
+    "status_energia"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "status_hora",
+   "frames": [
+    "status_hora"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "colheita_maca",
+   "frames": [
+    "colheita_maca"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "colheita_cenoura",
+   "frames": [
+    "colheita_cenoura"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "colheita_morango",
+   "frames": [
+    "colheita_morango"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "colheita_peixe",
+   "frames": [
+    "colheita_peixe"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "colheita_semente",
+   "frames": [
+    "colheita_semente"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "colheita_flor",
+   "frames": [
+    "colheita_flor"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kit_enxada",
+   "frames": [
+    "kit_enxada"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kit_regador",
+   "frames": [
+    "kit_regador"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kit_machado",
+   "frames": [
+    "kit_machado"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kit_picareta",
+   "frames": [
+    "kit_picareta"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kit_vara",
+   "frames": [
+    "kit_vara"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kit_mapa",
+   "frames": [
+    "kit_mapa"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menu_pausa",
+   "frames": [
+    "menu_pausa"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menu_voltar",
+   "frames": [
+    "menu_voltar"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menu_sair",
+   "frames": [
+    "menu_sair"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menu_confirmar",
+   "frames": [
+    "menu_confirmar"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menu_cancelar",
+   "frames": [
+    "menu_cancelar"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menu_loja",
+   "frames": [
+    "menu_loja"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

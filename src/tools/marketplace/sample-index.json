@@ -1,0 +1,225 @@
+{
+  "format": "gameide-marketplace",
+  "version": 1,
+  "name": "Índice de exemplo (embutido)",
+  "updated": "2026-12-12",
+  "entries": [
+    {
+      "id": "lua.hump", "type": "library", "name": "hump",
+      "description": "Helper Utilities for Massive Progression: classes, câmera, gamestates, timers/tweens, sinais e vetores.",
+      "author": "vrld", "license": "MIT", "homepage": "https://github.com/vrld/hump",
+      "tags": ["câmera", "gamestate", "timer", "vetor"], "frameworks": ["love2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/class.lua", "path": "lib/hump/class.lua" },
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/camera.lua", "path": "lib/hump/camera.lua" },
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/gamestate.lua", "path": "lib/hump/gamestate.lua" },
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/signal.lua", "path": "lib/hump/signal.lua" },
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/timer.lua", "path": "lib/hump/timer.lua" },
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/vector.lua", "path": "lib/hump/vector.lua" },
+          { "url": "https://raw.githubusercontent.com/vrld/hump/HEAD/vector-light.lua", "path": "lib/hump/vector-light.lua" }
+        ],
+        "usage": "local Gamestate = require 'lib.hump.gamestate'\nlocal Camera = require 'lib.hump.camera'"
+      }
+    },
+    {
+      "id": "lua.anim8", "type": "library", "name": "anim8",
+      "description": "Animações de spritesheet com grids para LÖVE.",
+      "author": "kikito", "license": "MIT", "homepage": "https://github.com/kikito/anim8",
+      "tags": ["animação", "sprites"], "frameworks": ["love2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/kikito/anim8/HEAD/anim8.lua", "path": "lib/anim8.lua" }],
+        "usage": "local anim8 = require 'lib.anim8'\nlocal g = anim8.newGrid(32, 32, image:getWidth(), image:getHeight())\nlocal walk = anim8.newAnimation(g('1-4', 1), 0.1)"
+      }
+    },
+    {
+      "id": "lua.bump", "type": "library", "name": "bump",
+      "description": "Detecção e resposta de colisões AABB simples (plataformas, top-down).",
+      "author": "kikito", "license": "MIT", "homepage": "https://github.com/kikito/bump.lua",
+      "tags": ["colisão", "física"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/kikito/bump.lua/HEAD/bump.lua", "path": "lib/bump.lua" }],
+        "usage": "local bump = require 'lib.bump'\nlocal world = bump.newWorld(64)"
+      }
+    },
+    {
+      "id": "lua.knife", "type": "library", "name": "knife",
+      "description": "Coleção de micro-módulos: timer, event, behavior (máquina de estados), system (ECS), serialize, memoize…",
+      "author": "airstruck", "license": "MIT", "homepage": "https://github.com/airstruck/knife",
+      "tags": ["timer", "ecs", "eventos"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/base.lua", "path": "lib/knife/base.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/behavior.lua", "path": "lib/knife/behavior.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/bind.lua", "path": "lib/knife/bind.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/chain.lua", "path": "lib/knife/chain.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/convoke.lua", "path": "lib/knife/convoke.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/event.lua", "path": "lib/knife/event.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/memoize.lua", "path": "lib/knife/memoize.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/serialize.lua", "path": "lib/knife/serialize.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/system.lua", "path": "lib/knife/system.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/test.lua", "path": "lib/knife/test.lua" },
+          { "url": "https://raw.githubusercontent.com/airstruck/knife/HEAD/knife/timer.lua", "path": "lib/knife/timer.lua" }
+        ],
+        "usage": "local Timer = require 'lib.knife.timer'"
+      }
+    },
+    {
+      "id": "lua.classic", "type": "library", "name": "classic",
+      "description": "Classes minimalistas para Lua (herança, mixins, is()).",
+      "author": "rxi", "license": "MIT", "homepage": "https://github.com/rxi/classic",
+      "tags": ["oop", "classes"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/rxi/classic/HEAD/classic.lua", "path": "lib/classic.lua" }],
+        "usage": "local Object = require 'lib.classic'\nlocal Player = Object:extend()"
+      }
+    },
+    {
+      "id": "lua.middleclass", "type": "library", "name": "middleclass",
+      "description": "Biblioteca de orientação a objetos com metamétodos e mixins.",
+      "author": "kikito", "license": "MIT", "homepage": "https://github.com/kikito/middleclass",
+      "tags": ["oop", "classes"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/kikito/middleclass/HEAD/middleclass.lua", "path": "lib/middleclass.lua" }],
+        "usage": "local class = require 'lib.middleclass'"
+      }
+    },
+    {
+      "id": "lua.lume", "type": "library", "name": "lume",
+      "description": "Funções utilitárias para jogos: lerp, random, tabelas, serialização, hot-swap.",
+      "author": "rxi", "license": "MIT", "homepage": "https://github.com/rxi/lume",
+      "tags": ["utilidades", "matemática"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/rxi/lume/HEAD/lume.lua", "path": "lib/lume.lua" }],
+        "usage": "local lume = require 'lib.lume'"
+      }
+    },
+    {
+      "id": "lua.flux", "type": "library", "name": "flux",
+      "description": "Tweening rápido e leve com encadeamento.",
+      "author": "rxi", "license": "MIT", "homepage": "https://github.com/rxi/flux",
+      "tags": ["tween", "animação"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/rxi/flux/HEAD/flux.lua", "path": "lib/flux.lua" }],
+        "usage": "local flux = require 'lib.flux'\nflux.to(obj, 2, { x = 200 }):ease('quadout')"
+      }
+    },
+    {
+      "id": "lua.tween", "type": "library", "name": "tween.lua",
+      "description": "Interpolações com as equações de easing de Robert Penner.",
+      "author": "kikito", "license": "MIT", "homepage": "https://github.com/kikito/tween.lua",
+      "tags": ["tween", "easing"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/kikito/tween.lua/HEAD/tween.lua", "path": "lib/tween.lua" }],
+        "usage": "local tween = require 'lib.tween'"
+      }
+    },
+    {
+      "id": "lua.json", "type": "library", "name": "json.lua",
+      "description": "Encoder/decoder JSON rápido em Lua puro.",
+      "author": "rxi", "license": "MIT", "homepage": "https://github.com/rxi/json.lua",
+      "tags": ["json", "dados"], "frameworks": ["love2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/rxi/json.lua/HEAD/json.lua", "path": "lib/json.lua" }],
+        "usage": "local json = require 'lib.json'"
+      }
+    },
+    {
+      "id": "lua.inspect", "type": "library", "name": "inspect.lua",
+      "description": "Transforma tabelas Lua em texto legível para depuração.",
+      "author": "kikito", "license": "MIT", "homepage": "https://github.com/kikito/inspect.lua",
+      "tags": ["debug"], "frameworks": ["love2d", "solar2d"],
+      "library": {
+        "kind": "lua", "version": "HEAD",
+        "files": [{ "url": "https://raw.githubusercontent.com/kikito/inspect.lua/HEAD/inspect.lua", "path": "lib/inspect.lua" }],
+        "usage": "local inspect = require 'lib.inspect'\nprint(inspect(tabela))"
+      }
+    },
+    {
+      "id": "nuget.monogame-extended", "type": "library", "name": "MonoGame.Extended",
+      "description": "Câmeras, Tiled, sprites animados, coleções, entidades, partículas e mais para MonoGame.",
+      "author": "craftworkgames", "license": "MIT", "homepage": "https://github.com/craftworkgames/MonoGame.Extended",
+      "tags": ["câmera", "tiled", "ecs"], "frameworks": ["monogame"],
+      "library": { "kind": "nuget", "package": "MonoGame.Extended", "version": "6.1.1" }
+    },
+    {
+      "id": "nuget.fontstashsharp", "type": "library", "name": "FontStashSharp.MonoGame",
+      "description": "Renderização de fontes TTF dinâmica (sem pipeline de conteúdo).",
+      "author": "FontStashSharp", "license": "Zlib", "homepage": "https://github.com/FontStashSharp/FontStashSharp",
+      "tags": ["texto", "fontes"], "frameworks": ["monogame"],
+      "library": { "kind": "nuget", "package": "FontStashSharp.MonoGame", "version": "1.6.2" }
+    },
+    {
+      "id": "nuget.myra", "type": "library", "name": "Myra",
+      "description": "Biblioteca de UI (botões, listas, layouts) para MonoGame.",
+      "author": "rds1983", "license": "MIT", "homepage": "https://github.com/rds1983/Myra",
+      "tags": ["ui"], "frameworks": ["monogame"],
+      "library": { "kind": "nuget", "package": "Myra", "version": "1.6.8" }
+    },
+    {
+      "id": "nuget.apos-input", "type": "library", "name": "Apos.Input",
+      "description": "Entrada unificada (teclado, mouse, gamepad, toque) com condições compostas.",
+      "author": "Apostolique", "license": "MIT", "homepage": "https://github.com/Apostolique/Apos.Input",
+      "tags": ["input", "toque"], "frameworks": ["monogame"],
+      "library": { "kind": "nuget", "package": "Apos.Input", "version": "3.2.2" }
+    },
+    {
+      "id": "solar2d.plugin-utf8", "type": "plugin", "name": "plugin.utf8",
+      "description": "Funções UTF-8 (len, sub, upper…) para textos acentuados no Solar2D.",
+      "author": "Solar2D", "homepage": "https://docs.coronalabs.com/plugin/utf8/index.html",
+      "tags": ["texto", "unicode"], "frameworks": ["solar2d"],
+      "plugin": { "framework": "solar2d", "name": "plugin.utf8", "publisherId": "com.coronalabs", "usage": "local utf8 = require 'plugin.utf8'" }
+    },
+    {
+      "id": "solar2d.plugin-bit", "type": "plugin", "name": "plugin.bit",
+      "description": "Operações bit a bit (band, bor, lshift…) para Solar2D.",
+      "author": "Solar2D", "homepage": "https://docs.coronalabs.com/plugin/bit/index.html",
+      "tags": ["bits"], "frameworks": ["solar2d"],
+      "plugin": { "framework": "solar2d", "name": "plugin.bit", "publisherId": "com.coronalabs", "usage": "local bit = require 'plugin.bit'" }
+    },
+    {
+      "id": "template.love-platformer-bump", "type": "template", "name": "Plataforma com bump",
+      "description": "Jogador com gravidade, pulo e colisões AABB usando bump.lua. Toque na tela para pular.",
+      "author": "GameIDE", "license": "MIT", "tags": ["plataforma", "exemplo"], "frameworks": ["love2d"],
+      "template": {
+        "framework": "love2d", "icon": "tilemap", "dependencies": ["lua.bump"],
+        "files": [
+          { "path": "main.lua", "content": "local bump = require 'lib.bump'\n\nlocal world = bump.newWorld(32)\nlocal player = { x = 64, y = 0, w = 24, h = 32, vx = 0, vy = 0, onGround = false }\nlocal blocks = {}\n\nlocal function addBlock(x, y, w, h)\n  local b = { x = x, y = y, w = w, h = h }\n  blocks[#blocks + 1] = b\n  world:add(b, x, y, w, h)\nend\n\nfunction love.load()\n  local W, H = love.graphics.getDimensions()\n  addBlock(0, H - 40, W, 40)\n  addBlock(160, H - 140, 120, 20)\n  addBlock(360, H - 220, 120, 20)\n  world:add(player, player.x, player.y, player.w, player.h)\nend\n\nlocal function jump()\n  if player.onGround then player.vy = -520 end\nend\n\nfunction love.keypressed(k) if k == 'space' or k == 'up' then jump() end end\nfunction love.touchpressed() jump() end\nfunction love.mousepressed() jump() end\n\nfunction love.update(dt)\n  local dir = 0\n  if love.keyboard.isDown('left', 'a') then dir = dir - 1 end\n  if love.keyboard.isDown('right', 'd') then dir = dir + 1 end\n  player.vx = dir * 220\n  player.vy = player.vy + 1400 * dt\n  local goalX, goalY = player.x + player.vx * dt, player.y + player.vy * dt\n  local cols, len\n  player.x, player.y, cols, len = world:move(player, goalX, goalY)\n  player.onGround = false\n  for i = 1, len do\n    if cols[i].normal.y < 0 then player.onGround = true; player.vy = 0 end\n    if cols[i].normal.y > 0 then player.vy = 0 end\n  end\nend\n\nfunction love.draw()\n  love.graphics.clear(0.1, 0.11, 0.14)\n  love.graphics.setColor(0.35, 0.4, 0.5)\n  for _, b in ipairs(blocks) do love.graphics.rectangle('fill', b.x, b.y, b.w, b.h) end\n  love.graphics.setColor(0.3, 0.65, 1)\n  love.graphics.rectangle('fill', player.x, player.y, player.w, player.h)\n  love.graphics.setColor(1, 1, 1)\n  love.graphics.print('Setas/A-D para andar, espaço ou toque para pular', 10, 10)\nend\n" },
+          { "path": "conf.lua", "content": "function love.conf(t)\n  t.window.title = 'Plataforma com bump'\n  t.window.width = 800\n  t.window.height = 480\nend\n" }
+        ],
+        "manifest": { "resolution": { "width": 800, "height": 480 }, "orientation": "landscape" }
+      }
+    },
+    {
+      "id": "template.solar2d-classic", "type": "template", "name": "Cena com classes (classic)",
+      "description": "Projeto Solar2D organizado com classes via rxi/classic: bolinhas que quicam e respondem ao toque.",
+      "author": "GameIDE", "license": "MIT", "tags": ["oop", "exemplo"], "frameworks": ["solar2d"],
+      "template": {
+        "framework": "solar2d", "icon": "scene", "dependencies": ["lua.classic"],
+        "files": [
+          { "path": "main.lua", "content": "local Object = require 'lib.classic'\n\nlocal Ball = Object:extend()\n\nfunction Ball:new(x, y)\n  self.view = display.newCircle(x, y, 20)\n  self.view:setFillColor(math.random(), math.random(), 1)\n  self.vx, self.vy = math.random(-200, 200), math.random(-200, 200)\nend\n\nfunction Ball:update(dt)\n  local v = self.view\n  v.x, v.y = v.x + self.vx * dt, v.y + self.vy * dt\n  if v.x < 20 or v.x > display.contentWidth - 20 then self.vx = -self.vx end\n  if v.y < 20 or v.y > display.contentHeight - 20 then self.vy = -self.vy end\nend\n\nlocal balls = {}\nfor i = 1, 5 do balls[i] = Ball(display.contentCenterX, display.contentCenterY) end\n\nlocal last = system.getTimer()\nRuntime:addEventListener('enterFrame', function()\n  local now = system.getTimer()\n  local dt = (now - last) / 1000\n  last = now\n  for _, b in ipairs(balls) do b:update(dt) end\nend)\n\nRuntime:addEventListener('tap', function(e)\n  balls[#balls + 1] = Ball(e.x, e.y)\nend)\n" },
+          { "path": "config.lua", "content": "application = {\n  content = { width = 320, height = 480, scale = 'letterbox', fps = 60 },\n}\n" }
+        ]
+      }
+    },
+    {
+      "id": "ext.line-counter", "type": "extension", "name": "Contador de linhas",
+      "description": "Extensão de exemplo: adiciona o comando \"Projeto: contar linhas de código\" à paleta de comandos.",
+      "author": "GameIDE", "license": "MIT", "tags": ["exemplo", "estatísticas"], "frameworks": ["*"],
+      "extension": {
+        "id": "line-counter", "version": "1.0.0",
+        "source": "export default {\n  kind: 'tool', id: 'line-counter', name: 'Contador de linhas', version: '1.0.0', icon: 'hash',\n  description: 'Conta linhas de código do projeto aberto.',\n  activate(ctx) {\n    return ctx.registerCommand({\n      id: 'lineCounter.count', title: 'Contar linhas de código', category: 'Projeto',\n      async run(c) {\n        const p = c.project.context();\n        if (!p) { c.notify.warn('Abra um projeto primeiro'); return; }\n        let files = 0, lines = 0;\n        for (const f of await p.listFiles()) {\n          if (!/\\.(lua|cs|glsl|json)$/.test(f)) continue;\n          files++; lines += (await p.readText(f)).split('\\n').length;\n        }\n        c.notify.info(files + ' arquivo(s), ' + lines + ' linha(s) de código');\n      },\n    });\n  },\n};\n"
+      }
+    }
+  ]
+}

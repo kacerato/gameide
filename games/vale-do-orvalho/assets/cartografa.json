@@ -1,0 +1,529 @@
+{
+ "image": "cartografa.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 6,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "parada_sul",
+   "fps": 4,
+   "mode": "loop",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "parada_leste",
+   "fps": 4,
+   "mode": "loop",
+   "frames": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "name": "parada_norte",
+   "fps": 4,
+   "mode": "loop",
+   "frames": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "name": "parada_oeste",
+   "fps": 4,
+   "mode": "loop",
+   "frames": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "name": "andar_sul",
+   "fps": 10,
+   "mode": "loop",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "name": "andar_leste",
+   "fps": 10,
+   "mode": "loop",
+   "frames": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "name": "andar_norte",
+   "fps": 10,
+   "mode": "loop",
+   "frames": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ]
+  },
+  {
+   "name": "andar_oeste",
+   "fps": 10,
+   "mode": "loop",
+   "frames": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "name": "regar_sul",
+   "fps": 8,
+   "mode": "loop",
+   "frames": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "name": "regar_leste",
+   "fps": 8,
+   "mode": "loop",
+   "frames": [
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+   ]
+  },
+  {
+   "name": "regar_norte",
+   "fps": 8,
+   "mode": "loop",
+   "frames": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "name": "regar_oeste",
+   "fps": 8,
+   "mode": "loop",
+   "frames": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ]
+  },
+  {
+   "name": "carpir_sul",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "name": "carpir_leste",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "name": "carpir_norte",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ]
+  },
+  {
+   "name": "carpir_oeste",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+   ]
+  },
+  {
+   "name": "colher_sul",
+   "fps": 8,
+   "mode": "once",
+   "frames": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "name": "colher_leste",
+   "fps": 8,
+   "mode": "once",
+   "frames": [
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+   ]
+  },
+  {
+   "name": "colher_norte",
+   "fps": 8,
+   "mode": "once",
+   "frames": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+   ]
+  },
+  {
+   "name": "colher_oeste",
+   "fps": 8,
+   "mode": "once",
+   "frames": [
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+   ]
+  },
+  {
+   "name": "machado_sul",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ]
+  },
+  {
+   "name": "machado_leste",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131
+   ]
+  },
+  {
+   "name": "machado_norte",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    132,
+    133,
+    134,
+    135,
+    136,
+    137
+   ]
+  },
+  {
+   "name": "machado_oeste",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ]
+  },
+  {
+   "name": "picareta_sul",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    144,
+    145,
+    146,
+    147,
+    148,
+    149
+   ]
+  },
+  {
+   "name": "picareta_leste",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155
+   ]
+  },
+  {
+   "name": "picareta_norte",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    156,
+    157,
+    158,
+    159,
+    160,
+    161
+   ]
+  },
+  {
+   "name": "picareta_oeste",
+   "fps": 12,
+   "mode": "once",
+   "frames": [
+    162,
+    163,
+    164,
+    165,
+    166,
+    167
+   ]
+  },
+  {
+   "name": "lancar_sul",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    168,
+    169,
+    170,
+    171,
+    172,
+    173
+   ]
+  },
+  {
+   "name": "lancar_leste",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    174,
+    175,
+    176,
+    177,
+    178,
+    179
+   ]
+  },
+  {
+   "name": "lancar_norte",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    180,
+    181,
+    182,
+    183,
+    184,
+    185
+   ]
+  },
+  {
+   "name": "lancar_oeste",
+   "fps": 10,
+   "mode": "once",
+   "frames": [
+    186,
+    187,
+    188,
+    189,
+    190,
+    191
+   ]
+  },
+  {
+   "name": "recolher_sul",
+   "fps": 9,
+   "mode": "once",
+   "frames": [
+    192,
+    193,
+    194,
+    195,
+    196,
+    197
+   ]
+  },
+  {
+   "name": "recolher_leste",
+   "fps": 9,
+   "mode": "once",
+   "frames": [
+    198,
+    199,
+    200,
+    201,
+    202,
+    203
+   ]
+  },
+  {
+   "name": "recolher_norte",
+   "fps": 9,
+   "mode": "once",
+   "frames": [
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+   ]
+  },
+  {
+   "name": "recolher_oeste",
+   "fps": 9,
+   "mode": "once",
+   "frames": [
+    210,
+    211,
+    212,
+    213,
+    214,
+    215
+   ]
+  },
+  {
+   "name": "dormir_sul",
+   "fps": 3,
+   "mode": "loop",
+   "frames": [
+    216,
+    217,
+    218,
+    219,
+    220,
+    221
+   ]
+  },
+  {
+   "name": "dormir_leste",
+   "fps": 3,
+   "mode": "loop",
+   "frames": [
+    222,
+    223,
+    224,
+    225,
+    226,
+    227
+   ]
+  },
+  {
+   "name": "dormir_norte",
+   "fps": 3,
+   "mode": "loop",
+   "frames": [
+    228,
+    229,
+    230,
+    231,
+    232,
+    233
+   ]
+  },
+  {
+   "name": "dormir_oeste",
+   "fps": 3,
+   "mode": "loop",
+   "frames": [
+    234,
+    235,
+    236,
+    237,
+    238,
+    239
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GameIDE",
+  "version": "0.1.0",
+  "identifier": "dev.gameide.app",
+  "build": {
+    "beforeDevCommand": "node src-tauri/scripts/dev-server.mjs",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "GameIDE",
+        "width": 430,
+        "height": 900,
+        "minWidth": 340,
+        "minHeight": 560,
+        "resizable": true,
+        "center": true,
+        "fullscreen": false,
+        "dragDropEnabled": false,
+        "backgroundColor": "#141822"
+      }
+    ],
+    "security": {
+      "csp": null,
+      "headers": {
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Embedder-Policy": "require-corp"
+      },
+      "capabilities": ["main-capability"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "IDE mobile de jogos 2D",
+    "longDescription": "IDE vertical para LÖVE2D, Solar2D e MonoGame com motores reais, depurador e builds.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {},
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" }
+    },
+    "android": {
+      "minSdkVersion": 24
+    },
+    "iOS": {
+      "minimumSystemVersion": "14.0"
+    }
+  }
+}

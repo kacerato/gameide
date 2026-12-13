@@ -1,0 +1,36 @@
+[package]
+name = "gameide"
+version = "0.1.0"
+description = "GameIDE — IDE mobile de jogos 2D (LÖVE2D, Solar2D, MonoGame)"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+# staticlib/cdylib are needed by Android/iOS builds; rlib by the desktop binary.
+name = "gameide_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+stylua = { version = "2.6", default-features = false, features = ["lua54", "luajit"] }
+selene-lib = { version = "0.33", default-features = false, features = ["lua52", "lua53", "lua54", "luajit"] }
+dirs = "6"
+full_moon = "3.1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+# Dependencies built optimized in dev: StyLua/selene stay fast, and with
+# opt-level >= 2 rustc stops exporting shared generics, which otherwise
+# overflows the 65535-export limit of the cdylib on x86_64-pc-windows-gnu.
+[profile.dev.package."*"]
+opt-level = 2

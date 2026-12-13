@@ -46,7 +46,7 @@ export interface ProjectTemplate {
   id: string;
   name: string;
   description: string;
-  /** emoji or small svg markup */
+  /** Nome de um ícone da interface */
   icon?: string;
   files: FileTemplate[] | (() => Promise<FileTemplate[]>);
   manifest?: Partial<ProjectManifest>;

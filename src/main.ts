@@ -1,7 +1,15 @@
+import { inputMapPanel } from './panels/input-map';
+import { remotePanel } from './panels/remote';
+import { assistantPanel } from './panels/assistant';
+import { tutorialsPanel } from './ui/learn';
+import { initRecovery, recover } from './ui/recovery';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import './ui/styles.css';
+import './ui/workbench.css';
+import './ui/panels.css';
+import { initTheme } from './ui/theme';
 import { registerCoreCommands } from './core/commands';
 import { setNotifier } from './core/context';
 import { events } from './core/events';
@@ -22,9 +30,22 @@ import { ProjectsScreen } from './ui/projects';
 import { Shell } from './ui/shell';
 
 async function main() {
+  initTheme();
+  const viewport = window.visualViewport;
+  if (viewport) {
+    const fit = () => {
+      if (viewport.scale !== 1) return;
+      document.documentElement.style.setProperty('--viewport', viewport.height + 'px');
+      document.documentElement.classList.toggle('compact-editor', viewport.width <= 700 && viewport.height <= 540);
+    };
+    viewport.addEventListener('resize', fit);
+    fit();
+  }
   const app = document.getElementById('app')!;
   const notify = createNotifier(document.body);
   setNotifier(notify);
+  initRecovery(notify);
+  events.on('editor:save-failed', e => notify.error('Não foi possível salvar. ' + String(e)));
 
   // core contributions (everything else comes from extensions)
   registerCoreLanguageServices();
@@ -32,6 +53,10 @@ async function main() {
   registry.addPanel(docsPanel);
   registry.addPanel(settingsPanel);
   registry.addPanel(extensionsPanel);
+  registry.addPanel(tutorialsPanel);
+  registry.addPanel(assistantPanel);
+  registry.addPanel(remotePanel);
+  registry.addPanel(inputMapPanel);
   preview.registerTransport(new WebTransport());
 
   const workspace = h('div', { class: 'workspace' });
@@ -42,18 +67,22 @@ async function main() {
 
   await loadAllExtensions();
 
+  async function openEntry() {
+    try { await shell.openFile(project.manifest!.entry); }
+    catch { notify.warn('O arquivo de entrada não está disponível. Abra outro arquivo ou ajuste o projeto.'); }
+    await recover(shell, notify);
+  }
   const screen = new ProjectsScreen(notify, () => {
     screen.el.remove();
     app.append(workspace);
-    shell.closeAll();
     shell.showPanel('code');
-    void shell.openFile(project.manifest!.entry);
+    void openEntry();
   });
 
   const showProjects = async () => {
     preview.stop();
-    await shell.saveAll().catch(() => {});
-    if (project.isOpen) project.close();
+    try { await shell.saveAll(); } catch (e) { notify.error('Não foi possível salvar o projeto. ' + String(e)); return; }
+    if (project.isOpen) { shell.closeAll(); project.close(); }
     workspace.remove();
     await screen.render();
     app.append(screen.el);
@@ -61,16 +90,12 @@ async function main() {
   events.on('app:projects', () => void showProjects());
   events.on('project:opened', ({ manifest }: any) => {
     void warmDocs(manifest.framework);
-    // the open project's framework colors the chrome (run button, active tab, focus)
-    const color = registry.frameworks.get(manifest.framework)?.color;
-    if (color) document.documentElement.style.setProperty('--fw', color); else document.documentElement.style.removeProperty('--fw');
   });
-  events.on('project:closed', () => document.documentElement.style.removeProperty('--fw'));
   (window as any).gameide = { shell, registry, project, preview, showProjects };
 
   const last = localStorage.getItem('gameide.lastProject');
   if (last) {
-    try { await project.open(last); screen.el.remove(); app.append(workspace); shell.showPanel('code'); void shell.openFile(project.manifest!.entry); return; }
+    try { await project.open(last); screen.el.remove(); app.append(workspace); shell.showPanel('code'); void openEntry(); return; }
     catch { localStorage.removeItem('gameide.lastProject'); /* projeto sumiu ou corrompeu: volta à lista */ }
   }
   await showProjects();

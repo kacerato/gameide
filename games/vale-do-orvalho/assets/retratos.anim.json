@@ -1,0 +1,175 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/retratos.atlas.json",
+ "clips": [
+  {
+   "name": "lia_neutro",
+   "frames": [
+    "lia_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lia_feliz",
+   "frames": [
+    "lia_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lia_triste",
+   "frames": [
+    "lia_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bento_neutro",
+   "frames": [
+    "bento_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bento_feliz",
+   "frames": [
+    "bento_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bento_triste",
+   "frames": [
+    "bento_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "iara_neutro",
+   "frames": [
+    "iara_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "iara_feliz",
+   "frames": [
+    "iara_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "iara_triste",
+   "frames": [
+    "iara_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tome_neutro",
+   "frames": [
+    "tome_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tome_feliz",
+   "frames": [
+    "tome_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tome_triste",
+   "frames": [
+    "tome_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bia_neutro",
+   "frames": [
+    "bia_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bia_feliz",
+   "frames": [
+    "bia_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bia_triste",
+   "frames": [
+    "bia_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lume_neutro",
+   "frames": [
+    "lume_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lume_feliz",
+   "frames": [
+    "lume_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lume_triste",
+   "frames": [
+    "lume_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nilo_neutro",
+   "frames": [
+    "nilo_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nilo_feliz",
+   "frames": [
+    "nilo_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nilo_triste",
+   "frames": [
+    "nilo_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+import type { FrameworkExtension } from '../../core/types';
+
+export const snippets: NonNullable<FrameworkExtension['snippets']> = [
+  { prefix: 'love.load', label: 'function love.load()', body: 'function love.load()\n\t${1}\nend', description: 'Chamado uma vez no início do jogo.' },
+  { prefix: 'love.update', label: 'function love.update(dt)', body: 'function love.update(dt)\n\t${1}\nend', description: 'Lógica a cada quadro; dt = segundos desde o quadro anterior.' },
+  { prefix: 'love.draw', label: 'function love.draw()', body: 'function love.draw()\n\t${1}\nend', description: 'Desenho a cada quadro.' },
+  { prefix: 'love.callbacks', label: 'load/update/draw', body: 'function love.load()\n\t${1}\nend\n\nfunction love.update(dt)\n\t${2}\nend\n\nfunction love.draw()\n\t${3}\nend', description: 'Esqueleto com os três callbacks principais.' },
+  { prefix: 'love.keypressed', label: 'function love.keypressed(key, scancode, isrepeat)', body: 'function love.keypressed(key, scancode, isrepeat)\n\tif key == "${1:escape}" then\n\t\t${2:love.event.quit()}\n\tend\nend' },
+  { prefix: 'love.keyreleased', label: 'function love.keyreleased(key, scancode)', body: 'function love.keyreleased(key, scancode)\n\t${1}\nend' },
+  { prefix: 'love.mousepressed', label: 'function love.mousepressed(x, y, button, istouch, presses)', body: 'function love.mousepressed(x, y, button, istouch, presses)\n\t${1}\nend' },
+  { prefix: 'love.mousereleased', label: 'function love.mousereleased(x, y, button, istouch, presses)', body: 'function love.mousereleased(x, y, button, istouch, presses)\n\t${1}\nend' },
+  { prefix: 'love.touchpressed', label: 'function love.touchpressed(id, x, y, dx, dy, pressure)', body: 'function love.touchpressed(id, x, y, dx, dy, pressure)\n\t${1}\nend', description: 'Dedo tocou a tela.' },
+  { prefix: 'love.touchmoved', label: 'function love.touchmoved(id, x, y, dx, dy, pressure)', body: 'function love.touchmoved(id, x, y, dx, dy, pressure)\n\t${1}\nend' },
+  { prefix: 'love.touchreleased', label: 'function love.touchreleased(id, x, y, dx, dy, pressure)', body: 'function love.touchreleased(id, x, y, dx, dy, pressure)\n\t${1}\nend' },
+  { prefix: 'love.resize', label: 'function love.resize(w, h)', body: 'function love.resize(w, h)\n\t${1}\nend' },
+  { prefix: 'love.conf', label: 'conf.lua', body: 'function love.conf(t)\n\tt.identity = "${1:meujogo}"\n\tt.version = "11.5"\n\tt.window.title = "${2:Meu Jogo}"\n\tt.window.width = ${3:800}\n\tt.window.height = ${4:600}\nend', description: 'Configuração da janela e módulos (conf.lua).' },
+  { prefix: 'newImage', label: 'carregar e desenhar imagem', body: 'local ${1:img} = love.graphics.newImage("${2:assets/imagem.png}")\n-- em love.draw:\nlove.graphics.draw(${1}, ${3:x}, ${4:y})' },
+  { prefix: 'quadanim', label: 'animação por quads', body: 'local sheet = love.graphics.newImage("${1:assets/sheet.png}")\nlocal frames = {}\nlocal fw, fh = ${2:32}, ${3:32}\nfor i = 0, sheet:getWidth() / fw - 1 do\n\tframes[#frames + 1] = love.graphics.newQuad(i * fw, 0, fw, fh, sheet:getDimensions())\nend\nlocal t = 0\n-- update: t = t + dt\n-- draw: love.graphics.draw(sheet, frames[math.floor(t * ${4:10}) % #frames + 1], x, y)' },
+  { prefix: 'class', label: 'classe com metatable', body: 'local ${1:Classe} = {}\n${1}.__index = ${1}\n\nfunction ${1}.new(${2})\n\tlocal self = setmetatable({}, ${1})\n\t${3}\n\treturn self\nend\n\nfunction ${1}:update(dt)\nend\n\nfunction ${1}:draw()\nend\n\nreturn ${1}' },
+  { prefix: 'physics.world', label: 'mundo de física', body: 'love.physics.setMeter(${1:64})\nlocal world = love.physics.newWorld(0, 9.81 * ${1}, true)\n-- em love.update: world:update(dt)' },
+  { prefix: 'physics.body', label: 'corpo + forma + fixture', body: 'local ${1:obj} = {}\n${1}.body = love.physics.newBody(${2:world}, ${3:x}, ${4:y}, "${5|dynamic,static,kinematic|}")\n${1}.shape = love.physics.newRectangleShape(${6:32}, ${7:32})\n${1}.fixture = love.physics.newFixture(${1}.body, ${1}.shape, ${8:1})' },
+  { prefix: 'shader', label: 'pixel shader', body: 'local shader = love.graphics.newShader([[\n\textern number time;\n\tvec4 effect(vec4 color, Image tex, vec2 uv, vec2 sc) {\n\t\treturn Texel(tex, uv) * color;\n\t}\n]])\n-- shader:send("time", love.timer.getTime())\n-- love.graphics.setShader(shader) ... love.graphics.setShader()' },
+  { prefix: 'canvas', label: 'desenhar em Canvas', body: 'local ${1:canvas} = love.graphics.newCanvas(${2:320}, ${3:180})\n-- em love.draw:\nlove.graphics.setCanvas(${1})\nlove.graphics.clear()\n${4}\nlove.graphics.setCanvas()\nlove.graphics.draw(${1}, 0, 0, 0, ${5:2}, ${5})' },
+  { prefix: 'sound', label: 'tocar som', body: 'local ${1:sfx} = love.audio.newSource("${2:assets/som.wav}", "${3|static,stream|}")\n${1}:play()' },
+  { prefix: 'state', label: 'gerenciador de estados', body: 'local states = {}\nlocal current\n\nfunction setState(name, ...)\n\tcurrent = states[name]\n\tif current.enter then current.enter(...) end\nend\n\nfunction love.update(dt) if current.update then current.update(dt) end end\nfunction love.draw() if current.draw then current.draw() end end' },
+];

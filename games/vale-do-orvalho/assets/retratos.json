@@ -1,0 +1,177 @@
+{
+ "image": "retratos.png",
+ "frameWidth": 48,
+ "frameHeight": 48,
+ "columns": 3,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "lia_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    0
+   ]
+  },
+  {
+   "name": "lia_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    1
+   ]
+  },
+  {
+   "name": "lia_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    2
+   ]
+  },
+  {
+   "name": "bento_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    3
+   ]
+  },
+  {
+   "name": "bento_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    4
+   ]
+  },
+  {
+   "name": "bento_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    5
+   ]
+  },
+  {
+   "name": "iara_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    6
+   ]
+  },
+  {
+   "name": "iara_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    7
+   ]
+  },
+  {
+   "name": "iara_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    8
+   ]
+  },
+  {
+   "name": "tome_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    9
+   ]
+  },
+  {
+   "name": "tome_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    10
+   ]
+  },
+  {
+   "name": "tome_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    11
+   ]
+  },
+  {
+   "name": "bia_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    12
+   ]
+  },
+  {
+   "name": "bia_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    13
+   ]
+  },
+  {
+   "name": "bia_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    14
+   ]
+  },
+  {
+   "name": "lume_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    15
+   ]
+  },
+  {
+   "name": "lume_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    16
+   ]
+  },
+  {
+   "name": "lume_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    17
+   ]
+  },
+  {
+   "name": "nilo_neutro",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    18
+   ]
+  },
+  {
+   "name": "nilo_feliz",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    19
+   ]
+  },
+  {
+   "name": "nilo_triste",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    20
+   ]
+  }
+ ]
+}

@@ -30,7 +30,7 @@ export class DebugController {
   readonly maxMetrics = 600;
 
   constructor() {
-    events.on('project:opened', () => this.load());
+    events.on('project:opened', () => { this.load(); this.clearLogs(); this.metrics = []; });
     events.on('runtime:event', (ev: RuntimeEvent) => this.onRuntime(ev));
     events.on('preview:status', (s: string) => {
       if (s === 'stopped' || s === 'error' || s === 'idle') this.setState({ status: 'idle', stack: [], scopes: [], selectedFrame: 0 });

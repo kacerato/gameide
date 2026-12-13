@@ -1,0 +1,29 @@
+.mkt-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.mkt-panel.busy .mkt-body { opacity: .6; pointer-events: none; }
+.mkt-top { border-bottom: 1px solid var(--line); background: var(--panel); }
+.mkt-search { padding: 8px 10px 0; }
+.mkt-chips { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; align-items: center; }
+.mkt-chip { white-space: nowrap; flex-shrink: 0; }
+.mkt-chip.on { border-color: var(--fw); color: var(--fw); }
+.mkt-only { white-space: nowrap; font-size: 13px; color: var(--dim); display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.mkt-body { flex: 1; min-height: 0; }
+.mkt-source { display: flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 13px; }
+.mkt-source .spacer { flex: 1; }
+.mkt-list { padding: 0 10px 16px; }
+.mkt-card-head { display: flex; align-items: center; gap: 10px; }
+.mkt-ico { font-size: 24px; width: 36px; text-align: center; flex-shrink: 0; }
+.mkt-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mkt-title small { font-size: 12px; }
+.mkt-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.mkt-tag { font-size: 11px; padding: 2px 8px; border-radius: var(--r); background: var(--raised); }
+.mkt-tag.fw { color: var(--text); border: 1px solid var(--line-strong); }
+.mkt-card details { margin-top: 8px; }
+.mkt-card summary { cursor: pointer; color: var(--fw); font-size: 13px; }
+.mkt-usage { white-space: pre-wrap; background: var(--ink); padding: 8px; border-radius: var(--r); font: 12px/1.45 var(--mono); }
+.mkt-card a { color: var(--fw); word-break: break-all; font-size: 13px; }
+.mkt-error { margin: 10px; border-color: var(--err); }
+.mkt-dep small { display: block; margin-top: 6px; word-break: break-all; }
+.mkt-dep .btn.small { margin-top: 6px; }
+.mkt-tabs { display: flex; border-bottom: 1px solid var(--line); }
+.mkt-tab { flex: 1; background: none; border: 0; padding: 10px 4px; min-height: 42px; border-bottom: 2px solid transparent; color: var(--dim); cursor: pointer; }
+.mkt-tab.on { color: var(--text); border-bottom-color: var(--fw); }

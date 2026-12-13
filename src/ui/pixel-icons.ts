@@ -1,3 +1,6 @@
+import { roadmapIcons } from './roadmap-icons';
+import { aliases, tiles } from './icon-tiles';
+
 /**
  * GameIDE pixel icon set.
  *
@@ -9,6 +12,7 @@
  */
 
 const ICONS: Record<string, string[]> = {
+  ...roadmapIcons,
   play: [
     '............', '...#........', '...###......', '...#####....', '...#######..', '...########.',
     '...########.', '...#######..', '...#####....', '...###......', '...#........', '............'],
@@ -215,6 +219,7 @@ const ICONS: Record<string, string[]> = {
     '.#....#..#.#', '..####......', '............', '............', '............', '............'].map((r) => r.slice(0, 12)),
 };
 
+const cutouts = new Set(['command','comment','breakpoint-conditional','logpoint','rotate-obj','frame-duplicate','sfx-coin','android','linux','zip','server','artifact']);
 const svgCache = new Map<string, string>();
 
 /** Register an icon drawn as 12 rows of 12 chars ('#' on). */
@@ -223,7 +228,7 @@ export function registerPixelIcon(name: string, rows: string[]): void {
   svgCache.delete(name);
 }
 
-export function hasPixelIcon(name: string): boolean { return name in ICONS; }
+export function hasPixelIcon(name: string): boolean { const key = aliases[name] ?? name; return Object.hasOwn(ICONS, key) || Object.hasOwn(tiles, key); }
 
 /** Convert a bitmap to an SVG path, merging runs per row. */
 export function pixelPath(rows: string[]): string {
@@ -242,14 +247,15 @@ export function pixelPath(rows: string[]): string {
 }
 
 export function pixelSvg(name: string): string {
+  name = aliases[name] ?? name;
   let s = svgCache.get(name);
   if (!s) {
     const rows = ICONS[name];
-    if (!rows) return '';
-    s = `<svg viewBox="0 0 12 12" width="1em" height="1em" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${pixelPath(rows)}"/></svg>`;
+    if (!rows && !tiles[name]) return '';
+    s = `<svg viewBox="0 0 12 12" width="1em" height="1em" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="${cutouts.has(name) ? 'evenodd' : 'nonzero'}" d="${rows ? pixelPath(rows) : tiles[name]}"/></svg>`;
     svgCache.set(name, s);
   }
   return s;
 }
 
-export function pixelIconNames(): string[] { return Object.keys(ICONS).sort(); }
+export function pixelIconNames(): string[] { return [...new Set([...Object.keys(ICONS), ...Object.keys(tiles), ...Object.keys(aliases)])].filter(hasPixelIcon).sort(); }

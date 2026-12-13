@@ -16,6 +16,7 @@ export const RESOLUTION_PRESETS: ResolutionPreset[] = [
   { group: 'Celular', label: 'iPhone SE 375×667', width: 375, height: 667 },
   { group: 'Celular', label: 'Pixel 7 412×915', width: 412, height: 915 },
   { group: 'Celular', label: 'Galaxy S20 360×800', width: 360, height: 800 },
+  { group: 'Celular', label: 'Ultralongo 22:9 360×880', width: 360, height: 880 },
   { group: 'Tablet', label: 'iPad 810×1080', width: 810, height: 1080 },
   { group: 'Tablet', label: 'Tablet Android 800×1280', width: 800, height: 1280 },
   { group: 'Desktop', label: 'HD 1280×720', width: 1280, height: 720 },

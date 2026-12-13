@@ -10,15 +10,15 @@ export const docsPanel: PanelContribution = {
   id: 'docs', title: 'Docs', icon: 'book', location: 'more', order: 60,
   mount(el, ctx) {
     el.classList.add('docs-panel');
-    const input = h('input', { class: 'input', placeholder: 'Buscar na API… (ex: graphics.draw)', autocapitalize: 'off', autocorrect: 'off' }) as HTMLInputElement;
-    const fwSel = h('select', { class: 'input small' }) as HTMLSelectElement;
+    const input = h('input', { class: 'input', 'aria-label':'Pesquisar documentação', placeholder: 'Buscar na API… (ex: graphics.draw)', autocapitalize: 'off', autocorrect: 'off' }) as HTMLInputElement;
+    const fwSel = h('select', { class: 'input small', 'aria-label':'Framework' }) as HTMLSelectElement;
     const list = h('div', { class: 'docs-list' });
     const detail = h('div', { class: 'docs-detail' });
     el.append(h('div', { class: 'row gap pad' }, fwSel, input), list, detail);
     let docs: ApiDoc[] = [];
 
-    const loadFw = async () => {
-      fwSel.replaceChildren(...[...registry.frameworks.values()].map((f) => h('option', { value: f.id, selected: f.id === project.manifest?.framework }, f.name)));
+    const loadFw = async (selected = project.manifest?.framework) => {
+      fwSel.replaceChildren(...[...registry.frameworks.values()].map((f) => h('option', { value: f.id, selected: f.id === selected }, f.name)));
       docs = await registry.getDocs(fwSel.value);
       render();
     };
@@ -32,18 +32,24 @@ export const docsPanel: PanelContribution = {
         h('code', null, d.name), h('small', null, d.kind, d.isCallback ? ' • callback' : ''), h('span', null, d.description.slice(0, 90)))),
         hits.length ? '' : h('p', { class: 'muted pad' }, docs.length ? 'Nada encontrado' : 'Este framework não tem documentação instalada.'));
     };
+    const insert = (text:string) => {
+      const editor = ctx.workbench.activeEditor();
+      if (!editor) return ctx.notify.warn('Abra um arquivo de código para inserir o trecho.');
+      ctx.workbench.showPanel('code');
+      editor.insert(text);
+    };
     const show = (d: ApiDoc) => {
       list.hidden = true; detail.hidden = false;
       detail.replaceChildren(
         h('button', { class: 'btn small ghost', onclick: () => render() }, 'Voltar à lista'),
         renderDoc(d),
         h('div', { class: 'row gap' },
-          d.example && h('button', { class: 'btn small', onclick: () => ctx.workbench.activeEditor()?.insert(d.example!) }, 'Inserir exemplo'),
-          h('button', { class: 'btn small', onclick: () => ctx.workbench.activeEditor()?.insert(d.isCallback ? `function ${d.name}(${(d.params ?? []).map((p) => p.name).join(', ')})\n\nend\n` : d.name) }, 'Inserir no código'),
+          d.example && h('button', { class: 'btn small', onclick: () => insert(d.example!) }, 'Inserir exemplo'),
+          h('button', { class: 'btn small', onclick: () => insert(d.isCallback ? `function ${d.name}(${(d.params ?? []).map((p) => p.name).join(', ')})\n\nend\n` : d.name) }, 'Inserir no código'),
           d.url && h('a', { class: 'btn small', href: d.url, target: '_blank', rel: 'noopener' }, 'Abrir doc oficial')));
     };
     input.addEventListener('input', debounce(render, 120));
-    fwSel.addEventListener('change', () => void loadFw());
+    fwSel.addEventListener('change', () => void loadFw(fwSel.value));
     const subs = [
       events.on('docs:search', ({ query }: { query: string }) => { input.value = query; void loadFw(); }),
       events.on('project:opened', () => void loadFw()),

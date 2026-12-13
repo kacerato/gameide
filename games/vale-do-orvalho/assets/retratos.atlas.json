@@ -1,0 +1,164 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/retratos.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "lia_neutro",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lia_feliz",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lia_triste",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bento_neutro",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bento_feliz",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bento_triste",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "iara_neutro",
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "iara_feliz",
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "iara_triste",
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "tome_neutro",
+   "x": 0,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "tome_feliz",
+   "x": 48,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "tome_triste",
+   "x": 96,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bia_neutro",
+   "x": 0,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bia_feliz",
+   "x": 48,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bia_triste",
+   "x": 96,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lume_neutro",
+   "x": 0,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lume_feliz",
+   "x": 48,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lume_triste",
+   "x": 96,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nilo_neutro",
+   "x": 0,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nilo_feliz",
+   "x": 48,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nilo_triste",
+   "x": 96,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

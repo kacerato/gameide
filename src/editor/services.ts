@@ -240,8 +240,11 @@ function luaService(): LanguageService {
       } catch (e) { console.warn('lua syntax check unavailable', e); }
       // lint: global assignment inside functions (common typo source)
       const masked = maskLua(text);
+      // brace depth at each offset: `width = 320` inside a table constructor is a field, not a global
+      const depthAt = (pos: number) => { let d = 0; for (let i = 0; i < pos; i++) { const c = masked.charCodeAt(i); if (c === 123) d++; else if (c === 125) d--; } return d; };
       for (const m of masked.matchAll(/^(\s+)([a-z_]\w*)\s*=[^=]/gm)) {
         const name = m[2];
+        if (depthAt(m.index!) > 0) continue;
         if (new RegExp(`\\blocal\\s+[^\\n]*\\b${name}\\b|\\bfunction\\b[^\\n]*\\b${name}\\b|\\bfor\\s+[^\\n]*\\b${name}\\b`).test(masked)) continue;
         const from = m.index! + m[1].length;
         out.push({ file, from, to: from + name.length, severity: 'hint', message: `'${name}' é global. Use 'local ${name}' se não for intencional.`, source: 'lint', fixes: [{ title: `Tornar '${name}' local`, edits: [{ from, to: from, insert: 'local ' }] }] });

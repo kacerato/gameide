@@ -1,0 +1,88 @@
+{
+ "unit": "px",
+ "slices": {
+  "papel.png": {
+   "left": 5,
+   "top": 5,
+   "right": 5,
+   "bottom": 6
+  },
+  "madeira.png": {
+   "left": 5,
+   "top": 5,
+   "right": 5,
+   "bottom": 6
+  },
+  "folha.png": {
+   "left": 5,
+   "top": 5,
+   "right": 5,
+   "bottom": 6
+  },
+  "encaixe.png": {
+   "left": 5,
+   "top": 5,
+   "right": 5,
+   "bottom": 6
+  },
+  "ativo.png": {
+   "left": 5,
+   "top": 5,
+   "right": 5,
+   "bottom": 6
+  },
+  "ceu.png": {
+   "left": 5,
+   "top": 5,
+   "right": 5,
+   "bottom": 6
+  }
+ },
+ "inventory": {
+  "columns": 6,
+  "rows": 6,
+  "slotSize": 20,
+  "origin": [
+   5,
+   4
+  ]
+ },
+ "hotbar": {
+  "columns": 10,
+  "slotSize": 20,
+  "origin": [
+   5,
+   4
+  ]
+ },
+ "energy": {
+  "origin": [
+   18,
+   6
+  ],
+  "size": [
+   73,
+   5
+  ]
+ },
+ "clock": {
+  "timeOrigin": [
+   24,
+   10
+  ]
+ },
+ "dialogue": {
+  "portrait": [
+   8,
+   7
+  ],
+  "nameCenter": [
+   105,
+   10
+  ],
+  "text": [
+   65,
+   29
+  ]
+ }
+}

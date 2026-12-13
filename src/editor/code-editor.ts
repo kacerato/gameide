@@ -1,14 +1,18 @@
+import { keepDraft, clearDraft } from '../ui/recovery';
 import { EditorState, StateEffect, StateField, RangeSet, type Extension, Compartment } from '@codemirror/state';
 import {
   EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection,
-  gutter, GutterMarker, Decoration, type DecorationSet, hoverTooltip, showTooltip, type Tooltip, rectangularSelection, crosshairCursor,
+  gutter, GutterMarker, Decoration, type DecorationSet, tooltips, hoverTooltip, showTooltip, type Tooltip, rectangularSelection, crosshairCursor,
 } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, toggleComment } from '@codemirror/commands';
 import { bracketMatching, foldGutter, foldKeymap, indentOnInput, indentUnit, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language';
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap, snippetCompletion, startCompletion, type Completion, type CompletionResult } from '@codemirror/autocomplete';
 import { linter, lintGutter, setDiagnostics, type Diagnostic as CMDiagnostic, forceLinting } from '@codemirror/lint';
 import { search, searchKeymap, openSearchPanel, highlightSelectionMatches } from '@codemirror/search';
-import { oneDark } from '@codemirror/theme-one-dark';
+import { editorTheme } from './theme';
+import { feedback } from '../ui/theme';
+import { onLongPress } from '../ui/dom';
+import { sheet } from '../ui/sheets';
 import { debug } from '../core/debug';
 import { events } from '../core/events';
 import { project } from '../core/project';
@@ -90,7 +94,10 @@ export function renderDoc(d: ApiDoc | string): HTMLElement {
 
 const KIND_TYPE: Record<string, string> = { function: 'function', method: 'method', variable: 'variable', constant: 'constant', class: 'class', module: 'namespace', property: 'property', keyword: 'keyword', snippet: 'text', event: 'function', enum: 'enum', type: 'type', field: 'property' };
 
-interface FileState { path: string; state: EditorState; savedText: string; language: string; scroll?: number }
+/** savedText is LF-normalized (CodeMirror's doc always is); eol is the file's original line ending, restored on save */
+interface FileState { path: string; state: EditorState; savedText: string; language: string; scroll?: number; eol: '\n' | '\r\n' }
+const eolOf = (t: string): '\n' | '\r\n' => (/\r\n/.test(t) ? '\r\n' : '\n');
+const lf = (t: string) => t.replace(/\r\n?/g, '\n');
 
 /**
  * Multi-tab code editor. One EditorView, one EditorState per open file.
@@ -103,11 +110,21 @@ export class CodeEditor {
   private fontSize = new Compartment();
   private wrap = new Compartment();
   private lineNums = new Compartment();
-  private saveTimer: number | undefined;
+  private saveTimers = new Map<string, number>();
   onChange: (() => void) | null = null;
+  onRename?: () => void;
+  onDefinition?: () => void;
 
   constructor(parent: HTMLElement, private readText: (p: string) => Promise<string>, private writeText: (p: string, t: string) => Promise<void>) {
     this.view = new EditorView({ parent, state: EditorState.create({ doc: '' }) });
+    onLongPress(this.view.contentDOM, async e => {
+      const v = this.view;
+      const pos = v.posAtCoords({x:e.clientX, y:e.clientY});
+      const file = this.current;
+      if (!file || pos == null || !v.state.wordAt(pos)) return;
+      const doc = await langFacade.hover(this.language(), {file, text:v.state.doc.toString(), offset:pos, project:project.context()});
+      if (doc && file === this.current && parent.offsetWidth) sheet('Documentação').body.append(renderDoc(doc));
+    });
     events.on('debug:breakpoints', () => this.refreshBreakpoints());
     events.on('debug:state', () => this.refreshExecLine());
     events.on('runtime:event', (ev: RuntimeEvent) => {
@@ -140,6 +157,7 @@ export class CodeEditor {
         domEventHandlers: {
           mousedown(view, line) {
             const ln = view.state.doc.lineAt(line.from).number;
+            feedback();
             debug.toggleBreakpoint(path, ln);
             return true;
           },
@@ -164,15 +182,15 @@ export class CodeEditor {
       indentUnit.of(settings.get('editor.useTabs') ? '\t' : ' '.repeat(tabSize)),
       lang ? lang : [],
       syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
-      oneDark,
+      editorTheme,
       this.fontSize.of(EditorView.theme({ '&': { fontSize: settings.get<number>('editor.fontSize') + 'px' } })),
       this.wrap.of(settings.get('editor.wordWrap') ? EditorView.lineWrapping : []),
       EditorView.contentAttributes.of({ autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }),
       keymap.of([
         { key: 'Mod-s', run: () => { void self.save(); return true; } },
         { key: 'Shift-Alt-f', run: () => { void self.format(); return true; } },
-        { key: 'F12', run: () => { void self.goToDefinition(); return true; } },
-        { key: 'F2', run: () => { void self.renameSymbol(); return true; } },
+        { key: 'F12', run: () => { self.onDefinition?.(); return true; } },
+        { key: 'F2', run: () => { self.onRename?.(); return true; } },
         { key: 'F9', run: (v) => { debug.toggleBreakpoint(path, v.state.doc.lineAt(v.state.selection.main.head).number); return true; } },
         { key: 'Mod-/', run: toggleComment },
         ...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab,
@@ -200,6 +218,7 @@ export class CodeEditor {
           return { from: ctx.pos - word.length, options, validFor: /^[\w]*$/ };
         }],
       }),
+      tooltips({tooltipSpace: view => view.dom.getBoundingClientRect()}),
       hoverTooltip(async (view, pos) => {
         const d = await langFacade.hover(language, { file: path, text: view.state.doc.toString(), offset: pos, project: project.context() });
         if (!d) return null;
@@ -225,10 +244,16 @@ export class CodeEditor {
           });
           if (delta) debug.shiftBreakpoints(path, at, delta);
           const fs = this.files.get(path);
-          if (fs) fs.state = u.state;
+          if (fs) { fs.state = u.state; keepDraft(path, u.state.doc.toString(), fs.savedText); }
           events.emit('editor:changed', { path, text: u.state.doc.toString() });
           this.onChange?.();
-          if (settings.get('editor.autoSave')) { clearTimeout(this.saveTimer); this.saveTimer = window.setTimeout(() => void this.save(), 1200); }
+          if (settings.get('editor.autoSave')) {
+            clearTimeout(this.saveTimers.get(path));
+            this.saveTimers.set(path, window.setTimeout(() => {
+              this.saveTimers.delete(path);
+              if (this.files.get(path) === fs) void this.save(path).catch(err => events.emit('editor:save-failed', err));
+            }, 1200));
+          }
           this.updateSignature(u.view, language, path);
         } else if (u.selectionSet) {
           const fs = this.files.get(path);
@@ -261,6 +286,7 @@ export class CodeEditor {
   }
 
   private reconfigure() {
+    if (!this.current) return;
     this.view.dispatch({ effects: [
       this.fontSize.reconfigure(EditorView.theme({ '&': { fontSize: settings.get<number>('editor.fontSize') + 'px' } })),
       this.wrap.reconfigure(settings.get('editor.wordWrap') ? EditorView.lineWrapping : []),
@@ -276,13 +302,15 @@ export class CodeEditor {
     if (this.current && this.files.has(this.current)) this.files.get(this.current)!.scroll = this.view.scrollDOM.scrollTop;
     let f = this.files.get(path);
     if (!f) {
-      const text = await this.readText(path);
+      const raw = await this.readText(path);
+      const text = lf(raw);
       const language = languageOf(path);
-      f = { path, language, savedText: text, state: EditorState.create({ doc: text, extensions: this.extensions(path, language) }) };
+      f = { path, language, savedText: text, eol: eolOf(raw), state: EditorState.create({ doc: text, extensions: this.extensions(path, language) }) };
       this.files.set(path, f);
     }
     this.current = path;
     this.view.setState(f.state);
+    this.reconfigure();
     this.refreshBreakpoints();
     this.refreshExecLine();
     if (opts.line || opts.offset != null) {
@@ -296,6 +324,8 @@ export class CodeEditor {
   }
 
   close(path: string) {
+    clearTimeout(this.saveTimers.get(path));
+    this.saveTimers.delete(path);
     this.files.delete(path);
     if (this.current === path) {
       this.current = null;
@@ -308,8 +338,11 @@ export class CodeEditor {
   async reloadFromDisk(path: string) {
     const f = this.files.get(path);
     if (!f) return;
-    const text = await this.readText(path).catch(() => null);
-    if (text == null || text === f.state.doc.toString()) return;
+    const raw = await this.readText(path).catch(() => null);
+    if (raw == null) return;
+    const text = lf(raw);
+    f.eol = eolOf(raw);
+    if (text === f.state.doc.toString()) return;
     if (f.state.doc.toString() !== f.savedText) return; // local unsaved edits win
     const tr = f.state.update({ changes: { from: 0, to: f.state.doc.length, insert: text } });
     f.state = tr.state; f.savedText = text;
@@ -333,8 +366,10 @@ export class CodeEditor {
     if (settings.get('editor.formatOnSave') && path === this.current) await this.format();
     const text = f.state.doc.toString();
     if (text === f.savedText) return;
-    await this.writeText(path, text);
+    const root = project.root;
+    await this.writeText(path, f.eol === '\r\n' ? text.replace(/\n/g, '\r\n') : text);
     f.savedText = text;
+    if (root) clearDraft(root, path, text);
     events.emit('editor:saved', { path, text });
     this.onChange?.();
   }
@@ -367,7 +402,11 @@ export class CodeEditor {
     if (!f) return false;
     const sorted = [...edits].sort((a, b) => a.from - b.from);
     if (this.current === path) this.view.dispatch({ changes: sorted });
-    else { f.state = f.state.update({ changes: sorted }).state; }
+    else {
+      f.state = f.state.update({ changes: sorted }).state;
+      keepDraft(path,f.state.doc.toString(),f.savedText);
+      this.onChange?.();
+    }
     return true;
   }
 
@@ -375,7 +414,7 @@ export class CodeEditor {
 
   insert(text: string) {
     const { from, to } = this.view.state.selection.main;
-    this.view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length } });
+    this.view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length }, userEvent:'input.type' });
     this.view.focus();
   }
   key(name: 'undo' | 'redo' | 'search' | 'complete' | 'left' | 'right' | 'tab' | 'comment') {
@@ -384,7 +423,7 @@ export class CodeEditor {
     switch (name) {
       case 'undo': undo(v); break;
       case 'redo': redo(v); break;
-      case 'search': openSearchPanel(v); break;
+      case 'search': openSearchPanel(v); return;
       case 'complete': startCompletion(v); break;
       case 'left': v.dispatch({ selection: { anchor: Math.max(0, pos - 1) } }); break;
       case 'right': v.dispatch({ selection: { anchor: Math.min(v.state.doc.length, pos + 1) } }); break;

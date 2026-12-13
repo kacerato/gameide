@@ -19,7 +19,8 @@
         "vite",
         "--port",
         "5174",
-        "--strictPort"
+        "--strictPort",
+        "--bypass-lock"
       ],
       "port": 5174
     },
@@ -30,7 +31,8 @@
         "vite",
         "--port",
         "5175",
-        "--strictPort"
+        "--strictPort",
+        "--bypass-lock"
       ],
       "port": 5175
     },
@@ -52,7 +54,8 @@
         "vite",
         "--port",
         "5177",
-        "--strictPort"
+        "--strictPort",
+        "--bypass-lock"
       ],
       "port": 5177
     },
@@ -63,7 +66,8 @@
         "vite",
         "--port",
         "5178",
-        "--strictPort"
+        "--strictPort",
+        "--bypass-lock"
       ],
       "port": 5178
     },
@@ -74,7 +78,8 @@
         "vite",
         "--port",
         "5179",
-        "--strictPort"
+        "--strictPort",
+        "--bypass-lock"
       ],
       "port": 5179
     },
@@ -85,7 +90,8 @@
         "vite",
         "--port",
         "5180",
-        "--strictPort"
+        "--strictPort",
+        "--bypass-lock"
       ],
       "port": 5180
     },

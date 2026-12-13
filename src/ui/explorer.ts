@@ -6,14 +6,17 @@ import { debounce, h, icon, onLongPress } from './dom';
 import type { Shell } from './shell';
 
 const FILE_ICONS: [RegExp, string][] = [
-  [/\.lua$/, 'moon'], [/\.cs$/, 'hash'], [/\.(png|jpe?g|gif|bmp|webp)$/i, 'image'], [/\.(wav|ogg|mp3|flac)$/i, 'sound'], [/\.(ttf|otf|fnt)$/i, 'font'],
+  [/\.lua$/, 'moon'], [/\.cs$/, 'hash'], [/\.(png|jpe?g|gif|bmp|webp)$/i, 'image'], [/\.(wav|ogg|mp3|flac|m4a|sfx\.json)$/i, 'sound'], [/\.(ttf|otf|fnt|woff2?)$/i, 'font'],
   [/\.(glsl|frag|vert|fx|shader)$/i, 'prism'], [/\.scene\.json$/, 'scene'], [/\.(tmx|tilemap\.json)$/, 'tilemap'], [/\.particles\.json$/, 'particles'],
-  [/\.anim\.json$/, 'anim'], [/\.json$/, 'braces'],
+  [/\.atlas\.json$/, 'atlas'], [/\.pixel\.json$/, 'palette'], [/\.anim\.json$/, 'anim'], [/\.json$/, 'braces'],
 ];
+
+export const fileIcon = (path:string) => FILE_ICONS.find(([re]) => re.test(path.toLowerCase()))?.[1] ?? 'file';
 
 /** File explorer drawer: tree, create/rename/delete/move, import from device. */
 export class Explorer {
   el = h('div', { class: 'explorer' });
+  private heading = h('b', null, 'Arquivos');
   private tree = h('div', { class: 'tree' });
   private open = new Set<string>(['']);
   private selected: string | null = null;
@@ -21,9 +24,11 @@ export class Explorer {
 
   constructor(private shell: Shell, private notify: Notifier) {
     const fileInput = h('input', { type: 'file', multiple: true, hidden: true, onchange: (e: Event) => void this.importFiles((e.target as HTMLInputElement).files!) }) as HTMLInputElement;
+    this.shell.ctx.events.on('project:opened', () => { this.selected = null; this.open = new Set(['']); });
+    this.shell.ctx.events.on('editor:opened', ({path}: {path:string}) => { this.selected = path; });
     this.el.append(
       h('div', { class: 'explorer-head' },
-        h('b', null, project.manifest?.name ?? 'Arquivos'),
+        this.heading,
         h('button', { class: 'tb-btn', title: 'Novo arquivo', 'aria-label': 'Novo arquivo', onclick: () => void this.newFile(this.targetDir()) }, icon('file')),
         h('button', { class: 'tb-btn', title: 'Nova pasta', 'aria-label': 'Nova pasta', onclick: () => void this.newFolder(this.targetDir()) }, icon('folder')),
         h('button', { class: 'tb-btn', title: 'Importar do dispositivo', 'aria-label': 'Importar do dispositivo', onclick: () => fileInput.click() }, icon('download')),
@@ -39,15 +44,16 @@ export class Explorer {
 
   async refresh() {
     if (!project.isOpen) { this.tree.replaceChildren(h('p', { class: 'muted pad' }, 'Nenhum projeto')); return; }
+    this.heading.textContent = project.manifest?.name ?? 'Arquivos';
     const root = project.root!;
     const build = async (dir: string, depth: number): Promise<HTMLElement[]> => {
       const out: HTMLElement[] = [];
       for (const e of await vfs.list(dir)) {
         if (e.name === '.git') continue;
         const rel = VFS.relative(root, e.path);
-        const row = h('div', { class: 'tree-row' + (this.selected === (e.dir ? rel + '/' : rel) ? ' sel' : ''), style: { paddingLeft: 10 + depth * 14 + 'px' } },
+        const row = h('button', { title: e.name, class: 'tree-row' + (this.selected === (e.dir ? rel + '/' : rel) ? ' sel' : ''), style: { paddingLeft: 'min(' + (10 + depth * 14) + 'px, 45%)' }, 'aria-expanded': e.dir ? String(this.open.has(rel)) : undefined },
           h('span', { class: 'tw' }, e.dir ? icon(this.open.has(rel) ? 'down' : 'right') : ''),
-          icon(e.dir ? (this.open.has(rel) ? 'folderopen' : 'folder') : FILE_ICONS.find(([re]) => re.test(e.name))?.[1] ?? 'file', 'fi'),
+          icon(e.dir ? (this.open.has(rel) ? 'folderopen' : 'folder') : fileIcon(e.name), 'fi ' + (e.dir ? 'directory' : fileIcon(e.name))),
           h('span', { class: 'fn' }, e.name));
         row.addEventListener('click', () => {
           this.selected = e.dir ? rel + '/' : rel;
@@ -60,7 +66,8 @@ export class Explorer {
       }
       return out;
     };
-    this.tree.replaceChildren(...await build(root, 0));
+    const entries = await build(root, 0);
+    if (project.root === root) this.tree.replaceChildren(...(entries.length ? entries : [h('p', {class:'muted pad'},'Crie um arquivo ou importe do dispositivo.')]));
   }
 
   reveal(rel: string) {

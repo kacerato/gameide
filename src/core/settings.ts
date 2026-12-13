@@ -4,7 +4,7 @@ const DEFAULTS: Record<string, unknown> = {
   'editor.fontSize': 14,
   'editor.tabSize': 2,
   'editor.useTabs': false,
-  'editor.wordWrap': false,
+  'editor.wordWrap': typeof window !== 'undefined' && window.matchMedia('(max-width: 540px)').matches,
   'editor.lineNumbers': true,
   'editor.minimapOutline': true,
   'editor.formatOnSave': false,
@@ -20,6 +20,9 @@ const DEFAULTS: Record<string, unknown> = {
   'git.authorEmail': '',
   'git.corsProxy': 'https://cors.isomorphic-git.org',
   'ui.theme': 'dark',
+  'ui.split': true,
+  'ui.haptics': true,
+  'editor.ligatures': false,
 };
 
 /** Persistent key/value settings (localStorage). Tokens are never stored here: use secrets. */

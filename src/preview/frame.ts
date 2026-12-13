@@ -1,3 +1,4 @@
+import { pixelSvg } from '../ui/pixel-icons';
 /**
  * Runs INSIDE the preview iframe. Loads the framework runtime extension,
  * forwards IDE commands to it and runtime events back to the IDE.
@@ -40,14 +41,14 @@ addEventListener('unhandledrejection', (e) => emit({ type: 'error', message: Str
 
 /* ----- virtual gamepad: synthesizes keyboard events so every runtime gets them ----- */
 const PAD: { label: string; key: string; code: string; x: string; y: string }[] = [
-  { label: '▲', key: 'ArrowUp', code: 'ArrowUp', x: '70px', y: '18px' },
-  { label: '▼', key: 'ArrowDown', code: 'ArrowDown', x: '70px', y: '130px' },
-  { label: '◀', key: 'ArrowLeft', code: 'ArrowLeft', x: '14px', y: '74px' },
-  { label: '▶', key: 'ArrowRight', code: 'ArrowRight', x: '126px', y: '74px' },
+  { label: 'arrow-up', key: 'ArrowUp', code: 'ArrowUp', x: '70px', y: '130px' },
+  { label: 'arrow-down', key: 'ArrowDown', code: 'ArrowDown', x: '70px', y: '18px' },
+  { label: 'arrow-left', key: 'ArrowLeft', code: 'ArrowLeft', x: '14px', y: '74px' },
+  { label: 'arrow-right', key: 'ArrowRight', code: 'ArrowRight', x: '126px', y: '74px' },
   { label: 'A', key: ' ', code: 'Space', x: 'calc(100% - 80px)', y: '90px' },
   { label: 'B', key: 'z', code: 'KeyZ', x: 'calc(100% - 146px)', y: '120px' },
   { label: 'X', key: 'x', code: 'KeyX', x: 'calc(100% - 146px)', y: '40px' },
-  { label: '⏎', key: 'Enter', code: 'Enter', x: 'calc(100% - 80px)', y: '12px' },
+  { label: 'enter', key: 'Enter', code: 'Enter', x: 'calc(100% - 80px)', y: '12px' },
 ];
 function keyEvent(type: 'keydown' | 'keyup', key: string, code: string) {
   const ev = new KeyboardEvent(type, { key, code, bubbles: true });
@@ -56,7 +57,8 @@ function keyEvent(type: 'keydown' | 'keyup', key: string, code: string) {
 }
 for (const b of PAD) {
   const el = document.createElement('div');
-  el.className = 'pbtn'; el.textContent = b.label;
+  el.className = 'pbtn'; el.setAttribute('aria-label', b.key);
+  if (b.label.length === 1) el.textContent = b.label; else el.innerHTML = pixelSvg(b.label);
   el.style.left = b.x; el.style.bottom = b.y;
   el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('down'); keyEvent('keydown', b.key, b.code); });
   const up = () => { if (!el.classList.contains('down')) return; el.classList.remove('down'); keyEvent('keyup', b.key, b.code); };

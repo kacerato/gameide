@@ -4,7 +4,19 @@
   "description": "IDE mobile para LÖVE2D, Solar2D e MonoGame",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#1b1d23",
-  "theme_color": "#1b1d23",
-  "start_url": "./"
+  "background_color": "#101320",
+  "theme_color": "#101320",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "./brand/192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./brand/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

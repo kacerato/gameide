@@ -1,0 +1,218 @@
+import type { ApiDoc } from '../../../core/types';
+import { constant, fn, mod, prop } from './helpers';
+
+const easings = ['linear', 'inQuad', 'outQuad', 'inOutQuad', 'outInQuad', 'inCubic', 'outCubic', 'inOutCubic', 'outInCubic', 'inQuart', 'outQuart', 'inOutQuart', 'outInQuart',
+  'inQuint', 'outQuint', 'inOutQuint', 'outInQuint', 'inSine', 'outSine', 'inOutSine', 'outInSine', 'inExpo', 'outExpo', 'inOutExpo', 'outInExpo', 'inCirc', 'outCirc', 'inOutCirc', 'outInCirc',
+  'inBack', 'outBack', 'inOutBack', 'outInBack', 'inElastic', 'outElastic', 'inOutElastic', 'outInElastic', 'inBounce', 'outBounce', 'inOutBounce', 'outInBounce', 'continuousLoop'];
+
+const TP = 'params:table propriedades alvo (x, y, alpha, rotation, xScale, yScale, width, height...) + time, delay, transition, iterations, tag, delta, onStart, onComplete, onCancel, onPause, onResume, onRepeat';
+
+export const moduleDocs: ApiDoc[] = [
+  /* ---------------------------------------------------------- transition */
+  mod('transition', 'Anima propriedades de objetos (tweens) ao longo do tempo.'),
+  fn('transition.to', 'transition.to( target, params )', 'Anima as propriedades de target até os valores de params. Retorna um handle para cancel/pause/resume.', {
+    params: ['target:table objeto ou tabela', TP], returns: 'TransitionHandle',
+    example: 'transition.to( nave, { time = 500, x = 300, alpha = 0.5, transition = easing.outQuad, onComplete = function() print( "fim" ) end } )',
+  }),
+  fn('transition.from', 'transition.from( target, params )', 'Como transition.to, mas anima a partir dos valores de params até os valores atuais.', { params: ['target:table', TP], returns: 'TransitionHandle' }),
+  fn('transition.cancel', 'transition.cancel( [whatToCancel] )', 'Cancela transições: handle, objeto, tag (string) ou todas (sem argumento).', { params: ['whatToCancel?:handle|object|string'] }),
+  fn('transition.pause', 'transition.pause( [whatToPause] )', 'Pausa transições (handle, objeto, tag ou todas).', { params: ['whatToPause?:handle|object|string'] }),
+  fn('transition.resume', 'transition.resume( [whatToResume] )', 'Retoma transições pausadas.', { params: ['whatToResume?:handle|object|string'] }),
+  fn('transition.fadeIn', 'transition.fadeIn( target, params )', 'Anima alpha até 1.', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.fadeOut', 'transition.fadeOut( target, params )', 'Anima alpha até 0.', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.moveTo', 'transition.moveTo( target, params )', 'Move até params.x/params.y.', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.moveBy', 'transition.moveBy( target, params )', 'Move somando params.x/params.y à posição atual.', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.scaleTo', 'transition.scaleTo( target, params )', 'Escala até params.xScale/yScale.', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.scaleBy', 'transition.scaleBy( target, params )', 'Soma params.xScale/yScale à escala atual.', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.blink', 'transition.blink( target, params )', 'Faz o objeto piscar continuamente (params.time = período).', { params: ['target:DisplayObject', 'params:table'] }),
+  fn('transition.dissolve', 'transition.dissolve( src, dst, duration, delayDuration )', 'Esmaece src enquanto dst aparece.'),
+  fn('transition.cancelAll', 'transition.cancelAll()', 'Cancela todas as transições.'),
+  fn('transition.pauseAll', 'transition.pauseAll()', 'Pausa todas as transições.'),
+  fn('transition.resumeAll', 'transition.resumeAll()', 'Retoma todas as transições.'),
+
+  /* -------------------------------------------------------------- easing */
+  mod('easing', 'Funções de interpolação para transition (param "transition"). Assinatura: f(t, tMax, start, delta).'),
+  ...easings.map((e) => fn(`easing.${e}`, `easing.${e}`, `Interpolação ${e} para transition.to( obj, { transition = easing.${e} } ).`, { kind: 'function' })),
+
+  /* --------------------------------------------------------------- timer */
+  mod('timer', 'Agenda funções para rodar depois de um tempo (uma vez ou repetidas).'),
+  fn('timer.performWithDelay', 'timer.performWithDelay( delay, listener [, iterations] [, tag] )', 'Chama listener após delay ms. iterations: quantas vezes (0 ou -1 = infinito). Retorna um handle.', {
+    params: ['delay:number milissegundos', 'listener:function|table recebe event { source, count, time }', 'iterations?:number=1', 'tag?:string'], returns: 'TimerHandle',
+    example: 'local t = timer.performWithDelay( 1000, function( event )\n  print( "tique", event.count )\nend, 0 )',
+  }),
+  fn('timer.cancel', 'timer.cancel( timerIdOrTag )', 'Cancela um timer (handle ou tag). Retorna tempo restante e iterações.', { params: ['timerIdOrTag:TimerHandle|string'] }),
+  fn('timer.pause', 'timer.pause( timerIdOrTag )', 'Pausa um timer. Retorna o tempo restante.', { params: ['timerIdOrTag:TimerHandle|string'] }),
+  fn('timer.resume', 'timer.resume( timerIdOrTag )', 'Retoma um timer pausado.', { params: ['timerIdOrTag:TimerHandle|string'] }),
+  fn('timer.cancelAll', 'timer.cancelAll()', 'Cancela todos os timers.'),
+  fn('timer.pauseAll', 'timer.pauseAll()', 'Pausa todos os timers.'),
+  fn('timer.resumeAll', 'timer.resumeAll()', 'Retoma todos os timers.'),
+
+  /* ------------------------------------------------------------- physics */
+  mod('physics', 'Motor de física 2D (Box2D no dispositivo; versão simplificada no preview web). Use local physics = require( "physics" ).'),
+  fn('physics.start', 'physics.start( [noSleep] )', 'Inicia a simulação. Chame antes de physics.addBody.', { params: ['noSleep?:boolean'] }),
+  fn('physics.pause', 'physics.pause()', 'Pausa a simulação.'),
+  fn('physics.stop', 'physics.stop()', 'Para a simulação e destrói o mundo físico.'),
+  fn('physics.addBody', 'physics.addBody( object, [bodyType,] [params, ...] )', 'Transforma um objeto em corpo físico. bodyType: "dynamic" (padrão), "static", "kinematic". params: density, friction, bounce, radius, box, shape, outline, isSensor, filter.', {
+    params: ['object:DisplayObject', 'bodyType?:string="dynamic"', 'params?:table { density, friction, bounce, radius, shape, box, isSensor, filter }'], returns: 'boolean',
+    example: 'physics.addBody( chao, "static", { friction = 0.5 } )\nphysics.addBody( bola, "dynamic", { radius = 20, bounce = 0.6 } )',
+  }),
+  fn('physics.removeBody', 'physics.removeBody( object )', 'Remove o corpo físico (o objeto continua na tela).', { params: ['object:DisplayObject'], returns: 'boolean' }),
+  fn('physics.setGravity', 'physics.setGravity( gx, gy )', 'Define a gravidade em m/s² (padrão 0, 9.8).', { params: ['gx:number', 'gy:number'] }),
+  fn('physics.getGravity', 'physics.getGravity()', 'Retorna gx, gy.', { returns: 'number,number' }),
+  fn('physics.setScale', 'physics.setScale( value )', 'Pixels por metro (padrão 30).', { params: ['value:number'] }),
+  fn('physics.setDrawMode', 'physics.setDrawMode( mode )', 'Modo de desenho: "normal", "hybrid" (mostra as formas por cima) ou "debug".', { params: ['mode:string'] }),
+  fn('physics.newJoint', 'physics.newJoint( jointType, ... )', 'Cria juntas ("pivot", "distance", "rope", "weld", "wheel", "piston", "friction", "pulley", "touch"...). Não suportado no preview web.', { params: ['jointType:string'] }),
+  fn('physics.rayCast', 'physics.rayCast( fromX, fromY, toX, toY [, behavior] )', 'Lança um raio e retorna os objetos atingidos. Não suportado no preview web.'),
+  fn('physics.queryRegion', 'physics.queryRegion( upperLeftX, upperLeftY, lowerRightX, lowerRightY )', 'Retorna os corpos dentro de uma região retangular.'),
+  fn('physics.setPositionIterations', 'physics.setPositionIterations( value )', 'Precisão do solver de posição.'),
+  fn('physics.setVelocityIterations', 'physics.setVelocityIterations( value )', 'Precisão do solver de velocidade.'),
+  fn('physics.setContinuous', 'physics.setContinuous( enabled )', 'Ativa detecção contínua de colisão.'),
+
+  /* --------------------------------------------------------------- audio */
+  mod('audio', 'Áudio com 32 canais (OpenAL no dispositivo; WebAudio no preview).'),
+  fn('audio.loadSound', 'audio.loadSound( filename [, baseDir] )', 'Carrega um efeito sonoro inteiro na memória.', { params: ['filename:string', 'baseDir?:constant'], returns: 'AudioHandle', example: 'local somPulo = audio.loadSound( "sons/pulo.wav" )\naudio.play( somPulo )' }),
+  fn('audio.loadStream', 'audio.loadStream( filename [, baseDir] )', 'Carrega um áudio longo (música) para streaming.', { params: ['filename:string', 'baseDir?:constant'], returns: 'AudioHandle' }),
+  fn('audio.play', 'audio.play( audioHandle [, options] )', 'Toca um áudio. options: channel, loops (-1 = infinito), duration, fadein, onComplete. Retorna o canal.', {
+    params: ['audioHandle:AudioHandle', 'options?:table { channel, loops, duration, fadein, onComplete }'], returns: 'number',
+    example: 'local musica = audio.loadStream( "musica.ogg" )\naudio.play( musica, { channel = 1, loops = -1, fadein = 1000 } )',
+  }),
+  fn('audio.stop', 'audio.stop( [channel] )', 'Para um canal (ou todos).', { params: ['channel?:number'] }),
+  fn('audio.pause', 'audio.pause( [channel] )', 'Pausa um canal (ou todos).', { params: ['channel?:number'] }),
+  fn('audio.resume', 'audio.resume( [channel] )', 'Retoma um canal (ou todos).', { params: ['channel?:number'] }),
+  fn('audio.rewind', 'audio.rewind( [audioHandle | options] )', 'Volta ao início.'),
+  fn('audio.seek', 'audio.seek( time [, audioHandle | options] )', 'Pula para um tempo (ms).'),
+  fn('audio.dispose', 'audio.dispose( audioHandle )', 'Libera a memória do áudio (pare-o antes).', { params: ['audioHandle:AudioHandle'] }),
+  fn('audio.setVolume', 'audio.setVolume( volume [, options] )', 'Volume de 0 a 1, global ou de um canal ({ channel = n }).', { params: ['volume:number', 'options?:table { channel }'] }),
+  fn('audio.getVolume', 'audio.getVolume( [options] )', 'Volume global ou do canal.', { returns: 'number' }),
+  fn('audio.fade', 'audio.fade( [options] )', 'Muda o volume gradualmente: { channel, time, volume }.', { params: ['options:table'] }),
+  fn('audio.fadeOut', 'audio.fadeOut( [options] )', 'Esmaece e para: { channel, time }.', { params: ['options:table'] }),
+  fn('audio.isChannelPlaying', 'audio.isChannelPlaying( channel )', 'true se o canal está tocando.', { returns: 'boolean' }),
+  fn('audio.isChannelActive', 'audio.isChannelActive( channel )', 'true se o canal está tocando ou pausado.', { returns: 'boolean' }),
+  fn('audio.isChannelPaused', 'audio.isChannelPaused( channel )', 'true se o canal está pausado.', { returns: 'boolean' }),
+  fn('audio.findFreeChannel', 'audio.findFreeChannel( [startChannel] )', 'Primeiro canal livre.', { returns: 'number' }),
+  fn('audio.reserveChannels', 'audio.reserveChannels( channels )', 'Reserva os primeiros N canais (não usados automaticamente).', { params: ['channels:number'] }),
+  fn('audio.getDuration', 'audio.getDuration( audioHandle )', 'Duração em ms.', { returns: 'number' }),
+  prop('audio.totalChannels', 'number', 'Total de canais (32).'),
+  prop('audio.freeChannels', 'number', 'Canais livres.'),
+
+  /* --------------------------------------------------------------- media */
+  mod('media', 'Sons simples, vídeo, câmera e biblioteca de fotos.'),
+  fn('media.playSound', 'media.playSound( soundfile [, baseDir] [, loop] [, onComplete] )', 'Toca um som longo (um por vez).'),
+  fn('media.stopSound', 'media.stopSound()', 'Para o som de media.playSound.'),
+  fn('media.pauseSound', 'media.pauseSound()', 'Pausa o som.'),
+  fn('media.newEventSound', 'media.newEventSound( filename [, baseDir] )', 'Carrega um som curto de evento.', { returns: 'EventSound' }),
+  fn('media.playEventSound', 'media.playEventSound( sound [, baseDir] [, completionListener] )', 'Toca um som de evento.'),
+  fn('media.setSoundVolume', 'media.setSoundVolume( volume )', 'Volume do som de media.playSound.'),
+  fn('media.playVideo', 'media.playVideo( path [, baseSource], showControls, listener )', 'Toca um vídeo em tela cheia (não suportado no preview web).'),
+  fn('media.capturePhoto', 'media.capturePhoto( { listener } )', 'Abre a câmera (não suportado no preview web).'),
+  fn('media.selectPhoto', 'media.selectPhoto( { mediaSource, listener } )', 'Seleciona uma foto da galeria (não suportado no preview web).'),
+  fn('media.hasSource', 'media.hasSource( source )', 'Indica se a fonte (câmera, galeria) existe.', { returns: 'boolean' }),
+
+  /* -------------------------------------------------------------- system */
+  mod('system', 'Informações do sistema, tempo, arquivos, preferências e eventos do dispositivo.'),
+  fn('system.getTimer', 'system.getTimer()', 'Milissegundos desde o início do app.', { returns: 'number' }),
+  fn('system.getInfo', 'system.getInfo( property )', 'Informações: "platform", "environment", "model", "deviceID", "appName", "appVersionString", "maxTextureSize", "textureMemoryUsed", "androidApiLevel"...', { params: ['property:string'], returns: 'any' }),
+  fn('system.pathForFile', 'system.pathForFile( filename [, baseDir] )', 'Caminho absoluto de um arquivo para io.open. baseDir: system.ResourceDirectory (padrão, só leitura) ou system.DocumentsDirectory (gravável).', {
+    params: ['filename:string', 'baseDir?:constant'], returns: 'string',
+    example: 'local path = system.pathForFile( "save.json", system.DocumentsDirectory )\nlocal f = io.open( path, "w" )\nf:write( json.encode( dados ) )\nio.close( f )',
+  }),
+  fn('system.getPreference', 'system.getPreference( category, name [, type] )', 'Lê uma preferência ("app", "locale", "ui").', { params: ['category:string', 'name:string', 'type?:string'] }),
+  fn('system.setPreferences', 'system.setPreferences( category, preferences )', 'Grava preferências do app: system.setPreferences( "app", { recorde = 10 } ).', { params: ['category:string', 'preferences:table'] }),
+  fn('system.deletePreferences', 'system.deletePreferences( category, preferenceNames )', 'Apaga preferências.'),
+  fn('system.activate', 'system.activate( feature )', 'Ativa recurso: "multitouch", "controllerUserInteraction".', { params: ['feature:string'] }),
+  fn('system.deactivate', 'system.deactivate( feature )', 'Desativa um recurso.'),
+  fn('system.setIdleTimer', 'system.setIdleTimer( enabled )', 'Permite ou impede o bloqueio automático da tela.'),
+  fn('system.vibrate', 'system.vibrate( [type, style] )', 'Vibra o dispositivo.'),
+  fn('system.openURL', 'system.openURL( url )', 'Abre uma URL no navegador/app correspondente.', { returns: 'boolean' }),
+  fn('system.setAccelerometerInterval', 'system.setAccelerometerInterval( frequency )', 'Frequência (Hz) dos eventos accelerometer.'),
+  fn('system.hasEventSource', 'system.hasEventSource( eventName )', 'Se o dispositivo gera o evento.', { returns: 'boolean' }),
+  fn('system.scheduleNotification', 'system.scheduleNotification( secondsFromNow [, options] )', 'Agenda notificação local (não suportado no preview web).'),
+  constant('system.ResourceDirectory', 'Pasta do projeto (somente leitura).'),
+  constant('system.DocumentsDirectory', 'Pasta persistente para dados do usuário (saves).'),
+  constant('system.TemporaryDirectory', 'Pasta temporária.'),
+  constant('system.CachesDirectory', 'Pasta de cache.'),
+  constant('system.ApplicationSupportDirectory', 'Pasta de suporte do app.'),
+  prop('system.orientation', 'string', 'Orientação atual ("portrait", "landscapeLeft"...).'),
+
+  /* -------------------------------------------------------------- native */
+  mod('native', 'Recursos nativos: alertas, fontes, campos de texto, web views.'),
+  fn('native.showAlert', 'native.showAlert( title, message [, buttonLabels [, listener]] )', 'Mostra um alerta modal. listener recebe event { action, index }.', {
+    params: ['title:string', 'message:string', 'buttonLabels?:table', 'listener?:function'], returns: 'Alert',
+    example: 'native.showAlert( "Fim de jogo", "Jogar de novo?", { "Sim", "Não" }, function( event )\n  if event.action == "clicked" and event.index == 1 then reiniciar() end\nend )',
+  }),
+  fn('native.cancelAlert', 'native.cancelAlert( alert )', 'Fecha um alerta aberto.'),
+  fn('native.newTextField', 'native.newTextField( x, y, width, height )', 'Campo de texto nativo (no preview web vira um retângulo marcador).', { returns: 'TextField' }),
+  fn('native.newTextBox', 'native.newTextBox( x, y, width, height )', 'Caixa de texto multilinha nativa (marcador no preview web).'),
+  fn('native.newWebView', 'native.newWebView( x, y, width, height )', 'Web view nativa (marcador no preview web).'),
+  fn('native.newFont', 'native.newFont( name [, size] )', 'Cria uma fonte a partir do nome ou arquivo .ttf/.otf.'),
+  fn('native.getFontNames', 'native.getFontNames()', 'Lista as fontes disponíveis.', { returns: 'table' }),
+  fn('native.setActivityIndicator', 'native.setActivityIndicator( state )', 'Mostra/oculta o indicador de atividade.'),
+  fn('native.setKeyboardFocus', 'native.setKeyboardFocus( textField )', 'Foca um campo de texto (abre o teclado).'),
+  fn('native.requestExit', 'native.requestExit()', 'Fecha o app (Android).'),
+  fn('native.showPopup', 'native.showPopup( name, options )', 'Popups nativos (email, sms, appStore...).'),
+  constant('native.systemFont', 'Fonte padrão do sistema.'),
+  constant('native.systemFontBold', 'Fonte padrão do sistema em negrito.'),
+
+  /* ------------------------------------------------------------- network */
+  mod('network', 'Requisições HTTP assíncronas.'),
+  fn('network.request', 'network.request( url, method, listener [, params] )', 'Faz uma requisição HTTP(S). listener recebe event { isError, status, response }. params: { headers, body, timeout }.', {
+    params: ['url:string', 'method:string "GET", "POST", "PUT", "DELETE"', 'listener:function', 'params?:table'], returns: 'RequestId',
+    example: 'network.request( "https://api.exemplo.com/placar", "GET", function( event )\n  if not event.isError then print( event.response ) end\nend )',
+  }),
+  fn('network.download', 'network.download( url, method, listener [, params], filename [, baseDir] )', 'Baixa um arquivo (não suportado no preview web).'),
+  fn('network.upload', 'network.upload( url, method, listener [, params], filename [, baseDir] [, contentType] )', 'Envia um arquivo (não suportado no preview web).'),
+  fn('network.cancel', 'network.cancel( requestId )', 'Cancela uma requisição.'),
+  fn('network.getConnectionStatus', 'network.getConnectionStatus()', 'Retorna { isConnected, isMobile }.', { returns: 'table' }),
+
+  /* ------------------------------------------------------------ composer */
+  mod('composer', 'Gerenciador de cenas. local composer = require( "composer" ). Cada cena é um módulo que retorna composer.newScene() com listeners create/show/hide/destroy.'),
+  fn('composer.newScene', 'composer.newScene( [sceneName] )', 'Cria um objeto de cena. Adicione listeners "create", "show", "hide", "destroy" e retorne a cena no fim do módulo.', {
+    returns: 'Scene',
+    example: 'local composer = require( "composer" )\nlocal scene = composer.newScene()\n\nfunction scene:create( event )\n  local sceneGroup = self.view\nend\n\nscene:addEventListener( "create", scene )\nreturn scene',
+  }),
+  fn('composer.gotoScene', 'composer.gotoScene( sceneName [, options] )', 'Vai para uma cena (módulo). options: { effect = "fade"|"crossFade"|"slideLeft"|..., time = ms, params = {...} }.', {
+    params: ['sceneName:string nome do módulo (ex.: "cenas.jogo")', 'options?:table { effect, time, params }'],
+    example: 'composer.gotoScene( "game", { effect = "fade", time = 400, params = { nivel = 2 } } )',
+  }),
+  fn('composer.showOverlay', 'composer.showOverlay( sceneName [, options] )', 'Mostra uma cena sobre a atual (pausa, menu). options: { isModal, effect, time, params }.', { params: ['sceneName:string', 'options?:table'] }),
+  fn('composer.hideOverlay', 'composer.hideOverlay( [recycleOnly] [, effect] [, time] )', 'Fecha o overlay.'),
+  fn('composer.removeScene', 'composer.removeScene( sceneName [, shouldRecycle] )', 'Destrói a cena (dispara "destroy"). Com shouldRecycle = true só remove a view.', { params: ['sceneName:string', 'shouldRecycle?:boolean'] }),
+  fn('composer.removeHidden', 'composer.removeHidden( [shouldRecycle] )', 'Remove todas as cenas que não estão visíveis.'),
+  fn('composer.loadScene', 'composer.loadScene( sceneName [, doNotLoadView] [, params] )', 'Pré-carrega uma cena (dispara "create").'),
+  fn('composer.getScene', 'composer.getScene( sceneName )', 'Retorna o objeto de uma cena carregada.', { returns: 'Scene' }),
+  fn('composer.getSceneName', 'composer.getSceneName( sceneType )', 'Nome da cena "current", "previous" ou "overlay".', { params: ['sceneType:string'], returns: 'string' }),
+  fn('composer.setVariable', 'composer.setVariable( variableName, value )', 'Guarda um valor compartilhado entre cenas.'),
+  fn('composer.getVariable', 'composer.getVariable( variableName )', 'Lê um valor compartilhado entre cenas.'),
+  fn('composer.recycleOnSceneChange', 'composer.recycleOnSceneChange', 'Se true, a view da cena anterior é reciclada ao trocar de cena.', { kind: 'property' }),
+  prop('composer.stage', 'GroupObject', 'Grupo que contém as views de todas as cenas.'),
+  fn('scene:create', 'function scene:create( event )', 'Chamado quando a view (self.view) é criada: crie os objetos e insira em self.view.', { callback: true, kind: 'event' }),
+  fn('scene:show', 'function scene:show( event )', 'Chamado ao mostrar a cena: event.phase "will" (antes) e "did" (depois da transição — inicie timers, física, música).', { callback: true, kind: 'event' }),
+  fn('scene:hide', 'function scene:hide( event )', 'Chamado ao esconder: "will" (pare timers/listeners) e "did".', { callback: true, kind: 'event' }),
+  fn('scene:destroy', 'function scene:destroy( event )', 'Chamado antes da view ser removida: libere áudio e recursos.', { callback: true, kind: 'event' }),
+  prop('scene.view', 'GroupObject', 'Grupo da cena: insira aqui tudo que pertence à cena.'),
+
+  /* -------------------------------------------------------------- widget */
+  mod('widget', 'Componentes de UI. local widget = require( "widget" ). No preview web: newButton, newSwitch, newSlider, newProgressView, newScrollView.'),
+  fn('widget.newButton', 'widget.newButton( options )', 'Botão: { x, y, width, height, label, shape = "roundedRect", fillColor = { default = {...}, over = {...} }, labelColor, fontSize, defaultFile, overFile, onPress, onRelease, onEvent }.', {
+    params: ['options:table'], returns: 'ButtonWidget',
+    example: 'local botao = widget.newButton( {\n  x = 160, y = 300, label = "Jogar", shape = "roundedRect", width = 160, height = 44,\n  fillColor = { default = { 0.9, 0.4, 0.1 }, over = { 1, 0.6, 0.2 } },\n  labelColor = { default = { 1 }, over = { 1 } },\n  onRelease = function() composer.gotoScene( "game" ) end\n} )',
+  }),
+  fn('widget.newSwitch', 'widget.newSwitch( options )', 'Interruptor: { style = "onOff"|"checkbox"|"radio", initialSwitchState, onRelease }. Leia switch.isOn.', { params: ['options:table'] }),
+  fn('widget.newSlider', 'widget.newSlider( options )', 'Controle deslizante: { width, value (0..100), listener }.', { params: ['options:table'] }),
+  fn('widget.newProgressView', 'widget.newProgressView( options )', 'Barra de progresso: { width }. Use :setProgress( 0..1 ).', { params: ['options:table'] }),
+  fn('widget.newScrollView', 'widget.newScrollView( options )', 'Área rolável: { width, height, backgroundColor, horizontalScrollDisabled, listener }. Use scrollView:insert( obj ).', { params: ['options:table'] }),
+  fn('widget.newTableView', 'widget.newTableView( options )', 'Lista com linhas (não suportado no preview web).'),
+  fn('widget.newSegmentedControl', 'widget.newSegmentedControl( options )', 'Controle segmentado (não suportado no preview web).'),
+  fn('widget.newPickerWheel', 'widget.newPickerWheel( options )', 'Seletor tipo roleta (não suportado no preview web).'),
+  fn('widget.newTabBar', 'widget.newTabBar( options )', 'Barra de abas (não suportado no preview web).'),
+  fn('widget.newSpinner', 'widget.newSpinner( options )', 'Indicador giratório (não suportado no preview web).'),
+  fn('widget.newStepper', 'widget.newStepper( options )', 'Incrementador +/- (não suportado no preview web).'),
+  fn('widget.setTheme', 'widget.setTheme( theme )', 'Define o tema dos widgets.'),
+
+  /* ---------------------------------------------------------------- json */
+  mod('json', 'Codifica/decodifica JSON. local json = require( "json" ).'),
+  fn('json.encode', 'json.encode( t [, options] )', 'Converte uma tabela em string JSON. options: { indent = true }.', { params: ['t:table', 'options?:table'], returns: 'string' }),
+  fn('json.decode', 'json.decode( data [, position [, nullval]] )', 'Converte JSON em tabela. Em erro retorna nil, posição, mensagem.', { params: ['data:string'], returns: 'table' }),
+  fn('json.decodeFile', 'json.decodeFile( filename [, position [, nullval]] )', 'Lê e decodifica um arquivo JSON (use system.pathForFile).', { params: ['filename:string'], returns: 'table' }),
+  fn('json.prettify', 'json.prettify( obj )', 'Formata JSON com indentação.', { returns: 'string' }),
+];

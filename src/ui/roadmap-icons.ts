@@ -1,0 +1,38 @@
+// Each hexadecimal triplet is a row of 12 pixels, from left to right.
+const masks: Record<string, string> = {
+  keystore: '1f8 30c 204 204 7fe c03 861 861 821 821 c03 7fe',
+  'shield-check': '060 1f8 78e c03 801 80d b19 9b1 4e2 204 108 0f0',
+  'device-frame': '3fc 606 67e 606 606 606 606 606 606 666 606 3fc',
+  notch: '000 7fe fff 99d 8f1 801 801 801 801 000 000 000',
+  'safe-area': 'e07 801 801 1f8 108 108 108 108 1f8 801 801 e07',
+  joystick: '0f0 198 138 0f0 060 060 7fe 861 861 7fe 402 7fe',
+  'button-a': '1f8 306 463 861 891 891 8f1 891 891 402 306 1f8',
+  'button-b': '1f8 306 402 8e1 891 8e1 891 891 8e1 402 306 1f8',
+  'touch-zone': 'e07 801 861 090 090 09c 69a 922 482 402 241 3fe',
+  'input-map': '000 38e 28a 38e 104 1fc 020 070 0d8 18c 000 000',
+  'key-capture': 'e07 801 801 3fc 204 354 204 2f4 3fc 801 801 e07',
+  'terrain-brush': '007 00d 019 032 064 0c8 1f0 330 720 cf0 7fe 000',
+  'autotile-rules': 'ffe 842 842 9c2 952 9d2 842 842 83e fc4 00e 004',
+  prefab: '060 198 606 999 861 861 861 861 861 666 198 060',
+  'prefab-instance':'1e0 330 618 ccc 86f 869 86f 660 1c8 018 07e 018',
+  'apply-to-prefab':'1e0 330 618 ccc 861 861 860 669 1cb 006 034 018',
+  revert: '000 100 380 7fc 386 103 003 003 406 7fc 000 000',
+  'export-field':'000 fc0 840 810 818 8fc 818 810 840 fc0 000 000',
+  qr:'f0f 909 b4b 909 f0f 0a0 d3b 040 f5a 912 b5e f41',
+  'remote-device':'01c 022 7c9 c14 800 87e 842 842 fc2 042 052 07e',
+  wifi:'000 1f8 606 801 1f8 606 000 0f0 108 000 060 060',
+  'ai-assistant':'008 01c 788 880 c86 852 852 802 7fc 240 300 200',
+  'apply-diff':'000 204 704 20c 018 030 060 0c0 180 33e 600 000',
+  'explain-error':'7fc 802 862 862 862 802 862 802 7fc 300 200 000',
+  tutorial:'000 71c 8e2 842 b5a 842 b5a 842 842 766 018 000',
+  recover:'0fc 306 601 821 821 839 801 403 206 3fc 300 200',
+  'tablet-layout':'000 7fe 903 901 9fd 905 905 9fd 901 903 7fe 000',
+  'split-view':'000 fff 841 841 843 85b 85b 843 841 841 fff 000',
+  'gamepad-key':'000 3fc 606 842 92d bc1 937 809 9f9 606 000 000',
+  'gesture-tap':'000 0f0 108 264 298 090 698 924 484 404 204 1fc',
+  'step-guide':'000 018 018 00e 018 038 3e0 200 fff 801 801 fff',
+  'restore-file':'7c0 460 430 7f0 400 47c 48e 592 582 7c2 08c 070',
+};
+
+export const roadmapIcons = Object.fromEntries(Object.entries(masks).map(([id, mask]) =>
+  [id, mask.split(' ').map(row => parseInt(row, 16).toString(2).padStart(12, '0').replaceAll('0', '.').replaceAll('1', '#'))]));

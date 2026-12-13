@@ -1,0 +1,53 @@
+{
+ "image": "retratos.png",
+ "cellSize": 48,
+ "expressions": [
+  "neutro",
+  "feliz",
+  "triste"
+ ],
+ "characters": [
+  {
+   "id": "lia",
+   "name": "Lia",
+   "occupation": "Cartógrafa",
+   "row": 0
+  },
+  {
+   "id": "bento",
+   "name": "Bento",
+   "occupation": "Pescador",
+   "row": 1
+  },
+  {
+   "id": "iara",
+   "name": "Iara",
+   "occupation": "Florista",
+   "row": 2
+  },
+  {
+   "id": "tome",
+   "name": "Tomé",
+   "occupation": "Ferreiro",
+   "row": 3
+  },
+  {
+   "id": "bia",
+   "name": "Bia",
+   "occupation": "Inventora",
+   "row": 4
+  },
+  {
+   "id": "lume",
+   "name": "Lume",
+   "occupation": "Faroleira",
+   "row": 5
+  },
+  {
+   "id": "nilo",
+   "name": "Nilo",
+   "occupation": "Entregador",
+   "row": 6
+  }
+ ]
+}

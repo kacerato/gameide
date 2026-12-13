@@ -1,0 +1,1697 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/cartografa.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "parada_sul_0",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_sul_1",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_sul_2",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_sul_3",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_sul_4",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_sul_5",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_leste_0",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_leste_1",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_leste_2",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_leste_3",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_leste_4",
+   "x": 64,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_leste_5",
+   "x": 80,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_norte_0",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_norte_1",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_norte_2",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_norte_3",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_norte_4",
+   "x": 64,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_norte_5",
+   "x": 80,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_oeste_0",
+   "x": 0,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_oeste_1",
+   "x": 16,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_oeste_2",
+   "x": 32,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_oeste_3",
+   "x": 48,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_oeste_4",
+   "x": 64,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "parada_oeste_5",
+   "x": 80,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_sul_0",
+   "x": 0,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_sul_1",
+   "x": 16,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_sul_2",
+   "x": 32,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_sul_3",
+   "x": 48,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_sul_4",
+   "x": 64,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_sul_5",
+   "x": 80,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_leste_0",
+   "x": 0,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_leste_1",
+   "x": 16,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_leste_2",
+   "x": 32,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_leste_3",
+   "x": 48,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_leste_4",
+   "x": 64,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_leste_5",
+   "x": 80,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_norte_0",
+   "x": 0,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_norte_1",
+   "x": 16,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_norte_2",
+   "x": 32,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_norte_3",
+   "x": 48,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_norte_4",
+   "x": 64,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_norte_5",
+   "x": 80,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_oeste_0",
+   "x": 0,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_oeste_1",
+   "x": 16,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_oeste_2",
+   "x": 32,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_oeste_3",
+   "x": 48,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_oeste_4",
+   "x": 64,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "andar_oeste_5",
+   "x": 80,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_sul_0",
+   "x": 0,
+   "y": 128,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_sul_1",
+   "x": 16,
+   "y": 128,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_sul_2",
+   "x": 32,
+   "y": 128,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_sul_3",
+   "x": 48,
+   "y": 128,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_sul_4",
+   "x": 64,
+   "y": 128,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_sul_5",
+   "x": 80,
+   "y": 128,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_leste_0",
+   "x": 0,
+   "y": 144,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_leste_1",
+   "x": 16,
+   "y": 144,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_leste_2",
+   "x": 32,
+   "y": 144,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_leste_3",
+   "x": 48,
+   "y": 144,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_leste_4",
+   "x": 64,
+   "y": 144,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_leste_5",
+   "x": 80,
+   "y": 144,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_norte_0",
+   "x": 0,
+   "y": 160,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_norte_1",
+   "x": 16,
+   "y": 160,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_norte_2",
+   "x": 32,
+   "y": 160,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_norte_3",
+   "x": 48,
+   "y": 160,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_norte_4",
+   "x": 64,
+   "y": 160,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_norte_5",
+   "x": 80,
+   "y": 160,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_oeste_0",
+   "x": 0,
+   "y": 176,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_oeste_1",
+   "x": 16,
+   "y": 176,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_oeste_2",
+   "x": 32,
+   "y": 176,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_oeste_3",
+   "x": 48,
+   "y": 176,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_oeste_4",
+   "x": 64,
+   "y": 176,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regar_oeste_5",
+   "x": 80,
+   "y": 176,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_sul_0",
+   "x": 0,
+   "y": 192,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_sul_1",
+   "x": 16,
+   "y": 192,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_sul_2",
+   "x": 32,
+   "y": 192,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_sul_3",
+   "x": 48,
+   "y": 192,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_sul_4",
+   "x": 64,
+   "y": 192,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_sul_5",
+   "x": 80,
+   "y": 192,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_leste_0",
+   "x": 0,
+   "y": 208,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_leste_1",
+   "x": 16,
+   "y": 208,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_leste_2",
+   "x": 32,
+   "y": 208,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_leste_3",
+   "x": 48,
+   "y": 208,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_leste_4",
+   "x": 64,
+   "y": 208,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_leste_5",
+   "x": 80,
+   "y": 208,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_norte_0",
+   "x": 0,
+   "y": 224,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_norte_1",
+   "x": 16,
+   "y": 224,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_norte_2",
+   "x": 32,
+   "y": 224,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_norte_3",
+   "x": 48,
+   "y": 224,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_norte_4",
+   "x": 64,
+   "y": 224,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_norte_5",
+   "x": 80,
+   "y": 224,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_oeste_0",
+   "x": 0,
+   "y": 240,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_oeste_1",
+   "x": 16,
+   "y": 240,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_oeste_2",
+   "x": 32,
+   "y": 240,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_oeste_3",
+   "x": 48,
+   "y": 240,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_oeste_4",
+   "x": 64,
+   "y": 240,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpir_oeste_5",
+   "x": 80,
+   "y": 240,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_sul_0",
+   "x": 0,
+   "y": 256,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_sul_1",
+   "x": 16,
+   "y": 256,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_sul_2",
+   "x": 32,
+   "y": 256,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_sul_3",
+   "x": 48,
+   "y": 256,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_sul_4",
+   "x": 64,
+   "y": 256,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_sul_5",
+   "x": 80,
+   "y": 256,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_leste_0",
+   "x": 0,
+   "y": 272,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_leste_1",
+   "x": 16,
+   "y": 272,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_leste_2",
+   "x": 32,
+   "y": 272,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_leste_3",
+   "x": 48,
+   "y": 272,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_leste_4",
+   "x": 64,
+   "y": 272,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_leste_5",
+   "x": 80,
+   "y": 272,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_norte_0",
+   "x": 0,
+   "y": 288,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_norte_1",
+   "x": 16,
+   "y": 288,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_norte_2",
+   "x": 32,
+   "y": 288,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_norte_3",
+   "x": 48,
+   "y": 288,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_norte_4",
+   "x": 64,
+   "y": 288,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_norte_5",
+   "x": 80,
+   "y": 288,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_oeste_0",
+   "x": 0,
+   "y": 304,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_oeste_1",
+   "x": 16,
+   "y": 304,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_oeste_2",
+   "x": 32,
+   "y": 304,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_oeste_3",
+   "x": 48,
+   "y": 304,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_oeste_4",
+   "x": 64,
+   "y": 304,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "colher_oeste_5",
+   "x": 80,
+   "y": 304,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_sul_0",
+   "x": 0,
+   "y": 320,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_sul_1",
+   "x": 16,
+   "y": 320,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_sul_2",
+   "x": 32,
+   "y": 320,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_sul_3",
+   "x": 48,
+   "y": 320,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_sul_4",
+   "x": 64,
+   "y": 320,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_sul_5",
+   "x": 80,
+   "y": 320,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_leste_0",
+   "x": 0,
+   "y": 336,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_leste_1",
+   "x": 16,
+   "y": 336,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_leste_2",
+   "x": 32,
+   "y": 336,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_leste_3",
+   "x": 48,
+   "y": 336,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_leste_4",
+   "x": 64,
+   "y": 336,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_leste_5",
+   "x": 80,
+   "y": 336,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_norte_0",
+   "x": 0,
+   "y": 352,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_norte_1",
+   "x": 16,
+   "y": 352,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_norte_2",
+   "x": 32,
+   "y": 352,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_norte_3",
+   "x": 48,
+   "y": 352,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_norte_4",
+   "x": 64,
+   "y": 352,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_norte_5",
+   "x": 80,
+   "y": 352,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_oeste_0",
+   "x": 0,
+   "y": 368,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_oeste_1",
+   "x": 16,
+   "y": 368,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_oeste_2",
+   "x": 32,
+   "y": 368,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_oeste_3",
+   "x": 48,
+   "y": 368,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_oeste_4",
+   "x": 64,
+   "y": 368,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado_oeste_5",
+   "x": 80,
+   "y": 368,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_sul_0",
+   "x": 0,
+   "y": 384,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_sul_1",
+   "x": 16,
+   "y": 384,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_sul_2",
+   "x": 32,
+   "y": 384,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_sul_3",
+   "x": 48,
+   "y": 384,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_sul_4",
+   "x": 64,
+   "y": 384,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_sul_5",
+   "x": 80,
+   "y": 384,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_leste_0",
+   "x": 0,
+   "y": 400,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_leste_1",
+   "x": 16,
+   "y": 400,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_leste_2",
+   "x": 32,
+   "y": 400,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_leste_3",
+   "x": 48,
+   "y": 400,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_leste_4",
+   "x": 64,
+   "y": 400,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_leste_5",
+   "x": 80,
+   "y": 400,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_norte_0",
+   "x": 0,
+   "y": 416,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_norte_1",
+   "x": 16,
+   "y": 416,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_norte_2",
+   "x": 32,
+   "y": 416,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_norte_3",
+   "x": 48,
+   "y": 416,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_norte_4",
+   "x": 64,
+   "y": 416,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_norte_5",
+   "x": 80,
+   "y": 416,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_oeste_0",
+   "x": 0,
+   "y": 432,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_oeste_1",
+   "x": 16,
+   "y": 432,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_oeste_2",
+   "x": 32,
+   "y": 432,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_oeste_3",
+   "x": 48,
+   "y": 432,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_oeste_4",
+   "x": 64,
+   "y": 432,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta_oeste_5",
+   "x": 80,
+   "y": 432,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_sul_0",
+   "x": 0,
+   "y": 448,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_sul_1",
+   "x": 16,
+   "y": 448,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_sul_2",
+   "x": 32,
+   "y": 448,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_sul_3",
+   "x": 48,
+   "y": 448,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_sul_4",
+   "x": 64,
+   "y": 448,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_sul_5",
+   "x": 80,
+   "y": 448,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_leste_0",
+   "x": 0,
+   "y": 464,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_leste_1",
+   "x": 16,
+   "y": 464,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_leste_2",
+   "x": 32,
+   "y": 464,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_leste_3",
+   "x": 48,
+   "y": 464,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_leste_4",
+   "x": 64,
+   "y": 464,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_leste_5",
+   "x": 80,
+   "y": 464,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_norte_0",
+   "x": 0,
+   "y": 480,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_norte_1",
+   "x": 16,
+   "y": 480,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_norte_2",
+   "x": 32,
+   "y": 480,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_norte_3",
+   "x": 48,
+   "y": 480,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_norte_4",
+   "x": 64,
+   "y": 480,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_norte_5",
+   "x": 80,
+   "y": 480,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_oeste_0",
+   "x": 0,
+   "y": 496,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_oeste_1",
+   "x": 16,
+   "y": 496,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_oeste_2",
+   "x": 32,
+   "y": 496,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_oeste_3",
+   "x": 48,
+   "y": 496,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_oeste_4",
+   "x": 64,
+   "y": 496,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lancar_oeste_5",
+   "x": 80,
+   "y": 496,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_sul_0",
+   "x": 0,
+   "y": 512,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_sul_1",
+   "x": 16,
+   "y": 512,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_sul_2",
+   "x": 32,
+   "y": 512,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_sul_3",
+   "x": 48,
+   "y": 512,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_sul_4",
+   "x": 64,
+   "y": 512,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_sul_5",
+   "x": 80,
+   "y": 512,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_leste_0",
+   "x": 0,
+   "y": 528,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_leste_1",
+   "x": 16,
+   "y": 528,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_leste_2",
+   "x": 32,
+   "y": 528,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_leste_3",
+   "x": 48,
+   "y": 528,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_leste_4",
+   "x": 64,
+   "y": 528,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_leste_5",
+   "x": 80,
+   "y": 528,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_norte_0",
+   "x": 0,
+   "y": 544,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_norte_1",
+   "x": 16,
+   "y": 544,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_norte_2",
+   "x": 32,
+   "y": 544,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_norte_3",
+   "x": 48,
+   "y": 544,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_norte_4",
+   "x": 64,
+   "y": 544,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_norte_5",
+   "x": 80,
+   "y": 544,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_oeste_0",
+   "x": 0,
+   "y": 560,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_oeste_1",
+   "x": 16,
+   "y": 560,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_oeste_2",
+   "x": 32,
+   "y": 560,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_oeste_3",
+   "x": 48,
+   "y": 560,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_oeste_4",
+   "x": 64,
+   "y": 560,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recolher_oeste_5",
+   "x": 80,
+   "y": 560,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_sul_0",
+   "x": 0,
+   "y": 576,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_sul_1",
+   "x": 16,
+   "y": 576,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_sul_2",
+   "x": 32,
+   "y": 576,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_sul_3",
+   "x": 48,
+   "y": 576,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_sul_4",
+   "x": 64,
+   "y": 576,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_sul_5",
+   "x": 80,
+   "y": 576,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_leste_0",
+   "x": 0,
+   "y": 592,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_leste_1",
+   "x": 16,
+   "y": 592,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_leste_2",
+   "x": 32,
+   "y": 592,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_leste_3",
+   "x": 48,
+   "y": 592,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_leste_4",
+   "x": 64,
+   "y": 592,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_leste_5",
+   "x": 80,
+   "y": 592,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_norte_0",
+   "x": 0,
+   "y": 608,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_norte_1",
+   "x": 16,
+   "y": 608,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_norte_2",
+   "x": 32,
+   "y": 608,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_norte_3",
+   "x": 48,
+   "y": 608,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_norte_4",
+   "x": 64,
+   "y": 608,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_norte_5",
+   "x": 80,
+   "y": 608,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_oeste_0",
+   "x": 0,
+   "y": 624,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_oeste_1",
+   "x": 16,
+   "y": 624,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_oeste_2",
+   "x": 32,
+   "y": 624,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_oeste_3",
+   "x": 48,
+   "y": 624,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_oeste_4",
+   "x": 64,
+   "y": 624,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dormir_oeste_5",
+   "x": 80,
+   "y": 624,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

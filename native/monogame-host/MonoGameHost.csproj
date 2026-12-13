@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Host nativo de preview MonoGame para a GameIDE (desktop).
+    Compila o projeto do usuário com `dotnet build`, executa o jogo DesktopGL e
+    reporta tudo como JSON (uma linha por evento) no stdout. Ver README.md.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>gameide-monogame-host</AssemblyName>
+    <RootNamespace>GameIde.MonoGameHost</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,139 @@
+/**
+ * Alvos de build do MonoGame. Todos usam `dotnet publish`; a extensão só monta
+ * os comandos e entrega a execução a:
+ *   - uma ponte de toolchain local (shell Tauri no desktop), exposta em
+ *     `globalThis.__GAMEIDE_TOOLCHAIN__` (interface `ToolchainBridge` abaixo), ou
+ *   - um servidor de build (`ctx.server`), que recebe o zip do projeto e a lista
+ *     de comandos em `options.commands`.
+ * Sem nenhum dos dois, o build falha com a lista exata de comandos para rodar à mão.
+ */
+import JSZip from 'jszip';
+import type { BuildArtifact, BuildContext, BuildOption, BuildTarget, ProjectContext } from '../../core/types';
+
+/** contrato esperado da ponte nativa (implementado pela sessão Tauri/build) */
+export interface ToolchainBridge {
+  /** true se a ferramenta (ex.: "dotnet") está no PATH */
+  has(tool: string): Promise<boolean>;
+  /** grava os arquivos do projeto num diretório de trabalho nativo e devolve o caminho absoluto */
+  materialize(files: Map<string, Uint8Array>, key: string): Promise<string>;
+  /** executa e transmite stdout/stderr linha a linha; resolve com o exit code */
+  exec(cmd: string, args: string[], opts: { cwd: string; env?: Record<string, string>; onLine(line: string, stream: 'stdout' | 'stderr'): void; signal: AbortSignal }): Promise<number>;
+  /** lê arquivos gerados (globs relativos a cwd) */
+  collect(cwd: string, globs: string[]): Promise<{ name: string; data: Uint8Array }[]>;
+}
+
+export interface DotnetStep { cmd: 'dotnet'; args: string[]; cwd?: string; description: string }
+
+const bridge = (): ToolchainBridge | null => (globalThis as any).__GAMEIDE_TOOLCHAIN__ ?? null;
+
+async function findCsproj(project: ProjectContext, android = false): Promise<string> {
+  const files = (await project.listFiles()).filter((f) => f.endsWith('.csproj') && !f.startsWith('bin/') && !f.startsWith('obj/'));
+  const hit = android ? files.find((f) => /android/i.test(f)) : files.find((f) => !/android|ios/i.test(f));
+  if (!hit) throw new Error(android ? 'Projeto Android não encontrado (crie a partir do template "Mobile touch" ou adicione Android/<Nome>.Android.csproj).' : 'Nenhum .csproj encontrado na raiz do projeto.');
+  return hit;
+}
+
+/** comandos exatos usados por cada alvo (também exibidos ao usuário) */
+export async function dotnetSteps(targetId: string, project: ProjectContext, o: Record<string, unknown>): Promise<DotnetStep[]> {
+  const config = String(o.configuration ?? 'Release');
+  const restore: DotnetStep = { cmd: 'dotnet', args: ['tool', 'restore'], description: 'Restaura o MGCB (pipeline de conteúdo) definido em .config/dotnet-tools.json' };
+  if (targetId.startsWith('desktopgl-')) {
+    const rid = targetId === 'desktopgl-windows' ? 'win-x64' : targetId === 'desktopgl-linux' ? 'linux-x64' : String(o.macArch ?? 'osx-arm64');
+    const proj = await findCsproj(project);
+    return [restore, {
+      cmd: 'dotnet',
+      args: ['publish', proj, '-c', config, '-r', rid, '--self-contained', 'true', '-p:PublishSingleFile=' + (o.singleFile !== false), '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:PublishTrimmed=false', '-o', `out/${rid}`],
+      description: `Compila conteúdo + código e publica executável self-contained para ${rid}`,
+    }];
+  }
+  if (targetId === 'android-apk' || targetId === 'android-aab') {
+    const proj = await findCsproj(project, true);
+    const args = ['publish', proj, '-c', config, '-f', 'net8.0-android', `-p:AndroidPackageFormat=${targetId === 'android-aab' ? 'aab' : 'apk'}`, `-p:ApplicationId=${project.manifest.packageId ?? 'com.gameide.game'}`, `-p:ApplicationDisplayVersion=${project.manifest.version}`, '-o', 'out/android'];
+    if (o.keystore) args.push('-p:AndroidKeyStore=true', `-p:AndroidSigningKeyStore=${o.keystore}`, `-p:AndroidSigningKeyAlias=${o.keyAlias ?? 'key'}`, '-p:AndroidSigningKeyPass=env:GAMEIDE_KEY_PASS', '-p:AndroidSigningStorePass=env:GAMEIDE_STORE_PASS');
+    return [
+      { cmd: 'dotnet', args: ['workload', 'install', 'android', '--skip-manifest-update'], description: 'Garante o workload Android (no-op se já instalado; requer Android SDK + JDK 17)' },
+      restore,
+      { cmd: 'dotnet', args, description: `Gera ${targetId === 'android-aab' ? 'AAB (Play Store)' : 'APK'} assinado` },
+    ];
+  }
+  if (targetId === 'ios-ipa') {
+    return [
+      { cmd: 'dotnet', args: ['workload', 'install', 'ios', '--skip-manifest-update'], description: 'Workload iOS (somente macOS com Xcode)' },
+      restore,
+      { cmd: 'dotnet', args: ['publish', 'iOS/<Nome>.iOS.csproj', '-c', config, '-f', 'net8.0-ios', '-r', 'ios-arm64', '-p:ArchiveOnBuild=true', `-p:CodesignKey=${o.codesignKey ?? 'Apple Distribution'}`, `-p:CodesignProvision=${o.provisioningProfile ?? ''}`, '-o', 'out/ios'], description: 'Gera .ipa (AOT completo; iOS não permite JIT). O servidor cria o projeto iOS a partir de Game1.cs se não existir.' },
+    ];
+  }
+  throw new Error('alvo desconhecido: ' + targetId);
+}
+
+export function formatSteps(steps: DotnetStep[]): string {
+  return steps.map((s) => `# ${s.description}\n${s.cmd} ${s.args.map((a) => (/\s/.test(a) ? JSON.stringify(a) : a)).join(' ')}`).join('\n');
+}
+
+async function zipProject(project: ProjectContext): Promise<Blob> {
+  const zip = new JSZip();
+  for (const f of await project.listFiles()) if (!/^(bin|obj|out)\//.test(f)) zip.file(f, await project.readBinary(f));
+  return zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+}
+
+function mimeOf(name: string): string {
+  if (name.endsWith('.apk')) return 'application/vnd.android.package-archive';
+  if (name.endsWith('.aab') || name.endsWith('.ipa') || name.endsWith('.zip')) return 'application/zip';
+  return 'application/octet-stream';
+}
+
+function makeTarget(t: Omit<BuildTarget, 'build'> & { globs: string[] }): BuildTarget {
+  const { globs, ...rest } = t;
+  return {
+    ...rest,
+    async build(ctx: BuildContext): Promise<BuildArtifact[]> {
+      const steps = await dotnetSteps(t.id, ctx.project, ctx.options);
+      ctx.log('Comandos:\n' + formatSteps(steps), 'info');
+      const b = t.mode === 'local-toolchain' ? bridge() : null;
+      if (b) {
+        if (!(await b.has('dotnet'))) throw new Error('.NET SDK 8 não encontrado no PATH. Instale em https://dot.net e tente de novo.');
+        ctx.progress(0.05, 'Preparando projeto');
+        const files = new Map<string, Uint8Array>();
+        for (const f of await ctx.project.listFiles()) if (!/^(bin|obj|out)\//.test(f)) files.set(f, await ctx.project.readBinary(f));
+        const cwd = await b.materialize(files, ctx.project.manifest.name);
+        for (let i = 0; i < steps.length; i++) {
+          const s = steps[i];
+          ctx.progress(0.1 + (0.8 * i) / steps.length, s.description);
+          ctx.log(`$ dotnet ${s.args.join(' ')}`, 'info');
+          const code = await b.exec(s.cmd, s.args, { cwd: s.cwd ?? cwd, signal: ctx.signal, onLine: (l, st) => ctx.log(l, st === 'stderr' || /\berror\b/i.test(l) ? 'error' : /\bwarning\b/i.test(l) ? 'warn' : 'log') });
+          if (code !== 0) throw new Error(`"dotnet ${s.args[0]}" terminou com código ${code}`);
+        }
+        ctx.progress(0.95, 'Coletando artefatos');
+        const out = await b.collect(cwd, globs);
+        if (!out.length) throw new Error('Build terminou mas nenhum artefato foi encontrado em ' + globs.join(', '));
+        return out.map((a) => ({ name: a.name, data: new Blob([a.data as BlobPart], { type: mimeOf(a.name) }), mime: mimeOf(a.name) }));
+      }
+      if (ctx.server) {
+        ctx.progress(0.05, 'Compactando projeto');
+        const zip = await zipProject(ctx.project);
+        return ctx.server.submit({ target: t.id, framework: 'monogame', zip, options: { ...ctx.options, commands: steps, artifacts: globs } }, { log: (l) => ctx.log(l), progress: (f) => ctx.progress(0.1 + f * 0.9), signal: ctx.signal });
+      }
+      throw new Error(
+        t.mode === 'server'
+          ? `${t.label} precisa de um servidor de build (Configurações → Build). Comandos que o servidor executa:\n${formatSteps(steps)}`
+          : `${t.label} precisa do toolchain .NET local (app desktop) ou de um servidor de build. Para compilar à mão na pasta do projeto:\n${formatSteps(steps)}`,
+      );
+    },
+  };
+}
+
+const common: BuildOption[] = [{ key: 'configuration', label: 'Configuração', type: 'select', options: ['Release', 'Debug'], default: 'Release' }];
+const androidOpts: BuildOption[] = [
+  ...common,
+  { key: 'keystore', label: 'Keystore (.jks/.keystore)', type: 'file', help: 'Opcional para APK de teste (usa a chave debug). Senhas via variáveis GAMEIDE_KEY_PASS / GAMEIDE_STORE_PASS.' },
+  { key: 'keyAlias', label: 'Alias da chave', type: 'string', default: 'key' },
+];
+
+export const buildTargets: BuildTarget[] = [
+  makeTarget({ id: 'desktopgl-windows', label: 'Windows (DesktopGL)', platform: 'windows', format: 'exe', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/win-x64/**'] }),
+  makeTarget({ id: 'desktopgl-linux', label: 'Linux (DesktopGL)', platform: 'linux', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/linux-x64/**'] }),
+  makeTarget({ id: 'desktopgl-macos', label: 'macOS (DesktopGL)', platform: 'macos', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'macArch', label: 'Arquitetura', type: 'select', options: ['osx-arm64', 'osx-x64'], default: 'osx-arm64' }], globs: ['out/osx-*/**'] }),
+  makeTarget({ id: 'android-apk', label: 'Android APK', platform: 'android', format: 'apk', mode: 'local-toolchain', requirements: ['.NET SDK 8', 'workload android', 'Android SDK', 'JDK 17'], options: androidOpts, globs: ['out/android/*-Signed.apk', 'out/android/*.apk'] }),
+  makeTarget({ id: 'android-aab', label: 'Android AAB (Play Store)', platform: 'android', format: 'aab', mode: 'server', requirements: ['.NET SDK 8', 'workload android', 'Android SDK', 'JDK 17', 'keystore'], options: androidOpts, globs: ['out/android/*-Signed.aab', 'out/android/*.aab'] }),
+  makeTarget({ id: 'ios-ipa', label: 'iOS (IPA)', platform: 'ios', format: 'ipa', mode: 'server', requirements: ['macOS + Xcode', '.NET SDK 8', 'workload ios', 'certificado Apple'], options: [...common, { key: 'codesignKey', label: 'Certificado', type: 'string', default: 'Apple Distribution' }, { key: 'provisioningProfile', label: 'Provisioning profile', type: 'string' }], globs: ['out/ios/*.ipa'] }),
+];

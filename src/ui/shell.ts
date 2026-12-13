@@ -10,7 +10,10 @@ import type { Disposable, ExtensionContext, Notifier, PanelContribution, Workspa
 import { CodeEditor } from '../editor/code-editor';
 import { isTextFile } from '../editor/languages';
 import { h, icon, onLongPress } from './dom';
-import { Explorer } from './explorer';
+import { Explorer, fileIcon } from './explorer';
+import { sheet } from './sheets';
+import { feedback, themeToggle } from './theme';
+import { frameworkMark } from './frameworks';
 
 interface Tab { path: string; kind: 'text' | 'custom'; el?: HTMLElement; disposable?: Disposable }
 
@@ -28,6 +31,10 @@ export class Shell implements Workbench {
   private topbar = h('header', { class: 'topbar' });
   private mounted = new Map<string, { el: HTMLElement; d?: Disposable | void; p: PanelContribution }>();
   private current = 'code';
+  private history: string[] = [];
+  private wide = matchMedia('(min-width: 820px)');
+  private split = settings.get<boolean>('ui.split', true);
+  private treePinned = true;
   private tabs: Tab[] = [];
   private activeTab: string | null = null;
   private tabStrip = h('div', { class: 'tabstrip' });
@@ -44,11 +51,21 @@ export class Shell implements Workbench {
     this.root = root;
     this.ctx = createContext('core.shell');
     this.drawer = h('aside', { class: 'drawer' });
+    this.drawer.inert = true;
+    this.drawer.addEventListener('keydown', e => { if (e.key === 'Escape') this.toggleDrawer(false); });
     root.append(this.topbar, this.panelHost, this.nav, this.drawer, h('div', { class: 'drawer-back', onclick: () => this.toggleDrawer(false) }));
+    this.wide.addEventListener('change', () => {
+      this.treePinned = true;
+      this.toggleDrawer(false);
+      if (this.mounted.size && project.isOpen) this.layoutPanels();
+    });
+    this.toggleDrawer(false);
     this.registerCorePanels();
     this.renderTopbar();
     events.on('registry:changed', () => this.renderNav());
-    events.on('project:opened', () => { this.renderTopbar(); this.explorer.refresh(); });
+    events.on('project:opened', () => { this.history = []; this.current = 'code'; this.renderTopbar(); this.explorer.refresh(); });
+    events.on('project:manifest', () => this.renderTopbar());
+    events.on('settings:changed', ({key}) => { if (key === 'editor.accessoryBar') this.updateCodeVisibility(); if (key === 'ui.split') { this.split = settings.get<boolean>('ui.split',true); this.layoutPanels(); } });
     events.on('preview:status', () => this.renderTopbar());
     events.on('fs:changed', (e: { path: string; kind: string; to?: string }) => this.onFsChanged(e));
   }
@@ -70,6 +87,8 @@ export class Shell implements Workbench {
     this.editorWrap.append(edHost);
     this.editor = new CodeEditor(edHost, (p) => vfs.readText(project.abs(p)), (p, t) => vfs.write(project.abs(p), t));
     this.editor.onChange = () => this.renderTabs();
+    this.editor.onRename = () => void this.rename();
+    this.editor.onDefinition = () => void this.goToDefinition();
     this.renderAccessory();
     this.renderEmpty();
     el.append(this.tabStrip, this.editorWrap, this.customHost, this.emptyState, this.accessory);
@@ -79,65 +98,95 @@ export class Shell implements Workbench {
   private renderEmpty() {
     this.emptyState.replaceChildren(
       h('div', { class: 'empty-inner' },
-        h('p', null, 'Nenhum arquivo aberto'),
+        h('img', {src:'./brand/symbol.svg', alt:'', width:56}), h('b',null,'Nenhum arquivo aberto'),
         h('button', { class: 'btn', onclick: () => this.toggleDrawer(true) }, icon('files'), ' Abrir arquivos'),
         project.manifest && h('button', { class: 'btn', onclick: () => this.openFile(project.manifest!.entry) }, 'Abrir ', project.manifest.entry)));
   }
 
   private renderAccessory() {
-    const k = (label: string | HTMLElement, fn: () => void, cls = '') => h('button', { class: 'akey ' + cls, onpointerdown: (e: Event) => { e.preventDefault(); fn(); } }, label);
-    const ins = (s: string) => () => this.editor.insert(s);
+    const k = (name:string, title:string, run:() => void, text?:string) => h('button', {
+      class:'akey' + (name === 'tab' ? ' wide' : ''), title, 'aria-label':title,
+      onmousedown:(e:Event)=>e.preventDefault(), onclick:run,
+    }, text ?? icon(name));
+    const key = (name: Parameters<CodeEditor['key']>[0]) => () => this.editor.key(name);
     this.accessory.replaceChildren(
-      h('div', { class: 'akeys' },
-        k('tab', () => this.editor.key('tab'), 'wide'), k(icon('back'), () => this.editor.key('left')), k(icon('right'), () => this.editor.key('right')),
-        ...['(', ')', '{', '}', '[', ']', '=', '.', ',', ':', '"', "'", '+', '-', '*', '/', '<', '>', '#', '_', '~', ';', '!', '&', '|'].map((c) => k(c, ins(c))),
-      ),
-      h('div', { class: 'akeys actions' },
-        k(icon('undo'), () => this.editor.key('undo')), k(icon('redo'), () => this.editor.key('redo')),
-        k('abc', () => this.editor.key('complete'), 'wide'), k(icon('search'), () => this.editor.key('search')),
-        k('//', () => this.editor.key('comment')), k(icon('format'), () => void this.editor.format()),
-        k(icon('outline'), () => this.showOutline()), k(icon('def'), () => void this.goToDefinition()),
-        k(icon('rename'), () => void this.rename()), k(icon('code'), () => this.codeActions()),
-        k(icon('save'), () => void this.editor.save()),
-      ),
-    );
+      h('div',{class:'akeys'},
+        k('tab','Tabulação',key('tab'),'Tab'),k('arrow-left','Mover à esquerda',key('left')),k('arrow-right','Mover à direita',key('right')),
+        ...['(', ')', '{', '}', '[', ']', '=', '.', ',', ':', '"', "'", '+', '-', '*', '/', '<', '>', '#', '_', '~', ';', '!', '&', '|'].map(c=>k('',c,()=>this.editor.insert(c),c))),
+      h('div',{class:'akeys actions'},
+        k('undo','Desfazer',key('undo')),k('redo','Refazer',key('redo')),k('autocomplete','Autocompletar',key('complete')),
+        k('search','Buscar e substituir',key('search')),k('comment','Comentar',key('comment')),k('format','Formatar',()=>void this.editor.format()),
+        k('outline','Estrutura do arquivo',()=>this.showOutline()),k('target','Ir para a definição',()=>void this.goToDefinition()),
+        k('pencil','Renomear',()=>void this.rename()),k('refactor','Refatorar',()=>void this.codeActions()),k('save','Salvar',()=>void this.editor.save())));
     this.accessory.hidden = !settings.get('editor.accessoryBar');
   }
 
   private renderNav() {
-    const panels = registry.panels.filter((p) => p.location === 'nav').sort((a, b) => (a.order ?? 50) - (b.order ?? 50)).slice(0, 5);
+    const panels = this.navigation();
     this.nav.replaceChildren(
       ...panels.map((p) => h('button', { class: 'nav-btn' + (this.current === p.id ? ' on' : ''), onclick: () => this.showPanel(p.id), 'aria-current': this.current === p.id ? 'page' : null },
-        icon(p.icon), h('small', null, p.title))),
+        icon(p.id === 'preview' ? 'gamepad' : p.icon), h('small', null, p.title))),
       h('button', { class: 'nav-btn' + (panels.some((p) => p.id === this.current) ? '' : ' on'), onclick: () => this.showMore() },
         icon('more'), h('small', null, 'Mais')),
     );
   }
 
   private showMore() {
-    const navIds = new Set(registry.panels.filter((p) => p.location === 'nav').sort((a, b) => (a.order ?? 50) - (b.order ?? 50)).slice(0, 5).map((p) => p.id));
+    const navIds = new Set(this.navigation().map((p) => p.id));
     const items = registry.panels.filter((p) => !navIds.has(p.id)).sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
     this.sheet('Mais', (el, close) => {
-      el.append(h('div', { class: 'grid-menu' }, ...items.map((p) => h('button', { class: 'grid-item', onclick: () => { close(); this.showPanel(p.id); } }, icon(p.icon, 'big'), h('span', null, p.title))),
-        h('button', { class: 'grid-item', onclick: () => { close(); this.commandPalette(); } }, icon('search', 'big'), h('span', null, 'Comandos'))));
+      el.append(
+        h('button',{class:'command-quick',onclick:()=>{close();void this.commandPalette();}},icon('command'),'Comandos e arquivos',icon('search')),
+        h('div',{class:'grid-menu'},...items.map(p=>h('button',{
+          class:'grid-item'+(p.id===this.current?' here':''),onclick:()=>{close();this.showPanel(p.id);},
+        },icon(this.panelIcon(p),'big'),h('span',null,p.title)))));
+
     });
   }
 
-  showPanel(id: string): void {
-    const p = registry.panels.find((x) => x.id === id);
-    if (!p) { this.notify.warn(`Painel ${id} não está instalado`); return; }
-    for (const [pid, m] of this.mounted) m.el.hidden = pid !== id;
-    let m = this.mounted.get(id);
-    if (!m) {
-      const el = h('section', { class: `panel panel-${id}` });
-      this.panelHost.append(el);
-      m = { el, p, d: p.mount(el, createContext(id)) };
-      this.mounted.set(id, m);
+  private panelIcon(p:PanelContribution) {
+    if (p.id === 'profiler' || p.id === 'problems') return p.id;
+    return p.id === 'marketplace' ? 'community' : p.icon;
+  }
+
+  private ensurePanel(p: PanelContribution) {
+    if (this.mounted.has(p.id)) return;
+    const el = h('section', { class: 'panel panel-' + p.id, 'aria-label': p.title });
+    this.panelHost.append(el);
+    this.mounted.set(p.id, { el, p, d: p.mount(el, createContext(p.id)) });
+  }
+
+  private navigation() {
+    return registry.panels.filter(p => p.location === 'nav').sort((a, b) => (a.order ?? 50) - (b.order ?? 50)).slice(0, 5);
+  }
+
+  private layoutPanels() {
+    const pair = this.wide.matches && this.split;
+    const right = this.current === 'code' ? 'preview' : this.current;
+    if (pair) {
+      const secondary = registry.panels.find(p => p.id === right);
+      if (secondary) this.ensurePanel(secondary);
     }
-    m.el.hidden = false;
-    this.current = id;
-    p.onShow?.();
+    this.panelHost.classList.toggle('paired', pair);
+    for (const [id, m] of this.mounted) {
+      m.el.hidden = pair ? id !== 'code' && id !== right : id !== this.current;
+    }
     this.renderNav();
+    this.renderTopbar();
+    this.editor?.view.requestMeasure();
+  }
+
+  showPanel(id: string, returning = false): void {
+    const p = registry.panels.find(x => x.id === id);
+    if (!p) { this.notify.warn('Painel ' + id + ' não está instalado'); return; }
+    if (id !== this.current && !returning) {
+      if (this.navigation().some(x => x.id === id)) this.history = [];
+      else this.history = [...this.history.slice(-10), this.current];
+    }
+    this.ensurePanel(p);
+    this.current = id;
+    this.layoutPanels();
+    p.onShow?.();
     events.emit('panel:shown', { id });
   }
   activePanel() { return this.current; }
@@ -149,15 +198,29 @@ export class Shell implements Workbench {
     const fw = project.framework;
     const st = preview.status;
     const running = st === 'running' || st === 'paused' || st === 'booting';
+    const panel = this.mounted.get(this.current)?.p;
+    const more = panel && !this.navigation().some(p => p.id === panel.id);
+    if (more) {
+      const name = this.panelIcon(panel);
+      this.topbar.replaceChildren(
+        h('button', {class:'tb-btn', title:'Voltar', onclick:() => this.showPanel(this.history.pop() || 'code', true)}, icon('back')),
+        h('h1', {class:'panel-heading'}, icon(name), h('span', null, panel.title)),
+        themeToggle(), h('button', {class:'tb-btn', title:'Mais painéis', onclick:() => this.showMore()}, icon('more')));
+      return;
+    }
     this.topbar.replaceChildren(
       h('button', { class: 'tb-btn', onclick: () => this.toggleDrawer(), title: 'Arquivos' }, icon('files')),
-      h('div', { class: 'tb-title', onclick: () => events.emit('app:projects', {}) },
+      h('button', { class: 'tb-title', title:'Todos os projetos', onclick: () => events.emit('app:projects', {}) },
         h('b', null, m?.name ?? 'GameIDE'),
-        fw && h('span', { class: 'fw-badge', style: { background: fw.color ?? '#555' } }, fw.name)),
+        fw && h('span', { class: 'fw-badge' }, frameworkMark(fw.id), fw.name)),
+      ...(this.wide.matches ? [themeToggle(), h('button', {class:'tb-btn' + (this.split ? ' on' : ''),
+        'aria-pressed':String(this.split), title:'Dividir a tela', onclick:() => {
+          settings.set('ui.split', !this.split);
+        }}, icon(this.split ? 'split-view' : 'tablet-layout'))] : []),
       h('button', { class: 'tb-btn', onclick: () => this.commandPalette(), title: 'Comandos' }, icon('search')),
       running
-        ? h('button', { class: 'tb-btn run on', onclick: () => preview.stop(), title: 'Parar' }, icon('stop'))
-        : h('button', { class: 'tb-btn run', onclick: () => this.run(), title: 'Executar' }, icon('play')),
+        ? h('button', { class: 'tb-btn run on', onclick: () => { feedback(); preview.stop(); }, title: 'Parar' }, icon('stop'), 'Parar')
+        : h('button', { class: 'tb-btn run', onclick: () => { feedback(); void this.run(); }, title: 'Executar' }, icon('play'), 'Executar'),
     );
   }
 
@@ -174,9 +237,14 @@ export class Shell implements Workbench {
     this.drawer.append(this.explorer.el);
   }
   toggleDrawer(open?: boolean) {
-    const v = open ?? !this.root.classList.contains('drawer-open');
+    if (this.wide.matches && open !== false) this.treePinned = open ?? !this.treePinned;
+    const pinned = this.wide.matches && this.treePinned;
+    const v = !this.wide.matches && (open ?? !this.root.classList.contains('drawer-open'));
+    this.root.classList.toggle('pinned', pinned);
     this.root.classList.toggle('drawer-open', v);
-    if (v) this.explorer.refresh();
+    this.drawer.inert = !v && !pinned;
+    this.panelHost.inert = this.nav.inert = this.topbar.inert = v;
+    if (v) { void this.explorer.refresh(); this.drawer.querySelector('button')?.focus({preventScroll:true}); }
   }
   revealInExplorer(path: string) { this.toggleDrawer(true); this.explorer.reveal(path); }
 
@@ -223,12 +291,14 @@ export class Shell implements Workbench {
   renderTabs() {
     this.tabStrip.replaceChildren(...this.tabs.map((t) => {
       const dirty = t.kind === 'text' && this.editor.isDirty(t.path);
-      const el = h('div', { class: 'tab' + (t.path === this.activeTab ? ' on' : ''), onclick: () => this.openFile(t.path) },
-        h('span', null, VFS.basename(t.path)), dirty && h('i', { class: 'dot' }),
+      const el = h('div', { class: 'tab' + (t.path === this.activeTab ? ' on' : '') },
+        h('button', {class:'tab-open', title:t.path, onclick: () => this.openFile(t.path)},
+          icon(fileIcon(t.path),'fi '+ fileIcon(t.path)), h('span',null,VFS.basename(t.path)), dirty && h('i', {class:'dot', title:'Não salvo'})),
         h('button', { class: 'tab-x', onclick: (e: Event) => { e.stopPropagation(); this.closeFile(t.path); }, 'aria-label': 'Fechar aba' }, icon('close')));
       onLongPress(el, () => this.tabMenu(t));
       return el;
     }));
+    if (this.tabs.length) this.tabStrip.append(h('button', {class:'tb-btn add-tab',title:'Novo arquivo',onclick:()=>void this.explorer.newFile('')},icon('plus')));
     this.tabStrip.querySelector('.tab.on')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   }
 
@@ -240,7 +310,7 @@ export class Shell implements Workbench {
     ]);
     if (action === 'close') this.closeFile(t.path);
     if (action === 'others') for (const x of [...this.tabs]) if (x !== t) this.closeFile(x.path);
-    if (action === 'all') for (const x of [...this.tabs]) this.closeFile(x.path);
+    if (action === 'all') this.closeAll();
     if (action === 'reveal') this.revealInExplorer(t.path);
     if (action === 'text') { this.closeFile(t.path); await this.openFile(t.path, { asText: true }); }
   }
@@ -249,7 +319,7 @@ export class Shell implements Workbench {
     const i = this.tabs.findIndex((t) => t.path === path);
     if (i < 0) return;
     const t = this.tabs[i];
-    if (t.kind === 'text') { void this.editor.save(path); this.editor.close(path); }
+    if (t.kind === 'text') { void this.editor.save(path).catch(e => events.emit('editor:save-failed', e)); this.editor.close(path); }
     t.disposable?.dispose(); t.el?.remove();
     this.tabs.splice(i, 1);
     if (this.activeTab === path) {
@@ -260,7 +330,11 @@ export class Shell implements Workbench {
     this.renderTabs();
   }
   openFiles() { return this.tabs.map((t) => t.path); }
-  closeAll() { for (const t of [...this.tabs]) this.closeFile(t.path); }
+  closeAll() {
+    this.activeTab = null;
+    for (const t of [...this.tabs]) this.closeFile(t.path);
+    this.updateCodeVisibility();
+  }
 
   async saveAll() { await this.editor?.saveAll(); }
 
@@ -282,7 +356,10 @@ export class Shell implements Workbench {
     if (!project.isOpen || !e.path.startsWith(project.root! + '/')) return;
     const rel = project.rel(e.path);
     if (e.kind === 'write' && this.editor?.has(rel)) await this.editor.reloadFromDisk(rel);
-    if (e.kind === 'delete') for (const t of [...this.tabs]) if (t.path === rel || t.path.startsWith(rel + '/')) this.closeFile(t.path);
+    if (e.kind === 'delete') for (const t of [...this.tabs]) if (t.path === rel || t.path.startsWith(rel + '/')) {
+      if (t.kind === 'text') this.editor.close(t.path);
+      this.closeFile(t.path);
+    }
     if (e.kind === 'rename' && e.to) {
       const to = project.rel(e.to);
       for (const t of this.tabs) if (t.path === rel) { t.path = to; if (t.kind === 'text') this.editor.renamed(rel, to); if (this.activeTab === rel) this.activeTab = to; }
@@ -317,7 +394,10 @@ export class Shell implements Workbench {
     const word = v.state.wordAt(pos);
     if (!word) return;
     const old = v.state.sliceDoc(word.from, word.to);
-    const name = await this.notify.prompt(`Renomear '${old}' para:`, old);
+    const occurrences = (await this.editor.renameSymbol(old))?.changes;
+    const nFound = occurrences && Object.values(occurrences).reduce((a,b)=>a+b.length,0);
+    const count = nFound ? ' (' + nFound + (nFound === 1 ? ' ocorrência)' : ' ocorrências)') : '';
+    const name = await this.notify.prompt(`Renomear '${old}'${count} para`, old);
     if (!name || name === old) return;
     const edit = await this.editor.renameSymbol(name);
     if (!edit) { this.notify.warn('Não foi possível renomear'); return; }
@@ -352,13 +432,7 @@ export class Shell implements Workbench {
   /* ================================================================ misc */
 
   sheet(title: string, build: (el: HTMLElement, close: () => void) => void): () => void {
-    const body = h('div', { class: 'sheet-body' });
-    const back = h('div', { class: 'modal-back' });
-    const close = () => back.remove();
-    const sheet = h('div', { class: 'modal sheet' }, h('div', { class: 'sheet-head' }, h('b', null, title), h('button', { class: 'tb-btn', onclick: close, 'aria-label': 'Fechar' }, icon('close'))), body);
-    back.append(sheet);
-    back.addEventListener('pointerdown', (e) => { if (e.target === back) close(); });
-    this.root.append(back);
+    const {body, close} = sheet(title);
     build(body, close);
     return close;
   }

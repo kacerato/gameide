@@ -1,0 +1,297 @@
+{
+ "image": "icones.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 6,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "estacao_primavera",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    0
+   ]
+  },
+  {
+   "name": "estacao_verao",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    1
+   ]
+  },
+  {
+   "name": "estacao_outono",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    2
+   ]
+  },
+  {
+   "name": "estacao_inverno",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    3
+   ]
+  },
+  {
+   "name": "estacao_dia",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    4
+   ]
+  },
+  {
+   "name": "estacao_noite",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    5
+   ]
+  },
+  {
+   "name": "clima_sol",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    6
+   ]
+  },
+  {
+   "name": "clima_chuva",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    7
+   ]
+  },
+  {
+   "name": "clima_tempestade",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    8
+   ]
+  },
+  {
+   "name": "clima_nublado",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    9
+   ]
+  },
+  {
+   "name": "clima_neve",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    10
+   ]
+  },
+  {
+   "name": "clima_vento",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    11
+   ]
+  },
+  {
+   "name": "status_moeda",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    12
+   ]
+  },
+  {
+   "name": "status_coracao",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    13
+   ]
+  },
+  {
+   "name": "status_meio_coracao",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    14
+   ]
+  },
+  {
+   "name": "status_sem_coracao",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    15
+   ]
+  },
+  {
+   "name": "status_energia",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    16
+   ]
+  },
+  {
+   "name": "status_hora",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    17
+   ]
+  },
+  {
+   "name": "colheita_maca",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    18
+   ]
+  },
+  {
+   "name": "colheita_cenoura",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    19
+   ]
+  },
+  {
+   "name": "colheita_morango",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    20
+   ]
+  },
+  {
+   "name": "colheita_peixe",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    21
+   ]
+  },
+  {
+   "name": "colheita_semente",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    22
+   ]
+  },
+  {
+   "name": "colheita_flor",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    23
+   ]
+  },
+  {
+   "name": "kit_enxada",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    24
+   ]
+  },
+  {
+   "name": "kit_regador",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    25
+   ]
+  },
+  {
+   "name": "kit_machado",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    26
+   ]
+  },
+  {
+   "name": "kit_picareta",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    27
+   ]
+  },
+  {
+   "name": "kit_vara",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    28
+   ]
+  },
+  {
+   "name": "kit_mapa",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    29
+   ]
+  },
+  {
+   "name": "menu_pausa",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    30
+   ]
+  },
+  {
+   "name": "menu_voltar",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    31
+   ]
+  },
+  {
+   "name": "menu_sair",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    32
+   ]
+  },
+  {
+   "name": "menu_confirmar",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    33
+   ]
+  },
+  {
+   "name": "menu_cancelar",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    34
+   ]
+  },
+  {
+   "name": "menu_loja",
+   "fps": 1,
+   "mode": "once",
+   "frames": [
+    35
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/efeitos.atlas.json",
+ "clips": [
+  {
+   "name": "orvalho",
+   "frames": [
+    "orvalho_0",
+    "orvalho_1",
+    "orvalho_2",
+    "orvalho_3",
+    "orvalho_4",
+    "orvalho_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "terra",
+   "frames": [
+    "terra_0",
+    "terra_1",
+    "terra_2",
+    "terra_3",
+    "terra_4",
+    "terra_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "gotas",
+   "frames": [
+    "gotas_0",
+    "gotas_1",
+    "gotas_2",
+    "gotas_3",
+    "gotas_4",
+    "gotas_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "folhas",
+   "frames": [
+    "folhas_0",
+    "folhas_1",
+    "folhas_2",
+    "folhas_3",
+    "folhas_4",
+    "folhas_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "colheita",
+   "frames": [
+    "colheita_0",
+    "colheita_1",
+    "colheita_2",
+    "colheita_3",
+    "colheita_4",
+    "colheita_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  }
+ ]
+}

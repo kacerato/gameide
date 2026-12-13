@@ -12,8 +12,9 @@
   #msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #aaa; font: 14px system-ui; text-align: center; padding: 20px; pointer-events: none; white-space: pre-wrap; }
   #pad { position: absolute; inset: auto 0 0 0; height: 40%; pointer-events: none; display: none; }
   #pad.on { display: block; }
-  .pbtn { position: absolute; pointer-events: auto; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35); color: #fff; font: bold 18px system-ui; display: flex; align-items: center; justify-content: center; touch-action: none; }
-  .pbtn.down { background: rgba(255,255,255,.4); }
+  .pbtn { box-sizing:border-box; position: absolute; pointer-events: auto; width: 56px; height: 56px; border-radius: 10px; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35); color: #fff; font: bold 18px system-ui; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .pbtn.down { background: rgba(94,242,190,.45); }
+  @media(max-width:340px), (max-height:195px) { #pad { transform-origin:bottom center; transform:scale(.8); } }
 </style>
 </head>
 <body>
