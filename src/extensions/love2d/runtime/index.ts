@@ -1,6 +1,7 @@
 import type { Breakpoint, GameRuntime, Resolution, RuntimeFactory, RuntimeHost, RuntimeStartOptions, Scope, Variable } from '../../../core/types';
 import { LuaVM, type RunStatus } from '../../../runtime/lua';
 import { LOVE_API } from './api-lua';
+import { luajitCheck } from '../luajit';
 import { Handles, IMAGE_EXT, AUDIO_EXT, FONT_EXT, mimeOf } from './common';
 import { Graphics } from './graphics';
 import { Audio } from './audio';
@@ -69,10 +70,13 @@ class LoveRuntime implements GameRuntime {
       breakpoints: opts.breakpoints,
       stopOnEntry: opts.stopOnEntry,
       bindings: { __love_js: createBridge(this.env) },
+      checkSource: luajitCheck, // real LÖVE runs LuaJIT: refuse 5.3/5.4-only code before loading it
       onPause: (p) => { this.audio.suspend(p); if (p) this.wantFreeze = false; },
     });
     if (import.meta.env.DEV) (window as any).__gideLove = this; // inspection from devtools
     this.vm.exec(LOVE_API, '=gide:love');
+    // LuaJIT: utf8 is a module (require("utf8")), not a global; bit is global (shim in the prelude)
+    this.vm.exec('local u = utf8 package.preload.utf8 = function() return u end utf8 = nil', '=gide:luajit');
     this.vm.sealGlobals();
     this.input.attach();
     this.host.emit({ type: 'started' });

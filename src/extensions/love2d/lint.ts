@@ -1,5 +1,6 @@
 import type { ApiDoc, CompletionItem, Diagnostic, LanguageService } from '../../core/types';
 import { maskLua } from '../../editor/text-utils';
+import { luajitIssues } from './luajit';
 
 /**
  * LÖVE-aware checks on top of the core Lua service:
@@ -157,6 +158,10 @@ export const loveLanguageService: LanguageService = {
     let idx: Index;
     try { idx = await index(); } catch { return out; }
     const masked = maskLua(text);
+    // 0. LuaJIT (the VM of real LÖVE) refuses Lua 5.3/5.4-only syntax and library
+    for (const i of luajitIssues(text)) {
+      out.push({ file, from: i.from, to: i.to, severity: 'error', source: 'luajit', message: i.message, fixes: i.fix ? [{ title: i.fix.title, edits: [{ from: i.fix.from, to: i.fix.to, insert: i.fix.insert }] }] : undefined });
+    }
     const callbackNames = new Set(idx.callbacks.map((d) => d.name.replace(/^love\./, '')));
     if (!callbackNames.size) LOVE_CALLBACK_FALLBACK.forEach((c) => callbackNames.add(c));
 

@@ -11,3 +11,6 @@ docs/*.zip
 games/*/builds/
 games/*/bin/
 games/*/obj/
+
+# pacotes Android gerados localmente
+games/_builds-android/

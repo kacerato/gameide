@@ -5,13 +5,15 @@
  *     comparado com fase inexistente, nome de evento com caixa errada,
  *     `onComplete = f()` chamando a função em vez de passá-la, física antes de
  *     physics.start(), propriedade de forma/texto atribuída a grupo,
- *     `setFocus(obj, nil)`, divisão "/" que vira float (Lua 5.4) em texto da UI
+ *     `setFocus(obj, nil)`, divisão "/" que vira float (Lua 5.4) em texto da UI,
+ *     sintaxe que o Lua 5.1 do Solar2D real recusa (`//`, bit a bit, goto...) como erro
  *   - completion de propriedades de DisplayObject para receptores desconhecidos
  *     ("player." → x, y, alpha, rotation...)
  */
 import type { CompletionItem, Diagnostic, LanguageService, TextEdit } from '../../core/types';
 import { maskLua } from '../../editor/text-utils';
 import { displayObjectProps } from './docs/objects';
+import { lua51Issues } from './lua51';
 
 const VALID_PHASES = ['began', 'moved', 'ended', 'cancelled', 'will', 'did', 'down', 'up', 'next', 'loop', 'bounce', 'stopped', 'submitted', 'editing', 'progress'];
 const PHASE_FIX: Record<string, string> = {
@@ -75,6 +77,54 @@ function stringAt(text: string, at: number): { value: string; from: number; to: 
   if (!m) return null;
   const from = at + m[0].indexOf(m[1]) + 1;
   return { value: m[2], from, to: from + m[2].length };
+}
+
+/**
+ * Quick-fix "a // b" ou "a / b" → "math.floor(a / b)". Operandos: expressões primárias
+ * (nome, campo, índice, chamada, parênteses, número). Sem correção quando a precedência mudaria o
+ * resultado (ex.: "x * a // b", "a // b ^ 2", "-a // b").
+ */
+function floorFix(text: string, masked: string, opFrom: number, opTo: number): TextEdit | null {
+  const open: Record<string, string> = { ')': '(', ']': '[' };
+  const close: Record<string, string> = { '(': ')', '[': ']' };
+  let i = opFrom - 1;
+  while (i >= 0 && /[ \t]/.test(masked[i])) i--;
+  const leftEnd = i + 1;
+  while (i >= 0) {
+    const ch = masked[i];
+    if (open[ch]) {
+      let depth = 0, j = i;
+      for (; j >= 0; j--) { if (masked[j] === ch) depth++; else if (masked[j] === open[ch]) { if (--depth === 0) break; } }
+      if (j < 0) return null;
+      i = j - 1;
+    } else if (/[\w.:]/.test(ch)) i--;
+    else break;
+  }
+  const leftFrom = i + 1;
+  let p = i;
+  while (p >= 0 && /[ \t]/.test(masked[p])) p--;
+  if (/[*/%^#]/.test(masked[p] ?? '')) return null;
+  if (masked[p] === '-') { let q = p - 1; while (q >= 0 && /[ \t]/.test(masked[q])) q--; if (!/[\w)\]]/.test(masked[q] ?? '')) return null; }
+  let k = opTo;
+  while (k < masked.length && /[ \t]/.test(masked[k])) k++;
+  const rightFrom = k;
+  while (k < masked.length) {
+    const ch = masked[k];
+    if (close[ch]) {
+      let depth = 0, j = k;
+      for (; j < masked.length; j++) { if (masked[j] === ch) depth++; else if (masked[j] === close[ch]) { if (--depth === 0) break; } }
+      if (j >= masked.length) return null;
+      k = j + 1;
+    } else if (/[\w.:]/.test(ch)) k++;
+    else break;
+  }
+  const rightTo = k;
+  let q = k;
+  while (q < masked.length && /[ \t]/.test(masked[q])) q++;
+  if (masked[q] === '^') return null;
+  if (leftFrom >= leftEnd || rightFrom >= rightTo) return null;
+  const a = text.slice(leftFrom, leftEnd), b = text.slice(rightFrom, rightTo);
+  return { from: leftFrom, to: rightTo, insert: `math.floor(${a} / ${b})` };
 }
 
 export function lintSolar(file: string, text: string): Diagnostic[] {
@@ -170,16 +220,23 @@ export function lintSolar(file: string, text: string): Diagnostic[] {
       [{ title: 'Trocar por setFocus(nil)', edits: [{ from, to, insert: 'setFocus(nil)' }] }]);
   }
 
-  // Lua 5.4: "/" sempre gera float, e o texto mostra "4.0" (no Solar2D real, Lua 5.1, mostra "4")
+  // Lua 5.1 (motor real) x Lua 5.4 (preview): construções que o build real recusa são erro
+  for (const it of lua51Issues(text)) {
+    const fix = it.kind === 'idiv' ? floorFix(text, masked, it.from, it.to) : null;
+    diag(it.from, it.to, 'error', it.message, fix ? [{ title: 'Trocar por math.floor(a / b)', edits: [fix] }] : undefined);
+  }
+
+  // "/" em texto da UI: o preview (Lua 5.4) mostra "4.0" onde o Solar2D real (Lua 5.1) mostra "4"
   const divIn = (exprFrom: number, exprTo: number, where: string) => {
     const expr = masked.slice(exprFrom, exprTo);
     if (/\b(?:math\s*\.\s*(?:floor|ceil|round)|string\s*\.\s*format)\s*\(/.test(expr) || /%[\d.]*f/.test(text.slice(exprFrom, exprTo))) return;
     for (const d of expr.matchAll(/[\w)\]]\s*\/(?!\/)\s*[\w(]/g)) {
       const at = exprFrom + d.index! + d[0].indexOf('/');
       if (masked[at - 1] === '/') continue;
+      const fix = floorFix(text, masked, at, at + 1);
       diag(at, at + 1, 'info',
-        `Divisão "/" ${where}: no Lua 5.4 o resultado é sempre float, e 8 / 2 aparece como "4.0" (no Solar2D real, Lua 5.1, aparece "4"). Use "//" para divisão inteira ou math.floor/string.format.`,
-        [{ title: 'Usar divisão inteira (//)', edits: [{ from: at, to: at + 1, insert: '//' }] }]);
+        `Divisão "/" ${where}: no preview (Lua 5.4) 8 / 2 aparece como "4.0", e no Solar2D real (Lua 5.1) como "4". Para o texto sair igual nos dois, use math.floor(a / b) ou string.format. Não use "//": o Solar2D real não tem esse operador.`,
+        fix ? [{ title: 'Trocar por math.floor(a / b)', edits: [fix] }] : undefined);
     }
   };
   for (const m of masked.matchAll(/\.\s*text\s*=(?!=)/g)) {
@@ -192,7 +249,7 @@ export function lintSolar(file: string, text: string): Diagnostic[] {
     const end = callEnd(masked, from);
     divIn(from, end, 'em display.newText');
   }
-  // string.format("%d", a / b) quebra no Lua 5.4 quando o resultado não é inteiro
+  // string.format("%d", a / b): no preview (Lua 5.4) dá erro quando a divisão não é exata (no 5.1 trunca)
   for (const m of masked.matchAll(/\bstring\s*\.\s*format\s*\(/g)) {
     const from = m.index! + m[0].length;
     const s = stringAt(text, from);
@@ -202,8 +259,9 @@ export function lintSolar(file: string, text: string): Diagnostic[] {
     const d = /[\w)\]]\s*\/(?!\/)\s*[\w(]/.exec(args);
     if (!d || /math\s*\.\s*(floor|ceil)/.test(args)) continue;
     const at = s.to + 1 + d.index + d[0].indexOf('/');
-    diag(at, at + 1, 'warning', 'string.format com %d e divisão "/": no Lua 5.4 dá erro "number has no integer representation" quando a divisão não é exata. Use "//" ou math.floor.',
-      [{ title: 'Usar divisão inteira (//)', edits: [{ from: at, to: at + 1, insert: '//' }] }]);
+    const fix = floorFix(text, masked, at, at + 1);
+    diag(at, at + 1, 'warning', 'string.format com %d e divisão "/": no preview (Lua 5.4) dá erro "number has no integer representation" quando a divisão não é exata (o Solar2D real trunca). Use math.floor(a / b).',
+      fix ? [{ title: 'Trocar por math.floor(a / b)', edits: [fix] }] : undefined);
   }
 
   // physics.addBody antes de physics.start (mesmo arquivo)

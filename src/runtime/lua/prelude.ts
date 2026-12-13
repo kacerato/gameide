@@ -163,16 +163,25 @@ local function findModule(name)
 end
 gide.findModule = findModule
 
+-- load errors already carry "file:line:" of the faulty chunk: raise them as is so "Ir para" opens that file
+local function loaderror(err, level)
+  if type(err) == 'string' and err:match('^[^%s:]+:%d+:') then error(err, 0) end
+  error(err, level + 1)
+end
+gide.loaderror = loaderror
+
 function gide.loadfile(path, env)
   local src = js.readFile(path)
   if src == nil then return nil, 'arquivo não encontrado: ' .. path end
   if src:sub(1, 1) == '#' then src = '--' .. src end
+  local bad = js.check(path, src)
+  if bad then return nil, bad end
   return load(src, '@' .. path, 't', env or _G)
 end
 loadfile = function(path, mode, env) return gide.loadfile(path, env) end
 dofile = function(path)
   local fn, err = gide.loadfile(path)
-  if not fn then error(err, 2) end
+  if not fn then loaderror(err, 2) end
   return fn()
 end
 
@@ -192,7 +201,7 @@ function require(name)
     error("módulo '" .. name .. "' não encontrado:\n\tno field package.preload['" .. name .. "']\n\tno file '" .. name:gsub('%.', '/') .. ".lua' no projeto", 2)
   end
   local fn, err = gide.loadfile(path)
-  if not fn then error(err, 2) end
+  if not fn then loaderror(err, 2) end
   gide.moduleFiles[name] = path
   gide.fileModules[path] = name
   v = fn(name, path)

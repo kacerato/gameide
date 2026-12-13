@@ -34,6 +34,9 @@ export interface LuaVMOptions {
   watchdogMs?: number;
   /** extra JS functions callable from Lua as __gide_js-like tables: name -> table of functions */
   bindings?: Record<string, Record<string, (...a: any[]) => unknown>>;
+  /** checks a project file's source before it is loaded (require/dofile/loadfile/main); a returned string
+   *  ("path:line: message") refuses the chunk with that error. Used to emulate the target VM (e.g. LuaJIT). */
+  checkSource?(path: string, src: string): string | null;
   /** called when the VM pauses/resumes (runtime uses it to stop its frame loop) */
   onPause?(paused: boolean): void;
 }
@@ -88,6 +91,7 @@ export class LuaVM {
     this.host = opts.host;
     this.debug = opts.debug;
     this.onPause = opts.onPause;
+    this.checkSource = opts.checkSource;
     this.watchdogMs = opts.watchdogMs ?? 6000;
     if (opts.debug) this.hookMask |= LUA_MASKLINE;
     this.setBreakpoints(opts.breakpoints ?? []);
@@ -105,6 +109,8 @@ export class LuaVM {
 
   /* ------------------------------------------------------------ setup */
 
+  private checkSource?: (path: string, src: string) => string | null;
+
   private install(bindings: Record<string, Record<string, (...a: any[]) => unknown>>) {
     const mod = this.lua.module;
     this.arScratch = mod._malloc(AR_SIZE);
@@ -115,6 +121,7 @@ export class LuaVM {
       write: (s: string) => self.host.emit({ type: 'log', level: 'log', message: String(s) }),
       exists: (p: string) => self.files.has(normalize(p)),
       readFile: (p: string) => self.readText(p) ?? undefined,
+      check: (p: string, src: string) => self.checkSource?.(p, src) ?? undefined,
       now: () => performance.now(),
       hookme: decorateFunction((thread: { address: number }) => { self.lua.lua_sethook(thread.address, self.hookPtr, self.hookMask, self.debug ? COUNT_INTERVAL_DEBUG : COUNT_INTERVAL); }, { receiveThread: true }),
       takePause: () => { const p = self.pausePending; self.pausePending = false; if (p) self.paused = true; return p; },

@@ -57,7 +57,7 @@ local function mochila()
 	local orig = lista.acao
 	lista.acao = function(a) orig(a) end
 	acaoAtual = function(a) lista.acao(a) end
-	UI.texto(g, "Moedas: " .. E.G.moedas .. "    Corações: " .. (E.G.hpMax // 2), 250, UI.H - 40, 9, UI.cores.papel)
+	UI.texto(g, "Moedas: " .. E.G.moedas .. "    Corações: " .. math.floor(E.G.hpMax / 2), 250, UI.H - 40, 9, UI.cores.papel)
 end
 
 local function missoes()

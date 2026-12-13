@@ -11,6 +11,7 @@ import { LuaVM, normalize, type RunStatus } from '../../../runtime/lua';
 import type { Breakpoint, GameRuntime, Resolution, RuntimeFactory, RuntimeHost, RuntimeStartOptions, Scope, Variable } from '../../../core/types';
 import { Renderer } from './renderer';
 import { imageSize } from './image-size';
+import { lua51Issues, lua51Stub } from '../lua51';
 import { Physics } from './physics';
 import { SolarAudio } from './audio';
 import CORE from './lua/core.lua?raw';
@@ -46,6 +47,7 @@ function keyName(e: KeyboardEvent): string {
 }
 
 const dec = new TextDecoder();
+const enc = new TextEncoder();
 
 class SolarRuntime implements GameRuntime {
   private opts!: RuntimeStartOptions;
@@ -107,7 +109,7 @@ class SolarRuntime implements GameRuntime {
     this.audio = new SolarAudio(this.files, (ch, completed) => queueMicrotask(() => this.job('__solar_event', 'audio', ch, completed)));
     this.vm?.dispose();
     this.vm = await LuaVM.create({
-      files: this.files,
+      files: new Map([...this.files].map(([p, b]) => [p, this.luaGuard(p, b)])),
       host,
       debug: opts.debug,
       breakpoints: opts.breakpoints,
@@ -145,6 +147,17 @@ class SolarRuntime implements GameRuntime {
   }
 
   private bootGen = 0;
+
+  /**
+   * O Solar2D real é Lua 5.1: um .lua com sintaxe de 5.2+ (`//`, bit a bit, goto...) falha no build
+   * real, então o preview também recusa. O VM recebe um chunk que só dispara o erro, com arquivo e
+   * linha, no momento em que o arquivo seria carregado.
+   */
+  private luaGuard(path: string, data: Uint8Array): Uint8Array {
+    if (!path.endsWith('.lua')) return data;
+    const issues = lua51Issues(dec.decode(data));
+    return issues.length ? enc.encode(lua51Stub(path, issues)) : data;
+  }
 
   /**
    * Imagens são decodificadas sob demanda, no primeiro newImage/newImageSheet: o tamanho sai do
@@ -399,7 +412,7 @@ class SolarRuntime implements GameRuntime {
       now: () => performance.now(),
       log: (level: string, msg: string) => host.emit({ type: 'log', level: (level as any) ?? 'log', message: String(msg) }),
       fail: (msg: string) => host.emit({ type: 'error', message: String(msg), fatal: false }),
-      readFile: (p: string) => { const b = this.files.get(normalize(String(p))); return b ? dec.decode(b) : undefined; },
+      readFile: (p: string) => { const k = normalize(String(p)); const b = this.files.get(k); return b ? dec.decode(this.luaGuard(k, b)) : undefined; },
       fileExists: (p: string) => this.files.has(normalize(String(p))),
       setBackground: (cr: number, cg: number, cb: number) => { r.bg = `rgb(${Math.round(cr * 255)},${Math.round(cg * 255)},${Math.round(cb * 255)})`; },
       setFps: (f: number) => { this.fps = f >= 55 ? 60 : f > 0 ? f : 30; },
@@ -557,7 +570,7 @@ class SolarRuntime implements GameRuntime {
     for (const c of changed) {
       const p = normalize(c.path);
       this.files.set(p, c.data);
-      vm?.updateFile(p, c.data);
+      vm?.updateFile(p, this.luaGuard(p, c.data));
     }
     const entry = normalize(this.opts.manifest.entry || 'main.lua');
     const needsRestart = !vm || this.halted || vm.paused || this.phase !== 'loop' || changed.some((c) => {
