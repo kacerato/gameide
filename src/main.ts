@@ -72,12 +72,15 @@ async function main() {
     catch { notify.warn('O arquivo de entrada não está disponível. Abra outro arquivo ou ajuste o projeto.'); }
     await recover(shell, notify);
   }
-  const screen = new ProjectsScreen(notify, () => {
+  /** idempotent: any way a project gets opened (home screen, command, extension) lands in the workspace */
+  const enterWorkspace = () => {
+    if (workspace.isConnected) return;
     screen.el.remove();
     app.append(workspace);
     shell.showPanel('code');
     void openEntry();
-  });
+  };
+  const screen = new ProjectsScreen(notify, enterWorkspace);
 
   const showProjects = async () => {
     preview.stop();
@@ -90,12 +93,13 @@ async function main() {
   events.on('app:projects', () => void showProjects());
   events.on('project:opened', ({ manifest }: any) => {
     void warmDocs(manifest.framework);
+    queueMicrotask(enterWorkspace);
   });
   (window as any).gameide = { shell, registry, project, preview, showProjects };
 
   const last = localStorage.getItem('gameide.lastProject');
   if (last) {
-    try { await project.open(last); screen.el.remove(); app.append(workspace); shell.showPanel('code'); void openEntry(); return; }
+    try { await project.open(last); enterWorkspace(); return; }
     catch { localStorage.removeItem('gameide.lastProject'); /* projeto sumiu ou corrompeu: volta à lista */ }
   }
   await showProjects();

@@ -17,6 +17,8 @@ import { join, relative, resolve, sep, dirname } from 'node:path';
  */
 const SKIP = new Set(['.git', 'node_modules', '.DS_Store', 'bin', 'obj']);
 const ID = /^[a-z0-9][a-z0-9-]*$/;
+/** editor/tool temp files (sed -i, vim, emacs, atomic writes) */
+const TEMP = /(^sed\w{6}$|~$|\.(tmp|swp|swx|swo)$|^\.#|^#.*#$)/;
 
 export function gamesBridge(): Plugin {
   return {
@@ -37,7 +39,7 @@ export function gamesBridge(): Plugin {
           if (SKIP.has(e.name)) continue;
           const p = join(dir, e.name);
           if (e.isDirectory()) await walk(p, base, out);
-          else out.push(relative(base, p).split(sep).join('/'));
+          else if (!TEMP.test(e.name)) out.push(relative(base, p).split(sep).join('/'));
         }
         return out;
       };
@@ -64,8 +66,10 @@ export function gamesBridge(): Plugin {
           const abs = safe(id, url.searchParams.get('path') ?? '');
           if (!abs) return fail(400, 'caminho inválido');
           if (req.method === 'GET') {
+            const data = await fs.readFile(abs).catch(() => null);
+            if (!data) return fail(404, 'não existe');
             res.setHeader('Content-Type', 'application/octet-stream');
-            return res.end(await fs.readFile(abs));
+            return res.end(data);
           }
           if (!loopback(req.socket.remoteAddress) || req.headers['x-gameide'] !== 'games') return fail(403, 'somente local');
           if (req.method === 'PUT') {
@@ -86,7 +90,7 @@ export function gamesBridge(): Plugin {
         const rel = relative(root, file);
         if (rel.startsWith('..')) return;
         const [id, ...rest] = rel.split(sep);
-        if (!id || !rest.length || rest.some((p) => SKIP.has(p))) return;
+        if (!id || !rest.length || rest.some((p) => SKIP.has(p)) || TEMP.test(rest[rest.length - 1])) return;
         server.ws.send({ type: 'custom', event: 'gameide:games', data: { id, path: rest.join('/'), kind } });
       };
       server.watcher.on('add', notify('write'));

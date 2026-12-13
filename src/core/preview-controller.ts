@@ -123,9 +123,33 @@ export class PreviewController {
     });
   }
 
-  /** push changed files; returns false when the runtime asked for a restart */
+  private reloadQueue = new Map<string, Uint8Array>();
+  private reloadTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /**
+   * Files that never reach the running game: changing them must not reload or
+   * restart it (docs, build outputs, dev tools, notes). Projects can add path
+   * prefixes in gameide.json -> settings.previewIgnore.
+   */
+  static ignored(path: string): boolean {
+    if (/^(docs|builds|tools|\.git|bin|obj|node_modules)\//.test(path) || /\.(md|txt)$/i.test(path)) return true;
+    const extra = project.manifest?.settings?.previewIgnore;
+    return Array.isArray(extra) && extra.some((p) => typeof p === 'string' && path.startsWith(p));
+  }
+
+  /** queue changed files; many writes in a burst become ONE hot reload or restart */
   async hotReload(changed: { path: string; data: Uint8Array }[]): Promise<void> {
     if (!this.active || (this.status !== 'running' && this.status !== 'paused')) return;
+    for (const c of changed) if (!PreviewController.ignored(c.path)) this.reloadQueue.set(c.path, c.data);
+    if (!this.reloadQueue.size) return;
+    clearTimeout(this.reloadTimer);
+    this.reloadTimer = setTimeout(() => void this.flushReload(), 250);
+  }
+
+  private async flushReload() {
+    const changed = [...this.reloadQueue].map(([path, data]) => ({ path, data }));
+    this.reloadQueue.clear();
+    if (!changed.length || !this.active) return;
     const caps = registry.frameworks.get(project.manifest!.framework)?.runtime.capabilities;
     if (caps?.hotReload && settings.get('preview.hotReload')) this.send({ type: 'hotReload', changed });
     else if (settings.get('preview.autoRestart')) await this.restart();

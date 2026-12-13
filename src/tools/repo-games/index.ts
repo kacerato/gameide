@@ -40,12 +40,17 @@ const tool: ToolExtension = {
       if (!r.ok) return;
       const data = new Uint8Array(await r.arrayBuffer());
       const abs = VFS.join(root, rel);
+      if (await ctx.fs.exists(abs)) {
+        const cur = await ctx.fs.readBinary(abs);
+        if (cur.length === data.length && cur.every((b, i) => b === data[i])) return; // unchanged: no write, no reload
+      }
       echo.add(abs);
       await ctx.fs.write(abs, data);
       setTimeout(() => echo.delete(abs), 1500);
     };
 
-    const open = async (id: string) => {
+    const open = async (id: string, opts: { reopen?: boolean } = {}) => {
+      const wasSyncing = syncing; syncing = true;
       const root = VFS.join(PROJECTS_ROOT, `repo-${id}`);
       const files: string[] = await (await fetch(`${API}/${id}/files`)).json();
       const progress = ctx.notify.progress(`Sincronizando ${id}`);
@@ -75,8 +80,11 @@ const tool: ToolExtension = {
         if (m.settings?.repoGame !== id) { m.settings = { ...(m.settings ?? {}), repoGame: id }; await ctx.fs.write(mPath, JSON.stringify(m, null, 2)); }
       }
       progress.done(`${id}: ${files.length} arquivo(s) sincronizado(s)`);
-      await ctx.project.open(root);
-      await ctx.workbench.openFile(ctx.project.manifest!.entry).catch(() => {});
+      if (opts.reopen !== false) {
+        await ctx.project.open(root);
+        await ctx.workbench.openFile(ctx.project.manifest!.entry).catch(() => {});
+      }
+      syncing = wasSyncing;
     };
 
     // IDE -> disk
@@ -121,6 +129,15 @@ const tool: ToolExtension = {
         }
       });
     }
+
+    // disk may have changed while the dev server was down: resync on every open
+    let syncing = false;
+    subs.push(ctx.events.on('project:opened', ({ manifest }: { manifest: { settings?: Record<string, unknown> } }) => {
+      const id = manifest.settings?.repoGame as string | undefined;
+      if (!id || syncing) return;
+      syncing = true;
+      void open(id, { reopen: false }).finally(() => { syncing = false; });
+    }));
 
     subs.push(ctx.registerCommand({
       id: 'repo.open', title: 'Abrir jogo do repositório', category: 'Projeto',

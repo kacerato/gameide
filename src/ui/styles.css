@@ -190,3 +190,6 @@ label.radio small { display: block; color: var(--muted); }
 .toast.progress { flex-direction: column; align-items: stretch; min-width: 220px; }
 .toast .track { height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
 .toast .bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+/* breakpoint gutter: bigger touch target on phones */
+@media (pointer: coarse) { .cm-bp-gutter { width: 26px; } .cm-bp-gutter .cm-gutterElement { padding-left: 6px; } }

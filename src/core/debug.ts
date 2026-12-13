@@ -34,7 +34,7 @@ export class DebugController {
     events.on('runtime:event', (ev: RuntimeEvent) => this.onRuntime(ev));
     events.on('preview:status', (s: string) => {
       if (s === 'stopped' || s === 'error' || s === 'idle') this.setState({ status: 'idle', stack: [], scopes: [], selectedFrame: 0 });
-      if (s === 'booting') { this.metrics = []; }
+      if (s === 'booting') { this.metrics = []; this.clearLogs(); }
     });
   }
 
