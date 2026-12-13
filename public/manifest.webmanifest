@@ -1,0 +1,10 @@
+{
+  "name": "GameIDE",
+  "short_name": "GameIDE",
+  "description": "IDE mobile para LÖVE2D, Solar2D e MonoGame",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#1b1d23",
+  "theme_color": "#1b1d23",
+  "start_url": "./"
+}

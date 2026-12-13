@@ -1,0 +1,180 @@
+import { debug } from '../core/debug';
+import { events } from '../core/events';
+import { preview, RESOLUTION_PRESETS } from '../core/preview-controller';
+import { project } from '../core/project';
+import { registry } from '../core/registry';
+import { settings } from '../core/settings';
+import type { PanelContribution, RuntimeEvent, RuntimeMetrics } from '../core/types';
+import { fill, h, icon } from '../ui/dom';
+
+/**
+ * Preview panel: run/pause/restart/hot reload, resolution & orientation
+ * simulation, scale modes, fullscreen, virtual gamepad, live metrics, mini
+ * console and debugger stepping bar. Rendering is delegated to the active
+ * transport (web iframe or native runtime).
+ */
+export const previewPanel: PanelContribution = {
+  id: 'preview', title: 'Preview', icon: '▶', location: 'nav', order: 10,
+  mount(el, ctx) {
+    el.classList.add('preview-panel');
+    const toolbar = h('div', { class: 'pv-toolbar' });
+    const stage = h('div', { class: 'pv-stage' });
+    const device = h('div', { class: 'pv-device' });
+    const overlay = h('div', { class: 'pv-metrics' });
+    const placeholder = h('div', { class: 'pv-placeholder' });
+    const debugBar = h('div', { class: 'pv-debugbar' });
+    const consoleStrip = h('div', { class: 'pv-console', onclick: () => registry.panels.some((p) => p.id === 'debug') && ctx.workbench.showPanel('debug') });
+    stage.append(device, overlay, placeholder);
+    el.append(toolbar, stage, debugBar, consoleStrip);
+    preview.attach(device);
+
+    const fitDevice = () => {
+      if (!project.isOpen) return;
+      const r = preview.effectiveResolution();
+      const sw = stage.clientWidth - 8, sh = stage.clientHeight - 8;
+      const s = Math.min(sw / r.width, sh / r.height);
+      device.style.width = Math.floor(r.width * s) + 'px';
+      device.style.height = Math.floor(r.height * s) + 'px';
+    };
+    new ResizeObserver(fitDevice).observe(stage);
+
+    const tb = (label: HTMLElement | string, title: string, fn: () => void, on = false) =>
+      h('button', { class: 'tb-btn' + (on ? ' on' : ''), title, onclick: fn }, label);
+
+    const webOptions = (o: Record<string, unknown>) => (preview.active as any)?.options?.(o);
+
+    const renderToolbar = () => {
+      const st = preview.status;
+      const running = st === 'running' || st === 'paused' || st === 'booting';
+      const caps = project.framework?.runtime.capabilities;
+      fill(toolbar, 
+        running
+          ? tb(icon(st === 'paused' ? 'play' : 'pause'), st === 'paused' ? 'Continuar' : 'Pausar', () => (st === 'paused' ? (debug.state.status === 'paused' ? debug.continue() : preview.resume()) : preview.pause()))
+          : tb(icon('play'), 'Executar', () => void (window as any).gameide.shell.run()),
+        tb(icon('restart'), 'Reiniciar', () => void ctx.workbench.saveAll().then(() => preview.restart())),
+        running && tb(icon('stop'), 'Parar', () => preview.stop()),
+        tb(icon('reload'), caps?.hotReload ? 'Hot reload (ligado/desligado)' : 'Hot reload não suportado: reinicia ao salvar', () => { settings.set('preview.hotReload', !settings.get('preview.hotReload')); renderToolbar(); }, !!settings.get('preview.hotReload') && !!caps?.hotReload),
+        tb(h('span', { class: 'ico' }, '📱'), 'Resolução', () => void pickResolution()),
+        tb(icon('rotate'), 'Girar orientação', () => { const r = preview.effectiveResolution(); preview.landscape = !(r.width > r.height); preview.setResolution(preview.resolution); fitDevice(); }),
+        tb(h('span', { class: 'ico' }, settings.get('preview.scaleMode') === 'pixel' ? '▦' : settings.get('preview.scaleMode') === 'native' ? '1:1' : '⤢'), 'Escala', () => {
+          const order = ['fit', 'pixel', 'native'];
+          const next = order[(order.indexOf(settings.get<string>('preview.scaleMode')!) + 1) % 3];
+          settings.set('preview.scaleMode', next); webOptions({ scaleMode: next }); ctx.notify.info({ fit: 'Ajustar', pixel: 'Pixel perfeito', native: '1:1' }[next]!); renderToolbar();
+        }),
+        tb(icon('pad'), 'Gamepad virtual', () => { const v = !settings.get('preview.virtualGamepad'); settings.set('preview.virtualGamepad', v); webOptions({ gamepad: v }); renderToolbar(); }, !!settings.get('preview.virtualGamepad')),
+        tb(icon('chart'), 'Métricas', () => { settings.set('preview.showMetrics', !settings.get('preview.showMetrics')); overlay.hidden = !settings.get('preview.showMetrics'); renderToolbar(); }, !!settings.get('preview.showMetrics')),
+        tb(icon('full'), 'Tela cheia', () => void fullscreen()),
+        tb(icon('info'), 'Runtime e compatibilidade', () => void info()),
+      );
+    };
+
+    const pickResolution = async () => {
+      const r = await ctx.notify.pick('Simular resolução', [
+        ...RESOLUTION_PRESETS.map((p) => ({ label: p.label, detail: p.group, value: p.width ? { width: p.width, height: p.height } : null as any })),
+        { label: 'Personalizada…', detail: 'L×A', value: 'custom' as any },
+      ]);
+      if (r === undefined) return;
+      if (r === 'custom') {
+        const s = await ctx.notify.prompt('Largura×Altura', `${preview.effectiveResolution().width}x${preview.effectiveResolution().height}`);
+        const m = s && /(\d+)\s*[x×*]\s*(\d+)/.exec(s);
+        if (m) preview.setResolution({ width: +m[1], height: +m[2] });
+      } else preview.setResolution(r);
+      preview.landscape = null;
+      fitDevice();
+    };
+
+    const fullscreen = async () => {
+      const target = stage as any;
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else {
+          await target.requestFullscreen?.({ navigationUI: 'hide' });
+          const r = preview.effectiveResolution();
+          await (screen.orientation as any)?.lock?.(r.width > r.height ? 'landscape' : 'portrait').catch(() => {});
+        }
+      } catch { ctx.notify.warn('Tela cheia indisponível neste dispositivo'); }
+    };
+
+    const info = async () => {
+      const fw = project.framework;
+      if (!fw) return;
+      const ts = await preview.transportsFor(fw.id);
+      const c = fw.runtime.capabilities;
+      const yes = (b: boolean) => (b ? '✓' : '—');
+      ctx.workbench.sheet('Runtime', (body) => {
+        fill(body, 
+          h('h3', null, fw.name),
+          h('p', null, fw.runtime.notes ?? ''),
+          h('table', { class: 'caps' }, ...([
+            ['Hot reload', c.hotReload], ['Breakpoints', c.breakpoints], ['Passo a passo', c.stepping], ['Variáveis', c.variables], ['Avaliar expressões', c.evaluate],
+            ['Toque', c.touch], ['Áudio', c.audio], ['Shaders', c.shaders], ['FPS', c.profiler.fps], ['Frame time', c.profiler.frameTime],
+            ['Memória', c.profiler.memory], ['Draw calls', c.profiler.drawCalls], ['Tempo por função', c.profiler.functionTimings],
+          ] as [string, boolean][]).map(([k, v]) => h('tr', null, h('td', null, k), h('td', null, yes(v))))),
+          h('h3', null, 'Onde executar'),
+          ...ts.map((t) => h('label', { class: 'radio' },
+            h('input', { type: 'radio', name: 'tr', checked: preview.preferredTransportId() === t.id, onchange: () => settings.set('preview.transport', t.id) }),
+            h('span', null, h('b', null, t.label), h('small', null, t.notes ?? '')))),
+          ts.length ? null : h('p', { class: 'muted' }, 'Nenhum runtime disponível para este framework.'),
+        );
+      });
+    };
+
+    const renderPlaceholder = () => {
+      const st = preview.status;
+      placeholder.hidden = st === 'running' || st === 'paused' || st === 'booting';
+      const external = preview.active?.presentation === 'external';
+      placeholder.replaceChildren(h('div', null,
+        external && (st === 'running' || st === 'paused') ? h('p', null, `Executando em: ${preview.active!.label}`) : null,
+        h('button', { class: 'btn primary big', onclick: () => void (window as any).gameide.shell.run() }, '▶ Executar'),
+        h('button', { class: 'btn', onclick: () => void (window as any).gameide.shell.run({ stopOnEntry: true }) }, '🐞 Depurar (parar no início)'),
+        st === 'error' ? h('p', { class: 'err' }, 'O jogo parou com erro. Veja o console.') : null));
+      if (external && (st === 'running' || st === 'paused')) placeholder.hidden = false;
+    };
+
+    const renderDebugBar = () => {
+      const s = debug.state;
+      debugBar.hidden = s.status !== 'paused';
+      if (s.status !== 'paused') return;
+      fill(debugBar, 
+        h('span', { class: 'pv-where', onclick: () => s.file && ctx.workbench.openFile(s.file, { line: s.line }) }, `⏸ ${s.reason ?? ''} ${s.file ?? ''}:${s.line ?? ''}`),
+        h('button', { class: 'tb-btn', title: 'Continuar', onclick: () => debug.continue() }, icon('cont')),
+        h('button', { class: 'tb-btn', title: 'Passar por cima', onclick: () => debug.step('over') }, icon('step')),
+        h('button', { class: 'tb-btn', title: 'Entrar', onclick: () => debug.step('into') }, icon('into')),
+        h('button', { class: 'tb-btn', title: 'Sair', onclick: () => debug.step('out') }, icon('out')),
+      );
+    };
+
+    const renderMetrics = (m: RuntimeMetrics) => {
+      if (!settings.get('preview.showMetrics')) return;
+      fill(overlay,
+        h('b', { class: m.fps < 30 ? 'bad' : m.fps < 55 ? 'mid' : 'ok' }, `${Math.round(m.fps)} FPS`),
+        h('span', null, `${m.frameTime.toFixed(1)} ms`),
+        m.memoryKB != null ? h('span', null, `${(m.memoryKB / 1024).toFixed(1)} MB`) : null,
+        m.drawCalls != null ? h('span', null, `${m.drawCalls} draws`) : null);
+    };
+
+    const renderConsole = () => {
+      const last = debug.logs.slice(-3);
+      consoleStrip.replaceChildren(...last.map((l) => h('div', { class: 'log ' + l.level }, l.count > 1 ? `(${l.count}) ` : '', l.message)));
+      consoleStrip.hidden = !last.length;
+    };
+
+    const subs = [
+      events.on('preview:status', () => { renderToolbar(); renderPlaceholder(); if (preview.status === 'booting') overlay.replaceChildren(); }),
+      events.on('debug:state', renderDebugBar),
+      events.on('debug:metrics', renderMetrics),
+      events.on('debug:logs', renderConsole),
+      events.on('project:opened', () => { preview.resolution = null; preview.landscape = null; fitDevice(); renderToolbar(); renderPlaceholder(); }),
+      events.on('preview:resolution', fitDevice),
+      events.on('runtime:event', (ev: RuntimeEvent) => {
+        if (ev.type === 'error') ctx.notify.error(ev.message.split('\n')[0], ev.file ? { label: 'Ir para', run: () => void ctx.workbench.openFile(ev.file!, { line: ev.line }) } : undefined);
+        if (ev.type === 'hotReloaded' && !ev.ok && settings.get('preview.autoRestart')) void preview.restart();
+        if (ev.type === 'hotReloaded' && ev.ok) ctx.notify.info('⚡ Hot reload aplicado');
+      }),
+    ];
+    overlay.hidden = !settings.get('preview.showMetrics');
+    renderToolbar(); renderPlaceholder(); renderDebugBar(); renderConsole(); fitDevice();
+    return { dispose: () => subs.forEach((s) => s.dispose()) };
+  },
+  onShow() { (preview.active as any)?.focus?.(); },
+};
