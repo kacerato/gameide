@@ -10,7 +10,13 @@
 --   maps/    mapas do editor de tilemap da IDE
 --   assets/  arte final (substitui assets/tmp/ pelo mesmo nome de atlas)
 -----------------------------------------------------------------------------------------
+-- Solar2D real = Lua 5.1: table.unpack não existe lá (o preview é Lua 5.4)
+table.unpack = table.unpack or unpack
 display.setStatusBar(display.HiddenStatusBar)
+-- tela cheia imersiva no Android (esconde a barra de navegação; volta com gesto)
+if system.getInfo("platform") == "android" then
+	native.setProperty("androidSystemUiVisibility", "immersiveSticky")
+end
 display.setDefault("magTextureFilter", "nearest")
 display.setDefault("minTextureFilter", "nearest")
 display.setDefault("background", 0.36, 0.61, 0.84)

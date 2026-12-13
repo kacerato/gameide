@@ -4,7 +4,10 @@ function love.conf(t)
   t.window.title = 'Vale do Orvalho'
   t.window.width = 1280
   t.window.height = 720
-  t.window.resizable = true
+  -- no celular a janela não é redimensionável: assim o SDL trava em paisagem (largura > altura)
+  local mobile = love._os == 'Android' or love._os == 'iOS'
+  t.window.resizable = not mobile
+  t.window.fullscreen = mobile
   t.window.minwidth = 320
   t.window.minheight = 180
   t.window.highdpi = false

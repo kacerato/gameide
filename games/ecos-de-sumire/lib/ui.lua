@@ -4,7 +4,7 @@ local Input = require("lib.input")
 local E = require("lib.estado")
 local Itens = require("dados.itens")
 
-local unpack = table.unpack
+local unpack = table.unpack or unpack
 local M = {}
 local W, H = display.contentWidth, display.contentHeight
 M.W, M.H = W, H

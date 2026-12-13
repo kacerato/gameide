@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.gameide.coroadeferrugem</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
+    <RootNamespace>CoroaDeFerrugem</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../**/*.cs" Exclude="../Program.cs;../Android/**;../bin/**;../obj/**;../tools/**" />
+    <MonoGameContentReference Include="../Content/Content.mgcb" />
+    <!-- assets/ e rooms/ vão para os Assets do APK com o mesmo caminho (TitleContainer.OpenStream) -->
+    <AndroidAsset Include="../assets/**" Link="assets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../rooms/**" Link="rooms/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Android" Version="3.8.2.1105" />
+    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.2.1105" />
+  </ItemGroup>
+</Project>
