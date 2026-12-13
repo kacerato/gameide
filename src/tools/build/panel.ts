@@ -3,6 +3,7 @@ import { fill, h, icon } from '../../ui/dom';
 import { maskSecret, secrets, WEB_SECRET_WARNING } from '../git/secrets';
 import { fmtBytes, HttpBuildServerClient } from './client';
 import { PLATFORM_ICON } from './icons';
+import { excludeMatcher, filteredProject, packagePreview, parsePatterns, projectExcludes, saveProjectExcludes } from './exclude';
 import { clearBuilds, deleteBuild, listBuilds, saveBuild, type BuildRecord } from './history';
 import { emptyState } from '../../ui/empty';
 import { explanation } from './diagnostics';
@@ -348,6 +349,7 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
       own.length > 0 && h('h4', null, 'Opções do alvo'),
       ...fields.slice(common.length),
       secretsWarn && h('p', { class: 'muted bld-note' }, icon('lock'), ' ', WEB_SECRET_WARNING),
+      packageSection(current),
       h('div', { class: 'row gap bld-actions' },
         h('button', { class: 'btn primary big', onclick: () => t.platform === 'android' ? showPlay(t) : void start(t) },
           icon(t.platform === 'android' ? 'shield-check' : 'play'), t.platform === 'android' ? 'Verificar antes do build' : 'Gerar build'),
@@ -356,6 +358,39 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
           const keep = key?.stored ? {keystore:key,keyAlias:cur.keyAlias,keystoreAlias:cur.keystoreAlias} : {};
           saveOpts(t,keep); render();
         } }, 'Restaurar padrões'))));
+  };
+
+  /** lista editável de exclusões (gameide.json → build.exclude) + prévia do pacote */
+  const packageSection = (current: number): HTMLElement => {
+    const project = ctx.project.context();
+    const list = projectExcludes(ctx);
+    const isDefault = !(ctx.project.manifest as { build?: { exclude?: unknown } } | null)?.build?.exclude;
+    const summary = h('p', { class: 'bld-pkg-summary' }, 'Calculando…');
+    const skippedEl = h('p', { class: 'muted bld-note' });
+    const area = h('textarea', { class: 'input bld-exclude', rows: Math.min(10, list.length + 1), spellcheck: false, autocapitalize: 'off' }) as HTMLTextAreaElement;
+    area.value = list.join('\n'); // textarea: value é propriedade, não atributo
+    let timer = 0;
+    const refresh = async (patterns: string[]) => {
+      if (!project) return;
+      const p = await packagePreview(ctx, project, excludeMatcher(patterns));
+      if (current !== revision) return;
+      summary.textContent = `Entram ${p.files} arquivo(s), ${fmtBytes(p.bytes)}.`;
+      skippedEl.textContent = p.skipped
+        ? `Ficam fora ${p.skipped} arquivo(s), ${fmtBytes(p.skippedBytes)}: ${p.skippedTop.slice(0, 8).map(([k, n]) => `${k} (${n})`).join(', ')}${p.skippedTop.length > 8 ? '…' : ''}`
+        : 'Nenhum arquivo excluído.';
+    };
+    area.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => void refresh(parsePatterns(area.value)), 250); });
+    area.addEventListener('change', () => void saveProjectExcludes(ctx, parsePatterns(area.value)));
+    void refresh(list);
+    return h('section', { class: 'bld-pkg' },
+      h('h4', null, 'Pacote'),
+      summary, skippedEl,
+      h('label', { class: 'bld-field' },
+        h('span', null, 'Excluir do pacote', isDefault ? ' (padrão)' : ''),
+        area,
+        h('small', { class: 'muted' }, 'Um padrão por linha, vale para todos os alvos deste projeto. pasta/**, *.ext, caminho/arquivo; ! no início volta a incluir. builds/, .git/ e chaves de assinatura ficam sempre fora.')),
+      h('div', { class: 'row gap' },
+        h('button', { class: 'btn small', onclick: async () => { await saveProjectExcludes(ctx, null); render(); } }, 'Restaurar padrão')));
   };
 
   const fileField = (t: BuildTarget, o: BuildOption, saved: Record<string, unknown>, projectFiles: string[], set: (v: unknown) => void): HTMLElement => {
@@ -407,7 +442,9 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
   };
 
   const execute = async (t: BuildTarget, original: BuildContext['project'], values: Record<string,unknown>, secretKeys:string[]) => {
-    const project = {...original, listFiles:async()=>(await original.listFiles()).filter(f=>!/(?:\.(?:jks|keystore|p12|pfx)|(?:^|\/)key\.properties)$/i.test(f))};
+    // exclusões do projeto (gameide.json → build.exclude) valem para todo alvo; keystores nunca entram
+    const excludes = projectExcludes(ctx);
+    const project = filteredProject(original, excludeMatcher(excludes));
     const secretValues = secretKeys.map((k) => values[k]).filter((v): v is string => typeof v === 'string' && v.length > 0);
     const redact = (s: string) => secretValues.reduce((acc, v) => acc.split(v).join('[oculto]'), s);
     const server = t.mode === 'in-app' ? null : serverClient(ctx);
@@ -424,6 +461,7 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
       .map(([k, v]) => `${k}=${v instanceof Blob ? `[arquivo ${(v as File).name ?? ''} ${fmtBytes(v.size)}]` : v === null || v === '' ? '(vazio)' : JSON.stringify(v)}`);
     log(`Build: ${targetName(t)} (${project.manifest.name}, ${project.manifest.framework})`, 'info');
     log(`Opções: ${shown.join(', ') || 'nenhuma'}`, 'debug');
+    log(`Excluídos do pacote: ${excludes.join(', ') || 'nada além de builds/ e chaves'}`, 'debug');
 
     const bctx: BuildContext = {
       project, options: values, log,

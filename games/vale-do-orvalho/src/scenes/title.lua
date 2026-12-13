@@ -8,6 +8,7 @@ local Text = require 'src.ui.text'
 local Panel = require 'src.ui.panel'
 local UI = require 'src.ui.ui'
 local Events = require 'src.core.events'
+local Audio = require 'src.core.audio'
 
 local Title = { t = 0 }
 
@@ -16,6 +17,7 @@ function Title.enter()
   Title.latest = Save.latest()
   Title.menu = false
   UI.stack = {}
+  Audio.music('titulo')
 end
 
 function Title.update(dt)
@@ -41,8 +43,8 @@ function Title.draw()
   else
     Gui.begin('titulo')
     if not UI.blocking() then Gui.navigate() end
-    local y = 100
-    Panel.draw('madeira', 110, y - 6, 100, Title.latest and 76 or 56)
+    local y = 88
+    Panel.draw('madeira', 110, y - 6, 100, Title.latest and 88 or 68)
     if Title.latest then
       if Gui.button('cont', 116, y, 88, 17, 'Continuar') then Events.emit('carregar', Title.latest) end
       y = y + 20
@@ -54,8 +56,10 @@ function Title.draw()
     end
     y = y + 20
     if Gui.button('carr', 116, y, 88, 17, 'Carregar') then UI.open('slots', 'carregar') end
+    y = y + 20
+    if Gui.button('opc', 116, y, 88, 17, 'Opções') then UI.open('opcoes') end
   end
-  Text.print('v0.3  arte temporária no mundo', 4, 170, { 1, 1, 1 }, 0.5)
+  Text.print('v0.4', 4, 170, { 1, 1, 1 }, 0.5)
   UI.drawLayers()
 end
 

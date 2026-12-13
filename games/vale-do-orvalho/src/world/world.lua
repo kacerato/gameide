@@ -13,16 +13,53 @@ local Clock = require 'src.game.clock'
 local FX = require 'src.fx.fx'
 local Events = require 'src.core.events'
 local Screen = require 'src.core.screen'
+local U = require 'src.lib.util'
 local Manifest = require 'src.core.manifest'
+local Weather = require 'src.fx.weather'
+local Mine = require 'src.game.mine'
+local Festival = require 'src.game.festival'
+local Enemy = require 'src.entities.enemy'
+local Events_ = require 'src.core.events'
 
 local W = { maps = {}, map = nil, player = nil, fade = 0, fadeDir = 0, pending = nil, doorLock = false, time = 0, npcActors = {} }
 
-W.INTERATIVOS = { cama = true, caixa_envio = true, bancada = true, fogao = true, balcao = true, placa = true, quadro_avisos = true, mina = true }
+W.INTERATIVOS = { cama = true, caixa_envio = true, bancada = true, fogao = true, balcao = true, placa = true, quadro_avisos = true, mina = true,
+  mina_sobe = true, mina_desce = true, mina_tesouro = true, festival = true }
+W.enemiesByMap = {}
+W.invul = 0
 
 function W.getMap(id)
   local m = W.maps[id]
-  if not m then m = Map.load(id) W.maps[id] = m end
+  if not m then
+    if Mine.isMine(id) then m = Mine.build(Mine.floorOf(id)) else m = Map.load(id) end
+    W.maps[id] = m
+  end
   return m
+end
+
+--- inimigos de um andar da mina (criados na primeira visita do dia)
+local function spawnEnemies(map)
+  if W.enemiesByMap[map.id] then return W.enemiesByMap[map.id] end
+  local list = {}
+  local n = map.props.andar
+  local f = Mine.faixa(n)
+  local rnd = U.rng(map.seed + 99)
+  local qtd = rnd(f.qtdInimigos[1], f.qtdInimigos[2])
+  local pool = {}
+  for t, p in pairs(f.inimigos) do for _ = 1, p do pool[#pool + 1] = t end end
+  table.sort(pool)
+  local sp = map.spawns.entrada
+  local tries = 0
+  while #list < qtd and tries < 400 do
+    tries = tries + 1
+    local tx, ty = rnd(2, map.w - 3), rnd(2, map.h - 3)
+    local far = math.abs(tx * 16 - sp.x) + math.abs(ty * 16 - sp.y) > 120
+    if far and not W.blocked(map, tx, ty) and not map:isWater(tx, ty) then
+      list[#list + 1] = Enemy.new(pool[rnd(#pool)], tx * 16 + 8, ty * 16 + 14, rnd)
+    end
+  end
+  W.enemiesByMap[map.id] = list
+  return list
 end
 
 local function ocupadoPorObjeto(map)
@@ -44,6 +81,16 @@ function W.enter(mapId, entrada, x, y, dir)
   local g = State.current
   local st = State.mapa(mapId)
   if not st.gerado then Res.populate(map, 1, ocupadoPorObjeto(map)) end
+  if map.props.mina then
+    Mine.hideLadder(map)
+    Mine.addLadder(map)
+    W.enemies = spawnEnemies(map)
+    local g0 = State.current
+    g0.mina = g0.mina or { maisFundo = 0 }
+    if map.props.andar > (g0.mina.maisFundo or 0) then g0.mina.maisFundo = map.props.andar end
+  else
+    W.enemies = nil
+  end
   local sp = entrada and map.spawns[entrada]
   if sp then x, y, dir = sp.x + 8, sp.y + 14, sp.properties.dir or dir end
   if not x then
@@ -67,7 +114,7 @@ function W.buildStatic()
   local list = {}
   for _, o in ipairs(W.map.objects) do
     local sp = o.properties.sprite
-    if sp then
+    if sp and Festival.visivel(o) then
       local cx, bottom = o.x + o.width / 2, o.y + o.height
       local roof = Manifest.sprite(sp) and Manifest.sprite(sp).telhado
       list[#list + 1] = { y = bottom - 2, obj = o, draw = function()
@@ -117,6 +164,21 @@ function W.collides(p, x, y)
   return false
 end
 
+--- dano na jogadora (mina); fx, fy = origem do golpe
+function W.hurtPlayer(dano, fx, fy)
+  if W.invul > 0 or W.fadeDir ~= 0 then return end
+  local g = State.current
+  g.vida = math.max(0, (g.vida or 10) - dano)
+  W.invul = 1.1
+  local dx, dy = W.player.x - fx, W.player.y - fy
+  local d = math.max(1, math.sqrt(dx * dx + dy * dy))
+  W.knock = { dx / d * 150, dy / d * 150 }
+  Cam.shake(2, 0.18)
+  FX.float(W.player.x, W.player.y - 18, '-' .. dano, { 0.91, 0.27, 0.22 })
+  Events.emit('som', 'dano')
+  if g.vida <= 0 then Events.emit('desmaio_mina') end
+end
+
 -- portas -----------------------------------------------------------------------
 function W.go(destino, entrada)
   if W.fadeDir ~= 0 then return end
@@ -154,6 +216,19 @@ function W.update(dt)
     return
   end
   W.player:update(dt, W)
+  W.invul = math.max(0, W.invul - dt)
+  if W.knock then
+    W.player:moveAxis(W, W.knock[1] * dt, 0) W.player:moveAxis(W, 0, W.knock[2] * dt)
+    W.knock[1], W.knock[2] = W.knock[1] * (1 - 10 * dt), W.knock[2] * (1 - 10 * dt)
+    if math.abs(W.knock[1]) + math.abs(W.knock[2]) < 5 then W.knock = nil end
+  end
+  if W.enemies then
+    for i = #W.enemies, 1, -1 do
+      local e = W.enemies[i]
+      e:update(dt, W)
+      if e.estado == 'morto' and (e.removerEm or 1) <= 0 then table.remove(W.enemies, i) end
+    end
+  end
   checkDoors()
   NPCs.update(W, dt)
   Res.update(W.map.id, dt)
@@ -161,6 +236,7 @@ function W.update(dt)
   g.x, g.y, g.dir = W.player.x, W.player.y, W.player.dir
   Cam.follow(W.player.x, W.player.y + 10, dt)
   FX.update(dt)
+  Weather.update(dt, W.map)
 end
 
 -- consultas para interação -------------------------------------------------------
@@ -181,7 +257,7 @@ function W.facing()
     if n.mapa == map.id and math.abs(n.x - fx) < 12 and math.abs(n.y - 4 - fy) < 12 then r.npc = n break end
   end
   for _, o in ipairs(map.objects) do
-    if W.INTERATIVOS[o.type] and rectHasTile(o, tx, ty) then r.obj = o break end
+    if W.INTERATIVOS[o.type] and Festival.visivel(o) and rectHasTile(o, tx, ty) then r.obj = o break end
   end
   r.solo = Farm.solo(map.id, tx, ty)
   r.recurso = Res.at(map.id, tx, ty)
@@ -194,7 +270,7 @@ end
 local function lights(map)
   local L = {}
   for _, o in ipairs(map.objects) do
-    if o.properties.luz then L[#L + 1] = { o.x + o.width / 2, o.y + 6, 44 } end
+    if o.properties.luz and Festival.visivel(o) then L[#L + 1] = { o.x + o.width / 2, o.y + 6, 44 } end
     if o.type == 'construcao' then
       -- janelas acesas
       L[#L + 1] = { o.x + o.width / 2, o.y + o.height - 12, 30 }
@@ -232,8 +308,12 @@ function W.draw(font)
       end }
     end
   end
+  for _, e in ipairs(W.enemies or {}) do list[#list + 1] = { y = e.y, draw = function() e:draw(W.time) end } end
   local p = W.player
-  list[#list + 1] = { y = p.y, draw = function() p:draw() end }
+  list[#list + 1] = { y = p.y, draw = function()
+    if W.invul > 0 and math.floor(W.invul * 16) % 2 == 0 then return end
+    p:draw()
+  end }
   table.sort(list, function(a, b) return a.y < b.y end)
   for _, d in ipairs(list) do d.draw() end
   map:drawAbove()
@@ -255,6 +335,7 @@ end
 
 --- noite (multiplicativa) + luzes (aditivas) + chuva
 function W.drawLight(map)
+  Weather.draw()
   local interior = map.props.interior
   local r, g, b = Clock.tint()
   if interior then r, g, b = 1, 0.96, 0.9 end
@@ -276,17 +357,6 @@ function W.drawLight(map)
       end
     end
     love.graphics.setBlendMode('alpha')
-  end
-  -- chuva
-  if not interior and not map.props.caverna and Clock.chovendo() then
-    love.graphics.setColor(0.6, 0.85, 0.97, 0.55)
-    local t = W.time
-    for i = 1, 70 do
-      local x = (i * 47.3 + t * 60) % (Screen.w + 20) - 10
-      local y = (i * 31.7 + t * 260) % (Screen.h + 20) - 10
-      love.graphics.line(x, y, x - 2, y + 6)
-    end
-    love.graphics.setColor(1, 1, 1, 1)
   end
   love.graphics.setColor(1, 1, 1, 1)
   if W.fade > 0 then

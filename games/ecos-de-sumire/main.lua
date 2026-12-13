@@ -19,5 +19,6 @@ math.randomseed(os.time())
 local composer = require("composer")
 composer.recycleOnSceneChange = false
 
+require("lib.opcoes").carregar()
 require("lib.dev")
 composer.gotoScene("cenas.titulo")

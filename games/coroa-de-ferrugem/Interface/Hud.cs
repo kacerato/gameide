@@ -21,10 +21,27 @@ public static class Hud
             Arte.Regiao(sb, "ui", i < rei.Vida ? "coracao" : "coracao_vazio", new Vector2(6 + i * 11, 6), Color.White);
         Arte.Regiao(sb, "ui", "moeda", new Vector2(6, 18), Color.White);
         Texto.Desenhar(sb, m.Moedas.ToString(), 18, 19, Creme);
+        int hx = 40;
+        if (m.TotalJoias > 0)
+        {
+            Arte.Regiao(sb, "ui", "joia", new Vector2(hx, 18), Color.White);
+            Texto.Desenhar(sb, m.Joias + "/" + m.TotalJoias, hx + 12, 19, Creme);
+            hx += 38;
+        }
+        if (m.Chefe != null && m.Chefe.Ativo)
+        {
+            var c = m.Chefe;
+            int w = 160;
+            Arte.Ret(sb, 80 - 1, 164 - 1, w + 2, 7, Tinta);
+            Arte.Ret(sb, 80, 164, w, 5, new Color(60, 30, 40));
+            Arte.Ret(sb, 80, 164, w * c.Vida / c.VidaMax, 5, c.Fase == 3 ? new Color(255, 120, 40) : new Color(201, 58, 66));
+            Arte.Ret(sb, 80, 164, w * c.Vida / c.VidaMax, 1, new Color(239, 106, 90));
+            Texto.Desenhar(sb, c.NomeExibido, 160, 154, Ouro, 1, 1);
+        }
         if (m.Chaves > 0)
         {
-            Arte.Regiao(sb, "ui", "chave", new Vector2(40, 18), Color.White);
-            Texto.Desenhar(sb, "x" + m.Chaves, 52, 19, Creme);
+            Arte.Regiao(sb, "ui", "chave", new Vector2(hx, 18), Color.White);
+            Texto.Desenhar(sb, "x" + m.Chaves, hx + 12, 19, Creme);
         }
         if (rei.Carregando != null)
         {
@@ -39,6 +56,34 @@ public static class Hud
             Arte.Ret(sb, 160 - w / 2, 22, w, 1, Ouro * a);
             Texto.Desenhar(sb, m.Sala.Nome, 160, 12, Ouro * a, 1, 1);
         }
+    }
+
+    /// <summary>mapa do castelo: salas visitadas (posições em rooms/mapa.json), a atual piscando</summary>
+    public static void DesenharMapa(SpriteBatch sb, Mundo m, float t)
+    {
+        Arte.Ret(sb, 0, 0, Mundo.TelaW, Mundo.TelaH, Tinta * 0.85f);
+        Caixa(sb, 16, 12, 288, 156);
+        Texto.Desenhar(sb, "MAPA DO CASTELO", 160, 20, Ouro, 1, 1);
+        var salas = Mundo.Mapa.Get("salas");
+        const int C = 14, ox = 30, oy = 40;
+        for (int i = 0; i < salas.Count; i++)
+        {
+            var s = salas.At(i);
+            string id = s.Get("id").AsString();
+            bool visitada = m.Visitadas.Contains(id);
+            int x = ox + s.Get("x").AsInt() * C, y = oy + s.Get("y").AsInt() * C;
+            int w = s.Get("w").AsInt(1) * C - 2, h = s.Get("h").AsInt(1) * C - 2;
+            if (!visitada) { Arte.Ret(sb, x, y, w, h, new Color(46, 35, 57)); continue; }
+            bool atual = m.Sala != null && m.Sala.Id == id;
+            var cor = atual && ((int)(t * 3) % 2 == 0) ? Ouro : new Color(110, 97, 133);
+            Arte.Ret(sb, x, y, w, h, cor);
+            Arte.Ret(sb, x, y, w, 1, new Color(170, 160, 185));
+            foreach (var b in m.Bandeiras) if (b.StartsWith(id + ":")) { Arte.Ret(sb, x + 2, y + 2, 3, 5, new Color(201, 58, 66)); break; }
+            if (s.Get("chefe").AsBool()) Arte.Ret(sb, x + w - 5, y + 2, 3, 3, new Color(255, 120, 40));
+        }
+        string nome = m.Sala != null ? m.Sala.Nome : "";
+        Texto.Desenhar(sb, nome, 160, 146, Creme, 1, 1);
+        Texto.Desenhar(sb, "MOEDAS " + m.Moedas + "/" + m.TotalMoedas + "   JOIAS " + m.Joias + "/" + m.TotalJoias, 160, 132, Ouro, 1, 1);
     }
 
     /// <summary>quebra o texto em linhas que caibam em larg pixels</summary>

@@ -128,7 +128,7 @@ function M.criarToque(pai)
 			elseif e.phase == "ended" or e.phase == "cancelled" then
 				display.getCurrentStage():setFocus(nil, e.id)
 				if #menus == 0 then soltar(b) end
-				o.alpha = 0.85; o.xScale, o.yScale = escala or 1, escala or 1
+				o.alpha = M.alfa or 0.85; o.xScale, o.yScale = escala or 1, escala or 1
 			end
 			return true
 		end)
@@ -144,11 +144,19 @@ function M.criarToque(pai)
 	return g
 end
 
+--- opacidade e visibilidade dos controles de toque (Opções)
+function M.aparencia(alfa, visivel)
+	M.alfa = alfa or 0.85
+	if not M.grupo then return end
+	M.grupo.isVisible = visivel ~= false
+	for _, b in ipairs({ M.btnGolpe, M.btnEsquiva, M.btnItem }) do if b then b.alpha = M.alfa end end
+end
+
 --- troca o ícone do botão principal quando há algo para falar/abrir por perto
 function M.contexto(falar)
 	if not M.btnFalar then return end
 	M.btnFalar.isVisible = falar and true or false
-	M.btnGolpe.alpha = falar and 0.01 or 0.85
+	M.btnGolpe.alpha = falar and 0.01 or (M.alfa or 0.85)
 end
 
 return M

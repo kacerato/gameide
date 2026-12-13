@@ -89,6 +89,97 @@
    "y": 96,
    "w": 48,
    "h": 48
+  },
+  {
+   "name": "guardiao_andar_0",
+   "x": 144,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_andar_1",
+   "x": 0,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_andar_2",
+   "x": 48,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_andar_3",
+   "x": 96,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_aviso_0",
+   "x": 144,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_aviso_1",
+   "x": 0,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_dano_0",
+   "x": 48,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_exposto_0",
+   "x": 96,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_exposto_1",
+   "x": 144,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_furia_0",
+   "x": 0,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_furia_1",
+   "x": 48,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_furia_2",
+   "x": 96,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guardiao_furia_3",
+   "x": 144,
+   "y": 240,
+   "w": 48,
+   "h": 48
   }
  ]
 }

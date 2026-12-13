@@ -118,7 +118,7 @@ end
 function M.chefe(pai, id)
 	local e = Manifesto.chefes[id]
 	assert(e, "chefe '" .. tostring(id) .. "' não está em assets/manifest.lua")
-	local s = M.sprite(pai, e.atlas, e.voo)
+	local s = M.sprite(pai, e.atlas, e.voo or e.andar)
 	rawset(s, "_criatura", e)
 	return s
 end

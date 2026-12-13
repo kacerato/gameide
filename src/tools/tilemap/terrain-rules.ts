@@ -1,6 +1,6 @@
 import { h, icon } from '../../ui/dom';
 import { sheet } from '../../ui/sheets';
-import { blobFor, blobOrder, corners, names, steps, terrains, type Terrain, valid } from './autotile';
+import { blobFor, blobOrder, corners, names, steps, valid } from './autotile';
 import { type Tileset, tileRect } from './model';
 
 export function tileSwatch(ts: Tileset, image: ImageBitmap, index: number) {
@@ -10,9 +10,9 @@ export function tileSwatch(ts: Tileset, image: ImageBitmap, index: number) {
   return c;
 }
 
-export function configureRules(ts: Tileset, image: ImageBitmap, type: Terrain, onSave: (rule: number[]) => void) {
-  const { body, close } = sheet('Regras de ' + (ts.blob ? ts.name : names[type].toLowerCase()));
-  const used = new Set(terrains.filter(k => k !== type).flatMap(k => ts.terrainRules?.[k] ?? []));
+export function configureRules(ts: Tileset, image: ImageBitmap, type: string, onSave: (rule: number[]) => void) {
+  const { body, close } = sheet('Regras de ' + (ts.blob ? ts.name : (ts.terrainNames?.[type] ?? names[type] ?? type).toLowerCase()));
+  const used = new Set(Object.keys(ts.terrainRules ?? {}).filter(k => k !== type).flatMap(k => ts.terrainRules?.[k] ?? []));
   const blob = blobFor(ts, type);
   const available = blob ? Object.values(blob.indices).sort((a,b) => a-b) : Array.from({ length: ts.tileCount }, (_, i) => i).filter(i => !used.has(i));
   const old = ts.terrainRules?.[type];

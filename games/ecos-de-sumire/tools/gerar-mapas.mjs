@@ -4,19 +4,27 @@
 //   node games/ecos-de-sumire/tools/gerar-mapas.mjs [--forcar] [mapa...]
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { writeJson } from './px.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const TS = JSON.parse(readFileSync(join(ROOT, 'assets/tmp/ilha-papel.tiles.json'), 'utf8'));
-const N = TS.names;
+const TSS = Object.fromEntries(['ilha-papel', 'ilha-bambu'].map((n) => [n, JSON.parse(readFileSync(join(ROOT, `assets/tmp/${n}.tiles.json`), 'utf8'))]));
+const TS = TSS['ilha-papel'];
+const N = TS.names; // mesmo layout de índices nas duas ilhas
 const SOLID = new Set(TS.solid);
 const FAMILY = { grama: 'grass', terra: 'dirt', agua: 'water' };
 const ABOVE = /(_ne|_nd|_nm|telhado_.0)$/;
 
+export function tilesetDe(nome) {
+  const T = TSS[nome];
+  return { name: nome, image: T.image, imageWidth: T.columns * 16, imageHeight: (T.tileCount / T.columns) * 16, tileWidth: 16, tileHeight: 16, margin: 0, spacing: 0,
+    columns: T.columns, tileCount: T.tileCount, firstGid: 1, terrainRules: T.terrainRules, terrainNames: { grass: nome === 'ilha-bambu' ? 'Musgo' : 'Grama', dirt: nome === 'ilha-bambu' ? 'Pedra' : 'Terra', water: 'Água' },
+    tileProperties: T.tileProperties, terrainProperties: T.terrainProperties };
+}
+
 class MapB {
-  constructor(id, w, h, base = 'grama', props = {}) {
-    this.id = id; this.w = w; this.h = h; this.props = props;
+  constructor(id, w, h, base = 'grama', props = {}, tileset = 'ilha-papel') {
+    this.id = id; this.tileset = tileset; this.w = w; this.h = h; this.props = props;
     this.ground = new Array(w * h).fill(base);
     this.deco = new Array(w * h).fill(null);
     this.solidExtra = new Array(w * h).fill(0);
@@ -87,13 +95,14 @@ class MapB {
     let oid = 1;
     const objects = this.objs.map((o) => ({ id: oid++, name: o.name || o.props.id || '', type: o.type, x: o.x * 16, y: o.y * 16, width: o.w * 16, height: o.h * 16, properties: o.props }));
     const fendas = ['fenda', 'fenda_borda'].map((n) => N[n] + 1).join(',');
+    const T = TSS[this.tileset];
     return {
       format: 'gameide-tilemap', version: 1, width: W, height: H, tileWidth: 16, tileHeight: 16, background: '#5b9bd5',
-      tilesets: [{ name: 'ilha-papel', image: TS.image, imageWidth: TS.columns * 16, imageHeight: (TS.tileCount / TS.columns) * 16, tileWidth: 16, tileHeight: 16, margin: 0, spacing: 0, columns: TS.columns, tileCount: TS.tileCount, firstGid: 1, terrainRules: TS.terrainRules }],
+      tilesets: [tilesetDe(this.tileset)],
       layers: [
         { id: 1, name: 'Chão', type: 'tile', visible: true, opacity: 1, collision: false, data: chao },
         { id: 2, name: 'Decoração', type: 'tile', visible: true, opacity: 1, collision: false, data: deco },
-        { id: 3, name: 'Acima', type: 'tile', visible: true, opacity: 1, collision: false, data: acima },
+        { id: 3, name: 'Acima', type: 'tile', visible: true, opacity: 1, collision: false, above: true, data: acima },
         { id: 4, name: 'Colisão', type: 'tile', visible: true, opacity: 0.5, collision: true, data: col },
         { id: 5, name: 'Entidades', type: 'object', visible: true, opacity: 1, color: '#f2c14e', objects },
       ],
@@ -217,7 +226,7 @@ maps.bosque = () => {
   m.torii(18, 4);
   m.d(16, 5, 'poste').d(24, 5, 'poste');
   // entidades
-  m.o('spawn', 1, 17, { id: 'oeste', dir: 'leste' });
+  m.o('spawn', 1, 14, { id: 'oeste', dir: 'leste' });
   m.o('spawn', 19, 6, { id: 'norte', dir: 'sul' });
   m.o('porta', 0, 15, { para: 'trilha', spawn: 'leste' }, 1, 5);
   m.treeRow(14, 26, 0, 'pinho');
@@ -262,6 +271,142 @@ maps.santuario = () => {
   return m;
 };
 
+
+// ======================================================================= Ilha do Bambu (esqueceu o verde)
+// ---- 5. Porto do Bambu ------------------------------------------------------
+maps.porto = () => {
+  const m = new MapB('porto', 40, 28, 'grama', { nome: 'Porto do Bambu', ilha: 'bambu', musica: 'bambu' }, 'ilha-bambu');
+  m.fill(0, 23, 40, 5, 'agua').fill(0, 0, 3, 28, 'agua').fill(37, 0, 3, 28, 'agua');
+  m.fill(3, 21, 34, 2, 'areia');
+  m.treeRow(3, 37, 0, 'arvore', 17, 22);
+  m.treeCol(3, 2, 20, 'arvore'); m.treeCol(35, 2, 20, 'arvore', 9, 13);
+  m.path(18, 0, 18, 21, 3).path(6, 11, 36, 11, 2);
+  m.fill(15, 9, 9, 6, 'papel');
+  m.fill(18, 21, 3, 6, 'cais').fill(15, 25, 4, 1, 'cais');
+  m.d(14, 24, 'barco');
+  m.house(6, 5, true).path(8, 8, 8, 10, 1);       // forja/loja da Brasa
+  m.house(27, 5).path(29, 8, 29, 10, 1);
+  m.house(27, 15).path(29, 13, 29, 17, 1);
+  m.fill(6, 15, 6, 4, 'agua');                      // lago do poeta
+  m.d(15, 9, 'poste').d(23, 9, 'poste').d(15, 14, 'poste').d(23, 14, 'poste');
+  m.d(12, 8, 'caixote').d(13, 8, 'caixote').d(12, 9, 'vaso');
+  m.tree(24, 2).tree(10, 2).tree(31, 18);
+  m.scatter(4, 2, 32, 18, ['capim', 'flor_amarela', 'arbusto', 'capim', 'pedra'], 40);
+  m.clear(17, 0, 5, 22).clear(14, 8, 11, 8).clear(5, 14, 8, 6).clear(34, 10, 3, 3);
+  m.d(21, 20, 'placa');
+  m.o('spawn', 19, 24, { id: 'barco', dir: 'norte' });
+  m.o('spawn', 19, 2, { id: 'norte', dir: 'sul' });
+  m.o('spawn', 35, 11, { id: 'leste', dir: 'oeste' });
+  m.o('porta', 17, 0, { para: 'bambuzal', spawn: 'sul' }, 5, 1);
+  m.o('porta', 39, 9, { para: 'lago', spawn: 'oeste' }, 1, 5);
+  m.o('barco', 14, 24, { para: 'vila', spawn: 'cais', id: 'barco_porto' });
+  m.o('placa', 21, 20, { texto: 'Porto do Bambu. Norte: Bambuzal Sussurrante. Leste: Lago de Jade, onde fica o Templo do Bambu.' });
+  m.o('lanterna', 21, 10, { id: 'porto' });
+  m.o('npc', 8, 9, { id: 'ferreira', dir: 'sul', dialogo: 'brasa', loja: 'brasa' });
+  m.o('npc', 12, 16, { id: 'poeta', dir: 'oeste', dialogo: 'haicai' });
+  m.o('npc', 25, 12, { id: 'monge', dir: 'oeste', dialogo: 'monge' });
+  m.o('npc', 17, 23, { id: 'pescador', dir: 'leste', dialogo: 'nori_bambu' });
+  m.o('npc', 30, 11, { id: 'menina', dir: 'sul', dialogo: 'yuzu_bambu', flag: 'yuzu_viajou' });
+  m.o('bau', 33, 19, { id: 'porto_bombas', item: 'bomba_tinta', qtd: 3 });
+  return m;
+};
+
+// ---- 6. Bambuzal Sussurrante -----------------------------------------------
+maps.bambuzal = () => {
+  const m = new MapB('bambuzal', 48, 30, 'grama', { nome: 'Bambuzal Sussurrante', ilha: 'bambu', musica: 'bambuzal' }, 'ilha-bambu');
+  m.treeRow(0, 48, 0, 'arvore').treeRow(0, 48, 28, 'arvore', 16, 22);
+  m.treeCol(0, 2, 28, 'arvore'); m.treeCol(46, 2, 28, 'arvore', 13, 17);
+  m.path(18, 29, 18, 20, 2).path(18, 20, 8, 20, 2).path(8, 20, 8, 8, 2).path(8, 8, 30, 8, 2).path(30, 8, 30, 15, 2).path(30, 15, 46, 15, 2);
+  // fenda que só o Passo de Vento atravessa (caminho principal)
+  m.fill(22, 1, 2, 28, 'fenda').fill(22, 1, 2, 1, 'fenda_borda');
+  // bosquete lateral com o 1º fragmento verde (barreira de vento)
+  m.fill(36, 2, 9, 8, 'papel');
+  // touceiras densas
+  for (let y = 2; y < 27; y += 2) for (let x = 2; x < 45; x += 2) if (((x * 7 + y * 13) % 5) < 2) m.tree(x, y);
+  m.clear(17, 18, 4, 12).clear(6, 18, 14, 4).clear(6, 6, 4, 16).clear(6, 6, 26, 4).clear(28, 6, 4, 11).clear(28, 13, 19, 5)
+   .clear(21, 3, 4, 14).clear(35, 1, 11, 10).clear(12, 22, 8, 6).clear(38, 20, 7, 7);
+  m.fill(38, 20, 7, 7, 'papel');                    // clareira (moita: Corte de Jade)
+  m.clear(39, 11, 3, 4);
+  for (let x = 37; x < 46; x++) { m.d(x, 19, 'cerca_h'); m.d(x, 27, 'cerca_h'); }
+  for (let y = 19; y < 28; y++) if (y !== 22 && y !== 23) m.d(37, y, 'cerca_v');
+  m.clear(22, 1, 2, 28);
+  for (let y = 2; y < 11; y++) m.d(35, y, 'cerca_v');
+  for (let x = 36; x < 46; x++) if (x !== 40) m.d(x, 10, 'cerca_h');
+
+  m.scatter(2, 2, 44, 26, ['capim', 'pedra', 'arbusto'], 40);
+  m.o('spawn', 18, 27, { id: 'sul', dir: 'norte' });
+  m.o('spawn', 45, 15, { id: 'leste', dir: 'oeste' });
+  m.o('porta', 16, 29, { para: 'porto', spawn: 'norte' }, 6, 1);
+  m.o('porta', 47, 13, { para: 'lago', spawn: 'norte' }, 1, 5);
+  m.o('placa', 11, 9, { texto: 'O vento canta entre os bambus. Do outro lado da fenda, o caminho segue para o lago.' });
+  m.d(11, 9, 'placa');
+  m.o('lanterna', 9, 19, { id: 'bambuzal' });
+  m.o('portao', 40, 10, { habilidade: 'vento', id: 'bambuzal_vento' }, 1, 1);
+  m.o('bau', 40, 4, { id: 'bambuzal_frag', item: 'fragmento_verde', qtd: 1 });
+  m.o('moita', 37, 22, { id: 'bambuzal_moita', habilidade: 'jade' }, 1, 2);
+  m.o('bau', 41, 23, { id: 'bambuzal_elixir', item: 'elixir_tinta', qtd: 1 });
+  m.o('inimigo', 12, 8, { tipo: 'amassado_musgo' }); m.o('inimigo', 9, 14, { tipo: 'amassado_musgo' });
+  m.o('inimigo', 26, 8, { tipo: 'grou_bambu', patrulha: '25,8;29,8' }); m.o('inimigo', 34, 15, { tipo: 'grou_bambu', patrulha: '32,15;43,15' });
+  m.o('inimigo', 16, 21, { tipo: 'tesoura_jade' }); m.o('inimigo', 30, 12, { tipo: 'tesoura_jade' });
+  m.o('inimigo', 40, 6, { tipo: 'lanceiro' });
+  m.o('npc', 14, 24, { id: 'poeta', dir: 'sul', dialogo: 'haicai_bambuzal', flag: 'haicai_passeio' });
+  return m;
+};
+
+// ---- 7. Lago de Jade --------------------------------------------------------
+maps.lago = () => {
+  const m = new MapB('lago', 40, 34, 'grama', { nome: 'Lago de Jade', ilha: 'bambu', musica: 'lago' }, 'ilha-bambu');
+  m.treeRow(0, 40, 0, 'arvore', 16, 23).treeRow(0, 40, 32, 'arvore', 24, 29);
+  m.treeCol(0, 2, 32, 'arvore', 16, 21); m.treeCol(38, 2, 32, 'arvore');
+  m.fill(6, 8, 28, 17, 'agua');
+  m.fill(12, 12, 6, 5, 'grama').fill(24, 13, 7, 9, 'grama');     // ilhotas
+  m.fill(2, 14, 10, 2, 'ponte_h').fill(18, 14, 6, 2, 'ponte_h').fill(26, 6, 2, 7, 'ponte_v').fill(26, 22, 2, 5, 'ponte_v');
+  m.path(0, 14, 4, 14, 2).path(19, 2, 19, 6, 3).path(19, 6, 27, 6, 2).path(26, 26, 26, 32, 2);
+  m.fill(15, 2, 9, 4, 'papel');
+  // gruta murada no sudoeste: parede rachada (bomba de tinta)
+  for (let x = 2; x < 10; x++) { m.d(x, 27, 'muro'); m.d(x, 26, 'muro_topo'); }
+  for (let y = 26; y < 32; y++) { m.d(10, y, 'muro'); }
+
+  m.tree(13, 12).tree(28, 18);
+  m.scatter(2, 2, 36, 30, ['capim', 'arbusto', 'flor_amarela'], 40);
+  m.clear(0, 13, 6, 4).clear(16, 1, 9, 7).clear(25, 22, 4, 11).clear(2, 28, 8, 4).clear(9, 26, 1, 2);
+  m.torii(18, 3);
+  m.treeRow(14, 26, 0, 'arvore');
+  for (let x = 14; x < 26; x++) { m.d(x, 2, 'muro').d(x, 3, x === 19 ? 'piso_templo' : 'muro_topo'); }
+  m.o('spawn', 1, 14, { id: 'oeste', dir: 'leste' });
+  m.o('spawn', 19, 6, { id: 'templo', dir: 'sul' });
+  m.o('spawn', 26, 30, { id: 'sul', dir: 'norte' });
+  m.o('spawn', 26, 29, { id: 'norte', dir: 'norte' });
+  m.o('porta', 0, 12, { para: 'porto', spawn: 'leste' }, 1, 5);
+  m.o('porta', 25, 33, { para: 'bambuzal', spawn: 'leste' }, 4, 1);
+  m.o('selo', 19, 3, { para: 'templo_bambu', spawn: 'sul', precisa: 'fragmento_verde', qtd: 3, cor: 'verde' }, 1, 1);
+  m.o('lanterna', 23, 5, { id: 'lago' });
+  m.o('rachadura', 9, 26, { id: 'lago_gruta' }, 1, 2);
+  m.o('placa', 12, 25, { texto: 'A gruta do velho Haicai. A parede rachou com o tempo... um bom estouro de tinta a derrubaria.' });
+  m.d(12, 25, 'placa');
+  m.o('bau', 4, 29, { id: 'lago_frag', item: 'fragmento_verde', qtd: 1 });
+  m.o('bau', 29, 14, { id: 'lago_lua', item: 'pedra_lua', qtd: 1 });
+  m.o('inimigo', 14, 14, { tipo: 'tinteiro_seiva' }); m.o('inimigo', 28, 20, { tipo: 'tinteiro_seiva' });
+  m.o('inimigo', 22, 10, { tipo: 'lanterna' }); m.o('inimigo', 30, 3, { tipo: 'grou_bambu', patrulha: '29,3;36,3' });
+  m.o('inimigo', 26, 19, { tipo: 'amassado_grande', drop: 'fragmento_verde', id: 'lago_guardiao_ilhota' });
+  m.o('inimigo', 6, 20, { tipo: 'amassado_musgo' }); m.o('inimigo', 33, 28, { tipo: 'tesoura_jade' });
+  return m;
+};
+
+// ---- 8. Templo do Bambu (arena do Guardião de Jade) -------------------------
+maps.templo_bambu = () => {
+  const m = maps.santuario();
+  m.id = 'templo_bambu'; m.tileset = 'ilha-bambu';
+  m.props = { nome: 'Templo do Bambu', ilha: 'bambu', musica: 'templo', interior: true };
+  m.objs = m.objs.filter((o) => o.type !== 'chefe' && o.type !== 'gatilho_chefe' && o.type !== 'porta');
+  m.o('porta', 10, 29, { para: 'lago', spawn: 'templo' }, 4, 1);
+  m.o('chefe', 11, 6, { tipo: 'guardiao', id: 'guardiao_jade', area: '1,2,22,17' }, 2, 2);
+  m.o('gatilho_chefe', 10, 18, { chefe: 'guardiao_jade' }, 4, 1);
+  return m;
+};
+
+const direto = process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase();
+if (direto) {
 const force = process.argv.includes('--forcar');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 for (const [id, fn] of Object.entries(maps)) {
@@ -270,4 +415,5 @@ for (const [id, fn] of Object.entries(maps)) {
   if (existsSync(file) && !force) { console.log('mantido (editado na IDE):', id); continue; }
   writeJson(file, fn().build());
   console.log('gerado', file);
+}
 }

@@ -157,6 +157,16 @@ function R.terrainForTile(image, localIndex)
   return nil
 end
 
+--- terreno lógico de um tileset final pela imagem (para passos e água)
+function R.terrainOfImage(image)
+  local c = R.cache['I|' .. image]
+  if c ~= nil then return c or nil end
+  for key, t in pairs(DATA.terrenos) do
+    if 'assets/' .. t.atlas .. '.png' == image then R.cache['I|' .. image] = key return key end
+  end
+  R.cache['I|' .. image] = false
+end
+
 -- plantas --------------------------------------------------------------------------
 --- estagio 0..N-1; estado 'murcha' | 'morta' | nil
 function R.planta(id, estagio, estado)
@@ -197,8 +207,30 @@ function R.item(id, tipo, nivel)
       if has(at, fr) then return ref end
     end
   end
-  return fill(I.padrao, { id = id })
+  for _, tpl in ipairs(I.padrao) do
+    local ref = fill(tpl, { id = id })
+    local at, fr = ref:match('^([^:]+):(.+)$')
+    if has(at, fr) then return ref end
+  end
+  return fill(I.padrao[1], { id = id })
 end
+
+--- clipe de efeito (frames + fps) e atlas
+function R.efeito(name)
+  local e = DATA.efeitosMundo[name]
+  if not e then return nil end
+  local ok, an = pcall(Assets.anim, e[1])
+  if ok and an.clips[e[2]] then return an.atlas, an.clips[e[2]] end
+end
+
+function R.inimigo(tipo)
+  local e = DATA.inimigos[tipo]
+  if not e then return nil end
+  local ok = pcall(Assets.anim, e.anim)
+  if ok then return e.anim, e end
+end
+
+function R.particulas(name) return DATA.particulas[name] end
 
 function R.fontImage()
   for _, p in ipairs(DATA.fonte.imagem) do if love.filesystem.getInfo(p) then return p end end

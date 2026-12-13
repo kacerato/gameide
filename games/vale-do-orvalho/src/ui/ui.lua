@@ -78,7 +78,29 @@ end
 
 -- diálogo -------------------------------------------------------------------------
 --- npcId (ou nil para narração), falas = lista de strings ou escolhas
+--- divide falas longas em páginas que cabem na caixa (3 linhas com retrato, 4 sem)
+local function paginate(npcId, falas)
+  local out = {}
+  local width, maxLines = npcId and 210 or 262, npcId and 3 or 4
+  for _, f in ipairs(falas) do
+    if type(f) ~= 'string' then out[#out + 1] = f
+    else
+      local expr, rest = f:match('^(%[%a+%])(.*)$')
+      local lines = Text.wrap(fill(rest or f), width)
+      if #lines <= maxLines then out[#out + 1] = f
+      else
+        for i = 1, #lines, maxLines do
+          out[#out + 1] = (expr or '') .. table.concat(lines, ' ', i, math.min(#lines, i + maxLines - 1))
+        end
+      end
+    end
+  end
+  return out
+end
+UI.paginate = paginate
+
 function UI.say(npcId, falas, onDone)
+  falas = paginate(npcId, falas)
   local d = { kind = 'dialogo', npc = npcId, falas = falas, i = 1, chars = 0, onDone = onDone, choice = 1 }
   d.update = function(self, dt) return UI.updateDialog(self, dt) end
   d.draw = function(self) UI.drawDialog(self) end
@@ -139,13 +161,16 @@ function UI.drawDialog(d)
       if o.amizade and d.npc then NPCs.addPontos(d.npc, o.amizade) end
       if o.define then State.setFlag(o.define) end
       local nf = {}
+      local acao = o.acao
       for k = 1, d.i - 1 do nf[#nf + 1] = d.falas[k] end
       for _, r in ipairs(o.resposta or {}) do nf[#nf + 1] = r end
       for k = d.i + 1, #d.falas do nf[#nf + 1] = d.falas[k] end
       d.falas = nf
       d.chars = 0
       d.fresh2 = nil
+      d.falas = paginate(d.npc, d.falas)
       if d.i > #d.falas then UI.pop(d) if d.onDone then d.onDone() end end
+      if acao then acao() end
       return
     end
     line = fill(line.pergunta or '')
@@ -253,6 +278,14 @@ function UI.drawHUD(contextLabel)
   -- dinheiro
   Assets.draw('icones', 'status_moeda', 4, 21)
   Text.shadow(U.money(g.dinheiro), 21, 25, Text.C.branco)
+  -- vida (na mina ou ferida)
+  if UI.showHearts or (g.vida or 10) < (g.vidaMax or 10) then
+    local v, vm = g.vida or 10, g.vidaMax or 10
+    for k = 1, math.ceil(vm / 2) do
+      local f = v >= k * 2 and 'status_coracao' or (v == k * 2 - 1 and 'status_meio_coracao' or 'status_sem_coracao')
+      Assets.draw('icones', f, 4 + (k - 1) * 13, 37, 0, 0, 0.8)
+    end
+  end
   -- relógio
   love.graphics.draw(Assets.image('assets/ui/relogio.png'), 216, 4)
   Text.print(Clock.texto(), 216 + 24, 4 + 9)
@@ -383,6 +416,7 @@ end
 local function baseMenu(kind, title)
   local m = { kind = kind, title = title }
   m.update = function(self, dt)
+    if self.detalhe and Input.pressed('cancelar') then self.detalhe = nil return end
     if Input.pressed('cancelar') or (Input.pressed('inventario') and kind == 'inventario') then UI.pop(self) if self.onClose then self:onClose() end end
   end
   return m
@@ -433,14 +467,21 @@ local function itemDetail(s, x, y, w)
   return yy
 end
 
+--- abas no topo; retorna o x onde terminam
 local function tabs(m, list, y)
-  local x = 14
+  local x = 12
   for _, t in ipairs(list) do
-    local w = Text.width(t[2]) + 14
+    local w = Text.width(t[2]) + 18
     local active = m.tab == t[1]
-    if Gui.button('tab_' .. t[1], x, y, w, 16, t[2], { style = active and 'folha' or (Gui.isFocused('tab_' .. t[1]) and 'ativo' or 'papel') }) then m.tab = t[1] m.page = 1 m.sel = 1 Events.emit('som', 'clique') end
+    local id = 'tab_' .. t[1]
+    local pressed, foc = Gui.hit(id, x, y, w, 17)
+    Panel.draw(active and 'ativo' or 'papel', x, y + (active and 0 or 1), w, active and 17 or 16)
+    Text.printc(t[2], x + w / 2, y + 5, active and Text.C.tinta or Text.C.apagado)
+    if foc and not active then love.graphics.setColor(0.25, 0.15, 0.19) love.graphics.rectangle('fill', x + 5, y + 14, w - 10, 1) love.graphics.setColor(1, 1, 1) end
+    if pressed then m.tab = t[1] m.page = 1 m.sel = 1 m.detalhe = nil Events.emit('som', 'clique') end
     x = x + w + 2
   end
+  return x
 end
 
 -- MOCHILA / FABRICAR / AMIGOS ----------------------------------------------------------
@@ -452,10 +493,11 @@ Menus.inventario = function(tab)
     Panel.draw('madeira', 6, 6, 308, 168)
     Gui.begin(self)
     Gui.navigate()
-    tabs(self, { { 'mochila', 'Mochila' }, { 'fabricar', 'Fabricar' }, { 'amigos', 'Amigos' } }, 10)
+    tabs(self, { { 'mochila', 'Mochila' }, { 'fabricar', 'Fabricar' }, { 'amigos', 'Amigos' }, { 'mapa', 'Mapa' } }, 10)
     if closeButton(self) then return end
     if self.tab == 'mochila' then Menus.drawBag(self)
     elseif self.tab == 'fabricar' then Menus.drawCraft(self, 'bancada')
+    elseif self.tab == 'mapa' then Menus.drawMap(self)
     else Menus.drawFriends(self) end
   end
   return m
@@ -534,8 +576,8 @@ function Menus.drawCraft(m, estacao)
   for _, id in ipairs(U.keys(r.usa)) do
     local need, have = r.usa[id], Inv.count(id)
     icon(id, 166, y - 4)
-    Text.print(ITEMS[id].nome, 184, y, Text.C.tinta)
-    Text.printr(have .. '/' .. need, 302, y, have >= need and Text.C.verde or Text.C.vermelho)
+    Text.print(need .. ' ' .. ITEMS[id].nome, 184, y - 3, Text.C.tinta)
+    Text.print('você tem ' .. have, 184, y + 6, have >= need and Text.C.verde or Text.C.vermelho)
     y = y + 14
   end
   local can, why = Economy.canCraft(r)
@@ -549,6 +591,7 @@ function Menus.drawCraft(m, estacao)
 end
 
 function Menus.drawFriends(m)
+  if m.detalhe then Menus.drawFriendDetail(m, m.detalhe) return end
   local ids = U.keys(NPCDATA)
   for i, id in ipairs(ids) do
     local def = NPCDATA[id]
@@ -568,12 +611,95 @@ function Menus.drawFriends(m)
     local a = NPCs.amizade(id)
     if a.falouHoje then love.graphics.setColor(0.15, 0.58, 0.42) love.graphics.rectangle('fill', x + 136, y + 6, 4, 4) love.graphics.setColor(1, 1, 1) end
     if a.presenteHoje then love.graphics.setColor(0.91, 0.27, 0.22) love.graphics.rectangle('fill', x + 136, y + 12, 4, 4) love.graphics.setColor(1, 1, 1) end
+    if pressed then m.detalhe = id Events.emit('som', 'clique') end
     if pressed or foc then
       local b = def.aniversario
       m.info = def.nome .. ' faz aniversário em ' .. b[2] .. ' de ' .. State.NOME_ESTACAO[b[1]]:lower() .. '. ' .. (a.falouHoje and 'Já conversaram hoje.' or 'Ainda não conversaram hoje.')
     end
   end
-  Text.print(m.info or 'Converse todo dia e dê presentes para ganhar corações.', 14, 162, Text.C.creme)
+  Text.print(m.info or 'Toque num morador para ver detalhes. Converse e presenteie todo dia.', 14, 162, Text.C.creme)
+end
+
+local GOSTO_COR = { ama = { 0.91, 0.27, 0.22 }, gosta = { 0.15, 0.58, 0.42 }, neutro = { 0.55, 0.45, 0.42 }, odeia = { 0.33, 0.38, 0.49 } }
+local GOSTO_NOME = { ama = 'Ama', gosta = 'Gosta', neutro = 'Tanto faz', odeia = 'Odeia' }
+
+function Menus.drawFriendDetail(m, id)
+  local def = NPCDATA[id]
+  local x, y, w, h = 30, 26, 260, 138
+  Panel.draw('papel', x, y, w, h)
+  Assets.draw('retratos', def.retrato .. '_feliz', x + 8, y + 8)
+  local conheceu = State.flag('conheceu_' .. id)
+  Text.print(conheceu and def.nome or '???', x + 64, y + 10)
+  Text.print(def.oficio, x + 64, y + 21, Text.C.apagado)
+  local hts = NPCs.coracoes(id)
+  for k = 1, 10 do Assets.draw('icones', k <= hts and 'status_coracao' or 'status_sem_coracao', x + 64 + (k - 1) * 12, y + 32, 0, 0, 0.75) end
+  local b = def.aniversario
+  Text.print('Aniversário: ' .. b[2] .. ' de ' .. State.NOME_ESTACAO[b[1]]:lower(), x + 64, y + 48)
+  local pts = NPCs.amizade(id).pontos or 0
+  Text.print('Próximo coração: ' .. (hts >= 10 and 'máximo!' or (pts % 100) .. '/100'), x + 64, y + 58, Text.C.apagado)
+  Text.print('Presentes que você já descobriu:', x + 8, y + 74)
+  local known = (State.current.presentesConhecidos or {})[id] or {}
+  local list = U.keys(known)
+  if #list == 0 then Text.print('Nenhum ainda. Experimente dar algo!', x + 8, y + 88, Text.C.apagado) end
+  for i, item in ipairs(list) do
+    if i > 8 then break end
+    local col, row = (i - 1) % 4, math.floor((i - 1) / 4)
+    local ix, iy = x + 8 + col * 62, y + 86 + row * 20
+    icon(item, ix, iy)
+    local c = GOSTO_COR[known[item]] or Text.C.tinta
+    Text.print(GOSTO_NOME[known[item]] or '', ix + 18, iy + 5, c)
+  end
+  if Gui.button('fechar_det', x + w - 64, y + h - 20, 56, 15, 'Voltar') then m.detalhe = nil end
+end
+
+--- mapa esquemático do vale: áreas, onde a Lia está e onde estão os moradores conhecidos
+local AREAS = {
+  { id = 'caverna', nome = 'Gruta', x = 200, y = 34, w = 70, h = 26 },
+  { id = 'fazenda', nome = 'Pomar da Lia', x = 30, y = 66, w = 96, h = 50, dentro = { casa = 'Casa' } },
+  { id = 'vila', nome = 'Vila do Orvalho', x = 170, y = 66, w = 120, h = 50, dentro = { loja = 'Mercearia' } },
+  { id = 'praia', nome = 'Praia da Maré', x = 60, y = 128, w = 220, h = 26 },
+}
+function Menus.drawMap(m)
+  Panel.draw('papel', 12, 28, 296, 132)
+  local g = State.current
+  local here = g.mapa
+  if here == 'casa' then here = 'fazenda' elseif here == 'loja' then here = 'vila' elseif here:match('^mina_') then here = 'caverna' end
+  -- caminhos
+  love.graphics.setColor(0.74, 0.42, 0.29, 1)
+  love.graphics.setLineWidth(3)
+  love.graphics.line(126, 91, 170, 91)
+  love.graphics.line(235, 60, 235, 66)
+  love.graphics.line(90, 116, 90, 128)
+  love.graphics.line(245, 116, 245, 128)
+  love.graphics.setLineWidth(1)
+  for _, a in ipairs(AREAS) do
+    local cur = a.id == here
+    Panel.draw(cur and 'ativo' or 'encaixe', a.x, a.y, a.w, a.h)
+    Text.printc(a.nome, a.x + a.w / 2, a.y + 4, cur and Text.C.tinta or Text.C.apagado)
+  end
+  -- moradores conhecidos
+  local count = {}
+  for _, n in ipairs(NPCs.list) do
+    if n.mapa and State.flag('conheceu_' .. n.id) then
+      local area = n.mapa == 'loja' and 'vila' or (n.mapa:match('^mina') and 'caverna') or n.mapa
+      for _, a in ipairs(AREAS) do
+        if a.id == area then
+          count[area] = (count[area] or 0) + 1
+          local k = count[area]
+          Assets.draw('retratos', n.def.retrato .. '_neutro', a.x + 4 + (k - 1) * 18, a.y + a.h - 19, 0, 0, 0.34)
+        end
+      end
+    end
+  end
+  for _, a in ipairs(AREAS) do
+    if a.id == here then
+      local bob = math.floor(UI.time * 3) % 2
+      Assets.draw('retratos', 'lia_feliz', a.x + a.w - 22, a.y + a.h - 21 - bob, 0, 0, 0.38)
+    end
+  end
+  local fundo = (g.mina and g.mina.maisFundo) or 0
+  Text.print('Mina: andar mais fundo ' .. fundo .. '/10', 18, 34, Text.C.apagado)
+  Text.print(State.NOME_ESTACAO[State.estacao()] .. ', dia ' .. g.dia .. ' do ano ' .. g.ano, 18, 46, Text.C.apagado)
 end
 
 Menus.fabricar = function(estacao)
@@ -636,8 +762,8 @@ Menus.loja = function(shopId)
     local shop = Economy.shop(shopId)
     Panel.draw('madeira', 6, 6, 308, 168)
     Gui.begin(self) Gui.navigate()
-    tabs(self, { { 'comprar', 'Comprar' }, { 'vender', 'Vender' } }, 10)
-    Text.print(shop.nome, 120, 13, Text.C.creme)
+    local tx = tabs(self, { { 'comprar', 'Comprar' }, { 'vender', 'Vender' } }, 10)
+    Text.printr(shop.nome, 284, 14, Text.C.creme)
     if closeButton(self) then return end
     -- lado direito: atendente e dinheiro
     Panel.draw('papel', 214, 30, 94, 130)
@@ -754,7 +880,7 @@ Menus.opcoes = function()
   local m = baseMenu('opcoes')
   m.draw = function(self)
     dim(0.6)
-    Panel.draw('madeira', 70, 30, 180, 120)
+    Panel.draw('madeira', 70, 24, 180, 140)
     Text.printc('Opções', 160, 38, Text.C.creme)
     Gui.begin(self) Gui.navigate()
     local o = UI.opcoes
@@ -770,7 +896,9 @@ Menus.opcoes = function()
     local modes = { 'auto', 'sempre', 'nunca' }
     local cycle = function(d) for i, v in ipairs(modes) do if v == o.toque then o.toque = modes[(i - 1 + d) % 3 + 1] return end end end
     row(98, 'Toque', o.toque, 'toq', function() cycle(-1) end, function() cycle(1) end)
-    if Gui.button('ok', 120, 124, 80, 16, 'Voltar') then UI.pop(self) end
+    local fs = love.window and love.window.getFullscreen and love.window.getFullscreen() or false
+    row(120, 'Tela cheia', fs and 'sim' or 'não', 'fs', function() pcall(love.window.setFullscreen, not fs) end, function() pcall(love.window.setFullscreen, not fs) end)
+    if Gui.button('ok', 120, 144, 80, 16, 'Voltar') then UI.pop(self) end
   end
   return m
 end

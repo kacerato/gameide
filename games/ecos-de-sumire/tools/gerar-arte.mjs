@@ -3,34 +3,41 @@
 // Gera assets/tmp/<nome>.png + .atlas.json (+ .anim.json). O jogo carrega pelo
 // NOME do atlas e prefere assets/<nome>.atlas.json quando existir: a arte final
 // substitui a temporária sem mudar código.
-import { Pixels, sheet, writeJson, forgetRed } from './px.mjs';
+import { Pixels, sheet, writeJson, forgetRed, forgetHue } from './px.mjs';
 import { chibi, characterCells, mirror, SUMIRE, NPCS, INK } from './personagens.mjs';
-import { buildTiles, C } from './tileset.mjs';
+import { buildTiles, C, usarTema } from './tileset.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets', 'tmp');
 
-// ------------------------------------------------------------------ tileset
-const tiles = buildTiles();
-const COLS = 16;
-const ts = new Pixels(16 * COLS, 16 * Math.ceil(tiles.length / COLS));
-tiles.forEach((t, i) => ts.stamp(t.img, (i % COLS) * 16, Math.floor(i / COLS) * 16));
-ts.save(join(OUT, 'ilha-papel.png'));
-forgetRed(ts).save(join(OUT, 'ilha-papel-sem-cor.png'));
-const idx = (n) => tiles.findIndex((t) => t.name === n);
-writeJson(join(OUT, 'ilha-papel.tiles.json'), {
-  image: 'assets/tmp/ilha-papel.png', imageSemCor: 'assets/tmp/ilha-papel-sem-cor.png',
-  tileWidth: 16, tileHeight: 16, columns: COLS, tileCount: Math.ceil(tiles.length / COLS) * COLS,
-  names: Object.fromEntries(tiles.map((t, i) => [t.name, i])),
-  solid: tiles.map((t, i) => (t.solid ? i : -1)).filter((i) => i >= 0),
-  terrainRules: {
-    grass: Array.from({ length: 16 }, (_, m) => idx('grama_' + m)),
-    dirt: Array.from({ length: 16 }, (_, m) => idx('terra_' + m)),
-    water: Array.from({ length: 16 }, (_, m) => idx('agua_' + m)),
-  },
-});
+// ------------------------------------------------------------------ tilesets (um por ilha, mesmo layout de índices)
+function tileset(nome, tema, esquecer) {
+  const tiles = buildTiles(tema);
+  const COLS = 16;
+  const ts = new Pixels(16 * COLS, 16 * Math.ceil(tiles.length / COLS));
+  tiles.forEach((t, i) => ts.stamp(t.img, (i % COLS) * 16, Math.floor(i / COLS) * 16));
+  ts.save(join(OUT, nome + '.png'));
+  esquecer(ts).save(join(OUT, nome + '-sem-cor.png'));
+  const idx = (n) => tiles.findIndex((t) => t.name === n);
+  const familia = (p) => Array.from({ length: 16 }, (_, m) => idx(p + m));
+  const agua = new Set(familia('agua_'));
+  writeJson(join(OUT, nome + '.tiles.json'), {
+    image: `assets/tmp/${nome}.png`, imageSemCor: `assets/tmp/${nome}-sem-cor.png`,
+    tileWidth: 16, tileHeight: 16, columns: COLS, tileCount: Math.ceil(tiles.length / COLS) * COLS,
+    names: Object.fromEntries(tiles.map((t, i) => [t.name, i])),
+    solid: tiles.map((t, i) => (t.solid ? i : -1)).filter((i) => i >= 0),
+    terrainRules: { grass: familia('grama_'), dirt: familia('terra_'), water: familia('agua_') },
+    // propriedades por tile no formato do editor de tilemap (sólidos sincronizam a colisão)
+    tileProperties: Object.fromEntries(tiles.map((t, i) => [i, t]).filter(([i, t]) => t.solid && !agua.has(i)).map(([i]) => [i, { solid: true }])),
+    terrainProperties: { water: { water: true, solid: true } },
+    fendas: ['fenda', 'fenda_borda'].map(idx),
+  });
+}
+tileset('ilha-papel', 'papel', forgetRed);
+tileset('ilha-bambu', 'bambu', (img) => forgetHue(img, 65, 175));
+usarTema('papel');
 
 // ------------------------------------------------------------------ mensageira
 {
@@ -136,6 +143,31 @@ function enemyFrames() {
   clip('pipa_aviso', [kite(0, 'aviso'), kite(1, 'aviso')], 10);
   clip('pipa_dano', [kite(0, 'dano')], 1);
   clip('pipa_furia', [kite(0, 'furia'), kite(1, 'furia'), kite(2, 'furia'), kite(3, 'furia')], 10);
+  // Guardião de Jade: estátua de pedra com coroa de bambu e núcleo de jade
+  const guard = (f, mode) => {
+    const p = new Pixels(48, 48);
+    const bob = f % 2, jade = 0x3fa877, jade2 = 0x2a7a55, jade3 = 0x8fd8a8, pedra = mode === 'furia' ? 0x8a7f86 : 0x9aa3a0, pedra2 = 0x6e7774;
+    const passo = mode === '' ? (f % 4 < 2 ? 1 : -1) : 0;
+    p.rect(12 + passo, 38, 9, 9, pedra2); p.rect(27 - passo, 38, 9, 9, pedra2);
+    p.ellipse(24, 30 + bob, 15, 11, pedra); p.ellipse(24, 33 + bob, 12, 6, pedra2);
+    p.rect(4, 22 + bob, 7, 14, pedra); p.rect(37, 22 + bob, 7, 14, pedra);
+    if (mode === 'aviso') { p.rect(3, 14 + bob, 8, 10, pedra); p.rect(37, 14 + bob, 8, 10, pedra); }
+    p.ellipse(24, 15 + bob, 11, 9, pedra);
+    for (const x of [15, 20, 25, 30]) { p.rect(x, 2 + bob + (x % 2), 3, 9, jade); p.rect(x, 5 + bob, 3, 1, jade2); }
+    const olho = mode === 'aviso' || mode === 'exposto' ? 0xffffff : mode === 'furia' ? 0xd2414b : jade3;
+    p.rect(17, 14 + bob, 4, 3, 0x1e2a26); p.rect(27, 14 + bob, 4, 3, 0x1e2a26); p.rect(18, 15 + bob, 2, 1, olho); p.rect(28, 15 + bob, 2, 1, olho);
+    if (mode === 'exposto') { p.disc(24, 30 + bob, 6, jade3); p.disc(24, 30 + bob, 3, 0xffffff); p.ring(24, 30 + bob, 7, jade2); }
+    else { p.disc(24, 30 + bob, 4, jade); p.set(23, 29 + bob, jade3); }
+    if (mode === 'furia') { p.line(14, 22, 20, 34, 0x3a3236); p.line(34, 20, 29, 36, 0x3a3236); }
+    p.outline(INK);
+    if (mode === 'dano') p.map((r, g, b, a) => (((Math.min(255, r + 90)) << 24) | ((Math.min(255, g + 90)) << 16) | ((Math.min(255, b + 90)) << 8) | a));
+    return p;
+  };
+  clip('guardiao_andar', [0, 1, 2, 3].map((f) => guard(f, '')), 5);
+  clip('guardiao_aviso', [guard(0, 'aviso'), guard(1, 'aviso')], 10);
+  clip('guardiao_dano', [guard(0, 'dano')], 1);
+  clip('guardiao_exposto', [guard(0, 'exposto'), guard(1, 'exposto')], 6);
+  clip('guardiao_furia', [0, 1, 2, 3].map((f) => guard(f, 'furia')), 8);
   sheet(OUT, 'chefes', cells, 48, 48, 4, clips);
 }
 
@@ -169,6 +201,10 @@ function enemyFrames() {
   clip('selo_porta', [0, 1].map((f) => mk((p) => { p.rect(2, 2, 20, 22, C.templo2); p.disc(12, 12, 8, f ? C.carmim : C.carmim2); p.ring(12, 12, 8, C.ouro); for (let k = 0; k < 3; k++) p.disc(7 + k * 5, 20, 1.5, C.ouro); p.outline(INK); })), 2, 'loop');
   clip('estilhaco', [0, 1].map((f) => mk((p) => { p.disc(12, 12, 4, f ? C.carmim3 : C.carmim); p.disc(12, 12, 2, 0xffffff); p.outline(INK); })), 10, 'loop');
   clip('papel_voando', [0, 1, 2, 3].map((f) => mk((p) => { const pts = [[8, 10], [12, 8], [16, 12], [12, 16]]; const s = f % 2 ? 2 : 3; p.rect(pts[f][0] - s, pts[f][1] - s, s * 2, s * 2, C.papel3); p.outline(C.vinco); })), 10, 'loop');
+  clip('broto', [0, 1, 2, 3].map((f) => mk((p) => { const h = [3, 12, 18, 10][f]; for (const [x, k] of [[9, 1], [12, 0.8], [15, 0.6]]) { const hh = Math.round(h * k); p.rect(x, 22 - hh, 3, hh, 0x6fae5a); p.set(x + 1, 22 - hh, 0x9fcf78); } p.rect(6, 21, 13, 2, 0x5a4a3a); p.outline(INK); })), 14);
+  clip('onda', [0, 1, 2].map((f) => mk((p) => { p.ring(12, 12, 4 + f * 4, f === 2 ? 0x8fd8a8 : 0xffffff); p.ring(12, 12, 3 + f * 4, 0x3fa877); })), 12);
+  clip('moita', [0, 1].map((f) => mk((p) => { if (f === 0) { for (const x of [4, 8, 12, 16]) { p.rect(x, 3 + (x % 3), 3, 20 - (x % 3), 0x4f8c46); p.rect(x, 10, 3, 1, 0x356a3a); p.line(x + 1, 4, x - 2, 1, 0x9fcf78); } } else { for (const x of [4, 8, 12, 16]) p.rect(x, 18, 3, 5, 0x4f8c46); p.line(3, 17, 20, 15, 0x9fcf78); } p.outline(INK); })), 1);
+  clip('rachadura', [0, 1].map((f) => mk((p) => { if (f === 0) { p.rect(1, 1, 22, 22, 0xa8a4b0); for (let y = 1; y < 23; y += 6) p.rect(1, y, 22, 1, 0x7e7a8a); p.line(6, 2, 12, 12, 0x3f2631); p.line(12, 12, 9, 22, 0x3f2631); p.line(12, 12, 19, 16, 0x3f2631); } else { p.rect(1, 18, 6, 5, 0xa8a4b0); p.rect(15, 19, 7, 4, 0xa8a4b0); } p.outline(INK); })), 1);
   sheet(OUT, 'efeitos', cells, 24, 24, 8, clips);
 }
 

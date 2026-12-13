@@ -39,7 +39,13 @@ public class Mundo
     public float Tempo;
 
     // progresso
-    public int Moedas, Chaves, Mortes, Derrotados;
+    public int Moedas, Chaves, Mortes, Derrotados, Joias;
+    public int VidaMaxSalva = 3;
+    public Chefe Chefe;
+    public bool FimDeJogo;
+    public bool CoroaNaMao;
+    /// <summary>rooms/mapa.json: posição de cada sala no mapa e totais de coletáveis</summary>
+    public static JsonValue Mapa;
     public float TempoJogo;
     public HashSet<string> Coletados = new HashSet<string>();
     public HashSet<string> Quebrados = new HashSet<string>();
@@ -59,7 +65,14 @@ public class Mundo
     public string Aviso = "";
     public float AvisoT;
 
-    public Mundo() { M = this; }
+    public Mundo()
+    {
+        M = this;
+        if (Mapa == null) Mapa = Arte.LerJson("rooms/mapa.json") ?? JsonValue.Obj();
+    }
+
+    public int TotalMoedas => Mapa.Get("totais").Get("moedas").AsInt(0);
+    public int TotalJoias => Mapa.Get("totais").Get("joias").AsInt(0);
 
     public void NovoJogo()
     {
@@ -83,6 +96,7 @@ public class Mundo
         novas.Clear();
         Baloes.Clear();
         Fx.Limpar();
+        Chefe = null;
         foreach (var k in Quebrados)
         {
             if (!k.StartsWith(id + ":")) continue;
@@ -98,7 +112,7 @@ public class Mundo
         }
         if (!achou)
             foreach (var d in Sala.Objetos) if (d.Tipo == "inicio" || d.Tipo == "entrada") { pos = new Vector2(d.X, d.Y); break; }
-        if (Rei == null) Rei = new Rei(pos.X, pos.Y);
+        if (Rei == null) { Rei = new Rei(pos.X, pos.Y); Rei.VidaMax = VidaMaxSalva; }
         if (reiniciarRei) Rei.Renascer(pos.X, pos.Y);
         else { Rei.X = pos.X; Rei.Y = pos.Y; Rei.Vx = 0; Rei.Vy = 0; Rei.UltimoSeguro = pos; if (Rei.Carregando != null) Rei.Carregando = null; }
         Entidades.Add(Rei);
@@ -121,7 +135,7 @@ public class Mundo
             case "bombardeiro": Adicionar(new PorcoBomba(d.X, d.Y, dir)); break;
             case "canhao": Adicionar(new Canhao(d.X, d.Y, dir, d.PFloat("intervalo", 2.4f), d.PBool("sempre"))); break;
             case "corvo": Adicionar(new Corvo(d.X, d.Y, d.PFloat("raio", 40f))); break;
-            case "moeda": case "coracao": case "chave":
+            case "moeda": case "coracao": case "chave": case "joia": case "vida":
                 if (!Coletados.Contains(chave)) Adicionar(new Item(d.Tipo == "moeda" ? "moeda" : d.Tipo, d.X, d.Y, chave));
                 break;
             case "bandeira": Adicionar(new Bandeira(d.X, d.Y, d.Nome, Bandeiras.Contains(Sala.Id + ":" + d.Nome))); break;
@@ -137,6 +151,12 @@ public class Mundo
             case "barril": Adicionar(new Barril(d.X, d.Y)); break;
             case "bomba": Adicionar(new Bomba(d.X, d.Y, false)); break;
             case "passagem": Adicionar(new Passagem(d)); break;
+            case "javali": Adicionar(new Javali(d.X, d.Y, dir)); break;
+            case "npc": Adicionar(new Npc(d)); break;
+            case "chefe":
+                if (!Coletados.Contains(Sala.Id + ":chefe")) { Chefe = new Chefe(d.X, d.Y, dir); Adicionar(Chefe); }
+                else if (!CoroaNaMao) Adicionar(new Item("coroa", d.X, d.Y - 8, null));
+                break;
         }
     }
 
@@ -229,6 +249,41 @@ public class Mundo
             else Rei.X = a.Right + Rei.Lw / 2f;
             Rei.Vx = 0;
         }
+    }
+
+    /// <summary>o chefe acordou: fecha a arena com a grade (objetos "grade" da cena)</summary>
+    public void IniciarChefe(Chefe c)
+    {
+        c.Acordar();
+        foreach (var d in Sala.Objetos)
+        {
+            if (d.Tipo != "grade") continue;
+            int x0 = (int)Math.Floor((d.X - d.W / 2) / Sala.T), y0 = (int)Math.Floor((d.Y - d.H / 2) / Sala.T);
+            for (int ty = y0; ty < y0 + (int)(d.H / Sala.T); ty++)
+                for (int tx = x0; tx < x0 + (int)(d.W / Sala.T); tx++) Sala.Colocar(tx, ty, 16);
+            Fx.Poeira(d.X, d.Y + d.H / 2, 8, 50f);
+        }
+        Fx.Tremer(3f, 0.3f);
+        Som.Tocar("grade");
+    }
+
+    public void ChefeDerrotado(Chefe c)
+    {
+        Coletados.Add(Sala.Id + ":chefe");
+        foreach (var d in Sala.Objetos)
+        {
+            if (d.Tipo != "grade") continue;
+            int x0 = (int)Math.Floor((d.X - d.W / 2) / Sala.T), y0 = (int)Math.Floor((d.Y - d.H / 2) / Sala.T);
+            for (int ty = y0; ty < y0 + (int)(d.H / Sala.T); ty++)
+                for (int tx = x0; tx < x0 + (int)(d.W / Sala.T); tx++) Sala.Remover(ty * Sala.L + tx);
+        }
+        var coroa = new Item("coroa", c.X, c.Y - 30, null);
+        coroa.Cai = true; coroa.Vy = -200f;
+        coroa.NaoSome = true;
+        Adicionar(coroa);
+        Falar(Rei, "MINHA COROA!", 2f);
+        Chefe = null;
+        Som.Tocar("vitoria");
     }
 
     void UsarPorta(Porta p)
@@ -329,6 +384,16 @@ public class Mundo
         if (it.Tipo == "moeda") { Moedas++; Fx.Flutuar("+1", it.X, it.Y - 16, new Color(255, 210, 107)); Som.Tocar("moeda"); }
         else if (it.Tipo == "coracao") { if (Rei.Vida < Rei.VidaMax) Rei.Vida++; Fx.Flutuar("+1", it.X, it.Y - 16, new Color(239, 106, 90)); Som.Tocar("cura"); }
         else if (it.Tipo == "chave") { Chaves++; Falar(Rei, "UMA CHAVE!", 1.2f); Som.Tocar("chave"); }
+        else if (it.Tipo == "joia") { Joias++; Falar(Rei, "UMA JOIA DA COROA! (" + Joias + "/" + TotalJoias + ")", 1.8f); Fx.Piscar(new Color(120, 220, 255), 0.1f); Som.Tocar("joia"); }
+        else if (it.Tipo == "vida") { Rei.VidaMax++; VidaMaxSalva = Rei.VidaMax; Rei.Vida = Rei.VidaMax; Falar(Rei, "SINTO-ME MAIS FORTE!", 1.6f); Som.Tocar("cura"); }
+        else if (it.Tipo == "coroa")
+        {
+            CoroaNaMao = true;
+            FimDeJogo = true;
+            CheckSala = Sala.Id; CheckNome = "inicio";
+            Save.Salvar(this);
+            Som.Tocar("vitoria");
+        }
         Fx.Faiscas(it.X, it.Y - 5, 6, new Color(255, 242, 176), 60f);
     }
 
@@ -397,10 +462,11 @@ public class Mundo
         sb.Begin(samplerState: SamplerState.PointClamp, transformMatrix: m);
         Sala.Desenhar(sb);
         // portas e cenário primeiro, rei e projéteis por cima
-        foreach (var e in Entidades) if (e is Porta || e is Bandeira || e is Placa) e.Desenhar(sb);
-        foreach (var e in Entidades) if (e is Item || e is Inimigo) e.Desenhar(sb);
+        // ordem: cenário (portas, bandeiras, placas, NPCs) -> itens e inimigos -> rei -> projéteis -> explosões
+        foreach (var e in Entidades) if (e is Porta || e is Bandeira || e is Placa || e is Npc) e.Desenhar(sb);
+        foreach (var e in Entidades) if (e != Rei && !(e is Porta || e is Bandeira || e is Placa || e is Npc || e is Bomba || e is Bala || e is Explosao || e is Onda || e is Pedra)) e.Desenhar(sb);
         Rei.Desenhar(sb);
-        foreach (var e in Entidades) if (e is Bomba || e is Bala) e.Desenhar(sb);
+        foreach (var e in Entidades) if (e is Bomba || e is Bala || e is Onda || e is Pedra) e.Desenhar(sb);
         foreach (var e in Entidades) if (e is Explosao) e.Desenhar(sb);
         Fx.Desenhar(sb);
         foreach (var b in Baloes) Hud.DesenharBalao(sb, b, cam);

@@ -1,0 +1,58 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "",
+  "pixelTexture": true,
+  "maxParticles": 300,
+  "emissionRate": 40,
+  "emitterLifetime": -1,
+  "lifetime": [
+    4,
+    6
+  ],
+  "speed": [
+    10,
+    24
+  ],
+  "direction": 95,
+  "spread": 30,
+  "gravity": {
+    "x": 6,
+    "y": 8
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    -4,
+    4
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1,
+    1,
+    0.8
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#ffffffee",
+    "#ebeff8dd",
+    "#ebeff800"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 200,
+    "dy": 2
+  },
+  "quadros": "mundo/clima_pesca#neve"
+}

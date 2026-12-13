@@ -12,13 +12,17 @@ public class Item : Entidade
     float t;
     float baseY;
     public bool Cai; // saiu de um inimigo: tem física e some com o tempo
+    public bool NaoSome;
+    float tNasceu = -1f;
     float vidaSolta = 8f;
 
     public Item(string tipo, float x, float y, string chave)
     {
         Tipo = tipo; X = x; Y = y; baseY = y; Chave = chave;
         Lw = 10; Lh = 10;
-        Anim = new Animador("itens", tipo);
+        // moeda, coração e chave vêm da folha "itens"; joia, vida (coração extra) e coroa têm folha própria
+        bool propria = tipo == "joia" || tipo == "vida" || tipo == "coroa";
+        Anim = new Animador(propria ? tipo : "itens", propria ? "idle" : tipo);
         t = Fx.R(0, 3);
         UsaTiles = true;
     }
@@ -26,18 +30,19 @@ public class Item : Entidade
     public override void Atualizar(float dt)
     {
         t += dt;
+        if (tNasceu < 0) tNasceu = t;
         Anim.Atualizar(dt);
         if (Cai)
         {
             Gravidade = 600f;
             Fisica(dt);
             if (NoChao) Vx *= 0.8f;
-            vidaSolta -= dt;
+            if (!NaoSome) vidaSolta -= dt;
             if (vidaSolta <= 0) Removido = true;
         }
         var rei = Mundo.M.Rei;
         if (rei.Morto) return;
-        if (Cai && vidaSolta > 7.7f) return;
+        if (Cai && t - tNasceu < 0.3f) return;
         if (Sobrepoe(Caixa, rei.Caixa)) Mundo.M.Coletar(this);
     }
 
@@ -218,5 +223,54 @@ public class Passagem : Entidade
     {
         var r = Mundo.M.Rei;
         if (!r.Morto && Sobrepoe(Area, r.Caixa)) Mundo.M.IrPara(Destino, Alvo);
+    }
+}
+
+/// <summary>personagem que conversa: chegue perto e aperte CIMA para avançar as falas (separadas por |)</summary>
+public class Npc : Entidade
+{
+    public string[] Falas;
+    public string Nome;
+    int indice = -1;
+    bool perto;
+
+    public Npc(ObjDef d)
+    {
+        Def = d;
+        X = d.X; Y = d.Y;
+        Nome = d.P("nome", "SERVO");
+        Falas = d.P("falas", "...").Split('|');
+        Lw = 36; Lh = 24;
+        UsaTiles = false;
+        Dir = d.PInt("dir", -1);
+        Anim = new Animador("servo", "idle");
+    }
+
+    public override void Atualizar(float dt)
+    {
+        Anim.Atualizar(dt);
+        var r = Mundo.M.Rei;
+        bool agora = Sobrepoe(Caixa, r.Caixa) && !r.Morto;
+        if (agora) Dir = r.X > X ? 1 : -1;
+        if (agora && Entrada.Apertou(Acao.Cima))
+        {
+            indice++;
+            if (indice >= Falas.Length) { indice = -1; Mundo.M.Calar(this); }
+            else { Mundo.M.Calar(r); Mundo.M.Falar(this, Nome + ": " + Falas[indice], 999f); Anim.Tocar("talk", true); Som.Tocar("fala"); }
+        }
+        if (!agora && perto) { indice = -1; Mundo.M.Calar(this); Anim.Tocar("idle"); }
+        perto = agora;
+    }
+
+    public bool Perto => perto;
+
+    public override void Desenhar(SpriteBatch sb)
+    {
+        Anim.Desenhar(sb, new Vector2(X, Y), Dir < 0, Color.White);
+        if (perto && indice < 0)
+        {
+            float b = (float)Math.Sin(Mundo.M.Tempo * 6f) * 2f;
+            Texto.Desenhar(sb, "^ FALAR", X, Y - 40 + b, new Color(255, 242, 176), 1, 1);
+        }
     }
 }

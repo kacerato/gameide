@@ -43,16 +43,20 @@ M.inimigos = {
 
 M.chefes = {
 	pipa = { atlas = "chefes", voo = "pipa_voo", aviso = "pipa_aviso", dano = "pipa_dano", furia = "pipa_furia" },
+	guardiao = { atlas = "chefes", andar = "guardiao_andar", aviso = "guardiao_aviso", dano = "guardiao_dano", exposto = "guardiao_exposto", furia = "guardiao_furia" },
 }
 
 -- Tilesets: o nome é o "name" do tileset dentro do .tilemap.json.
--- Mudou a imagem? Rode tools/assar-mapas.mjs (o jogo avisa se as imagens assadas ficaram velhas).
+-- O mapa é desenhado em snapshots a partir destas imagens: trocar aqui já vale no próximo carregamento.
 M.tilesets = {
 	["ilha-papel"] = {
 		cor = { "assets/ilha-papel.png", "assets/tmp/ilha-papel.png" },
 		semCor = { "assets/ilha-papel-sem-cor.png", "assets/tmp/ilha-papel-sem-cor.png" },
 	},
-	-- próximas rodadas: ["ilha-bambu"], ["templo"]
+	["ilha-bambu"] = {
+		cor = { "assets/ilha-bambu.png", "assets/tmp/ilha-bambu.png" },
+		semCor = { "assets/ilha-bambu-sem-cor.png", "assets/tmp/ilha-bambu-sem-cor.png" },
+	},
 }
 
 M.arquivos = {

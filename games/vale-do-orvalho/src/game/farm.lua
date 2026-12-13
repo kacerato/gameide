@@ -6,7 +6,10 @@ local Assets = require 'src.core.assets'
 local U = require 'src.lib.util'
 local Manifest = require 'src.core.manifest'
 
-local F = { ORVALHO_ATE = 8 * 60 }
+local F = { ORVALHO_ATE = 8 * 60, squash = {} }
+
+--- "squash" visual numa planta (colheita, rega)
+function F.pop(tx, ty) F.squash[tx .. ',' .. ty] = love.timer.getTime() end
 
 local function key(tx, ty) return tx .. ',' .. ty end
 F.key = key
@@ -182,7 +185,12 @@ function F.drawables(mapId, out, time)
         y = ty * 16 + 14, kind = 'planta',
         draw = function()
           local sway = ready and math.sin(time * 3 + tx) * 0.04 or 0
-          local sq = s.squash or 0
+          local t0 = F.squash[k]
+          local sq = 0
+          if t0 then
+            local a = love.timer.getTime() - t0
+            if a < 0.35 then sq = math.sin(a / 0.35 * math.pi * 2) * 0.25 * (1 - a / 0.35) else F.squash[k] = nil end
+          end
           Assets.draw(atlas, frame, tx * 16 + 8, ty * 16 + 16, 0.5, 1, 1 + sq, 1 - sq, sway)
           if ready and math.floor(time * 2 + tx + ty) % 6 == 0 then
             love.graphics.setColor(1, 1, 0.85, 0.9)

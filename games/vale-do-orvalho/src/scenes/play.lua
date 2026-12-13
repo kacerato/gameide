@@ -12,11 +12,15 @@ local Cam = require 'src.world.camera'
 local UI = require 'src.ui.ui'
 local Text = require 'src.ui.text'
 local Assets = require 'src.core.assets'
+local Festival = require 'src.game.festival'
+local FX = require 'src.fx.fx'
+local Weather = require 'src.fx.weather'
 
 local Play = { debug = false }
 local subs = {}
 
-local SONS = { enxada = 'enxada', regar = 'regar', colher = 'colher', porta = 'porta', menu = 'menu', clique = 'clique', erro = 'erro' }
+-- nome do evento -> arquivo em assets/audio (efeitos gerados no editor de efeitos da IDE)
+local SONS = { folha = 'mato', colocar = 'plantar' }
 
 function Play.enter(g, fresh)
   for _, off in ipairs(subs) do off() end
@@ -26,11 +30,16 @@ function Play.enter(g, fresh)
   World.maps = {}
   World.player = nil
   NPCs.init()
-  World.enter(g.mapa, fresh and g.entrada or nil, not fresh and g.x or nil, not fresh and g.y or nil, g.dir)
+  local useSpawn = fresh or not g.x
+  Weather.reset()
+  World.enemiesByMap = {}
+  World.enter(g.mapa, useSpawn and g.entrada or nil, not useSpawn and g.x or nil, not useSpawn and g.y or nil, g.dir)
   NPCs.snap(World)
   subs[#subs + 1] = Events.on('minuto', function() NPCs.onTime(World) end)
   subs[#subs + 1] = Events.on('desmaio', function() if not UI.blocking() then Actions.sleep(true) else Play.pendingFaint = true end end)
   subs[#subs + 1] = Events.on('som', function(n) Audio.play(SONS[n] or n, 0.1) end)
+  subs[#subs + 1] = Events.on('desmaio_mina', function() Play.pendingMineFaint = true end)
+  subs[#subs + 1] = Events.on('novodia', function() Play.avisosDoDia() end)
   subs[#subs + 1] = Events.on('mapa', function(id, map) Audio.music(map.props.musica or id, State.estacao()) end)
   subs[#subs + 1] = Events.on('hora', function(h)
     if h == 22 then UI.toast('Já está tarde. Lia deveria ir dormir.', 'icones:estacao_noite') end
@@ -55,6 +64,8 @@ function Play.update(dt)
   UI.update(dt)
   if blocking then return end
   if Play.pendingFaint then Play.pendingFaint = false Actions.sleep(true) return end
+  if Play.pendingMineFaint then Play.pendingMineFaint = false Actions.mineFaint() return end
+  UI.showHearts = World.map.props.mina
   -- entrada de jogo
   if Input.pressed('pausa') then UI.open('pausa') return end
   if Input.pressed('inventario') then UI.open('inventario') return end
@@ -79,11 +90,41 @@ function Play.update(dt)
     Clock.update(dt)
   end
   World.update(dt)
+  Play.passos(dt)
+end
+
+--- passos com som por tipo de chão e poeira ao correr
+local PISO = { grama = 'passo_grama', areia = 'passo_grama', ['terra-batida'] = 'passo_grama', ['chao-de-caverna'] = 'passo_pedra',
+  ['caminho-de-pedra'] = 'passo_pedra', paralelepipedo = 'passo_pedra', calcada = 'passo_pedra', ['piso-de-pedra'] = 'passo_pedra',
+  ['piso-de-madeira'] = 'passo_madeira', ponte = 'passo_madeira', tapete = 'passo_madeira' }
+local passoT = 0
+function Play.passos(dt)
+  local p = World.player
+  if not p or p.acao or World.fadeDir ~= 0 then return end
+  local moving = p.actor.clip and p.actor.clip:match('^andar')
+  if not moving then passoT = 0 return end
+  local correndo = Input.isDown('correr')
+  passoT = passoT - dt
+  if passoT <= 0 then
+    passoT = correndo and 0.22 or 0.3
+    local tx, ty = p:tile()
+    local key = World.map:terrainAt(tx, ty)
+    Audio.play(PISO[key or ''] or 'passo_grama', 0.15, 0.35)
+    if correndo then FX.particles('poeira', p.x, p.y, 3) end
+  end
+end
+
+--- avisos do calendário (festival)
+function Play.avisosDoDia()
+  local g = State.current
+  local D = Festival.DATA
+  if State.estacao() == D.estacao and g.dia == D.dia - 1 then UI.toast(D.aviso, 'icones:estacao_noite') end
+  if Festival.isDay() then UI.toast(D.avisoDia, 'icones:estacao_noite') end
 end
 
 function Play.draw()
   World.draw(Text.font())
-  if not UI.blocking() or UI.top().kind == 'dialogo' or UI.top().kind == 'confirm' or UI.top().kind == 'sono' then
+  if not UI.blocking() or UI.top().kind == 'dialogo' or UI.top().kind == 'confirm' or UI.top().kind == 'sono' or UI.top().kind == 'pesca' then
     if not (UI.top() and UI.top().kind == 'dialogo') then UI.drawHUD(Play.ctx) end
   end
   local Cam_ = Cam

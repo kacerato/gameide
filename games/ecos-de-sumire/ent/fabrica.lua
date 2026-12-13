@@ -92,14 +92,15 @@ function F.receber(mundo, item, qtd, x, y)
 	ic.x, ic.y = x, y
 	transition.to(ic, { y = y - 14, time = 500, transition = easing.outBack, tag = "mundo" })
 	transition.to(ic, { alpha = 0, time = 300, delay = 1200, onComplete = function() display.remove(ic) end, tag = "mundo" })
-	if item == "fragmento_carmim" then
+	if item == "fragmento_carmim" or item == "fragmento_verde" then
 		local n = E.qtd(item)
-		mundo.aviso("Fragmento carmim! (" .. n .. "/3)")
+		local verde = item == "fragmento_verde"
+		mundo.aviso((verde and "Fragmento verde! (" or "Fragmento carmim! (") .. n .. "/3)")
 		Som.tocar("fragmento")
-		mundo.fx("cor", x, y, { escala = 1.4 })
+		mundo.fx("cor", x, y, { escala = 1.4, cor = verde and { 0.5, 1, 0.6 } or nil })
 		if n >= 3 then
-			E.concluirMissao("fragmentos"); E.iniciarMissao("pipa")
-			timer.performWithDelay(1400, function() mundo.aviso("Os três fragmentos! O selo do santuário vai se abrir.") end)
+			if verde then E.concluirMissao("verdes"); E.iniciarMissao("guardiao") else E.concluirMissao("fragmentos"); E.iniciarMissao("pipa") end
+			timer.performWithDelay(1400, function() mundo.aviso(verde and "Três fragmentos verdes! O selo do templo vai se abrir." or "Os três fragmentos! O selo do santuário vai se abrir.") end)
 		end
 	else
 		mundo.aviso("Obteve: " .. it.nome .. (qtd > 1 and (" x" .. qtd) or ""))
@@ -189,14 +190,14 @@ function F.selo(mundo, o)
 			E.tirar(p.precisa, p.qtd or 3)
 			aberto = true
 			E.marcar("selo_" .. mundo.mapa.id)
-			mundo.fx("cor", s.x, s.y - 10, { escala = 2 })
+			mundo.fx("cor", s.x, s.y - 10, { escala = 2, cor = p.cor == "verde" and { 0.5, 1, 0.6 } or nil })
 			mundo.tremer(4)
 			Som.tocar("selo")
-			mundo.aviso("O selo carmim se desfez.")
+			mundo.aviso(p.cor == "verde" and "O selo de jade se desfez." or "O selo carmim se desfez.")
 			desenhar()
 			E.salvar()
 		else
-			mundo.dialogo({ linhas = { { t = "Um selo de papel vermelho-acinzentado. Há " .. (p.qtd or 3) .. " encaixes em forma de fragmento. (Você tem " .. n .. ".)" } } })
+			mundo.dialogo({ linhas = { { t = (p.cor == "verde" and "Um selo de jade sem brilho. Há " or "Um selo de papel vermelho-acinzentado. Há ") .. (p.qtd or 3) .. " encaixes em forma de fragmento. (Você tem " .. n .. ".)" } } })
 		end
 	end
 	function s:atualizar()
@@ -330,7 +331,7 @@ function F.bomba(mundo, x, y, dx, dy)
 		b.spr.alpha = (b.t > 0.5 and math.floor(b.t * 14) % 2 == 0) and 0.4 or 1
 		if b.t > 1.0 then
 			b.morto, b.apagar = true, true
-			mundo.golpe({ x = b.x, y = b.y - 4, w = 48, h = 44, dano = 3, time = "jogador", dur = 0.12, kb = 200 })
+			mundo.golpe({ x = b.x, y = b.y - 4, w = 48, h = 44, dano = 3, time = "jogador", dur = 0.12, kb = 200, bomba = true })
 			-- a bomba também pode ferir a mensageira
 			mundo.golpe({ x = b.x, y = b.y - 4, w = 30, h = 26, dano = 1, time = "neutro", dur = 0.1 })
 			for i = 0, 5 do local a = i * math.pi / 3; mundo.fx("gota", b.x + math.cos(a) * 14, b.y - 4 + math.sin(a) * 10, { escala = 1.2 }) end
@@ -348,7 +349,86 @@ end
 function F.chefe(mundo, o)
 	local p = o.properties
 	if E.G.mortos[p.id] then return end
+	if p.tipo == "guardiao" then return require("ent.chefe_guardiao")(mundo, o) end
 	return require("ent.chefe_pipa")(mundo, o)
+end
+
+-- ------------------------------------------------------------- travessias e obstáculos
+--- barco entre ilhas (precisaFlag opcional)
+function F.barco(mundo, o)
+	local p = o.properties
+	local b = { tipo = "barco", x = o.x + 8, y = o.y + 12, hw = 6, hh = 4, alcance = 22 }
+	function b:interagir(j)
+		if p.precisaFlag and not E.flag(p.precisaFlag) then
+			mundo.dialogo({ linhas = { { t = "O barco do Seu Nori. Sem vento bom, ninguém se arrisca no mar." } } })
+			return
+		end
+		Som.tocar("confirmar")
+		mundo.dialogo({ linhas = { { q = "pescador", h = "feliz", t = p.para == "vila" and "De volta à Vila Dobradura? Segura firme!" or "Rumo à Ilha do Bambu! Segura firme!" } } }, function()
+			mundo.mudarMapa(p.para, p.spawn, true)
+		end)
+	end
+	return mundo.add(b)
+end
+
+--- touceira de bambu: só o Corte de Jade derruba
+function F.moita(mundo, o)
+	local p = o.properties
+	local chave = "moita_" .. (p.id or o.id)
+	if E.flag(chave) then return end
+	local m = { tipo = "moita", time = "obstaculo", x = o.x + o.width / 2, y = o.y + o.height - 4, hw = o.width / 2, hh = o.height / 2 - 2, solido = true, cd = 0,
+		hurt = { w = o.width, h = o.height, oy = o.height / 2 - 2 } }
+	m.vis = display.newGroup(); mundo.gEnt:insert(m.vis)
+	for i = 0, o.height / 16 - 1 do
+		local s = Atlas.imagem(m.vis, "efeitos", "moita_0"); s.anchorY = 1; s.y = 4 - i * 14
+	end
+	m.vis.x, m.vis.y = m.x, m.y
+	function m:sofrer(dano, fx, fy, hb)
+		if not E.tem(p.habilidade or "jade") then
+			if hb and hb.time == "jogador" and m.cd <= 0 then m.cd = 1.5; mundo.aviso("O bambu é duro demais para o pincel. (Corte de Jade)"); Som.tocar("erro") end
+			return false
+		end
+		E.marcar(chave)
+		m.morto, m.apagar = true, true
+		mundo.fx("poeira", m.x, m.y - 8, { escala = 1.6, cor = { 0.6, 1, 0.6 } })
+		for i = 1, 3 do mundo.fx("papel_voando", m.x + math.random(-6, 6), m.y - 10 - i * 4, { cor = { 0.5, 0.9, 0.5 } }) end
+		Som.tocar("golpe")
+		mundo.aviso("A touceira caiu!")
+		return true
+	end
+	function m:atualizar(dt) m.cd = math.max(0, m.cd - dt) end
+	function m:remover() display.remove(m.vis) end
+	return mundo.add(m)
+end
+
+--- parede rachada: só uma bomba de tinta derruba
+function F.rachadura(mundo, o)
+	local p = o.properties
+	local chave = "rachadura_" .. (p.id or o.id)
+	if E.flag(chave) then return end
+	local r = { tipo = "rachadura", time = "obstaculo", x = o.x + o.width / 2, y = o.y + o.height - 4, hw = o.width / 2, hh = o.height / 2 - 2, solido = true, cd = 0,
+		hurt = { w = o.width + 4, h = o.height, oy = o.height / 2 - 2 } }
+	r.vis = display.newGroup(); mundo.gEnt:insert(r.vis)
+	for i = 0, o.height / 16 - 1 do
+		local s = Atlas.imagem(r.vis, "efeitos", "rachadura_0"); s.anchorY = 1; s.y = 6 - i * 16
+	end
+	r.vis.x, r.vis.y = r.x, r.y
+	function r:sofrer(dano, fx, fy, hb)
+		if not (hb and hb.bomba) then
+			if hb and hb.time == "jogador" and r.cd <= 0 then r.cd = 1.5; mundo.aviso("A parede está rachada... uma bomba de tinta resolveria."); Som.tocar("erro") end
+			return false
+		end
+		E.marcar(chave)
+		r.morto, r.apagar = true, true
+		mundo.fx("poeira", r.x, r.y - 10, { escala = 2.2 })
+		mundo.tremer(5)
+		Som.tocar("explosao")
+		mundo.aviso("A parede desabou!")
+		return true
+	end
+	function r:atualizar(dt) r.cd = math.max(0, r.cd - dt) end
+	function r:remover() display.remove(r.vis) end
+	return mundo.add(r)
 end
 
 function F.gatilho_chefe(mundo, o)

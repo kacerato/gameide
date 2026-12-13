@@ -8,11 +8,11 @@ local Audio = { musica = nil, musicaNome = nil, volMusica = 0.7, volEfeitos = 0.
 
 function Audio.setVolumes(m, e) Audio.volMusica, Audio.volEfeitos = m, e if Audio.musica then Audio.musica:setVolume(m) end end
 
-function Audio.play(name, pitchVar)
+function Audio.play(name, pitchVar, vol)
   local src = Assets.sound(name, 'static')
   if not src then return end
   local s = src:clone()
-  s:setVolume(Audio.volEfeitos)
+  s:setVolume(Audio.volEfeitos * (vol or 1))
   if pitchVar then s:setPitch(1 + (love.math.random() - 0.5) * pitchVar) end
   s:play()
 end

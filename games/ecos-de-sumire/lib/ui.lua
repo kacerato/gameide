@@ -82,10 +82,20 @@ function M.atualizarHUD()
 		end
 	end
 	hud.moedas.text = tostring(G.moedas)
-	local nf = E.qtd("fragmento_carmim")
-	local mostrar = E.missao("fragmentos") == "ativa" and E.missao("pipa") == nil
+	-- fragmentos da ilha atual enquanto a missão deles está ativa
+	local ilha = M.mundo and M.mundo.mapa and M.mundo.mapa.props.ilha
+	local item, missao = "fragmento_carmim", "fragmentos"
+	if ilha == "bambu" then item, missao = "fragmento_verde", "verdes" end
+	local mostrar = E.missao(missao) == "ativa"
 	hud.frags.isVisible, hud.fragIcone.isVisible = mostrar, mostrar
-	hud.frags.text = nf .. "/3"
+	hud.frags.text = E.qtd(item) .. "/3"
+	if hud.ultimo.fragItem ~= item then
+		hud.ultimo.fragItem = item
+		local x, y = hud.fragIcone.x, hud.fragIcone.y
+		display.remove(hud.fragIcone)
+		hud.fragIcone = item == "fragmento_carmim" and Atlas.imagem(hud.g, "ui", "fragmento") or Atlas.imagem(hud.g, "itens", item)
+		hud.fragIcone.x, hud.fragIcone.y = x, y
+	end
 	local rk = (G.rapido or "") .. ":" .. E.qtd(G.rapido or "")
 	if hud.ultimo.rapido ~= rk then
 		hud.ultimo.rapido = rk
@@ -134,9 +144,12 @@ end
 
 --- abre um diálogo; chama aoFim(dados) quando a última linha fecha
 function M.dialogo(pai, id, aoFim)
-	local fn = Dialogos[id]
-	if not fn then if aoFim then aoFim() end return end
-	local dados = fn(E)
+	local dados
+	if type(id) == "table" then dados = id else
+		local fn = Dialogos[id]
+		if not fn then if aoFim then aoFim() end return end
+		dados = fn(E)
+	end
 	local g = display.newGroup(); pai:insert(g)
 	local bx, by, bw, bh = 40, H - 84, W - 80, 74
 	-- véu leve para indicar o modo de conversa
@@ -153,10 +166,18 @@ function M.dialogo(pai, id, aoFim)
 	local fechado = false
 	local function mostrar()
 		local l = dados.linhas[i]
-		if retrato then retrato:removeSelf() end
-		retrato = Atlas.imagem(g, "retratos", l.q .. "_" .. (l.h or "neutro"))
-		retrato.x, retrato.y = bx + 34, by + 34
-		nome.text = nomeDe(l.q)
+		if retrato then retrato:removeSelf(); retrato = nil end
+		-- linha sem personagem (placas, avisos): sem retrato, texto ocupa a caixa toda
+		moldura.isVisible = l.q ~= nil
+		if l.q then
+			retrato = Atlas.imagem(g, "retratos", l.q .. "_" .. (l.h or "neutro"))
+			retrato.x, retrato.y = bx + 34, by + 34
+			nome.text = nomeDe(l.q)
+			nome.x, txt.x = bx + 68, bx + 68
+		else
+			nome.text = ""
+			nome.x, txt.x = bx + 12, bx + 12
+		end
 		alvo, mostrados, completo = l.t, 0, false
 		txt.text = ""
 	end

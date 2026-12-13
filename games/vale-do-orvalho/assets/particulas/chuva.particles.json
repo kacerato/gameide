@@ -1,0 +1,55 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "",
+  "pixelTexture": true,
+  "maxParticles": 500,
+  "emissionRate": 170,
+  "emitterLifetime": -1,
+  "lifetime": [
+    0.55,
+    0.75
+  ],
+  "speed": [
+    260,
+    320
+  ],
+  "direction": 105,
+  "spread": 4,
+  "gravity": {
+    "x": 0,
+    "y": 120
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#99d8f8cc",
+    "#7cb6e0aa"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 190,
+    "dy": 2
+  },
+  "quadros": "mundo/clima_pesca#chuva"
+}

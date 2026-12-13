@@ -41,6 +41,54 @@
    ],
    "fps": 10,
    "mode": "loop"
+  },
+  {
+   "name": "guardiao_andar",
+   "frames": [
+    "guardiao_andar_0",
+    "guardiao_andar_1",
+    "guardiao_andar_2",
+    "guardiao_andar_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "guardiao_aviso",
+   "frames": [
+    "guardiao_aviso_0",
+    "guardiao_aviso_1"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "guardiao_dano",
+   "frames": [
+    "guardiao_dano_0"
+   ],
+   "fps": 1,
+   "mode": "loop"
+  },
+  {
+   "name": "guardiao_exposto",
+   "frames": [
+    "guardiao_exposto_0",
+    "guardiao_exposto_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "guardiao_furia",
+   "frames": [
+    "guardiao_furia_0",
+    "guardiao_furia_1",
+    "guardiao_furia_2",
+    "guardiao_furia_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
   }
  ]
 }

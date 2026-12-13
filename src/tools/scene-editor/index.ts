@@ -6,6 +6,8 @@ import { SceneEditor } from './editor';
 import { allObjects, newScene, normalizeScene } from './model';
 import { registerSceneIcons } from './icons';
 import { injectStyles } from './ui';
+import { OBJECTS_SUFFIX } from './tilemap-mode';
+import { loaderLang, showLoaderSheet } from './loaders';
 
 const SCENE_RE = /\.scene\.json$/i;
 
@@ -18,6 +20,18 @@ async function listScenes(ctx: ExtensionContext): Promise<string[]> {
   const pc = ctx.project.context();
   if (!pc) return [];
   return (await pc.listFiles()).filter((f) => SCENE_RE.test(f));
+}
+
+async function listTilemaps(ctx: ExtensionContext): Promise<string[]> {
+  const pc = ctx.project.context();
+  if (!pc) return [];
+  return (await pc.listFiles()).filter((f) => /\.tilemap\.json$/i.test(f));
+}
+
+/** open the object layers of a tilemap in the scene editor */
+async function editTilemapObjects(ctx: ExtensionContext, path?: string): Promise<void> {
+  const p = path ?? await ctx.notify.pick('Editar objetos de qual mapa?', (await listTilemaps(ctx)).map((f) => ({ label: VFS.basename(f), detail: f, value: f })));
+  if (p) await ctx.workbench.openFile(p + OBJECTS_SUFFIX);
 }
 
 async function createScene(ctx: ExtensionContext): Promise<void> {
@@ -38,6 +52,7 @@ function mountScenesPanel(el: HTMLElement, ctx: ExtensionContext): Disposable {
   el.append(
     h('div', { class: 'se-head' },
       h('b', null, icon('scene'), 'Cenas'),
+      h('button', { class: 'btn small', title: 'Ler cenas e mapas no jogo (loader de runtime)', onclick: () => showLoaderSheet(ctx, 'rooms/sala01.scene.json') }, icon('download'), 'Loader'),
       h('button', { class: 'btn small', onclick: () => void generateAll() }, icon('code'), 'Gerar todas'),
       h('button', { class: 'btn small primary pixel', onclick: () => void createScene(ctx) }, icon('plus'), 'Nova cena')),
     list);
@@ -58,6 +73,11 @@ function mountScenesPanel(el: HTMLElement, ctx: ExtensionContext): Disposable {
         h('span', { class: 'nm' }, VFS.basename(p).replace(SCENE_RE, ''), h('small', null, p), h('small', { class: 'num' }, info)),
         h('button', { class: 'btn small se-ic', title: 'Gerar código', 'aria-label': 'Gerar código', onclick: (e: Event) => { e.stopPropagation(); void generateOne(p, true); } }, icon('code')));
     }));
+    const maps = await listTilemaps(ctx);
+    const mapItems = maps.map((p) => h('div', { class: 'se-list-item', onclick: () => void editTilemapObjects(ctx, p) },
+      icon('tilemap'),
+      h('span', { class: 'nm' }, VFS.basename(p).replace(/\.tilemap\.json$/i, ''), h('small', null, p), h('small', null, 'Editar objetos do mapa no editor de cena')),
+      h('span', { class: 'muted' }, icon('right'))));
     if (my !== seq) return;
     const fw = ctx.project.framework;
     fill(list,
@@ -65,6 +85,8 @@ function mountScenesPanel(el: HTMLElement, ctx: ExtensionContext): Disposable {
         h('img', {class:'template-art', src:'./brand/platformer.png',alt:''}),
         h('b',null,'Nenhuma cena ainda'),
         h('span',null,'Use “Nova cena” para posicionar sprites, colisores e a câmera.'))]),
+      mapItems.length ? h('div', { class: 'se-sub' }, h('b', null, 'Objetos de mapas'), h('small', { class: 'muted' }, ' portas, NPCs, spawns… na camada de objetos do tilemap')) : null,
+      ...mapItems,
       fw && !fw.sceneCodegen ? h('div', { class: 'card', style: { margin: '10px' } }, h('span', { style: { color: 'var(--warn)', display: 'inline-flex', verticalAlign: 'middle', marginRight: '6px' } }, icon('warn')), `${fw.name} ainda não tem gerador de código de cena; as cenas ficam salvas em JSON.`) : null,
     );
   };
@@ -111,6 +133,20 @@ const ext: ToolExtension = {
       priority: 10,
       open: (el, file, c) => new SceneEditor(el, file, c),
       newFile: [{ label: 'Nova cena', defaultName: 'cena.scene.json', create: () => defaultScene(ctx) }],
+    }));
+    // "<mapa>.tilemap.json#objetos": the tilemap's object layers in the scene editor
+    subs.push(ctx.registerEditor({
+      id: 'scene-editor.tilemap-objects',
+      title: 'Objetos do mapa (editor de cena)',
+      icon: 'tilemap',
+      extensions: [OBJECTS_SUFFIX],
+      priority: 10,
+      open: (el, file, c) => new SceneEditor(el, file, c),
+    }));
+    subs.push(ctx.registerCommand({ id: 'scene.editTilemapObjects', title: 'Editar objetos de um tilemap no editor de cena', category: 'Cena', run: (_c, p) => editTilemapObjects(ctx, typeof p === 'string' ? p : undefined) }));
+    subs.push(ctx.registerCommand({
+      id: 'scene.runtimeLoader', title: 'Loader de runtime (ler .scene.json no jogo)', category: 'Cena',
+      run: () => { if (!loaderLang(ctx)) return ctx.notify.warn('Loader disponível para projetos Lua e C#'); showLoaderSheet(ctx, 'rooms/sala01.scene.json'); },
     }));
     subs.push(ctx.registerPanel({
       id: 'scenes', title: 'Cena', icon: 'scene', location: 'nav', order: 20,

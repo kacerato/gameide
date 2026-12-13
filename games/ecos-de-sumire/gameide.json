@@ -1,7 +1,7 @@
 {
   "name": "Ecos de Sumirê",
   "framework": "solar2d",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "entry": "main.lua",
   "resolution": {
     "width": 480,
@@ -11,5 +11,23 @@
   "settings": {
     "repoGame": "ecos-de-sumire"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "builds/**",
+      ".git/**",
+      "docs/**",
+      "tools/**",
+      "bin/**",
+      "obj/**",
+      "FRICTION.md",
+      "README.md",
+      "*.md",
+      "!ASSETS_LICENSES.md",
+      "!LICENSE*",
+      "!CREDITS*",
+      "**/*.sfx.json",
+      "assets/mundo/**"
+    ]
+  }
 }

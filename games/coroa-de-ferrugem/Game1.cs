@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace CoroaDeFerrugem;
 
-public enum Tela { Titulo, Jogo, Pausa, Fim }
+public enum Tela { Titulo, Jogo, Pausa, Fim, Mapa, Final }
 
 /// <summary>
 /// Coroa de Ferrugem: um rei deposto retoma o próprio castelo, sala por sala.
@@ -26,6 +26,7 @@ public class Game1 : Game
     Vector2 desloc;
     public static string[] Args = new string[0];
     Roteiro roteiro;
+    float tFinal;
 
     public Game1()
     {
@@ -103,6 +104,17 @@ public class Game1 : Game
                 mundo.Atualizar(dt);
                 if (Entrada.Apertou(Acao.Pausa) && !mundo.EmTransicao) { tela = Tela.Pausa; sel = 0; Som.Tocar("menu"); }
                 if (mundo.FimDeFase) { tela = Tela.Fim; sel = 0; }
+                if (mundo.FimDeJogo) { tFinal += dt; if (tFinal > 2.2f) { tela = Tela.Final; sel = 0; tFinal = 0; Entrada.Consumir(); } }
+                break;
+            case Tela.Mapa:
+                if (Entrada.Apertou(Acao.Pausa) || Entrada.Apertou(Acao.Pulo) || Entrada.Apertou(Acao.Martelo) || Entrada.Toques.Count > 0) { tela = Tela.Pausa; Entrada.Consumir(); }
+                break;
+            case Tela.Final:
+                tFinal += dt;
+                if (tFinal > 1.5f && (Entrada.Apertou(Acao.Pulo) || Entrada.Apertou(Acao.Martelo) || Entrada.Apertou(Acao.Pausa) || Entrada.Toques.Count > 0))
+                {
+                    tela = Tela.Titulo; sel = 0; temSave = Save.Existe(); tFinal = 0; Entrada.Consumir();
+                }
                 break;
             case Tela.Pausa: AtualizarPausa(); break;
             case Tela.Fim:
@@ -132,7 +144,7 @@ public class Game1 : Game
         }
     }
 
-    static readonly string[] OpPausa = { "CONTINUAR", "VOLTAR À BANDEIRA", "SOM", "SAIR PARA O TÍTULO" };
+    static readonly string[] OpPausa = { "CONTINUAR", "MAPA", "VOLTAR À BANDEIRA", "SOM", "SAIR PARA O TÍTULO" };
 
     void AtualizarPausa()
     {
@@ -147,12 +159,13 @@ public class Game1 : Game
             switch (sel)
             {
                 case 0: tela = Tela.Jogo; break;
-                case 1:
+                case 1: tela = Tela.Mapa; break;
+                case 2:
                     mundo.Entrar(mundo.CheckSala, mundo.CheckNome, true);
                     tela = Tela.Jogo;
                     break;
-                case 2: Som.Mudo = !Som.Mudo; break;
-                case 3: tela = Tela.Titulo; sel = 0; temSave = Save.Existe(); break;
+                case 3: Som.Mudo = !Som.Mudo; break;
+                case 4: tela = Tela.Titulo; sel = 0; temSave = Save.Existe(); break;
             }
             Entrada.Consumir();
         }
@@ -160,7 +173,7 @@ public class Game1 : Game
 
     string[] OpcoesPausa()
     {
-        return new[] { OpPausa[0], OpPausa[1], Som.Mudo ? "SOM: DESLIGADO" : "SOM: LIGADO", OpPausa[3] };
+        return new[] { OpPausa[0], OpPausa[1], OpPausa[2], Som.Mudo ? "SOM: DESLIGADO" : "SOM: LIGADO", OpPausa[4] };
     }
 
     protected override void Draw(GameTime gameTime)
@@ -178,6 +191,8 @@ public class Game1 : Game
             if (mundo.Fade > 0) Arte.Ret(sb, 0, 0, Mundo.TelaW, Mundo.TelaH, Color.Black * mundo.Fade);
             if (tela == Tela.Pausa) DesenharPausa();
             if (tela == Tela.Fim) DesenharFim();
+            if (tela == Tela.Mapa) Hud.DesenharMapa(sb, mundo, t);
+            if (tela == Tela.Final) DesenharFinal();
             sb.End();
         }
         if (roteiro != null) roteiro.DepoisDeDesenhar(GraphicsDevice);
@@ -218,9 +233,37 @@ public class Game1 : Game
     void DesenharPausa()
     {
         Arte.Ret(sb, 0, 0, Mundo.TelaW, Mundo.TelaH, Hud.Tinta * 0.6f);
-        Hud.Caixa(sb, 80, 40, 160, 100);
-        Texto.Desenhar(sb, "PAUSA", 160, 50, Hud.Ouro, 1, 1);
+        Hud.Caixa(sb, 80, 34, 160, 116);
+        Texto.Desenhar(sb, "PAUSA", 160, 44, Hud.Ouro, 1, 1);
         Hud.Menu(sb, OpcoesPausa(), sel, 160, 70, true);
+    }
+
+    void DesenharFinal()
+    {
+        var m = mundo;
+        float a = Math.Min(1f, tFinal * 1.5f);
+        Arte.Ret(sb, 0, 0, Mundo.TelaW, Mundo.TelaH, Hud.Tinta * (0.85f * a));
+        if (a < 1f) return;
+        Hud.Caixa(sb, 50, 16, 220, 148);
+        Arte.Regiao(sb, "ui", "coracao", new Vector2(155, 22), Color.White);
+        Texto.Desenhar(sb, "A COROA VOLTOU AO REI", 160, 36, Hud.Ouro, 1, 1);
+        Texto.Desenhar(sb, "O CASTELO É SEU DE NOVO, MAJESTADE.", 160, 50, Hud.Creme, 1, 1);
+        int seg = (int)m.TempoJogo;
+        string tempo = (seg / 60).ToString() + ":" + (seg % 60).ToString().PadLeft(2, '0');
+        int y = 70;
+        Linha("MOEDAS", m.Moedas + "/" + m.TotalMoedas, y); y += 13;
+        Linha("JOIAS DA COROA", m.Joias + "/" + m.TotalJoias, y); y += 13;
+        Linha("CORAÇÕES", m.Rei.VidaMax.ToString(), y); y += 13;
+        Linha("INIMIGOS", m.Derrotados.ToString(), y); y += 13;
+        Linha("QUEDAS", m.Mortes.ToString(), y); y += 13;
+        Linha("TEMPO", tempo, y);
+        if (tFinal > 1.5f && (int)(t * 2) % 2 == 0) Texto.Desenhar(sb, "FIM", 160, 150, Hud.Creme, 1, 1);
+    }
+
+    void Linha(string a, string b, int y)
+    {
+        Texto.Desenhar(sb, a, 72, y, Hud.Creme);
+        Texto.Desenhar(sb, b, 248, y, Hud.Ouro, 1, 2);
     }
 
     void DesenharFim()

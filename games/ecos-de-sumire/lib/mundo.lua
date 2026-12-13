@@ -232,6 +232,8 @@ function M.carregarMapa(id, spawnId)
 	local ilha = mapa.props.ilha
 	mapa:construir({ chao = M.gChao, acima = M.gAcima }, (not ilha) or E.G.cores[ilha] == true)
 	E.G.mapa, E.G.spawn = id, spawnId
+	E.G.visitados = E.G.visitados or {}
+	E.G.visitados[id] = true
 	local x, y, dir = mapa:spawn(spawnId)
 	local L = E.G.lanterna
 	if spawnId == "lanterna" and L and L.mapa == id then x, y, dir = L.x, L.y, "sul" end
@@ -243,13 +245,22 @@ function M.carregarMapa(id, spawnId)
 	if not M.chefe or E.G.mortos[M.chefe.id or ""] then require("lib.som").musica(mapa.props.musica) end
 end
 
-function M.mudarMapa(para, spawn)
+function M.mudarMapa(para, spawn, viagem)
 	if M.trocando then return end
 	M.trocando = true
-	transition.to(M.veu, { alpha = 1, time = 220, onComplete = function()
-		M.carregarMapa(para, spawn)
-		E.salvar() -- autosave a cada troca de mapa
-		transition.to(M.veu, { alpha = 0, time = 260, onComplete = function() M.trocando = false end })
+	local legenda
+	transition.to(M.veu, { alpha = 1, time = viagem and 600 or 220, onComplete = function()
+		if viagem then
+			-- travessia de barco: um respiro com o nome do destino
+			legenda = UI.texto(M.view, "Atravessando o mar de papel...", W / 2, H / 2, 12, UI.cores.papel, { ax = 0.5, ay = 0.5 })
+			require("lib.som").tocar("vento")
+		end
+		timer.performWithDelay(viagem and 1400 or 1, function()
+			display.remove(legenda)
+			M.carregarMapa(para, spawn)
+			E.salvar() -- autosave a cada troca de mapa
+			transition.to(M.veu, { alpha = 0, time = viagem and 600 or 260, onComplete = function() M.trocando = false end })
+		end)
 	end })
 end
 

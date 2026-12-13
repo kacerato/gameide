@@ -87,12 +87,88 @@ D.nori = function(E)
 	if E.missao("pipa") == "concluida" then
 		return { linhas = {
 			L("pescador", "feliz", "Sente esse vento? É vento de travessia. Com o Passo de Vento você aguenta o mar aberto."),
-			L("pescador", "neutro", "A Ilha do Bambu esqueceu o verde. O barco sai assim que o mar acalmar. (Continua na próxima rodada.)"),
-		}, fim = function() E.iniciarMissao("bambu"); E.dar("bilhete_barco", 1) end }
+			L("pescador", "neutro", "A Ilha do Bambu esqueceu o verde. Meu barco está no fim do cais: é só subir quando quiser ir."),
+		}, fim = function()
+			if not E.flag("barco_liberado") then E.marcar("barco_liberado"); E.iniciarMissao("bambu"); E.dar("bilhete_barco", 1) end
+		end }
 	end
 	return { linhas = {
 		L("pescador", "neutro", "Sem o vermelho, o vento ficou confuso. Barco nenhum sai daqui."),
 		L("pescador", "neutro", "Quando a cor voltar, venha falar comigo."),
+	} }
+end
+
+D.nori_bambu = function(E)
+	if E.missao("guardiao") == "concluida" then
+		return { linhas = { L("pescador", "feliz", "Verde e carmim de volta! Dizem que a próxima ilha esqueceu o azul do céu... Mas isso fica para outra viagem.") } }
+	end
+	return { linhas = {
+		L("pescador", "neutro", "Aqui também é tudo cinza onde devia ser verde. O barco volta para a Vila Dobradura quando você quiser."),
+	} }
+end
+
+D.monge = function(E)
+	local m = E.missao("verdes")
+	if E.missao("guardiao") == "concluida" then
+		return { linhas = {
+			L("monge", "feliz", "O bambu cresce verde outra vez. O Guardião de Jade dorme em paz."),
+			L("monge", "neutro", "Com o Corte de Jade, nenhuma touceira fecha seu caminho. Há uma no bambuzal guardando um presente."),
+		} }
+	end
+	if not m then
+		return { linhas = {
+			L("monge", "neutro", "Uma mensageira do Correio dos Ventos? Chegou na hora certa, ou na pior."),
+			L("monge", "neutro", "O Guardião de Jade protegia o verde da ilha. Uma linha de tinta o prendeu e ele se fechou no Templo do Bambu."),
+			L("monge", "neutro", "O selo do templo, no Lago de Jade, pede três fragmentos verdes. Um está no bambuzal, além da fenda; outro na gruta do lago; o terceiro, com o maior dos papéis do lago."),
+			L("monge", "feliz", "Seu Passo de Vento vai abrir caminhos que ninguém aqui consegue."),
+		}, fim = function() E.concluirMissao("bambu"); E.iniciarMissao("verdes") end }
+	end
+	return { linhas = { L("monge", "neutro", "Fragmentos verdes: " .. E.qtd("fragmento_verde") .. " de 3. O templo fica ao norte do Lago de Jade.") } }
+end
+
+D.brasa = function(E)
+	return { linhas = { L("ferreira", "neutro", "Forja da Brasa. Pincéis de ferro, bombas de tinta e remédio forte. Escolha.") }, fim = function(mundo) mundo.abrirLoja("brasa") end }
+end
+
+D.haicai = function(E)
+	local m = E.missao("haicai")
+	if m == "concluida" then
+		return { linhas = { L("poeta", "feliz", "\"Pena de papel / o vento escreve o verde / no lago parado.\" Obrigado, mensageira.") } }
+	end
+	if E.qtd("pena_grou") >= 3 then
+		return { linhas = {
+			L("poeta", "feliz", "Três penas de grou! Agora o poema voa sozinho."),
+			L("poeta", "feliz", "Tome este coração de papel. Eu o dobrei pensando em quem atravessa o mar."),
+		}, fim = function(mundo)
+			E.tirar("pena_grou", 3); E.concluirMissao("haicai"); E.dar("coracao_papel", 1); E.marcar("haicai_passeio")
+			mundo.aviso("+1 coração")
+		end }
+	end
+	return { linhas = {
+		L("poeta", "neutro", "Falta uma palavra ao meu poema, e ela está nas penas dos grous de papel."),
+		L("poeta", "neutro", "Me traga três penas de grou? Os grous derrubam algumas quando caem. (" .. E.qtd("pena_grou") .. "/3)"),
+	}, fim = function() E.iniciarMissao("haicai") end }
+end
+
+D.haicai_bambuzal = function(E)
+	return { linhas = { L("poeta", "feliz", "Vim ouvir o vento entre os bambus. Seu poema está com ele.") } }
+end
+
+D.yuzu_bambu = function(E)
+	return { linhas = { L("menina", "feliz", "Eu vim escondida no barco do Seu Nori! Não conta pra ninguém!") } }
+end
+
+D.guardiao_inicio = function(E)
+	return { linhas = {
+		L("sumire", "neutro", "Guardião de Jade... essa linha de tinta está te machucando."),
+		L("sumire", "neutro", "(As pedras do templo tremem. Ele não vai ouvir antes de cair.)"),
+	} }
+end
+
+D.guardiao_fim = function(E)
+	return { linhas = {
+		L("sumire", "feliz", "A linha partiu, e o verde voltou para a ilha!"),
+		L("sumire", "feliz", "O Guardião deixou um pouco de jade no meu pincel. Corte de Jade: agora ele corta touceiras de bambu."),
 	} }
 end
 

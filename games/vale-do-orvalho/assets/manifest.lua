@@ -73,38 +73,74 @@ M.sprites = {
   aspersor      = { opt('mundo/irrigacao', 'aspersor_0', { anim = { 'mundo/irrigacao', 'aspersor' } }), opt('mundo/objetos', 'aspersor_0'), opt('tmp/objetos', 'aspersor') },
   bau           = { opt('mundo/objetos', 'bau_0'), opt('tmp/objetos', 'bau') },
   tocha         = { opt('tmp/objetos', 'tocha') },
+  -- mina, pesca e festival
+  escada_sobe   = { opt('mundo/objetos', 'escada_subir_0'), opt('tmp/objetos', 'escada_mina') },
+  escada_desce  = { opt('mundo/objetos', 'escada_descer_0'), opt('tmp/objetos', 'escada_mina') },
+  bau_tesouro   = { opt('mundo/objetos', 'bau_0'), opt('tmp/objetos', 'bau') },
+  lanterna      = { opt('mundo/luzes', 'lanterna_0', { anim = { 'mundo/luzes', 'lanterna' } }), opt('tmp/objetos', 'lampiao') },
+  barraca       = { opt('mundo/objetos', 'balcao_0'), opt('tmp/objetos', 'balcao') },
+}
+
+-- efeitos animados soltos (pesca, clima): clipe de um .anim.json
+M.efeitosMundo = {
+  flutuador = { 'mundo/clima_pesca', 'flutuador' },
+  peixe     = { 'mundo/clima_pesca', 'peixe' },
+  anel      = { 'mundo/clima_pesca', 'anel' },
+  bolha     = { 'mundo/clima_pesca', 'bolha' },
+  respingo  = { 'mundo/clima_pesca', 'respingo' },
+  vaga_lume = { 'mundo/clima_pesca', 'vaga_lume' },
+}
+
+-- partículas (.particles.json do editor de partículas da IDE); textura "atlas#clipe" usa os quadros do clipe
+M.particulas = {
+  chuva = 'assets/particulas/chuva.particles.json',
+  tempestade = 'assets/particulas/tempestade.particles.json',
+  neve = 'assets/particulas/neve.particles.json',
+  folhas = 'assets/particulas/folhas.particles.json',
+  vaga_lumes = 'assets/particulas/vaga_lumes.particles.json',
+  lanternas = 'assets/particulas/lanternas.particles.json',
+  poeira = 'assets/particulas/poeira.particles.json',
+}
+
+-- inimigos da mina: animação com clipes andar/atacar/morrer_<dir>
+M.inimigos = {
+  gosma = { anim = 'mundo/inimigos/gosma' },
+  morcego = { anim = 'mundo/inimigos/morcego' },
+  pedra_viva = { anim = 'mundo/inimigos/pedra_viva', disfarce = 'pedra' },
 }
 
 -- ------------------------------------------------------------------ terrenos
 -- Terrenos com autotile. "blob": máscara de 8 vizinhos (N=1 L=2 S=4 O=8, NE=16 SE=32 SO=64 NO=128;
 -- cantos só contam com os dois lados vizinhos) e frames "mascara_{mascara}_0"; "variantes" = quantos
 -- "variante_N_0" de preenchimento existem; "quadros" > 1 = animado (frame "mascara_{mascara}_{q}").
--- "tmp" = nomes de tile do tileset provisório dos mapas (assets/tmp/terreno) que viram este terreno
--- na hora de desenhar; "*" no fim casa com prefixo. "reserva" = desenho antigo de 16 máscaras.
+-- Os mapas já são pintados com estes tilesets (assets/tileset.json) no editor de tilemap; o jogo
+-- usa esta tabela para saber o terreno lógico (passos, água) e para os terrenos que ele mesmo
+-- desenha (solo arado, cerca, caminho colocado). "reserva" = desenho antigo de 16 máscaras.
 M.terrenos = {
-  ['grama']            = { atlas = 'mundo/terrenos/grama', variantes = 9, chanceVariante = 0.18, tmp = { 'grama', 'grama_2', 'grama_3', 'grama_flores', 'grama_flores_2', 'grama_auto_*' } },
-  ['terra-batida']     = { atlas = 'mundo/terrenos/terra_batida', variantes = 9, tmp = { 'terra', 'terra_auto_*' } },
-  ['agua']             = { atlas = 'mundo/terrenos/agua_rasa', quadros = 4, fps = 5, variantes = 9, tmp = { 'agua_auto_*' } },
-  ['agua-funda']       = { atlas = 'mundo/terrenos/agua_funda', quadros = 4, fps = 4, variantes = 9, tmp = { 'agua_funda' } },
-  ['areia']            = { atlas = 'mundo/terrenos/areia', variantes = 9, tmp = { 'areia', 'areia_2' } },
-  ['caminho-de-pedra'] = { atlas = 'mundo/terrenos/caminho_de_pedra', variantes = 9, tmp = { 'caminho_pedra' } },
-  ['paralelepipedo']   = { atlas = 'mundo/terrenos/paralelepipedo', variantes = 9, tmp = { 'paralelepipedo' } },
-  ['calcada']          = { atlas = 'mundo/terrenos/calcada', variantes = 9, tmp = { 'calcada' } },
-  ['canteiro']         = { atlas = 'mundo/terrenos/canteiro', variantes = 9, tmp = { 'canteiro' } },
-  ['piso-de-madeira']  = { atlas = 'mundo/terrenos/piso_de_madeira', variantes = 9, tmp = { 'piso_madeira' } },
-  ['piso-de-pedra']    = { atlas = 'mundo/terrenos/piso_de_pedra', variantes = 9, tmp = { 'piso_pedra' } },
-  ['tapete']           = { atlas = 'mundo/terrenos/tapete', tmp = { 'tapete' } },
-  ['chao-de-caverna']  = { atlas = 'mundo/terrenos/chao_de_caverna', variantes = 9, tmp = { 'caverna_chao', 'caverna_chao_2' } },
-  ['trilhos']          = { atlas = 'mundo/terrenos/trilhos', tmp = { 'deco_trilho' } },
-  ['ponte']            = { atlas = 'mundo/terrenos/ponte_de_madeira', tmp = { 'ponte_v', 'ponte_h' } },
-  ['penhasco']         = { atlas = 'mundo/terrenos/penhasco', tmp = { 'penhasco' } },
+  ['grama']            = { atlas = 'mundo/terrenos/grama', variantes = 9, chanceVariante = 0.18 },
+  ['terra-batida']     = { atlas = 'mundo/terrenos/terra_batida', variantes = 9 },
+  ['agua']             = { atlas = 'mundo/terrenos/agua_rasa', quadros = 4, fps = 5, variantes = 9 },
+  ['agua-funda']       = { atlas = 'mundo/terrenos/agua_funda', quadros = 4, fps = 4, variantes = 9 },
+  ['areia']            = { atlas = 'mundo/terrenos/areia', variantes = 9 },
+  ['caminho-de-pedra'] = { atlas = 'mundo/terrenos/caminho_de_pedra', variantes = 9 },
+  ['paralelepipedo']   = { atlas = 'mundo/terrenos/paralelepipedo', variantes = 9 },
+  ['calcada']          = { atlas = 'mundo/terrenos/calcada', variantes = 9 },
+  ['canteiro']         = { atlas = 'mundo/terrenos/canteiro', variantes = 9 },
+  ['piso-de-madeira']  = { atlas = 'mundo/terrenos/piso_de_madeira', variantes = 9 },
+  ['piso-de-pedra']    = { atlas = 'mundo/terrenos/piso_de_pedra', variantes = 9 },
+  ['tapete']           = { atlas = 'mundo/terrenos/tapete' },
+  ['chao-de-caverna']  = { atlas = 'mundo/terrenos/chao_de_caverna', variantes = 9 },
+  ['trilhos']          = { atlas = 'mundo/terrenos/trilhos' },
+  ['ponte']            = { atlas = 'mundo/terrenos/ponte_de_madeira' },
+  ['penhasco']         = { atlas = 'mundo/terrenos/penhasco' },
+  ['parede-de-mina']   = { atlas = 'mundo/terrenos/parede_de_mina', variantes = 9 },
   -- terrenos desenhados pelo jogo (não vêm do mapa)
   ['terra-arada-seca']    = { atlas = 'mundo/terrenos/arado_seco', reserva = { 'solo', 'arado_seco_{mascara4}' } },
   ['terra-arada-molhada'] = { atlas = 'mundo/terrenos/arado_molhado', reserva = { 'solo', 'arado_molhado_{mascara4}' } },
   ['cerca']               = { atlas = 'mundo/terrenos/cerca', reserva = { 'tmp/objetos', 'cerca_{mascara4}' } },
   ['caminho-colocado']    = { atlas = 'mundo/terrenos/caminho_de_pedra', reserva = { 'tmp/objetos', 'caminho_pedra' } },
 }
--- tileset provisório dos mapas -> arquivo com o nome de cada tile
+-- tileset provisório (paredes internas, capacho, decoração) -> nomes dos tiles; sem redesenho
 M.nomesDeTiles = { ['assets/tmp/terreno.png'] = 'assets/tmp/terreno.indices.json' }
 
 -- ------------------------------------------------------------------ plantas
@@ -131,7 +167,7 @@ M.protagonista = { anim = 'cartografa' }
 -- ------------------------------------------------------------------ itens (ícones 16x16)
 -- Ícone padrão "itens:<id>"; ferramentas melhoradas usam o nível.
 M.itens = {
-  padrao = 'itens:{id}',
+  padrao = { 'itens:{id}', 'tmp/itens:{id}' },
   ferramenta = { 'mundo/itens:{id}_{nivel}_0', 'itens:{id}' },
   especiais = {},
 }

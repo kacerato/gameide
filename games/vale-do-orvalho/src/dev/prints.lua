@@ -20,7 +20,19 @@ end
 local function shot(name)
   wait(2)
   love.filesystem.createDirectory('prints')
-  love.graphics.captureScreenshot('prints/' .. name .. '.png')
+  -- salva a partir do canvas virtual (não depende de a janela estar visível)
+  local Screen = require 'src.core.screen'
+  local big = love.graphics.newCanvas(Screen.w * 4, Screen.h * 4)
+  love.graphics.push('all')
+  love.graphics.setCanvas(big)
+  love.graphics.clear(0, 0, 0, 1)
+  love.graphics.origin()
+  love.graphics.setColor(1, 1, 1, 1)
+  love.graphics.setBlendMode('alpha', 'premultiplied')
+  love.graphics.draw(Screen.canvas, 0, 0, 0, 4, 4)
+  love.graphics.setCanvas()
+  love.graphics.pop()
+  big:newImageData():encode('png', 'prints/' .. name .. '.png')
   print('print: ' .. name)
   wait(2)
 end
@@ -136,6 +148,79 @@ function P.script(App)
   wait(20)
   shot('15-controles-toque')
   UI.opcoes.toque = 'auto'
+  UI.stack = {}
+  -- M7: mina
+  World.enter('mina_4', 'entrada')
+  g.vida = 7
+  local Mine = require 'src.game.mine'
+  wait(40)
+  shot('16-mina-andar-4')
+  -- briga com inimigo
+  local e = World.enemies and World.enemies[1]
+  if e then
+    e.x, e.y, e.estado = World.player.x + 14, World.player.y - 2, 'perseguir'
+    World.player.dir = 'leste'
+    Inv.add('espada', 1)
+    wait(10)
+    shot('17-mina-inimigo')
+  end
+  World.enter('mina_10', 'entrada')
+  wait(30)
+  shot('18-mina-fundo')
+  g.vida = 10
+  -- M7: pesca (minigame)
+  g.minutos = 9 * 60
+  World.enter('praia', 'vila')
+  NPCs.snap(World)
+  World.player.x, World.player.y, World.player.dir = 20 * 16 + 8, 13 * 16 + 14, 'sul'
+  wait(20)
+  local Fishing = require 'src.game.fishing'
+  Fishing.start(World, UI)
+  local L = UI.top()
+  wait(50)
+  L.fase, L.peixe, L.t = 'fisgou', require('src.data.fish')[2], 0
+  wait(10)
+  shot('19-pesca-fisgou')
+  L.fase, L.tensao, L.progresso, L.zona, L.zonaV, L.largura, L.forca, L.picos, L.t, L.dentro = 'mini', 0.52, 0.6, 0.48, 0, 0.26, 0, 0, 0, true
+  L.update = function() end
+  wait(6)
+  shot('20-pesca-tensao')
+  UI.stack = {}
+  -- M8: estações e clima
+  g.estacao, g.dia, g.minutos, g.clima = 4, 8, 11 * 60, 'neve'
+  World.enter('fazenda', 'casa')
+  World.player.x, World.player.y = 20 * 16, 12 * 16
+  wait(90)
+  shot('21-inverno-neve')
+  g.estacao, g.clima, g.minutos = 3, 'vento', 15 * 60
+  World.enter('vila', 'oeste')
+  wait(90)
+  shot('22-outono-vento')
+  g.estacao, g.clima, g.minutos = 2, 'tempestade', 16 * 60
+  World.enter('praia', 'vila')
+  World.player.x, World.player.y = 16 * 16, 9 * 16
+  wait(80)
+  shot('23-tempestade')
+  -- festival
+  g.estacao, g.dia, g.minutos, g.clima = 2, 24, 20 * 60, 'sol'
+  World.enter('vila', 'oeste')
+  NPCs.snap(World)
+  World.player.x, World.player.y, World.player.dir = 15 * 16, 13 * 16 + 12, 'norte'
+  wait(100)
+  require('src.fx.fx').particles('lanternas', 17 * 16, 13 * 16, 9)
+  wait(70)
+  shot('24-festival-lanternas')
+  g.estacao, g.dia, g.minutos = 1, 6, 10 * 60
+  -- menus novos
+  local m2 = UI.open('inventario', 'mapa')
+  World.enter('vila', 'oeste') NPCs.snap(World)
+  wait(10) shot('25-menu-mapa')
+  State.current.presentesConhecidos.iara = { flor_silvestre = 'ama', cenoura = 'gosta', carvao = 'odeia', pedra = 'neutro' }
+  m2.tab = 'amigos' m2.detalhe = 'iara'
+  wait(10) shot('26-amigo-detalhe')
+  UI.stack = {}
+  UI.open('opcoes') wait(8) shot('27-opcoes')
+  UI.stack = {}
   require('src.game.save').delete(3)
   print('prints concluídos em ' .. love.filesystem.getSaveDirectory() .. '/prints')
   love.event.quit(0)

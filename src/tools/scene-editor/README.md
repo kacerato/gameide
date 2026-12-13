@@ -57,11 +57,32 @@ Convenções (as mesmas esperadas pelos geradores):
 - Desfazer/refazer, copiar/colar (entre cenas), duplicar, alinhar/distribuir na barra.
   Atalhos de teclado: Ctrl+Z/Y/C/V/D/S, Delete, setas.
 
+## Mundos com várias salas
+
+- **Só dados** (aba Cena → "Gerar código ao salvar" desligado): grava `"generateCode": false` na cena; salvar não
+  roda o gerador do framework. Ao desligar, o editor oferece apagar os arquivos gerados antes por essa cena
+  (nunca os que outra cena ainda gera, como um helper compartilhado).
+- **Loader de runtime** (botão "Ler no jogo" / painel Cena → "Loader" / comando `scene.runtimeLoader`): instala
+  `lib/gameide_scene.lua` (LÖVE, Solar2D, Lua puro) ou `GameIDE/SceneData.cs` (MonoGame, `namespace GameIDE`,
+  sem System.Text.Json/Convert/CultureInfo para rodar também no preview web). Lê `.scene.json` e a camada de
+  objetos de `.tilemap.json`, com entidades já em coordenadas do mundo (filhos compostos com o pai):
+  `Cena.load(p)` / `SceneData.Load(p)`, `fromTilemap(p, camada)`, `find`, `byId`, `withTag`, `ofType`, `withProp`.
+- **Objetos de um tilemap** (painel Cena → "Objetos de mapas", ou comando `scene.editTilemapObjects`): abre
+  `<mapa>.tilemap.json#objetos` no editor de cena, com os tiles ao fundo (camada travada). Cada objeto do Tiled
+  vira um objeto com origem (0,0); `type` aparece como "Tipo" no inspetor. Salvar relê o arquivo e troca só
+  `layers[type=object].objects` (+ `nextObjectId`/`nextLayerId`), mantendo o resto e a indentação.
+  Sprite do objeto (mesmas regras do editor de tilemap): `properties.atlas` + `frame` (prioridade), ou
+  `properties.sprite` = `"arquivo.atlas.json#frame"`, caminho de imagem, ou nome de frame (exato, depois
+  `<nome>_0`) nos `*.atlas.json` do projeto, preferindo atlas fora de `/tmp/`. Desenhado no tamanho do frame,
+  com a base ao centro do retângulo do objeto. A escrita usa `stringifyMap` do editor de tilemap.
+  Não edite o mesmo mapa nos dois editores ao mesmo tempo: cada um recarrega quando o outro grava.
+
 ## Arquivos
 
 `index.ts` (registro), `editor.ts` (orquestra), `viewport.ts` (canvas, gizmos, entrada),
 `store.ts` (estado + desfazer), `model.ts` (fábricas, árvore, matrizes), `assets.ts` (imagens/atlas/tilemap),
 `hierarchy.ts`, `inspector.ts` (inspetor, camadas, cena), `codegen.ts`, `ui.ts` (widgets + CSS de layout),
+`loaders.ts` (loaders de runtime Lua/C#), `tilemap-mode.ts` (objetos de tilemap ⇄ cena),
 `icons.ts` (pixel icons extras via `registerPixelIcon`: rect, circle, collider, empty, move, unlock, eyeoff,
 paste, duplicate, magnet, align, up, multi; e desenho deles no canvas).
 

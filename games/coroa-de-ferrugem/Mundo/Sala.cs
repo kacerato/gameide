@@ -45,6 +45,7 @@ public class Sala
     public List<ObjDef> Objetos = new List<ObjDef>();
     public Color CorFundo = new Color(27, 20, 36);
     public string Fala = "";
+    Tile[] tipos = TIPOS;
     bool sujo = true;
     RenderTarget2D alvo;
     Texture2D tiles;
@@ -67,6 +68,7 @@ public class Sala
         {
             first = tss.At(0).Get("firstGid").AsInt(1);
             s.colunasTileset = tss.At(0).Get("columns").AsInt(8);
+            s.LerPropriedades(tss.At(0));
         }
         s.Fundo = new int[s.L * s.A];
         s.Solid = new int[s.L * s.A];
@@ -103,6 +105,42 @@ public class Sala
         return s;
     }
 
+    /// <summary>
+    /// Propriedades por tile do editor de tilemap (tileset.tileProperties: solid, platform, ladder, spike)
+    /// + as do jogo (breakable: "explosao" | "martelo", ceiling: true). Sem elas vale a tabela TIPOS.
+    /// </summary>
+    void LerPropriedades(JsonValue ts)
+    {
+        var tp = ts.Get("tileProperties");
+        if (tp.Kind != JsonKind.Object || tp.Count == 0) return;
+        int n = Math.Max(ts.Get("tileCount").AsInt(TIPOS.Length), TIPOS.Length);
+        tipos = new Tile[n];
+        for (int i = 0; i < n; i++) tipos[i] = Tile.Vazio;
+        foreach (var k in tp.Keys)
+        {
+            int idx;
+            if (!int.TryParse(k, out idx) || idx < 0 || idx >= n) continue;
+            var p = tp.Get(k);
+            string quebra = p.Get("breakable").AsString("");
+            Tile t = Tile.Vazio;
+            if (p.Get("solid").AsBool()) t = Tile.Solido;
+            if (p.Get("platform").AsBool()) t = Tile.Plataforma;
+            if (p.Get("ladder").AsBool()) t = p.Get("platform").AsBool() ? Tile.EscadaTopo : Tile.Escada;
+            if (p.Get("spike").AsBool()) t = p.Get("ceiling").AsBool() ? Tile.EspinhoTeto : Tile.Espinho;
+            if (quebra == "explosao") t = Tile.Rachado;
+            if (quebra == "martelo") t = Tile.Caixa;
+            tipos[idx] = t;
+        }
+    }
+
+    /// <summary>põe um tile na camada sólida (grade do chefe, por exemplo)</summary>
+    public void Colocar(int tx, int ty, int local)
+    {
+        if (tx < 0 || ty < 0 || tx >= L || ty >= A) return;
+        Solid[ty * L + tx] = local;
+        sujo = true;
+    }
+
     void LerObjeto(JsonValue o)
     {
         var props = o.Get("props");
@@ -125,8 +163,8 @@ public class Sala
         if (tx < 0 || tx >= L) return Tile.Solido;
         if (ty < 0 || ty >= A) return Tile.Vazio;
         int v = Solid[ty * L + tx];
-        if (v < 0 || v >= TIPOS.Length) return v < 0 ? Tile.Vazio : Tile.Solido;
-        return TIPOS[v];
+        if (v < 0 || v >= tipos.Length) return v < 0 ? Tile.Vazio : Tile.Solido;
+        return tipos[v];
     }
 
     public static bool Bloqueia(Tile t) { return t == Tile.Solido || t == Tile.Rachado || t == Tile.Caixa; }

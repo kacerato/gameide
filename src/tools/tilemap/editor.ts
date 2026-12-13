@@ -5,18 +5,21 @@ import { History } from '../asset-kit/history';
 import { AutoSaver, IMAGE_RE, baseOf, download, loadImage, pickProjectFile, readJSON, readText, sibling, stem, writeChecked, writeFile } from '../asset-kit/io';
 import { btn, colorField, iconBtn, injectStyles, intField, numField, section, sep, smallBtn, textField, token } from '../asset-kit/ui';
 import { CanvasView, drawGrid, type ToolHandler } from '../asset-kit/view';
-import { assignRule, blobFor, names, retile, retileAll, neighbors, terrainIndex, terrains, type Terrain, valid } from './autotile';
+import { assignRule, edgeConnects, inferEdgeConnects, retile, retileAll, retileRect, neighbors, terrainBase, terrainDefs, terrainIndex, tilesetKey, type TerrainDef } from './autotile';
 import { terrainKit, terrainSample } from './terrain-kit';
 import { configureRules, tileSwatch } from './terrain-rules';
 import './terrain.css';
 import {
-  computeTilesetGrid, fromTiled, newTilemap, normalizeTilemap, relayoutTilesets, resizeMap, tileRect, tilesetFor, toLoveModule, toSolarModule, toTiled, toTiledLua, toTmx,
+  TILE_FLAGS, computeTilesetGrid, fromTiled, newTilemap, normalizeTilemap, relayoutTilesets, resizeMap, solidCell, stringifyMap, tileProps, tileRect, tilesetFor, toLoveModule, toSolarModule, toTiled, toTiledLua, toTmx,
   type MapObject, type ObjectLayer, type PropValue, type TileLayer, type TilemapFile, type Tileset,
 } from './model';
 
-type ToolId = 'brush' | 'terrain' | 'eraser' | 'bucket' | 'rect' | 'picker' | 'object' | 'hand';
+type ToolId = 'brush' | 'terrain' | 'eraser' | 'bucket' | 'rect' | 'picker' | 'region' | 'object' | 'hand';
+type TerrainShape = 'brush' | 'rect' | 'fill';
 type Side = 'tiles' | 'terrain' | 'layers' | 'object' | 'map' | null;
-interface Stamp { w: number; h: number; gids: number[] }
+/** skipEmpty: copied regions keep holes (0 = leave the cell as is) */
+interface Stamp { w: number; h: number; gids: number[]; skipEmpty?: boolean }
+interface Region { x0: number; y0: number; x1: number; y1: number }
 
 export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionContext): Disposable {
   injectStyles();
@@ -25,8 +28,11 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
   let tool: ToolId = 'brush';
   let stamp: Stamp = { w: 1, h: 1, gids: [1] };
   let tsIdx = 0;
-  let terrain: Terrain = 'grass';
+  let terrainKey = '';
+  let terrainShape: TerrainShape = 'brush';
   let families = terrainIndex(map);
+  let region: Region | null = null;
+  let solidBefore: Uint8Array | null = null;
   let busy = false;
   let side: Side = 'tiles';
   let grid = true;
@@ -36,16 +42,18 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
   let paletteArea = false;
   const images = new Map<string, ImageBitmap>();
   const history = new History<string>(60);
-  const saver = new AutoSaver(async () => { if (loaded) await writeFile(ctx, file, JSON.stringify(map)); }, 700, (e) => ctx.notify.error(`Erro ao salvar: ${String(e)}`));
+  /** last text this editor wrote/read: anything else on disk came from another tool (scene editor, game scripts) */
+  let diskText = '';
+  const saver = new AutoSaver(async () => { if (loaded) { diskText = stringifyMap(map); await writeFile(ctx, file, diskText); } }, 700, (e) => ctx.notify.error(`Erro ao salvar: ${String(e)}`));
 
-  const root = h('div', { class: 'ak-root' });
+  const root = h('div', { class: 'ak-root tm-root' });
   const topBar = h('div', { class: 'ak-bar' });
   const stage = h('div', { class: 'ak-stage' });
   const info = h('div', { class: 'ak-info' });
   const sidePanel = h('div', { class: 'ak-side' });
   const tabs = h('div', { class: 'ak-bar bottom' });
   stage.append(info);
-  root.append(topBar, stage, sidePanel, tabs);
+  root.append(topBar, h('div', { class: 'tm-main' }, stage, sidePanel), tabs);
   el.append(root);
 
   const layer = () => map.layers[layerIdx];
@@ -66,6 +74,85 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     g.drawImage(img, r.x, r.y, r.w, r.h, dx, dy + TH() - r.h, r.w, r.h);
   }
 
+  /* ---------------------------------------------------- object sprites */
+  type Frame = { x: number; y: number; w: number; h: number };
+  let frameIndex: Map<string, { atlas: string; image: string; f: Frame }[]> | null = null;
+  const spriteCache = new Map<string, { img: ImageBitmap; f: Frame } | null>();
+  async function buildFrameIndex() {
+    const { listProject } = await import('../asset-kit/io');
+    const idx = new Map<string, { atlas: string; image: string; f: Frame }[]>();
+    for (const rel of await listProject(ctx, (f) => f.endsWith('.atlas.json'))) {
+      try {
+        const a = JSON.parse(await readText(ctx, rel));
+        if (!a?.image || !Array.isArray(a.frames)) continue;
+        for (const fr of a.frames) {
+          if (!fr?.name || !fr.w || !fr.h) continue;
+          const list = idx.get(fr.name) ?? [];
+          list.push({ atlas: rel, image: a.image, f: { x: fr.x, y: fr.y, w: fr.w, h: fr.h } });
+          idx.set(fr.name, list);
+        }
+      } catch { /* not an atlas */ }
+    }
+    frameIndex = idx;
+    view.render();
+  }
+  /** properties.sprite = frame name (or "atlas.json#frame"); final art beats placeholder atlases in tmp/ */
+  function spriteFor(o: MapObject): { img: ImageBitmap; f: Frame } | null {
+    // accepted keys (shared with the scene editor): sprite = frame name | "atlas#frame" | image path; or atlas + frame
+    const p = o.properties;
+    const name = typeof p.atlas === 'string' && typeof p.frame === 'string' ? `${p.atlas}#${p.frame}` : p.sprite;
+    if (typeof name !== 'string' || !name || !frameIndex) return null;
+    if (IMAGE_RE.test(name)) {
+      const img = images.get(name);
+      if (img) return { img, f: { x: 0, y: 0, w: img.width, h: img.height } };
+      if (!pendingImages.has(name)) { pendingImages.add(name); void loadImage(ctx, name).then((im) => { images.set(name, im); view.render(); }, () => undefined); }
+      return null;
+    }
+    if (spriteCache.has(name)) return spriteCache.get(name)!;
+    const [atlasPart, framePart] = name.includes('#') ? name.split('#') : [null, name];
+    const cands = [...(frameIndex.get(framePart) ?? []), ...(frameIndex.get(framePart + '_0') ?? [])]
+      .filter((c) => !atlasPart || c.atlas.includes(atlasPart))
+      .sort((a, b) => Number(/(^|\/)tmp\//.test(a.atlas)) - Number(/(^|\/)tmp\//.test(b.atlas)));
+    const c = cands[0];
+    if (!c) { spriteCache.set(name, null); return null; }
+    const img = images.get(c.image);
+    if (img) { const v = { img, f: c.f }; spriteCache.set(name, v); return v; }
+    if (!pendingImages.has(c.image)) {
+      pendingImages.add(c.image);
+      void loadImage(ctx, c.image).then((im) => { images.set(c.image, im); view.render(); }, () => spriteCache.set(name, null));
+    }
+    return null;
+  }
+  const pendingImages = new Set<string>();
+
+  /** object labels placed without overlapping (greedy; hidden when there is no room) */
+  function drawLabels(g: CanvasRenderingContext2D, v: CanvasView) {
+    const objs: MapObject[] = [];
+    for (const l of map.layers) if (l.type === 'object' && l.visible) for (const o of l.objects) if (o.name || o.type) objs.push(o);
+    if (!objs.length) return;
+    if (selObj && objs.includes(selObj)) { objs.splice(objs.indexOf(selObj), 1); objs.unshift(selObj); }
+    v.screenTransform();
+    g.font = '11px ' + token('--ui', 'system-ui');
+    g.textBaseline = 'middle';
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
+    const hit = (r: { x: number; y: number; w: number; h: number }) => placed.some((p) => r.x < p.x + p.w && r.x + r.w > p.x && r.y < p.y + p.h && r.y + r.h > p.y);
+    const panel = token('--panel'), text = token('--text'), acc = token('--fw');
+    for (const o of objs) {
+      if (v.scale < 0.75 && o !== selObj) break;
+      const label = o.name || o.type;
+      const w = Math.ceil(g.measureText(label).width) + 8, hh = 15;
+      const sx = v.ox + o.x * v.scale, sy = v.oy + o.y * v.scale, sw = (o.width || TW() / 2) * v.scale, sh = (o.height || TH() / 2) * v.scale;
+      const spots = [{ x: sx + 2, y: sy + 2 }, { x: sx, y: sy - hh - 2 }, { x: sx, y: sy + sh + 2 }, { x: sx + sw + 2, y: sy }, { x: sx - w - 2, y: sy }];
+      const spot = spots.map((p) => ({ ...p, w, h: hh })).find((r) => !hit(r)) ?? (o === selObj ? { ...spots[0], w, h: hh } : null);
+      if (!spot) continue;
+      placed.push(spot);
+      g.globalAlpha = 0.85; g.fillStyle = panel; g.fillRect(spot.x, spot.y, spot.w, spot.h);
+      g.globalAlpha = 1; g.fillStyle = o === selObj ? acc : text; g.fillText(label, spot.x + 4, spot.y + hh / 2 + 0.5);
+    }
+    g.textBaseline = 'alphabetic';
+    v.worldTransform();
+  }
+
   function draw(g: CanvasRenderingContext2D, v: CanvasView) {
     const textC = token('--text'), accentC = token('--fw'), lineC = token('--line'), errC = token('--err');
     const W = map.width * TW(), H = map.height * TH();
@@ -74,7 +161,7 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     // visible cell range (culling)
     const x0 = Math.max(0, Math.floor(-v.ox / v.scale / TW())), y0 = Math.max(0, Math.floor(-v.oy / v.scale / TH()));
     const x1 = Math.min(map.width, Math.ceil((v.cssW - v.ox) / v.scale / TW()) + 1), y1 = Math.min(map.height, Math.ceil((v.cssH - v.oy) / v.scale / TH()) + 1);
-    map.layers.forEach((l, li) => {
+    const drawLayer = (l: TilemapFile['layers'][number], li: number) => {
       if (!l.visible) return;
       g.globalAlpha = l.opacity * (li !== layerIdx && layer()?.type === 'tile' && (layer() as TileLayer).collision ? 0.6 : 1);
       if (l.type === 'tile') {
@@ -87,12 +174,23 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       } else {
         g.globalAlpha = l.opacity;
         for (const o of l.objects) {
-          g.fillStyle = l.color + '33'; g.fillRect(o.x, o.y, o.width || TW() / 2, o.height || TH() / 2);
+          const w = o.width || TW() / 2, hh = o.height || TH() / 2;
+          const spr = spriteFor(o);
+          if (spr) {
+            // same anchor the games use: bottom-centre of the object rectangle
+            const f = spr.f;
+            g.drawImage(spr.img, f.x, f.y, f.w, f.h, Math.round(o.x + w / 2 - f.w / 2), Math.round(o.y + hh - f.h), f.w, f.h);
+          } else { g.fillStyle = l.color + '33'; g.fillRect(o.x, o.y, w, hh); }
           g.strokeStyle = o === selObj ? textC : l.color; g.lineWidth = (o === selObj ? 2 : 1) / v.scale;
-          g.strokeRect(o.x, o.y, o.width || TW() / 2, o.height || TH() / 2);
+          if (spr && o !== selObj) g.setLineDash([3 / v.scale, 3 / v.scale]);
+          g.strokeRect(o.x, o.y, w, hh);
+          g.setLineDash([]);
         }
       }
-    });
+    };
+    // tile layers marked "above" are drawn after every object layer, like in the game
+    map.layers.forEach((l, li) => { if (!(l.type === 'tile' && l.above)) drawLayer(l, li); });
+    map.layers.forEach((l, li) => { if (l.type === 'tile' && l.above) drawLayer(l, li); });
     g.globalAlpha = 1;
     if (grid) {
       g.globalAlpha = document.documentElement.dataset.theme === 'light' ? .27 : .72;
@@ -100,16 +198,10 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       g.globalAlpha = 1;
     }
     v.worldTransform();
-    // object labels
-    for (const l of map.layers) if (l.type === 'object' && l.visible) for (const o of l.objects) if (o.name || o.type) {
-      v.screenTransform();
-      g.font = '11px ' + token('--ui', 'system-ui'); g.fillStyle = textC;
-      g.fillText(o.name || o.type, v.ox + o.x * v.scale + 3, v.oy + o.y * v.scale + 12);
-      v.worldTransform();
-    }
+    drawLabels(g, v);
     // previews
     const L = layer();
-    if (hoverCell && L?.type === 'tile' && (tool === 'brush')) {
+    if (hoverCell && L?.type === 'tile' && tool === 'brush') {
       g.globalAlpha = 0.6;
       stampCells(hoverCell.x, hoverCell.y, (x, y, gid) => { if (L.collision) { g.fillStyle = errC; g.fillRect(x * TW(), y * TH(), TW(), TH()); } else drawTile(g, gid, x * TW(), y * TH()); });
       g.globalAlpha = 1;
@@ -118,6 +210,12 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       const ax = Math.min(rectPreview.x0, rectPreview.x1), ay = Math.min(rectPreview.y0, rectPreview.y1);
       g.strokeStyle = accentC; g.lineWidth = 2 / v.scale;
       g.strokeRect(ax * TW(), ay * TH(), (Math.abs(rectPreview.x1 - rectPreview.x0) + 1) * TW(), (Math.abs(rectPreview.y1 - rectPreview.y0) + 1) * TH());
+    }
+    if (tool === 'region' && region) {
+      const r = regionRect()!;
+      g.strokeStyle = accentC; g.lineWidth = 2 / v.scale; g.setLineDash([5 / v.scale, 4 / v.scale]);
+      g.strokeRect(r.ax * TW(), r.ay * TH(), (r.bx - r.ax + 1) * TW(), (r.by - r.ay + 1) * TH());
+      g.setLineDash([]);
     }
     if (objPreview) { g.strokeStyle = textC; g.setLineDash([4 / v.scale, 3 / v.scale]); g.lineWidth = 1 / v.scale; g.strokeRect(objPreview.x, objPreview.y, objPreview.w, objPreview.h); g.setLineDash([]); }
     v.screenTransform();
@@ -137,7 +235,7 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     map = normalizeTilemap(JSON.parse(s));
     layerIdx = Math.min(layerIdx, map.layers.length - 1);
     tsIdx = Math.max(0, Math.min(tsIdx, map.tilesets.length - 1));
-    selObj = null;
+    selObj = null; region = null; renderRegionBar();
     changed(); renderSide();
     void ensureImages().then(renderSide);
   }
@@ -152,6 +250,26 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     }
   }
 
+  const collisionLayer = () => map.layers.find((l): l is TileLayer => l.type === 'tile' && l.collision);
+  const hasSolidProps = () => map.tilesets.some((t) => t.properties?.solid !== undefined || Object.values(t.terrainProperties ?? {}).some((p) => p.solid !== undefined) || Object.values(t.tileProperties ?? {}).some((p) => p.solid !== undefined));
+  function solidSnapshot(): Uint8Array | null {
+    if (!collisionLayer() || !hasSolidProps()) return null;
+    const out = new Uint8Array(map.width * map.height);
+    for (let k = 0; k < out.length; k++) out[k] = solidCell(map, k) ? 1 : 0;
+    return out;
+  }
+  /** apply only what changed since `before`: manual collision marks elsewhere are kept */
+  function syncCollision(before: Uint8Array | null) {
+    const C = collisionLayer();
+    if (!before || !C) return 0;
+    let n = 0;
+    for (let k = 0; k < before.length; k++) {
+      const now = solidCell(map, k) ? 1 : 0;
+      if (now !== before[k]) { C.data[k] = now; n++; }
+    }
+    return n;
+  }
+
   function paint(cx: number, cy: number, erase: boolean) {
     const L = layer();
     if (L?.type !== 'tile') return;
@@ -164,20 +282,25 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     };
     if (erase) put(cx, cy, 0);
     else if (tool === 'terrain') {
-      const ts = map.tilesets[tsIdx];
-      const rule = ts?.terrainRules?.[terrain];
-      if (ts && valid(rule, ts)) put(cx, cy, ts.firstGid + rule[0]);
-    } else stampCells(cx, cy, (x, y, gid) => put(x, y, L.collision ? 1 : gid));
+      const def = currentTerrain();
+      if (def) put(cx, cy, terrainBase(def));
+    } else {
+      // multi-tile stamps tile seamlessly along the stroke instead of overlapping
+      if (stamp.w * stamp.h > 1 && (((cx - start.x) % stamp.w) || ((cy - start.y) % stamp.h))) return;
+      stampCells(cx, cy, (x, y, gid) => { if (!(stamp.skipEmpty && !gid)) put(x, y, L.collision ? 1 : gid); });
+    }
   }
 
   function bucket(cx: number, cy: number) {
     const L = layer();
     if (L?.type !== 'tile' || cx < 0 || cy < 0 || cx >= map.width || cy >= map.height) return;
     const target = L.data[cy * map.width + cx];
-    const val = (x: number, y: number) => (L.collision ? 1 : stamp.gids[((y - cy) % stamp.h + stamp.h) % stamp.h * stamp.w + ((x - cx) % stamp.w + stamp.w) % stamp.w]);
+    const def = tool === 'terrain' ? currentTerrain() : undefined;
+    const val = (x: number, y: number) => (L.collision ? 1 : def ? terrainBase(def) : stamp.gids[((y - cy) % stamp.h + stamp.h) % stamp.h * stamp.w + ((x - cx) % stamp.w + stamp.w) % stamp.w]);
     if (stamp.w === 1 && stamp.h === 1 && target === val(cx, cy)) return;
     const seen = new Uint8Array(map.width * map.height);
     const st = [cx, cy];
+    let bx0 = map.width, by0 = map.height, bx1 = -1, by1 = -1;
     while (st.length) {
       const y = st.pop()!, x = st.pop()!;
       if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
@@ -185,17 +308,25 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       if (seen[k] || L.data[k] !== target) continue;
       seen[k] = 1;
       L.data[k] = val(x, y);
+      if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y;
       st.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
     }
-    retileAll(map);
+    // only the filled area (and its border) is re-tiled: hand-placed pieces elsewhere stay as they are
+    if (!L.collision && bx1 >= bx0) retileRect(map, L, terrainIndex(map), bx0, by0, bx1, by1);
   }
 
   function fillRect(x0: number, y0: number, x1: number, y1: number) {
     const L = layer();
     if (L?.type !== 'tile') return;
     const ax = Math.max(0, Math.min(x0, x1)), ay = Math.max(0, Math.min(y0, y1)), bx = Math.min(map.width - 1, Math.max(x0, x1)), by = Math.min(map.height - 1, Math.max(y0, y1));
-    for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) L.data[y * map.width + x] = L.collision ? 1 : stamp.gids[((y - ay) % stamp.h) * stamp.w + ((x - ax) % stamp.w)];
-    retileAll(map);
+    if (ax > bx || ay > by) return; // entirely outside the map
+    const def = tool === 'terrain' ? currentTerrain() : undefined;
+    for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
+      const gid = L.collision ? 1 : def ? terrainBase(def) : stamp.gids[((y - ay) % stamp.h) * stamp.w + ((x - ax) % stamp.w)];
+      if (stamp.skipEmpty && !def && !gid) continue;
+      L.data[y * map.width + x] = gid;
+    }
+    if (!L.collision) retileRect(map, L, terrainIndex(map), ax, ay, bx, by);
   }
 
   const cell = (x: number, y: number) => ({ x: Math.floor(x / TW()), y: Math.floor(y / TH()) });
@@ -210,14 +341,14 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       const L = layer();
       if (tool === 'hand') return;
       if (tool === 'terrain') {
-        const ts = map.tilesets[tsIdx];
         if (L?.type !== 'tile' || L.collision || !L.visible) {
           active = false; ctx.notify.warn('Selecione uma camada de tiles visível para pintar terreno.'); return;
         }
-        if (!ts || !images.has(ts.image) || !valid(ts.terrainRules?.[terrain], ts)) {
-          active = false; setSide('terrain'); ctx.notify.warn('Adicione um conjunto ou configure as regras do terreno.'); return;
+        if (!currentTerrain()) {
+          active = false; setSide('terrain'); ctx.notify.warn('Escolha um terreno (ou adicione um tileset com regras).'); return;
         }
       }
+      if (tool === 'region') { region = { x0: c.x, y0: c.y, x1: c.x, y1: c.y }; renderRegionBar(); view.render(); return; }
       if (tool === 'object' || L?.type === 'object') {
         if (L?.type !== 'object') { ctx.notify.warn('Selecione uma camada de objetos'); active = false; return; }
         const hit = [...L.objects].reverse().find((o) => x >= o.x && y >= o.y && x <= o.x + (o.width || TW() / 2) && y <= o.y + (o.height || TH() / 2));
@@ -232,9 +363,11 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       if (tool === 'picker') { pick(c.x, c.y); active = false; return; }
       families = terrainIndex(map);
       snapshot();
-      if (tool === 'brush' || tool === 'terrain' || tool === 'eraser') { paint(c.x, c.y, tool === 'eraser'); view.render(); }
-      else if (tool === 'bucket') { bucket(c.x, c.y); changed(); active = false; }
-      else if (tool === 'rect') { rectPreview = { x0: c.x, y0: c.y, x1: c.x, y1: c.y }; view.render(); }
+      solidBefore = L.collision ? null : solidSnapshot();
+      const shape = tool === 'terrain' ? terrainShape : tool;
+      if (shape === 'fill' || shape === 'bucket') { bucket(c.x, c.y); syncCollision(solidBefore); changed(); active = false; }
+      else if (shape === 'rect') { rectPreview = { x0: c.x, y0: c.y, x1: c.x, y1: c.y }; view.render(); }
+      else if (tool === 'brush' || tool === 'terrain' || tool === 'eraser') { paint(c.x, c.y, tool === 'eraser'); view.render(); }
     },
     move(x, y) {
       const c = cell(x, y);
@@ -247,12 +380,14 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         objPreview = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; view.render(); return;
       }
       if (c.x === last.x && c.y === last.y) return;
+      if (tool === 'region' && region) { region.x1 = c.x; region.y1 = c.y; last = c; view.render(); return; }
+      if (rectPreview) { rectPreview.x1 = c.x; rectPreview.y1 = c.y; last = c; view.render(); return; }
       if (tool === 'brush' || tool === 'terrain' || tool === 'eraser') {
         // interpolate cells for fast strokes
         const n = Math.max(Math.abs(c.x - last.x), Math.abs(c.y - last.y));
         for (let i = 1; i <= n; i++) paint(Math.round(last.x + (c.x - last.x) * i / n), Math.round(last.y + (c.y - last.y) * i / n), tool === 'eraser');
         view.render();
-      } else if (tool === 'rect' && rectPreview) { rectPreview.x1 = c.x; rectPreview.y1 = c.y; view.render(); }
+      }
       last = c;
       updateInfo();
     },
@@ -271,14 +406,18 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         changed(); setSide('object');
         return;
       }
+      if (tool === 'region') { renderRegionBar(); return; }
       if (rectPreview) { fillRect(rectPreview.x0, rectPreview.y0, rectPreview.x1, rectPreview.y1); rectPreview = null; }
+      if (solidBefore) { syncCollision(solidBefore); solidBefore = null; }
       if (tool !== 'hand' && tool !== 'picker') changed();
     },
     cancel() {
       if (!active) return;
       active = false; rectPreview = null; objPreview = null;
       if (dragObj) { restore(dragObj.before); dragObj = null; return; }
+      if (tool === 'region') { region = null; renderRegionBar(); }
       if (tool === 'brush' || tool === 'terrain' || tool === 'eraser' || tool === 'rect') { const s = history.pop(); if (s) restore(s); }
+      solidBefore = null;
       view.render();
     },
     hover(x, y) { hoverCell = cell(x, y); view.render(); updateInfo(); },
@@ -295,7 +434,8 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
   }
 
   function setTool(t: ToolId) {
-    tool = t; view.panMode = t === 'hand'; renderTop();
+    if (t !== 'region') region = null;
+    tool = t; view.panMode = t === 'hand'; renderTop(); renderRegionBar();
     if (side === 'terrain') renderSide();
   }
 
@@ -391,11 +531,16 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       t('brush', 'pencil', 'Pincel'),
       btn('terrain-brush', 'Pintar terreno', () => setSide('terrain'), tool === 'terrain' ? 'on' : ''),
       t('eraser', 'eraser', 'Borracha'), t('bucket', 'bucket', 'Balde'), t('rect', 'rect', 'Retângulo preenchido'), t('picker', 'picker', 'Conta-gotas'),
+      t('region', 'copy', 'Selecionar região (copiar, recortar, preencher)'),
       t('object', 'select', 'Objetos (criar/mover)'), t('hand', 'hand', 'Mover a vista'),
       sep(),
       btn('hash', 'Grade', () => { grid = !grid; renderTop(); view.render(); }, grid ? 'on' : ''),
       btn('undo', 'Desfazer', undo), btn('redo', 'Refazer', redo),
-      btn('fullscreen', 'Ajustar', () => view.fit(map.width * TW(), map.height * TH())),
+      btn('fullscreen', 'Ajustar o mapa à tela', () => view.fit(map.width * TW(), map.height * TH(), 4)),
+      btn('layers', side ? 'Esconder painel (mais espaço para o mapa)' : 'Mostrar painel', () => {
+        setSide(side ? null : lastSide);
+        requestAnimationFrame(() => view.fit(map.width * TW(), map.height * TH(), 4));
+      }, side ? '' : 'on'),
       btn('more', 'Importar/exportar', async () => {
         const a = await ctx.notify.pick('Mapa', [{ label: 'Importar do Tiled (.tmx/.tmj)…', value: 'imp' }, { label: 'Exportar…', value: 'exp' }, { label: 'Redimensionar mapa…', value: 'size' }]);
         if (a === 'imp') await importTiled(); if (a === 'exp') await exportMenu(); if (a === 'size') await resize();
@@ -408,8 +553,11 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     fill(tabs, t('tiles', 'Tiles'), t('terrain', 'Terreno'), t('layers', 'Camadas'), t('object', 'Objeto'), t('map', 'Mapa'));
   }
 
+  let lastSide: Side = 'tiles';
   function setSide(s: Side) {
+    if (s) lastSide = s;
     side = s;
+    renderTop();
     if (s === 'terrain') setTool('terrain');
     else {
       if (s === 'tiles' && tool === 'terrain') setTool('brush');
@@ -446,40 +594,206 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     finally { busy = false; renderSide(); }
   }
 
-  function terrainPane() {
-    const ts = map.tilesets[tsIdx];
-    const img = ts && images.get(ts.image);
-    const pane = h('div', { class: 'ak-sec tr-pane' });
-    const blob = ts?.blob && blobFor(ts, ts.blob.type);
-    if (blob && terrains.includes(blob.type)) terrain = blob.type;
-    const options = h('div', { class: 'tr-options' }, ...(blob ? [terrain] : terrains).map(type => {
-      const rule = ts?.terrainRules?.[type];
-      const sample = img && valid(rule, ts) ? tileSwatch(ts, img, rule[15]) : terrainSample(type);
-      return h('button', { 'aria-pressed': String(tool === 'terrain' && type === terrain),
-        onclick: () => { terrain = type; setTool('terrain'); } }, sample, blob ? ts.name : names[type]);
-    }));
-    if (blob) options.style.gridTemplateColumns = '1fr';
-    pane.append(options);
-    if (ts) {
-      const select = h('select', { class: 'input', 'aria-label': 'Tileset do terreno' },
-        ...map.tilesets.map((set, i) => h('option', { value: i, selected: tsIdx === i }, set.name)));
-      select.onchange = () => { tsIdx = Number(select.value); renderSide(); };
-      pane.append(h('div', { class: 'tr-actions' }, select, smallBtn('autotile-rules', 'Regras', () => {
-        if (!img) return;
-        configureRules(ts, img, terrain, rule => {
-          snapshot(); assignRule(map, ts, terrain, rule);
-          changed(); setTool('terrain'); ctx.notify.info('Regras salvas e bordas atualizadas.');
-        });
-      }, { disabled: !img })));
-      if (!img) pane.append(h('p', null, 'Verifique a imagem do tileset em ' + ts.image));
-      else if (valid(ts.terrainRules?.[terrain], ts)) pane.append(h('p', null, blob ? '47 peças com cantos automáticos. Arraste para pintar.' : 'Arraste para pintar com bordas automáticas.'));
-      else pane.append(h('p', null, 'Configure 16 combinações ou adicione o conjunto pronto.'));
-    } else pane.append(h('p', null, 'Comece com 48 tiles de grama, terra e água, ou use a sua imagem.'));
-    if (!map.tilesets.some(t => t.name === 'Vale do Broto' && t.terrainRules && t.tileWidth === TW() && t.tileHeight === TH())) {
-      pane.append(smallBtn('terrain-brush', busy ? 'Gerando tiles…' : 'Adicionar terrenos prontos', () => void addTerrainKit(), { disabled: !loaded || busy, primary: !ts }));
+  function currentTerrain(): TerrainDef | undefined {
+    const defs = terrainDefs(map);
+    return defs.find((d) => d.key === terrainKey) ?? (terrainKey ? undefined : defs[0]);
+  }
+
+  /** where a terrain's properties live: whole tileset (one-terrain tilesets) or per terrain key */
+  function terrainPropsOf(def: TerrainDef, create = false): Record<string, PropValue> {
+    const ts = def.ts;
+    const single = !!def.blob || Object.keys(ts.terrainRules ?? {}).length <= 1;
+    if (!create) return (single ? ts.properties : ts.terrainProperties?.[def.rule]) ?? {};
+    if (single) return (ts.properties ??= {});
+    return ((ts.terrainProperties ??= {})[def.rule] ??= {});
+  }
+  /** drop empty property bags so reading never adds noise to the file */
+  function pruneProps() {
+    for (const ts of map.tilesets) {
+      if (ts.properties && !Object.keys(ts.properties).length) delete ts.properties;
+      for (const k of ['terrainProperties', 'tileProperties'] as const) {
+        const bag = ts[k];
+        if (!bag) continue;
+        for (const [key, v] of Object.entries(bag)) if (!Object.keys(v).length) delete bag[key];
+        if (!Object.keys(bag).length) delete ts[k];
+      }
     }
-    if (!ts) pane.append(smallBtn('image', 'Escolher tileset', () => void addTileset()));
+  }
+
+  /** toggles a boolean flag and syncs the collision layer with the change */
+  function flagChips(get: (create?: boolean) => Record<string, PropValue>, label: string): HTMLElement {
+    const props = get(false);
+    return h('div', { class: 'tm-flags', role: 'group', 'aria-label': label },
+      ...TILE_FLAGS.map((f) => h('button', { class: 'ak-chip' + (props[f.key] === true ? ' on' : ''), 'aria-pressed': String(props[f.key] === true), onclick: () => {
+        snapshot();
+        const before = solidSnapshot() ?? (collisionLayer() ? new Uint8Array(map.width * map.height).map((_v, k) => (solidCell(map, k) ? 1 : 0)) : null);
+        const p = get(true);
+        if (p[f.key] === true) delete p[f.key]; else p[f.key] = true;
+        pruneProps();
+        const n = syncCollision(before);
+        changed(); renderSide();
+        if (f.key === 'solid' && n) ctx.notify.info(`Colisão atualizada em ${n} células`);
+      } }, f.label)));
+  }
+
+  function terrainPane() {
+    const defs = terrainDefs(map);
+    const def = currentTerrain();
+    if (def) terrainKey = def.key;
+    const pane = h('div', { class: 'ak-sec tr-pane' });
+    if (!defs.length) {
+      pane.append(h('p', null, map.tilesets.length ? 'Nenhum tileset deste mapa define terrenos. Configure as regras de um tileset ou importe um tileset.json.' : 'Comece com 48 tiles de grama, terra e água, ou use a sua imagem.'));
+    } else {
+      const options = h('div', { class: 'tr-options tm-terrains' }, ...defs.map((d) => {
+        const img = images.get(d.ts.image);
+        const sample = img ? tileSwatch(d.ts, img, d.blob ? d.blob.indices[255] : d.cardinal[15]) : terrainSample('grass');
+        return h('button', { 'aria-pressed': String(tool === 'terrain' && d.key === terrainKey), title: d.name,
+          onclick: () => {
+            terrainKey = d.key; tsIdx = map.tilesets.indexOf(d.ts);
+            // maps with one layer per terrain: paint on that terrain's own layer
+            const own = map.layers.findIndex((l) => l.type === 'tile' && !l.collision && l.name.trim().toLowerCase() === d.name.trim().toLowerCase());
+            if (own >= 0 && own !== layerIdx) { layerIdx = own; updateInfo(); ctx.notify.info(`Camada "${map.layers[own].name}" selecionada`); }
+            setTool('terrain');
+          } }, sample, h('span', null, d.name),
+          h('small', { class: 'muted' }, d.blob ? '47' : '16'));
+      }));
+      pane.append(options);
+    }
+    if (def) {
+      const img = images.get(def.ts.image);
+      const shapes: [TerrainShape, string, string][] = [['brush', 'pencil', 'Pincel'], ['rect', 'rect', 'Retângulo'], ['fill', 'bucket', 'Balde']];
+      pane.append(
+        h('div', { class: 'tm-shapes', role: 'group', 'aria-label': 'Forma do terreno' }, ...shapes.map(([id, ic, label]) =>
+          h('button', { class: 'ak-chip' + (terrainShape === id ? ' on' : ''), 'aria-pressed': String(terrainShape === id), onclick: () => { terrainShape = id; setTool('terrain'); } }, icon(ic), label))),
+        h('p', null, `${def.name}: ${def.blob ? '47 peças com cantos' : '16 bordas'}. Propriedades de todos os tiles deste terreno:`),
+        flagChips((create) => terrainPropsOf(def, create), 'Propriedades do terreno'),
+        h('div', { class: 'tr-actions' },
+          smallBtn('autotile-rules', 'Regras', () => {
+            if (!img) return;
+            configureRules(def.ts, img, def.rule, (rule) => {
+              snapshot(); assignRule(map, def.ts, def.rule, rule);
+              changed(); setTool('terrain'); ctx.notify.info('Regras salvas e bordas atualizadas.');
+            });
+          }, { disabled: !img })),
+        ...(!img ? [h('p', null, 'Verifique a imagem do tileset em ' + def.ts.image)] : []));
+    }
+    pane.append(h('label', { class: 'ak-field' }, h('label', null, 'Borda do mapa conecta'), (() => {
+      const c = h('input', { type: 'checkbox', checked: edgeConnects(map) }) as HTMLInputElement;
+      c.onchange = () => { snapshot(); map.autotile = { ...(map.autotile ?? {}), edgeConnects: c.checked }; retileAll(map); changed(); };
+      return c;
+    })()));
+    const actions = h('div', { class: 'tr-actions' },
+      smallBtn('upload', 'tileset.json', () => void importTilesetJson(), { title: 'Adicionar ou atualizar terrenos de um tileset.json' }));
+    if (!map.tilesets.some(t => t.name === 'Vale do Broto' && t.terrainRules && t.tileWidth === TW() && t.tileHeight === TH())) {
+      actions.append(smallBtn('terrain-brush', busy ? 'Gerando tiles…' : 'Terrenos prontos', () => void addTerrainKit(), { disabled: !loaded || busy }));
+    }
+    if (!map.tilesets.length) actions.append(smallBtn('image', 'Escolher tileset', () => void addTileset()));
+    pane.append(actions);
     return pane;
+  }
+
+  /* --------------------------------------------------------- tileset.json */
+  async function tilesetJsonFiles(): Promise<string[]> {
+    const { listProject } = await import('../asset-kit/io');
+    return listProject(ctx, (f) => /(^|\/)tileset\.json$/i.test(f));
+  }
+
+  async function importTilesetJson() {
+    const files = await tilesetJsonFiles();
+    const rel = files.length === 1 ? files[0] : await pickProjectFile(ctx, 'tileset.json', (f) => /\.json$/i.test(f) && !/\.(tilemap|atlas|anim|particles|scene|pixel|sfx)\.json$/i.test(f));
+    if (!rel) return;
+    let defs: Tileset[];
+    try {
+      const raw = JSON.parse(await readText(ctx, rel));
+      defs = (Array.isArray(raw?.tilesets) ? raw.tilesets : Array.isArray(raw) ? raw : [raw]).filter((t: any) => t && t.image);
+    } catch (e) { ctx.notify.error(`tileset.json inválido: ${String(e)}`); return; }
+    if (!defs.length) { ctx.notify.warn('Nenhum tileset nesse arquivo'); return; }
+    const byKey = new Map(map.tilesets.map((t) => [tilesetKey(t), t]));
+    const missing = defs.filter((d) => !byKey.has(tilesetKey(d)));
+    const choice = await ctx.notify.pick(`${baseOf(rel)}: ${defs.length} tilesets`, [
+      { label: 'Atualizar os que já estão no mapa', detail: `${defs.length - missing.length} por id: regras, blob, propriedades`, value: '__update' },
+      ...(missing.length ? [{ label: `Adicionar todos os ${missing.length} que faltam`, value: '__all' }] : []),
+      ...missing.map((d) => ({ label: `Adicionar ${d.name}`, detail: d.id ?? d.image, value: tilesetKey(d) })),
+    ]);
+    if (!choice) return;
+    snapshot();
+    const list = [...map.tilesets];
+    const keep = ['firstGid'] as const;
+    for (const d of defs) {
+      const cur = byKey.get(tilesetKey(d));
+      if (cur && choice === '__update') {
+        const fg = cur[keep[0]];
+        Object.assign(cur, JSON.parse(JSON.stringify(d)), { firstGid: fg });
+      } else if (!cur && (choice === '__all' || choice === tilesetKey(d))) list.push({ ...JSON.parse(JSON.stringify(d)), firstGid: 0 });
+    }
+    relayoutTilesets(map, list);
+    retileAll(map);
+    await ensureImages();
+    changed(); renderSide();
+    ctx.notify.info('Terrenos do tileset.json aplicados');
+  }
+
+  async function saveTilesetJson() {
+    const files = await tilesetJsonFiles();
+    let saved = 0;
+    for (const rel of files) {
+      let raw: any;
+      try { raw = JSON.parse(await readText(ctx, rel)); } catch { continue; }
+      const list: any[] = Array.isArray(raw?.tilesets) ? raw.tilesets : [];
+      let touched = false;
+      for (const entry of list) {
+        const ts = map.tilesets.find((t) => t.id && t.id === entry.id);
+        if (!ts) continue;
+        for (const k of ['properties', 'terrainProperties', 'tileProperties', 'terrainNames'] as const) {
+          if (ts[k] && Object.keys(ts[k]!).length) entry[k] = ts[k]; else delete entry[k];
+        }
+        touched = true; saved++;
+      }
+      if (touched) await writeFile(ctx, rel, JSON.stringify(raw, null, 1) + '\n');
+    }
+    ctx.notify[saved ? 'info' : 'warn'](saved ? `Propriedades gravadas em ${saved} tilesets` : 'Nenhum tileset deste mapa tem id em um tileset.json do projeto');
+  }
+
+  /* --------------------------------------------------------------- region */
+  const regionBar = h('div', { class: 'tm-region', hidden: true });
+  stage.append(regionBar);
+  const regionRect = () => region && { ax: Math.max(0, Math.min(region.x0, region.x1)), ay: Math.max(0, Math.min(region.y0, region.y1)), bx: Math.min(map.width - 1, Math.max(region.x0, region.x1)), by: Math.min(map.height - 1, Math.max(region.y0, region.y1)) };
+  function copyRegion(cut: boolean) {
+    const r = regionRect(); const L = layer();
+    if (!r || L?.type !== 'tile') return;
+    const gids: number[] = [];
+    for (let y = r.ay; y <= r.by; y++) for (let x = r.ax; x <= r.bx; x++) gids.push(L.data[y * map.width + x]);
+    stamp = { w: r.bx - r.ax + 1, h: r.by - r.ay + 1, gids, skipEmpty: true };
+    if (cut) clearRegion();
+    region = null; renderRegionBar(); setTool('brush');
+    ctx.notify.info(`Carimbo ${stamp.w}×${stamp.h} pronto: toque no mapa para colar`);
+  }
+  function clearRegion() {
+    const r = regionRect(); const L = layer();
+    if (!r || L?.type !== 'tile') return;
+    snapshot(); const before = L.collision ? null : solidSnapshot();
+    for (let y = r.ay; y <= r.by; y++) for (let x = r.ax; x <= r.bx; x++) L.data[y * map.width + x] = 0;
+    if (!L.collision) retileRect(map, L, terrainIndex(map), r.ax, r.ay, r.bx, r.by);
+    syncCollision(before); changed();
+  }
+  function fillRegion() {
+    const r = regionRect(); const L = layer();
+    if (!r || L?.type !== 'tile') return;
+    snapshot(); const before = L.collision ? null : solidSnapshot();
+    fillRect(r.ax, r.ay, r.bx, r.by);
+    syncCollision(before); changed();
+  }
+  function renderRegionBar() {
+    const r = tool === 'region' && regionRect();
+    regionBar.hidden = !r;
+    if (!r) { fill(regionBar); return; }
+    fill(regionBar,
+      h('small', null, `${r.bx - r.ax + 1}×${r.by - r.ay + 1}`),
+      smallBtn('copy', 'Copiar', () => copyRegion(false)),
+      smallBtn('scissors', 'Recortar', () => copyRegion(true)),
+      smallBtn('bucket', 'Preencher', () => fillRegion(), { title: 'Preencher com o carimbo atual' }),
+      smallBtn('trash', 'Apagar', () => clearRegion()),
+      iconBtn('close', 'Cancelar seleção', () => { region = null; renderRegionBar(); view.render(); }));
   }
 
   function tilesSec(): HTMLElement {
@@ -538,7 +852,11 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       if (tool !== 'bucket' && tool !== 'rect') setTool('brush');
       drawPal();
     });
-    return section('Tiles', chips, note, h('div', { style: { overflow: 'auto', maxHeight: '32dvh' } }, c));
+    const single = stamp.w * stamp.h === 1 && !stamp.skipEmpty && tilesetFor(map, stamp.gids[0]) === ts ? stamp.gids[0] - ts.firstGid : -1;
+    const propsSec = single >= 0 ? h('div', { class: 'tm-tileprops' },
+      h('small', { class: 'muted' }, `Tile ${single + 1}: propriedades próprias (além das do terreno: ${Object.keys(tileProps(map, stamp.gids[0])).filter((k) => !(ts.tileProperties?.[single] ?? {})[k]).join(', ') || 'nenhuma'})`),
+      flagChips((create) => (create ? ((ts.tileProperties ??= {})[single] ??= {}) : ts.tileProperties?.[single] ?? {}), 'Propriedades do tile')) : null;
+    return section('Tiles', chips, note, h('div', { style: { overflow: 'auto', maxHeight: '30dvh' } }, c), propsSec);
   }
 
   function layersSec(): HTMLElement {
@@ -547,6 +865,7 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         iconBtn('eye', l.visible ? 'Ocultar' : 'Mostrar', (e) => { e.stopPropagation(); l.visible = !l.visible; changed(); renderSide(); }, l.visible ? '' : 'ak-dim'),
         icon(l.type === 'object' ? 'select' : l.collision ? 'collision' : 'tilemap'),
         h('span', { class: 'grow' }, l.name),
+        l.type === 'tile' && l.above ? h('small', { class: 'muted' }, 'acima') : null,
         iconBtn('pencil', 'Renomear', async (e) => { e.stopPropagation(); const n = await ctx.notify.prompt('Nome da camada', l.name); if (n) { snapshot(); l.name = n; changed(); renderSide(); } }));
       return row;
     });
@@ -574,6 +893,11 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         } }, 'Excluir')),
       L && numField('Opacidade', () => Math.round(L.opacity * 100), (v) => { L.opacity = v / 100; changed(); }, { min: 0, max: 100 }),
       L?.type === 'object' && colorField('Cor', () => L.color, (v) => { L.color = v; changed(); }),
+      L?.type === 'tile' && !L.collision && h('label', { class: 'ak-field' }, h('label', null, 'Acima das entidades'), (() => {
+        const c = h('input', { type: 'checkbox', checked: !!L.above }) as HTMLInputElement;
+        c.onchange = () => { snapshot(); if (c.checked) L.above = true; else L.above = false; changed(); renderSide(); };
+        return c;
+      })()),
       h('div', { class: 'ak-list' }, ...items));
   }
 
@@ -628,7 +952,10 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         colorField('Fundo', () => map.background, (v) => { map.background = v; changed(); }),
         h('div', { class: 'ak-row', style: { marginTop: '6px' } },
           h('button', { class: 'btn small', onclick: () => void importTiled() }, 'Importar Tiled…'),
-          h('button', { class: 'btn small', onclick: () => void exportMenu() }, 'Exportar…'))),
+          h('button', { class: 'btn small', onclick: () => void exportMenu() }, 'Exportar…')),
+        h('div', { class: 'ak-row', style: { marginTop: '6px' } },
+          smallBtn('upload', 'Terrenos do tileset.json', () => void importTilesetJson()),
+          smallBtn('download', 'Gravar propriedades no tileset.json', () => void saveTilesetJson()))),
       section('Tilesets', smallBtn('plus', 'Adicionar tileset', () => void addTileset()), ...tsList));
   }
 
@@ -636,21 +963,45 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
   renderTop(); renderSide();
   (async () => {
     try {
+      try { diskText = await readText(ctx, file); } catch { diskText = ''; }
       map = normalizeTilemap(await readJSON<Partial<TilemapFile>>(ctx, file, () => newTilemap()));
+      // existing maps keep their border convention (art maps close it, draft maps open it)
+      if (map.autotile?.edgeConnects === undefined && typeof map.properties.bordaConecta !== 'boolean') {
+        const guess = inferEdgeConnects(map);
+        if (guess !== undefined) map.autotile = { ...(map.autotile ?? {}), edgeConnects: guess };
+      }
       loaded = true;
       layerIdx = Math.max(0, map.layers.findIndex((l) => l.type === 'tile' && !l.collision));
       view.fit(map.width * TW(), map.height * TH());
       await ensureImages();
       if (map.tilesets.length) stamp = { w: 1, h: 1, gids: [map.tilesets[0].firstGid] };
       renderSide(); updateInfo();
+      void buildFrameIndex();
     } catch (e: any) {
       fill(stage, h('div', { class: 'ak-empty' }, h('b', null, 'JSON inválido'), h('span', { class: 'ak-err' }, String(e?.message ?? e))));
     }
   })();
 
   const themeChanged = ctx.events.on('settings:changed', () => view.render());
+  // another tool wrote this file (e.g. the scene editor editing the object layer): reload when we have nothing pending
+  const external = ctx.events.on('fs:changed', (e: { path: string; kind: string }) => {
+    if (!loaded || e.kind !== 'write' || e.path !== ctx.project.abs(file)) return;
+    void readText(ctx, file).then((t) => {
+      if (t === diskText) return;
+      if (saver.dirty) { ctx.notify.warn(`${baseOf(file)} mudou fora do editor; as suas alterações pendentes serão gravadas por cima`); return; }
+      try {
+        snapshot();
+        map = normalizeTilemap(JSON.parse(t));
+        diskText = t;
+        layerIdx = Math.min(layerIdx, map.layers.length - 1);
+        selObj = null; spriteCache.clear();
+        void ensureImages(); view.render(); renderSide(); updateInfo();
+      } catch { /* half-written file: the next write event will bring the full text */ }
+    });
+  });
   return { dispose() {
     themeChanged.dispose();
+    external.dispose();
     void saver.close();
     view.dispose();
     for (const image of images.values()) image.close();

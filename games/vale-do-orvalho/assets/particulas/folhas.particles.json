@@ -1,0 +1,56 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "",
+  "pixelTexture": true,
+  "maxParticles": 80,
+  "emissionRate": 6,
+  "emitterLifetime": -1,
+  "lifetime": [
+    5,
+    8
+  ],
+  "speed": [
+    20,
+    40
+  ],
+  "direction": 20,
+  "spread": 40,
+  "gravity": {
+    "x": 6,
+    "y": 10
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    -2,
+    2
+  ],
+  "colors": [
+    "#ffffffff",
+    "#ffffffff",
+    "#ffffff00"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 10,
+    "dy": 110
+  },
+  "quadros": "mundo/clima_pesca#folha"
+}

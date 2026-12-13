@@ -8,8 +8,12 @@ local Manifest = require 'src.core.manifest'
 local Map = U.class()
 
 function Map.load(id)
+  return Map.fromData(id, Assets.readJson('maps/' .. id .. '.tilemap.json'))
+end
+
+--- cria o mapa a partir de uma tabela no formato .tilemap.json (arquivo ou gerada, como a mina)
+function Map.fromData(id, data)
   local self = Map.new()
-  local data = Assets.readJson('maps/' .. id .. '.tilemap.json')
   self.id = id
   self.w, self.h = data.width, data.height
   self.tw, self.th = data.tileWidth, data.tileHeight
@@ -21,7 +25,7 @@ function Map.load(id)
   self.waterGids = {}
   for _, ts in ipairs(data.tilesets or {}) do
     local img = Assets.image(ts.image)
-    local t = { imagePath = ts.image, first = ts.firstGid, count = ts.tileCount, columns = ts.columns, image = img, tw = ts.tileWidth, th = ts.tileHeight, margin = ts.margin or 0, spacing = ts.spacing or 0, quads = {} }
+    local t = { imagePath = ts.image, props = ts.properties or {}, blob = ts.blob, id = ts.id, first = ts.firstGid, count = ts.tileCount, columns = ts.columns, image = img, tw = ts.tileWidth, th = ts.tileHeight, margin = ts.margin or 0, spacing = ts.spacing or 0, quads = {} }
     self.tilesets[#self.tilesets + 1] = t
     local water = ts.terrainRules and ts.terrainRules.water
     if water then for _, li in ipairs(water) do self.waterGids[li + ts.firstGid] = true end end
@@ -39,7 +43,7 @@ function Map.load(id)
       else
         local entry = { name = l.name, data = l.data, visible = l.visible ~= false, opacity = l.opacity or 1 }
         self.layerByName[l.name] = entry
-        if l.name == 'Acima' then self.above[#self.above + 1] = entry else self.layers[#self.layers + 1] = entry end
+        if l.above or l.name == 'Acima' then self.above[#self.above + 1] = entry else self.layers[#self.layers + 1] = entry end
       end
     elseif l.type == 'object' then
       for _, o in ipairs(l.objects or {}) do
@@ -98,13 +102,23 @@ function Map:buildBatches()
   end
   local function build(entry)
     entry.batches, entry.frames, entry.fps = {}, nil, 5
-    local terr = {}
+    local terr, native = {}, {}
     for i, g in ipairs(entry.data) do
       if g and g > 0 then
         local ts = self:tileset(g)
-        if ts then terr[i] = Manifest.terrainForTile(ts.imagePath, g - ts.first) end
+        if ts then
+          if ts.blob or ts.props.agua then
+            -- tileset final (blob 47): desenha como está; o manifesto só diz qual terreno é
+            native[i] = true
+            terr[i] = Manifest.terrainOfImage(ts.imagePath)
+            if ts.props.agua then self.water[i] = true end
+          else
+            terr[i] = Manifest.terrainForTile(ts.imagePath, g - ts.first)
+          end
+        end
       end
     end
+    entry.terr = terr
     local function sameAt(x, y, key)
       if x < 0 or y < 0 or x >= self.w or y >= self.h then return true end -- borda conecta
       return terr[y * self.w + x + 1] == key
@@ -114,6 +128,26 @@ function Map:buildBatches()
         local x, y = (i - 1) % self.w, math.floor((i - 1) / self.w)
         local key = terr[i]
         local drawn = false
+        local tsn = native[i] and self:tileset(g)
+        if tsn then
+          local li = g - tsn.first
+          local fr = tsn.blob and tsn.blob.frames or 1
+          if fr > 1 then
+            -- água animada: quadros consecutivos a partir do índice base
+            local base = li - li % fr
+            entry.frames = entry.frames or {}
+            entry.fps = tsn.blob.fps or 5
+            for k = 0, fr - 1 do
+              entry.frames[k + 1] = entry.frames[k + 1] or {}
+              batchFor(entry.frames[k + 1], tsn.image):add(self:quad(tsn, tsn.first + base + k), x * self.tw, y * self.th)
+            end
+          else
+            batchFor(entry.batches, tsn.image):add(self:quad(tsn, g), x * self.tw, y * self.th)
+          end
+          drawn = true
+          key = nil
+        end
+        if key and key:sub(1, 4) == 'agua' and entry.name ~= 'Acima' then self.water[i] = true end
         if key then
           local t = Manifest.terrain(key)
           local mask = Manifest.blobMask(function(dx, dy) return sameAt(x + dx, y + dy, key) end)
@@ -169,6 +203,16 @@ end
 
 function Map:drawGround() drawEntries(self.layers) end
 function Map:drawAbove() drawEntries(self.above) end
+
+--- terreno lógico (manifesto) no tile, da camada mais de cima para a de baixo
+function Map:terrainAt(tx, ty)
+  if not self:inBounds(tx, ty) then return nil end
+  local i = self:index(tx, ty)
+  for k = #self.layers, 1, -1 do
+    local t = self.layers[k].terr
+    if t and t[i] then return t[i] end
+  end
+end
 
 function Map:inBounds(tx, ty) return tx >= 0 and ty >= 0 and tx < self.w and ty < self.h end
 function Map:index(tx, ty) return ty * self.w + tx + 1 end

@@ -10,6 +10,7 @@ add('regador',   { nome = 'Regador',   tipo = 'ferramenta', desc = 'Rega a terra
 add('machado',   { nome = 'Machado',   tipo = 'ferramenta', desc = 'Corta galhos, tocos e árvores.' })
 add('picareta',  { nome = 'Picareta',  tipo = 'ferramenta', desc = 'Quebra pedras e minérios.' })
 add('foice',     { nome = 'Foice',     tipo = 'ferramenta', desc = 'Corta o mato e dá fibra.' })
+add('espada',    { nome = 'Espada velha', tipo = 'ferramenta', desc = 'Do Tomé. Para se defender na mina.' })
 add('vara',      { nome = 'Vara de pesca', tipo = 'ferramenta', desc = 'Para pescar no mar, no rio e na mina.' })
 
 -- sementes e colheitas
@@ -56,6 +57,10 @@ add('pao_milho',      { nome = 'Pão de milho', tipo = 'comida', preco = 90, ene
 add('geleia_morango', { nome = 'Geleia de morango', tipo = 'comida', preco = 200, energia = 35, desc = 'Um potinho de primavera.' })
 add('sopa_abobora',   { nome = 'Sopa de abóbora', tipo = 'comida', preco = 300, energia = 70, desc = 'Para noites de outono.' })
 add('bolo_cenoura',   { nome = 'Bolo de cenoura', tipo = 'comida', preco = 180, energia = 55, desc = 'Com cobertura generosa.' })
+
+-- da mina e do festival
+add('gel',            { nome = 'Gel de gosma', tipo = 'recurso', preco = 8, desc = 'Pegajoso e brilhante.' })
+add('lanterna_papel', { nome = 'Lanterna de papel', tipo = 'objeto', preco = 40, desc = 'Lembrança do Festival das Lanternas.' })
 
 -- fabricáveis / colocáveis
 add('cerca',         { nome = 'Cerca', tipo = 'objeto', preco = 1, coloca = 'cerca', desc = 'Coloque na fazenda.' })

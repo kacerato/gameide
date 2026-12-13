@@ -403,7 +403,7 @@ function Obj.contentToLocal(o, x, y) return contentToLocal(o, x or 0, y or 0) en
 
 local function bounds(o, acc)
   local p = rawget(o, "_p")
-  if p.children then
+  if p.children and not p.snap then
     for i = 1, #p.children do bounds(p.children[i], acc) end
     return acc
   end
@@ -421,16 +421,18 @@ local function bounds(o, acc)
 end
 
 ---------------------------------------------------------------- getters/setters
-getters.width = function(o, p) if p.children then local b = bounds(o, {}); return b.xMin and (b.xMax - b.xMin) / (o.xScale ~= 0 and abs(o.xScale) or 1) or 0 end return p.w end
-getters.height = function(o, p) if p.children then local b = bounds(o, {}); return b.yMin and (b.yMax - b.yMin) / (o.yScale ~= 0 and abs(o.yScale) or 1) or 0 end return p.h end
+getters.width = function(o, p) if p.children and not p.snap then local b = bounds(o, {}); return b.xMin and (b.xMax - b.xMin) / (o.xScale ~= 0 and abs(o.xScale) or 1) or 0 end return p.w end
+getters.height = function(o, p) if p.children and not p.snap then local b = bounds(o, {}); return b.yMin and (b.yMax - b.yMin) / (o.yScale ~= 0 and abs(o.yScale) or 1) or 0 end return p.h end
 setters.width = function(o, p, v)
-  if p.children and not p.clip then return false end
+  if p.children and not (p.clip or p.snap) then return false end
+  if p.snap then p.dirty = true end
   if p.kind == "text" then p.wrapW = v; S.updateText(o, p); return end
   p.w = v
   if p.kind == "circle" then p.radius = v / 2; p.h = v end
 end
 setters.height = function(o, p, v)
-  if p.children and not p.clip then return false end
+  if p.children and not (p.clip or p.snap) then return false end
+  if p.snap then p.dirty = true end
   if p.kind == "text" then p.boxH = v; S.updateText(o, p); return end
   p.h = v
   if p.kind == "circle" then p.radius = v / 2; p.w = v end
@@ -446,9 +448,10 @@ getters.numChildren = function(o, p) return p.children and #p.children or nil en
 getters.parent = function(o, p) return p.parent end
 setters.parent = function() end
 getters.fill = function(o, p) return p.fill end
-setters.fill = function(o, p, v) setFill(o, p, v) end
+-- grupos não têm fill/stroke no Solar2D: a atribuição vira campo comum da tabela (não some)
+setters.fill = function(o, p, v) if p.children and not p.snap then return false end setFill(o, p, v) end
 getters.stroke = function(o, p) return p.stroke end
-setters.stroke = function(o, p, v) setStroke(o, p, v) end
+setters.stroke = function(o, p, v) if p.children then return false end setStroke(o, p, v) end
 getters.path = function(o, p)
   if p.kind == "circle" then
     return setmetatable({}, { __index = function(_, k) if k == "radius" then return p.radius end end,
@@ -536,16 +539,25 @@ function display.newContainer(...)
   return o
 end
 
+-- snapshot: os filhos de snapshot.group são desenhados uma vez numa textura (canvas offscreen) e só
+-- voltam a ser desenhados em snapshot:invalidate(), como no Solar2D. invalidate("canvas") desenha os
+-- objetos de snapshot.canvas por cima da textura atual (canvasMode "append" os move para group,
+-- "discard" os remove).
 function display.newSnapshot(...)
   local parent, w, h = parentArg(...)
   local o, p = newGroupObj("snapshot", parent)
-  p.clip, p.w, p.h = true, w or 0, h or 0
+  p.w, p.h = w or 0, h or 0
+  p.snap, p.dirty, p.canvasDirty, p.hit = true, true, false, "rect"
+  p.tex = N.targetNew()
+  p.fillPaint, p.fill = colorFill(1, 1, 1, 1)
   o.anchorX, o.anchorY = 0.5, 0.5
-  local g = display.newGroup(o)
-  rawset(o, "group", g)
+  rawset(o, "group", display.newGroup(o))
   rawset(o, "canvas", display.newGroup(o))
-  rawset(o, "invalidate", function() end)
   rawset(o, "canvasMode", "append")
+  rawset(o, "invalidate", function(self, kind)
+    if kind == "canvas" then p.canvasDirty = true else p.dirty = true end
+  end)
+  p.onRemove = function() N.targetFree(p.tex) end
   return o
 end
 
@@ -726,8 +738,17 @@ function S.updateText(o, p)
   p.w = (p.wrapW and p.wrapW > 0) and p.wrapW or w
   p.h = (p.boxH and p.boxH > 0) and p.boxH or N.textHeight(p.textId)
 end
+-- número em .text formatado como no Solar2D (Lua 5.1): 8 / 2 mostra "4", não "4.0"
+local mtype, floor = math.type, math.floor
+local function textOf(v)
+  if v == nil then return "" end
+  if mtype(v) == "float" and v == floor(v) and v > -1e15 and v < 1e15 then return string.format("%d", v) end
+  if mtype(v) == "float" then return string.format("%.14g", v) end
+  return tostring(v)
+end
+S.textOf = textOf
 getters.text = function(o, p) if p.kind == "text" then return p.text end end
-setters.text = function(o, p, v) if p.kind ~= "text" then return false end p.text = tostring(v == nil and "" or v); S.updateText(o, p) end
+setters.text = function(o, p, v) if p.kind ~= "text" then return false end p.text = textOf(v); S.updateText(o, p) end
 getters.size = function(o, p) if p.kind == "text" then return p.size end end
 setters.size = function(o, p, v) if p.kind ~= "text" then return false end p.size = v; S.updateText(o, p) end
 getters.font = function(o, p) if p.kind == "text" then return p.font end end
@@ -751,7 +772,7 @@ function display.newText(...)
   local o, p = newObject("text", Text, parent, 0, 0)
   o.x, o.y = opts.x or 0, opts.y or 0
   p.textId = N.textNew()
-  p.text = tostring(opts.text == nil and "" or opts.text)
+  p.text = textOf(opts.text)
   p.font = opts.font or native.systemFont
   p.size = opts.fontSize or 14
   p.wrapW = opts.width
@@ -872,12 +893,48 @@ local function renderNode(o, pa, pb, pc, pd, pe, pf, palpha)
   p.ma, p.mb, p.mc, p.md, p.me, p.mf, p.al = a, b, c, d, e, f, al
   p.rf = S.frameNo
   local ch = p.children
-  if ch then
+  if p.snap then
+    if p.dirty or p.canvasDirty then S.renderSnapshot(o, p) end
+    if al > 0 and not oculto then
+      nDrawImage(a, b, c, d, e, f, al, p.tex, 0, 0, -1, -1, -o.anchorX * p.w, -o.anchorY * p.h, p.w, p.h,
+        p.fillPaint or 0, o.blendMode or "normal")
+    end
+  elseif ch then
     if p.clip then nClipPush(a, b, c, d, e, f, -o.anchorX * p.w, -o.anchorY * p.h, p.w, p.h) end
     for i = 1, #ch do renderNode(ch[i], a, b, c, d, e, f, al) end
     if p.clip then nClipPop() end
   elseif al > 0 and p.draw and not oculto then
     p.draw(o, p, a, b, c, d, e, f, al)
+  end
+end
+
+-- desenha o conteúdo do snapshot na sua textura; os filhos ficam fora do teste de toque (rf = -1)
+function S.renderSnapshot(o, p)
+  local full = p.dirty
+  local cc = rawget(o, "clearColor")
+  local cr, cg, cb, ca = 0, 0, 0, 0
+  if type(cc) == "table" then cr, cg, cb, ca = cc[1] or cc.r or 0, cc[2] or cc.g or 0, cc[3] or cc.b or 0, cc[4] or cc.a or 1 end
+  local s = S.scale
+  if not N.targetBegin(p.tex, p.w, p.h, max(s.sx, s.sy), full, cr, cg, cb, ca) then p.dirty, p.canvasDirty = false, false; return end
+  local frame = S.frameNo
+  S.frameNo = -1
+  local hw, hh = p.w / 2, p.h / 2
+  local g, cv = rawget(o, "group"), rawget(o, "canvas")
+  if full and g then renderNode(g, 1, 0, 0, 1, hw, hh, 1) end
+  if cv then renderNode(cv, 1, 0, 0, 1, hw, hh, 1) end
+  S.frameNo = frame
+  local incompleta = N.targetEnd()
+  p.dirty, p.canvasDirty = false, false
+  -- imagem ainda decodificando: desenha de novo no próximo quadro
+  if incompleta then p.dirty = true end
+  -- objetos do canvas já estão na textura
+  if cv and g then
+    local kids = rawget(cv, "_p").children
+    local mode = rawget(o, "canvasMode")
+    while #kids > 0 do
+      local k = kids[1]
+      if mode == "discard" then k:removeSelf() else g:insert(k) end
+    end
   end
 end
 
@@ -926,7 +983,7 @@ local function collectHits(g, X, Y, out, seen)
   for i = #ch, 1, -1 do
     local o = ch[i]
     local p = rawget(o, "_p")
-    if p.children then
+    if p.children and not p.snap then
       collectHits(o, X, Y, out, seen)
     elseif (o.isVisible or o.isHitTestable) and hitObject(o, p, X, Y) then
       local cur = o

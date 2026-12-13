@@ -15,10 +15,10 @@ contorno usado e, quando houve, a correção feita no runtime web do MonoGame.
 
 ## Bugs e lacunas da IDE (abertos)
 
-3. **`repo.open` chamado na tela de projetos não troca para o workbench.** O projeto abre (estado
+3. ~~**`repo.open` chamado na tela de projetos não troca para o workbench.**~~ *Corrigido no core (rodada 2): agora entra no editor.* O projeto abre (estado
    interno), mas a tela "Seus projetos" continua; foi preciso recarregar a página (`gameide.lastProject`).
    `src/main.ts` só troca de tela pelo callback do ProjectsScreen.
-4. **Arquivo que não é código, gravado no disco, reinicia o preview.** Qualquer arquivo novo em
+4. ~~**Arquivo que não é código, gravado no disco, reinicia o preview.**~~ *Corrigido (rodada 2): `docs/`, `builds/`, `tools/`, `bin/`, `obj/` e `.md` não reiniciam mais; os prints web desta rodada foram gravados direto em `docs/web/`.* Qualquer arquivo novo em
    `games/<id>/` (por exemplo um print em `docs/`) volta pela ponte e o `hotReload` do MonoGame devolve
    `false` para tudo que não é `.cs`, então o jogo reinicia do título. Contorno: gravar em `bin/`
    (ignorado pela ponte). Sugestão: ignorar arquivos que o jogo não lê (`docs/`, `*.md`) ou só recarregar
@@ -65,7 +65,34 @@ contorno usado e, quando houve, a correção feita no runtime web do MonoGame.
   os tiles da sala são desenhados uma vez num `RenderTarget2D` e só redesenhados quando um bloco quebra.
 - Ler o `.tilemap.json` com o parser JSON escrito em C# (interpretado) leva uma fração de segundo por
   sala; aceitável na troca de sala.
-19. **Arquivos editados no disco com o servidor parado não chegam à IDE.** A ponte só propaga mudanças
+19. ~~**Arquivos editados no disco com o servidor parado não chegam à IDE.**~~ *Corrigido (rodada 2): ressincroniza ao abrir.* A ponte só propaga mudanças
     enquanto a página está aberta; ao reabrir, o projeto da IDE continua com a versão antiga (o jogo rodou
     com `Arte.cs` velho). É preciso lembrar de rodar "Recarregar jogo do repositório" (`repo.resync`).
     Sugestão: comparar com o disco ao abrir um projeto que veio de `games/`.
+
+## Rodada 2 (15 salas, chefe, áudio, builds)
+
+20. **Erro do hot reload sem arquivo/linha.** Depois de um hot reload de `Mundo/Mundo.cs` o jogo parou com
+    `InvalidOperationException: operador '-' não suportado para NamespaceRef e Int32`, sem arquivo, linha
+    nem pilha no painel; reiniciar o preview resolveu e o erro não voltou numa partida limpa. Faltam
+    local e pilha na mensagem, e uma dica de que o estado preservado pode estar inconsistente.
+21. **Edições em `src/` de outras sessões continuam recarregando a IDE inteira.** A correção do core cobre
+    `docs/`, `builds/` etc., mas cada mudança no runtime do MonoGame (outra sessão) derruba o jogo em teste.
+    Contorno: guardar o script de teste no `localStorage` e reexecutar depois de cada recarga.
+22. **Host nativo deixa o jogo órfão.** Matar o `gameide-monogame-host` (por timeout) não encerra o
+    processo `dotnet CoroaDeFerrugem.dll` que ele iniciou; foi preciso matar à mão. O host deveria usar um
+    job object (Windows) ou matar a árvore ao sair.
+23. **SFX em lote.** O gerador de efeitos da IDE só existe dentro do editor (um `.sfx.json` por vez, botão
+    para exportar o `.wav`). Para 33 sons o jogo importa `src/tools/audio/dsp.ts` direto no Node
+    (`tools/gerar-sfx.mjs`, Node 24 lê TypeScript) e renderiza todos. Sugestão: comando "Renderizar todos
+    os .sfx.json da pasta" e um campo `seed` (o ruído usa `Math.random`, então o WAV muda a cada render).
+24. **Propriedades por tile: adotadas.** As salas agora levam `tileProperties` (`solid`, `platform`,
+    `ladder`, `spike`) no tileset e o jogo monta a tabela de tipos a partir delas. Faltam no editor as
+    chaves próprias do jogo (`breakable: explosao|martelo`, `ceiling` para espinho de teto): hoje só por JSON.
+25. **Arte nova sem caixa de colisão.** As folhas do agente de arte têm quadros 40x40/72x72 com muita
+    margem e sem metadado de hitbox; criei `"caixa": [w, h]` no `assets/manifest.json`. Um campo de
+    hitbox/pivô no formato de atlas/anim da IDE evitaria esse ajuste manual.
+26. **Android:** o build do `Android/CoroaDeFerrugem.Android.csproj` para em `XA5300` (sem Android SDK;
+    o JDK 17 instalado não tem `jar`). Sem toolchain nesta máquina, o APK não foi gerado.
+27. **Lacunas do interpretador corrigidas pela sessão MonoGame (#7–#12, #17):** o jogo continua escrito no
+    subconjunto seguro (sem `#if`, sem `a[2..]`, `char` tratado como texto), então não dependeu delas.

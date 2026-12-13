@@ -1,0 +1,31 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/joia.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "joia_0",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "joia_1",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

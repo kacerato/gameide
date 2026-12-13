@@ -1,0 +1,58 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "",
+  "pixelTexture": true,
+  "maxParticles": 40,
+  "emissionRate": 0,
+  "emitterLifetime": -1,
+  "lifetime": [
+    6,
+    8
+  ],
+  "speed": [
+    10,
+    26
+  ],
+  "direction": -90,
+  "spread": 70,
+  "gravity": {
+    "x": 3,
+    "y": -4
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    0.5,
+    0.5,
+    0.42
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#ffffffff",
+    "#ffffffff",
+    "#ffffff00"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 40,
+    "dy": 10
+  },
+  "quadros": "mundo/luzes#lanterna"
+}

@@ -5,7 +5,7 @@ local NPCS = require 'src.data.npcs'
 local RECIPES = require 'src.data.recipes'
 
 local S = {}
-S.VERSAO = 2
+S.VERSAO = 3
 S.SLOTS_INV = 36
 S.HOTBAR = 10
 
@@ -24,6 +24,9 @@ function S.new(nome)
     minutos = 6 * 60,
     clima = 'sol', climaAmanha = 'sol',
     energia = 100, energiaMax = 100,
+    vida = 10, vidaMax = 10,          -- meios corações (mina)
+    mina = { maisFundo = 0 },
+    presentesConhecidos = {},         -- npc -> item -> gosto
     inventario = {},
     hot = 1,
     ferramentas = { enxada = 1, regador = 1, machado = 1, picareta = 1, foice = 1, vara = 1 },
@@ -78,6 +81,15 @@ function S.migrate(g)
     g.stats = g.stats or { colhidos = 0, enviados = 0, ganhos = 0, passos = 0, dias = 1 }
     g.versao = 2
   end
+  if g.versao < 3 then
+    -- v3: vida (mina), progresso da mina, presentes descobertos
+    g.vida, g.vidaMax = g.vida or 10, g.vidaMax or 10
+    g.mina = g.mina or { maisFundo = 0 }
+    g.presentesConhecidos = g.presentesConhecidos or {}
+    g.versao = 3
+  end
+  -- quem salvou dentro da mina volta para a entrada da gruta
+  if type(g.mapa) == 'string' and g.mapa:match('^mina_') then g.mapa, g.entrada, g.x, g.y = 'caverna', 'entrada', nil, nil end
   -- saneamento geral
   for i = 1, S.SLOTS_INV do if g.inventario[i] == nil then g.inventario[i] = false end end
   for id in pairs(NPCS) do

@@ -1,0 +1,356 @@
+{
+ "format": "gameide-scene",
+ "version": 1,
+ "name": "sala08",
+ "width": 640,
+ "height": 192,
+ "background": "#1b1424ff",
+ "gravity": {
+  "x": 0,
+  "y": 900
+ },
+ "camera": {
+  "x": 160,
+  "y": 90,
+  "zoom": 1,
+  "rotation": 0,
+  "bounds": true
+ },
+ "layers": [
+  {
+   "id": "mapa",
+   "name": "Mapa",
+   "visible": true,
+   "locked": true,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "mapa",
+     "name": "tilemap",
+     "type": "tilemap",
+     "x": 0,
+     "y": 0,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0,
+     "originY": 0,
+     "width": 640,
+     "height": 192,
+     "opacity": 1,
+     "visible": true,
+     "tilemap": {
+      "asset": "rooms/sala08.tilemap.json"
+     },
+     "tags": [],
+     "props": {}
+    }
+   ]
+  },
+  {
+   "id": "entidades",
+   "name": "Entidades",
+   "visible": true,
+   "locked": false,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "o1",
+     "name": "moeda1",
+     "type": "sprite",
+     "x": 200,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o2",
+     "name": "moeda2",
+     "type": "sprite",
+     "x": 232,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o3",
+     "name": "moeda3",
+     "type": "sprite",
+     "x": 360,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o4",
+     "name": "moeda4",
+     "type": "sprite",
+     "x": 392,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o5",
+     "name": "joia",
+     "type": "sprite",
+     "x": 568,
+     "y": 110,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/joia.atlas.json",
+      "frame": "joia_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "joia"
+     }
+    },
+    {
+     "id": "o6",
+     "name": "placa",
+     "type": "sprite",
+     "x": 72,
+     "y": 128,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/objetos.atlas.json",
+      "frame": "objetos_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "placa",
+      "texto": "UMA JOIA DA COROA ATRÁS DA PEDRA RACHADA! LEVE UMA BOMBA DO BARRIL ATÉ LÁ."
+     }
+    },
+    {
+     "id": "o7",
+     "name": "bombardeiro",
+     "type": "sprite",
+     "x": 312,
+     "y": 144,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco_bomba.atlas.json",
+      "frame": "porco_bomba_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bombardeiro",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o8",
+     "name": "inicio",
+     "type": "rect",
+     "x": 40,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 1,
+     "width": 12,
+     "height": 18,
+     "opacity": 1,
+     "visible": true,
+     "color": "#4fa3ff80",
+     "tags": [],
+     "props": {
+      "tipo": "entrada"
+     }
+    },
+    {
+     "id": "o9",
+     "name": "barril",
+     "type": "sprite",
+     "x": 104,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.625,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/bomba.atlas.json",
+      "frame": "bomba_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "barril"
+     }
+    },
+    {
+     "id": "o10",
+     "name": "bandeira1",
+     "type": "sprite",
+     "x": 456,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.25,
+     "originY": 0.96875,
+     "width": 16,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/bandeira.atlas.json",
+      "frame": "bandeira_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bandeira"
+     }
+    },
+    {
+     "id": "o11",
+     "name": "dir",
+     "type": "rect",
+     "x": 584,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 1,
+     "width": 12,
+     "height": 18,
+     "opacity": 1,
+     "visible": true,
+     "color": "#4fa3ff80",
+     "tags": [],
+     "props": {
+      "tipo": "entrada"
+     }
+    },
+    {
+     "id": "o12",
+     "name": "passagem-sala09",
+     "type": "rect",
+     "x": 632,
+     "y": 144,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "color": "#f2b43a60",
+     "tags": [],
+     "props": {
+      "tipo": "passagem",
+      "destino": "sala09",
+      "alvo": "topo"
+     }
+    }
+   ]
+  }
+ ]
+}

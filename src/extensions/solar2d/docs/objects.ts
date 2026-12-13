@@ -97,7 +97,7 @@ const objMethods: ApiDoc[] = [
   fn('EmitterObject:stop', 'emitter:stop()', 'Para de emitir (partículas vivas continuam).'),
   fn('EmitterObject:pause', 'emitter:pause()', 'Congela o emissor.'),
   prop('EmitterObject.state', 'string', '"playing", "stopped" ou "paused".'),
-  fn('SnapshotObject:invalidate', 'snapshot:invalidate( [canvas] )', 'Redesenha o snapshot.'),
+  fn('SnapshotObject:invalidate', 'snapshot:invalidate( ["canvas"] )', 'Redesenha a textura com o conteúdo atual de snapshot.group. Com "canvas", desenha os objetos de snapshot.canvas por cima da textura atual (canvasMode "append" os move para group; "discard" os remove).'),
   prop('SnapshotObject.group', 'GroupObject', 'Grupo cujo conteúdo é renderizado no snapshot.'),
 ];
 

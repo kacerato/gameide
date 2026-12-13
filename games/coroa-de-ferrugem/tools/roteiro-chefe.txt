@@ -1,0 +1,29 @@
+# luta com o chefe (fases forçadas): dotnet run -- --teste tools/roteiro-chefe.txt --prints docs/nativo
+0.3 novo
+0.5 sala sala15 dir
+0.1 vida 40
+1.6 seg Esq
+0.1 estadochefe
+0.2 print 20-chefe-acorda
+3.0 seg Esq
+0.1 estadochefe
+0.1 print 21-chefe-fase1
+0.1 chefevida 9
+4.0 espera
+0.1 estadochefe
+0.1 print 22-chefe-fase2
+0.1 chefevida 4
+5.0 espera
+0.1 estadochefe
+0.1 print 23-chefe-fase3
+0.1 chefevida 2
+0.6 bombachefe
+0.1 estadochefe
+0.4 print 24-chefe-explosao
+3.2 espera
+0.1 estadochefe
+0.1 print 25-chefe-derrotado
+1.5 pegacoroa
+2.6 espera
+0.1 log final (tela=Final)
+0.1 print 26-final

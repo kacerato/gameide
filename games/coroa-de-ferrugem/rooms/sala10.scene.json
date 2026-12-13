@@ -1,0 +1,267 @@
+{
+ "format": "gameide-scene",
+ "version": 1,
+ "name": "sala10",
+ "width": 640,
+ "height": 192,
+ "background": "#1b1424ff",
+ "gravity": {
+  "x": 0,
+  "y": 900
+ },
+ "camera": {
+  "x": 160,
+  "y": 90,
+  "zoom": 1,
+  "rotation": 0,
+  "bounds": true
+ },
+ "layers": [
+  {
+   "id": "mapa",
+   "name": "Mapa",
+   "visible": true,
+   "locked": true,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "mapa",
+     "name": "tilemap",
+     "type": "tilemap",
+     "x": 0,
+     "y": 0,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0,
+     "originY": 0,
+     "width": 640,
+     "height": 192,
+     "opacity": 1,
+     "visible": true,
+     "tilemap": {
+      "asset": "rooms/sala10.tilemap.json"
+     },
+     "tags": [],
+     "props": {}
+    }
+   ]
+  },
+  {
+   "id": "entidades",
+   "name": "Entidades",
+   "visible": true,
+   "locked": false,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "o1",
+     "name": "joia",
+     "type": "sprite",
+     "x": 328,
+     "y": 46,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/joia.atlas.json",
+      "frame": "joia_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "joia"
+     }
+    },
+    {
+     "id": "o2",
+     "name": "porta",
+     "type": "sprite",
+     "x": 40,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9791666666666666,
+     "width": 32,
+     "height": 48,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porta.atlas.json",
+      "frame": "porta_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porta",
+      "destino": "sala11",
+      "alvo": "porta",
+      "porta": "normal"
+     }
+    },
+    {
+     "id": "o3",
+     "name": "placa",
+     "type": "sprite",
+     "x": 104,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/objetos.atlas.json",
+      "frame": "objetos_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "placa",
+      "texto": "AS CINCO JOIAS DA COROA FORAM ESPALHADAS PELO CASTELO. ACHE TODAS!"
+     }
+    },
+    {
+     "id": "o4",
+     "name": "BENTO",
+     "type": "sprite",
+     "x": 200,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/servo.atlas.json",
+      "frame": "servo_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "npc",
+      "nome": "BENTO",
+      "falas": "MAJESTADE! O REGENTE DA FORNALHA PÔS A SUA COROA NA CABEÇA DE FERRO DELE.|ELE ESTÁ NO SALÃO DO TRONO, DEPOIS DA PONTE LEVADIÇA.|A PONTE ESTÁ TRANCADA. A CHAVE FICA NO QUARTEL, AQUI AO LADO.|DICA DE COZINHA: FERRO QUENTE AMOLECE QUANDO BATE NA PAREDE.",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o5",
+     "name": "javali",
+     "type": "sprite",
+     "x": 360,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/javali.atlas.json",
+      "frame": "javali_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "javali",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o6",
+     "name": "javali",
+     "type": "sprite",
+     "x": 472,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/javali.atlas.json",
+      "frame": "javali_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "javali",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o7",
+     "name": "dir",
+     "type": "rect",
+     "x": 568,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 1,
+     "width": 12,
+     "height": 18,
+     "opacity": 1,
+     "visible": true,
+     "color": "#4fa3ff80",
+     "tags": [],
+     "props": {
+      "tipo": "entrada"
+     }
+    },
+    {
+     "id": "o8",
+     "name": "passagem-sala09",
+     "type": "rect",
+     "x": 632,
+     "y": 136,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 48,
+     "opacity": 1,
+     "visible": true,
+     "color": "#f2b43a60",
+     "tags": [],
+     "props": {
+      "tipo": "passagem",
+      "destino": "sala09",
+      "alvo": "fundo"
+     }
+    }
+   ]
+  }
+ ]
+}

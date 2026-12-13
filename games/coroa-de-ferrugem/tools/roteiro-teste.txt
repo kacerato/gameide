@@ -66,5 +66,12 @@
 0.2 seg Pausa
 0.3 pos 616 160 dir
 0.2 seg Cima
-0.5 log fim da ala (tela=Fim)
-0.1 print 11-fim-da-ala
+0.6 log porta da sala06 leva à ala leste (sala=sala07)
+0.1 print 11-sala07
+# --- mapa do castelo pela pausa
+0.2 seg Pausa
+0.2 seg Baixo
+0.2 seg Pulo
+0.4 print 12-mapa
+0.2 seg Pausa
+0.2 seg Pausa

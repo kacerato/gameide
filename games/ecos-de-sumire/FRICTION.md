@@ -1,6 +1,6 @@
-# Atritos e bugs da IDE: Ecos de Sumirê (rodada 1)
+# Atritos e bugs da IDE: Ecos de Sumirê
 
-Tudo foi encontrado ao construir e testar o jogo dentro da IDE (preview Solar2D web, depurador, profiler, editor de tilemap), porta 5184. **Corrigido** indica correção feita em `src/extensions/solar2d`. **Contornado** indica que o jogo desvia do problema.
+A rodada 2 está no fim do arquivo. Tudo foi encontrado ao construir e testar o jogo dentro da IDE (preview Solar2D web, depurador, profiler, editor de tilemap), porta 5184. **Corrigido** indica correção feita em `src/extensions/solar2d`. **Contornado** indica que o jogo desvia do problema.
 
 ## Runtime Solar2D (preview web)
 
@@ -42,3 +42,31 @@ Tudo foi encontrado ao construir e testar o jogo dentro da IDE (preview Solar2D 
 - O profiler mostrou na hora o custo do desenho tile a tile e o pico de draws da onda de cor.
 - O editor de tilemap leu os `terrainRules` do tileset temporário sem configuração.
 - A troca de arte por nome de atlas funcionou de verdade: o agente de design entregou `sumire`, `npcs`, `retratos` e `ui` em `assets/` com os mesmos nomes de quadros, e o jogo passou a usá-los sem mudar código.
+
+---
+
+# Rodada 2 (Ilha do Bambu, menus, SFX, build)
+
+## O que mudou na IDE e eu adotei
+- **`newSnapshot` com cache real (sessão Solar2D):** o mapa agora é desenhado em snapshots de 8×8 tiles. O "mapa assado" (`tools/assar-mapas.mjs` + `maps/assado/`) foi apagado. Editar um mapa no editor de tilemap volta a valer direto no preview. Resultado: 46 a 58 draws e 2,4 a 2,6 ms por quadro, quase o mesmo do mapa assado e sem nenhum passo externo.
+- **Imagens sob demanda:** a memória de textura no profiler caiu de 29,8 MB para 7,9 MB sem eu mudar nada no jogo.
+- **Propriedades por tile no tilemap:** o tileset traz `tileProperties` (`solid`) e `terrainProperties.water = { water, solid }`. O jogo lê essas propriedades, e o contorno "todo tile de água é sólido" foi apagado (item 12 resolvido). A camada "Acima" usa `above: true`.
+- **`repo.open` entra no editor; `docs/`, `builds/`, `tools/` e `.md` não reiniciam o preview; o console limpa ao reiniciar.** Confirmado nos testes (itens 7, 8 em parte e 10).
+
+## Novos atritos
+20. **A página da IDE recarregou inteira umas 6 vezes durante os testes,** por edições de outras sessões em `src/` e uma vez por "504 Outdated Optimize Dep" do Vite. O item 9 continua: cada recarga perde o jogo rodando, o estado do depurador e os scripts de teste. Seria bom o preview sobreviver a HMR de arquivos da IDE que não são do runtime.
+21. **Com o painel do navegador oculto, o preview fica lento** (fallback de 30 fps) e `requestAnimationFrame` não dispara. Capturas que esperavam um quadro travavam. É um efeito do ambiente, mas a IDE poderia avisar "preview em segundo plano" no painel Jogo.
+22. **Gerador de SFX (`.sfx.json`):** funciona bem e usei para 16 efeitos (golpe, acerto, dano, esquiva, moeda, cura, item, baú, aviso, tiro, explosão, derrotado, menu, confirmar, erro, falar). Faltam:
+    - sequências ou arpejos de várias notas para jingles (salvar, fragmento, selo, cor devolvida continuam no meu gerador);
+    - exportar vários de uma vez;
+    - um campo de "semente" para regenerar igual.
+    O botão "Exportar <nome>.wav" grava ao lado do `.sfx.json`, o que é ótimo para o jogo.
+23. **Build HTML5 do Solar2D exige o app desktop (CoronaBuilder)**, então no navegador só "Exportar projeto (.zip)" funciona. Gerei `builds/Ecos-de-Sumire-0.1.0.zip` pelo painel (142 arquivos, 2,0 MB). O painel mostra o que entra e o que fica fora, e editar a lista "Excluir do pacote" já atualiza a contagem. O resultado do build ficou só em memória até eu tocar em "No projeto"; um aviso de que ele ainda não foi salvo ajudaria.
+24. **O pacote incluía a arte não usada (`assets/mundo/`, 170 arquivos) e os `.sfx.json`.** Acrescentei `**/*.sfx.json` e `assets/mundo/**` à exclusão do projeto. *Sugestão:* excluir `.sfx.json`/`.pixel.json` por padrão quando o `.wav`/`.png` exportado existe.
+25. **A versão do build não segue `gameide.json`:** o campo "Versão" ficou em 0.1.0 depois que mudei o manifesto para 0.2.0 (o painel guarda a última versão usada).
+26. **O tilemap não tem um jeito de reutilizar um mapa como base de outro.** O Templo do Bambu é o Santuário com outro tileset; fiz isso no gerador. Um "Duplicar mapa com outro tileset" no editor resolveria.
+27. **O lint ainda não pegou meus erros antigos** (`setFocus(obj, nil)` e `grupo.fill`): os dois já tinham sido corrigidos no jogo, então não deu para conferir os lints novos.
+
+## Bugs do jogo achados e corrigidos nesta rodada (não são da IDE)
+- Placas não mostravam texto: o diálogo sem retrato (`q = nil`) era ignorado. Agora a caixa ocupa a largura toda.
+- A entrada da gruta do lago ficava encostada na água; o lago foi encurtado em uma fileira.

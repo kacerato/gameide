@@ -2,7 +2,7 @@
 -- "efeitos" (orvalho, terra, gotas, folhas, colheita) e itens voando até a barra.
 local Assets = require 'src.core.assets'
 
-local FX = { parts = {}, floats = {}, anims = {}, flyers = {} }
+local FX = { parts = {}, floats = {}, anims = {}, flyers = {}, systems = {} }
 
 local COLORS = {
   terra = { { 0.74, 0.42, 0.29 }, { 0.46, 0.23, 0.21 } },
@@ -38,7 +38,22 @@ function FX.fly(icon, wx, wy, sx, sy, cam)
   FX.flyers[#FX.flyers + 1] = { icon = icon, wx = wx, wy = wy, sx = sx, sy = sy, t = 0, cam = cam }
 end
 
+--- rajada de um efeito .particles.json no mundo (ex.: lanternas subindo, poeira)
+function FX.particles(name, x, y, n)
+  local Particles = require 'src.fx.particles'
+  local path = require('src.core.manifest').particulas(name)
+  local ok, sys = pcall(Particles.new, path)
+  if not ok then print('[fx] ' .. tostring(sys)) return end
+  sys.ps:emit(n or 10)
+  FX.systems[#FX.systems + 1] = { sys = sys, x = x, y = y }
+end
+
 function FX.update(dt)
+  for i = #FX.systems, 1, -1 do
+    local s = FX.systems[i]
+    s.sys.ps:update(dt)
+    if s.sys.ps:getCount() == 0 then table.remove(FX.systems, i) end
+  end
   for i = #FX.parts, 1, -1 do
     local p = FX.parts[i]
     p.t = p.t + dt
@@ -64,6 +79,8 @@ function FX.update(dt)
 end
 
 function FX.drawWorld(font)
+  local Particles = require 'src.fx.particles'
+  for _, s in ipairs(FX.systems) do Particles.draw(s.sys, s.x, s.y) end
   for _, a in ipairs(FX.anims) do
     local i = math.min(#a.clip.frames, math.floor(a.t * a.clip.fps) + 1)
     Assets.draw(a.atlas, a.clip.frames[i], a.x, a.y, 0.5, 0.5)
@@ -91,10 +108,12 @@ function FX.drawScreen(cam)
     local t = f.t
     local x = x0 + (f.sx - x0) * t
     local y = y0 + (f.sy - y0) * t - math.sin(t * math.pi) * 24
-    Assets.drawRef(f.icon, x, y, 0.5, 0.5)
+    -- estica ao saltar e amassa ao chegar
+    local k = t < 0.25 and math.sin(t / 0.25 * math.pi) * 0.35 or (t > 0.85 and -math.sin((t - 0.85) / 0.15 * math.pi) * 0.3 or 0)
+    Assets.drawRef(f.icon, x, y, 0.5, 0.5, 1 - k * 0.6, 1 + k)
   end
 end
 
-function FX.clear() FX.parts, FX.floats, FX.anims, FX.flyers = {}, {}, {}, {} end
+function FX.clear() FX.parts, FX.floats, FX.anims, FX.flyers, FX.systems = {}, {}, {}, {}, {} end
 
 return FX

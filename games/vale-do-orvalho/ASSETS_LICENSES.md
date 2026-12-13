@@ -20,4 +20,6 @@ A coleção original gerada por `scripts/game-art/worlds/`, incluindo imagens, a
 - `assets/tmp/fonte.png` + `fonte.txt`: fonte pixel "Orvalho 5×7" desenhada para este jogo (maiúsculas, minúsculas e acentos do português). CC0 1.0.
 - `maps/*.tilemap.json`: mapas do jogo, rascunho gerado por `tools/gera-mapas.mjs` e editados no editor de tilemap da GameIDE. CC0 1.0.
 - Capturas em `docs/prints/`: CC0 1.0.
-- Áudio: nenhum arquivo ainda. O sistema (`src/core/audio.lua`) toca `assets/audio/<nome>.ogg|wav` quando existirem.
+- `assets/audio/*.sfx.json` e `*.wav`: 34 efeitos sonoros criados para este jogo no gerador de efeitos retrô da GameIDE (parâmetros nos `.sfx.json`, WAV exportados pelo editor). CC0 1.0.
+- `assets/particulas/*.particles.json`: efeitos de clima e festival no formato do editor de partículas da GameIDE. CC0 1.0.
+- Música: nenhuma ainda. O sistema toca `assets/audio/musica_<area>_<estacao>.ogg` (ou `musica_<area>.ogg`; `musica_titulo.ogg` na tela inicial) quando os arquivos existirem.

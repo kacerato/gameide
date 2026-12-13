@@ -2,7 +2,7 @@ import { VFS } from '../../core/fs';
 import type { Disposable, ExtensionContext, SceneCollider, SceneObject } from '../../core/types';
 import { h, icon } from '../../ui/dom';
 import { AssetCache, ATLAS_RE, AUDIO_RE, IMAGE_RE } from './assets';
-import { runCodegen, showUsage } from './codegen';
+import { generatedFiles, runCodegen, showUsage } from './codegen';
 import { Hierarchy, type DropTarget } from './hierarchy';
 import { alignButtons, renderInspector, renderLayers, renderScene } from './inspector';
 import {
@@ -11,6 +11,8 @@ import {
 } from './model';
 import { SceneStore, type ChangeKind, type Tool } from './store';
 import { registerSceneIcons } from './icons';
+import { showLoaderSheet } from './loaders';
+import { isObjectsPath, realPath, sceneToTilemap, stringifyLike, tilemapToScene } from './tilemap-mode';
 import { Fields, injectStyles } from './ui';
 import { Viewport } from './viewport';
 import { controlKit } from './controls';
@@ -43,7 +45,14 @@ export class SceneEditor implements Disposable {
   private fileCache: string[] | null = null;
   private disposed = false;
 
+  /** project file actually read/written (path minus the '#objetos' suffix in tilemap mode) */
+  readonly filePath: string;
+  /** editing the object layers of a .tilemap.json instead of a .scene.json */
+  readonly tilemapMode: boolean;
+
   constructor(private host: HTMLElement, readonly path: string, readonly ctx: ExtensionContext) {
+    this.filePath = realPath(path);
+    this.tilemapMode = isObjectsPath(path);
     injectStyles();
     registerSceneIcons();
     this.assets = new AssetCache(ctx);
@@ -56,16 +65,18 @@ export class SceneEditor implements Disposable {
 
   private async load() {
     let text = '';
-    try { text = await this.ctx.fs.readText(this.ctx.project.abs(this.path)); } catch { /* new file */ }
+    try { text = await this.ctx.fs.readText(this.ctx.project.abs(this.filePath)); } catch { /* new file */ }
     let raw: unknown = null;
     try { raw = text.trim() ? JSON.parse(text) : null; } catch (e: any) {
       this.root.replaceChildren(h('div', { class: 'se-empty' },
         h('p', null, `Não foi possível ler a cena: ${e.message}`),
-        h('button', { class: 'se-btn', onclick: () => { this.ctx.workbench.closeFile(this.path); void this.ctx.workbench.openFile(this.path, { asText: true }); } }, 'Abrir como texto')));
+        h('button', { class: 'se-btn', onclick: () => { this.ctx.workbench.closeFile(this.path); void this.ctx.workbench.openFile(this.filePath, { asText: true }); } }, 'Abrir como texto')));
       return;
     }
     if (this.disposed) return;
-    const doc = normalizeScene(raw, VFS.basename(this.path).replace(/\.scene\.json$/i, ''));
+    const doc = this.tilemapMode
+      ? await tilemapToScene(this.ctx, raw, this.filePath, await this.files())
+      : normalizeScene(raw, VFS.basename(this.path).replace(/\.scene\.json$/i, ''));
     this.lastSaved = text;
     this.store = new SceneStore(doc);
     this.fields = new Fields(this.store);
@@ -195,8 +206,10 @@ export class SceneEditor implements Disposable {
       b('hash', 'Grade', () => { s.opts.showGrid = !s.opts.showGrid; this.refreshToolbar(); s.emit('view'); }, { on: s.opts.showGrid }),
       b('magnet', 'Encaixar na grade (snap)', () => { s.opts.snap = !s.opts.snap; this.refreshToolbar(); }, { on: s.opts.snap }),
       sep(),
-      b('save', 'Salvar e gerar código', () => void this.save(true)),
-      b('code', 'Gerar código', () => void this.generate(true), { text: 'Gerar' }),
+      b('save', this.dataOnly ? 'Salvar' : 'Salvar e gerar código', () => void this.save(true)),
+      this.dataOnly
+        ? b('code', 'Ler no jogo: loader de runtime', () => this.showLoader(), { text: 'Ler no jogo' })
+        : b('code', 'Gerar código', () => void this.generate(true), { text: 'Gerar' }),
       b('play', 'Testar cena', () => void this.test(), { text: 'Testar' }),
     );
   }
@@ -242,7 +255,7 @@ export class SceneEditor implements Disposable {
       if (rel === 'input-map.json' && this.tab === 'insp' && this.store.primary()?.tags.includes('gameide-control')) this.renderPane();
       if (this.scriptCache.delete(rel) && this.tab === 'insp' && this.store.primary()?.script === rel) this.renderPane();
       if (/\.prefab\.json$/i.test(rel)) await refreshPrefabs(this, rel);
-      if (rel === this.path) await this.externalChange();
+      if (rel === this.filePath) await this.externalChange();
     }
     this.viewport.invalidateTiles();
     this.viewport.render();
@@ -250,32 +263,72 @@ export class SceneEditor implements Disposable {
 
   private async externalChange() {
     let text: string;
-    try { text = await this.ctx.fs.readText(this.ctx.project.abs(this.path)); } catch { return; }
+    try { text = await this.ctx.fs.readText(this.ctx.project.abs(this.filePath)); } catch { return; }
     if (text === this.lastSaved) return;
     if (this.store.dirty) { this.ctx.notify.warn('A cena foi alterada fora do editor (mantendo a versão aberta).', { label: 'Recarregar', run: () => this.reloadFrom(text) }); return; }
     this.reloadFrom(text);
   }
 
   private reloadFrom(text: string) {
-    try { this.lastSaved = text; this.store.replace(normalizeScene(JSON.parse(text), this.store.doc.name)); this.onDirty(); }
-    catch (e: any) { this.ctx.notify.error('JSON da cena inválido: ' + e.message); }
+    void (async () => {
+      try {
+        const raw = JSON.parse(text);
+        const doc = this.tilemapMode ? await tilemapToScene(this.ctx, raw, this.filePath, await this.files()) : normalizeScene(raw, this.store.doc.name);
+        this.lastSaved = text; this.store.replace(doc); this.onDirty();
+      } catch (e: any) { this.ctx.notify.error((this.tilemapMode ? 'JSON do mapa inválido: ' : 'JSON da cena inválido: ') + e.message); }
+    })();
   }
+
+  /** world top-left of an object's (unrotated) box, used when writing Tiled objects */
+  private topLeft(o: SceneObject): [number, number] {
+    const [x, y] = this.store.worldPos(o.id);
+    const [w, h] = this.viewport.size(o);
+    return [x - o.originX * w * o.scaleX, y - o.originY * h * o.scaleY];
+  }
+
+  showLoader() {
+    const layer = this.tilemapMode ? this.store.doc.layers.find((l) => l.id !== 'tilemap-bg')?.name : undefined;
+    showLoaderSheet(this.ctx, this.filePath, layer);
+  }
+
+  /** turn code generation on/off for this scene; offers to delete files generated before */
+  async setDataOnly(on: boolean) {
+    this.store.edit(() => { if (on) (this.store.doc as any).generateCode = false; else delete (this.store.doc as any).generateCode; }, 'structure');
+    this.refreshToolbar();
+    if (!on) return;
+    const stale = await generatedFiles(this.ctx, this.store.doc, this.path);
+    if (stale.length && await this.ctx.notify.confirm(`Apagar ${stale.length} arquivo(s) gerado(s) antes por esta cena?\n${stale.join('\n')}`, 'Apagar')) {
+      for (const f of stale) await this.ctx.fs.remove(this.ctx.project.abs(f)).catch(() => {});
+      this.ctx.notify.info(`${stale.length} arquivo(s) apagado(s)`);
+    }
+  }
+
+  /** scene marked "data only": saved as JSON, no code generated */
+  get dataOnly(): boolean { return this.tilemapMode || (this.store?.doc as any)?.generateCode === false; }
 
   async save(generate: boolean): Promise<void> {
     if (!this.store) return;
     clearTimeout(this.autosaveTimer);
     this.store.end();
-    const text = JSON.stringify(this.store.doc, null, 2);
+    let text: string;
+    if (this.tilemapMode) {
+      let fresh = '';
+      try { fresh = await this.ctx.fs.readText(this.ctx.project.abs(this.filePath)); } catch { /* recreated */ }
+      const merged = sceneToTilemap(this.store.doc, fresh.trim() ? JSON.parse(fresh) : {}, (o) => this.topLeft(o));
+      text = stringifyLike(fresh, merged);
+    } else text = JSON.stringify(this.store.doc, null, 2);
     this.lastSaved = text;
-    await this.ctx.fs.write(this.ctx.project.abs(this.path), text);
+    await this.ctx.fs.write(this.ctx.project.abs(this.filePath), text);
     this.store.dirty = false;
     if (!this.disposed) this.onDirty();
-    if (generate) await this.generate(false);
+    if (generate && !this.dataOnly) await this.generate(false);
+    else if (generate && !this.disposed) this.ctx.notify.info(this.tilemapMode ? 'Objetos salvos no mapa' : 'Cena salva (só dados: sem gerar código)');
   }
 
   /** run the framework's scene codegen; returns the usage snippet (or null) */
   async generate(show: boolean): Promise<string | null> {
     if (this.store.dirty || !this.lastSaved) await this.save(false);
+    if (this.dataOnly) { this.showLoader(); return null; }
     const r = await runCodegen(this.ctx, this.store.doc, this.path);
     if (!r) return null;
     if (show) showUsage(this.ctx, r);
@@ -285,7 +338,7 @@ export class SceneEditor implements Disposable {
 
   async test() {
     await this.save(false);
-    const r = await runCodegen(this.ctx, this.store.doc, this.path);
+    const r = this.dataOnly ? null : await runCodegen(this.ctx, this.store.doc, this.path);
     if (this.ctx.registry.panels.some((p) => p.id === 'preview')) this.ctx.workbench.showPanel('preview');
     try {
       await this.ctx.preview.start();
@@ -362,11 +415,13 @@ export class SceneEditor implements Disposable {
 
   async addObjectMenu() {
     const types = ['sprite', 'rect', 'circle', 'text', 'tilemap', 'emitter', 'sound', 'empty'];
-    const type = await this.ctx.notify.pick('Adicionar objeto', [
-      ...types.map((t) => ({ label: OBJECT_LABELS[t], value: t })),
-      { label: 'Controles virtuais', value: 'controls' },
-      { label: 'Instância de prefab', value: 'prefab' },
-    ]);
+    const type = this.tilemapMode
+      ? await this.ctx.notify.pick('Adicionar objeto ao mapa', [{ label: 'Objeto (área)', value: 'rect' }, { label: 'Objeto com sprite', value: 'sprite' }])
+      : await this.ctx.notify.pick('Adicionar objeto', [
+        ...types.map((t) => ({ label: OBJECT_LABELS[t], value: t })),
+        { label: 'Controles virtuais', value: 'controls' },
+        { label: 'Instância de prefab', value: 'prefab' },
+      ]);
     if (!type) return;
     if (type === 'controls') return controlKit(this);
     if (type === 'prefab') return prefabLibrary(this);
@@ -393,10 +448,23 @@ export class SceneEditor implements Disposable {
     if (type === 'tilemap') { o.tilemap!.asset = asset; const t = asset ? await this.assets.tilemapAsync(asset) : null; if (t) { o.x = 0; o.y = 0; } }
     if (type === 'emitter') o.emitter!.asset = asset;
     if (type === 'sound') o.props.asset = asset;
+    if (this.tilemapMode) {
+      // Tiled object: top-left anchored rectangle with a type and free properties
+      const t = await this.assets.tilemapAsync(this.filePath);
+      const tw = t?.tileW ?? 16, th = t?.tileH ?? 16;
+      o.originX = 0; o.originY = 0;
+      o.x = Math.round(cx / tw) * tw; o.y = Math.round(cy / th) * th;
+      o.width = tw; o.height = th;
+      if (type === 'rect') o.color = '#4fa3ff55';
+      const kind = await this.ctx.notify.prompt('Tipo do objeto (ex.: porta, spawn, npc):', '') ?? '';
+      (o as any).tiled = { id: 0, type: kind.trim(), name: '' };
+      o.tags = kind.trim() ? [kind.trim()] : [];
+      o.name = uniqueName(s.doc, kind.trim() || base);
+    }
     s.edit(() => layer.objects.push(o), 'structure');
     s.select([o.id]);
     this.showTab('insp');
-    if (type === 'sprite') await this.syncSpriteSize(o);
+    if (type === 'sprite' && !this.tilemapMode) await this.syncSpriteSize(o);
   }
 
   addCollider(o: SceneObject, shape: SceneCollider['shape']) {

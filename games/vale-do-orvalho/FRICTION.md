@@ -6,6 +6,18 @@ trivial dentro de `src/extensions/love2d` ou `src/runtime/lua`.
 
 Gravidade: **A** bloqueia ou engana · **M** atrasa · **B** incômodo.
 
+## Situação após a rodada 2 da IDE (13/12)
+| # | Atrito | Situação |
+|---|---|---|
+| 1 | `repo.open` não saía da tela inicial | **resolvido** (abre direto no editor) |
+| 2 | Ponte 500 em arquivos temporários | **resolvido** (404 e temporários ignorados) |
+| 3 | Toasts de hot reload empilhados | **resolvido** (reload em lote; docs/builds/tools/.md não reiniciam) |
+| 4 | Autotile só 3 terrenos/16 máscaras | **resolvido**: terrenos vêm do tileset, blob de 47. Mapas do jogo convertidos para os terrenos finais (`tools/converte-mapas.mjs`) e editados no editor (lago da fazenda ampliado com o pincel de terreno; a colisão da água foi atualizada sozinha pela propriedade "sólido") |
+| 5 | Objetos sem sprite no tilemap | **resolvido** (casas, árvores e objetos aparecem pelo `properties.sprite`) |
+| 6 | JSON compactado ao salvar | **resolvido** (2 espaços, uma linha do mapa por linha) |
+| 7 | `.love` incluía `builds/` | **resolvido** (exclusões padrão por projeto; acrescentei `src/dev/**`, `assets/mundo/mapas/**`, `*.sfx.json`) |
+| 8–11 | breakpoint, tour, console Lua, hot reload de objetos | abertos (ver abaixo) |
+
 ---
 
 ### 1. `repo.open` na tela de projetos abre o projeto, mas a tela não muda (A)
@@ -66,6 +78,26 @@ Para acelerar testes (mudar a hora, teletransportar a jogadora) usei o REPL do r
 1. Com o jogo rodando, adicione um campo inicializado no construtor de uma classe (ex.: `self.clipes` em `Actor:init`) e use-o em outro método.
 2. O hot reload troca os métodos, mas os objetos já criados não passam pelo construtor novo: `actor.lua:17: attempt to index a nil value (field 'clipes')` no console.
 Contornei no jogo (`self.clipes = self.clipes or {}`). Sugestão: quando o erro vier logo após um hot reload, o console poderia sugerir "Reiniciar" com um botão.
+
+### 12. Vite recarrega a página da IDE no meio do trabalho ("Outdated Optimize Dep") (M)
+1. Com a IDE aberta, deixe outra sessão alterar dependências/código da IDE (ou rode pela primeira vez uma ferramenta que importa um módulo ainda não otimizado).
+2. O console mostra `504 (Outdated Optimize Dep)` e `Failed to fetch dynamically imported module .../tools/native/index.ts`, e a página recarrega sozinha.
+3. Aconteceu duas vezes enquanto eu exportava os efeitos sonoros um a um; o que estava aberto (abas, editor de efeito) se perde.
+Sugestão: pré-otimizar as dependências das ferramentas (`optimizeDeps.include`) para o dev server não precisar recarregar.
+
+### 13. Gerador de efeitos: sem exportação em lote (M)
+O jogo usa 34 efeitos `.sfx.json` em `assets/audio/`. Cada WAV exige abrir o arquivo no editor e clicar em "Exportar <nome>.wav". Sugestões: botão "Exportar todos os .sfx.json da pasta" no painel Assets, ou o runtime LÖVE tocar `.sfx.json` direto (sintetizando como o editor faz), sem WAV intermediário.
+
+### 14. Build Web (love.js) e nativos dependem de um servidor que não existe localmente (A)
+1. Painel Build → LÖVE → "Web (love.js)": "Configure o servidor" (requer "Servidor de build com Node.js e love.js").
+2. Não há servidor de referência no repositório nem instrução de como subir um; o mesmo vale para Android, Windows, macOS e Linux.
+Resultado: só o `.love` foi gerado nesta rodada. Sugestão: o alvo web pode ser montado no próprio app (o player love.js é estático: empacotar o `.love` + `index.html` + runtime pré-compilado), como o `.love` já é.
+
+### 15. Editor de partículas não usa quadros de atlas como textura (B)
+Chuva, neve e folhas usam quadros da arte de clima (`mundo/clima_pesca`). O editor só aceita uma imagem inteira ou o pixel; usei o campo extra `"quadros": "atlas#clipe"`, que o editor preserva mas não desenha no preview (mostra pixels). Sugestão: textura = frame/clipe de `.atlas.json`/`.anim.json` (como o editor de cena já resolve).
+
+### 16. Terrenos antigos continuam listados no editor (B)
+Depois de converter os mapas, o tileset provisório segue no mapa (paredes internas, capacho e decoração ainda não têm arte final), então o painel Terreno lista "Grama/Terra/Água (16)" ao lado de "Grama/Terra batida/Água rasa (47)". Sugestão: esconder terrenos de tilesets sem `terrainRules` usadas ou marcar "provisório".
 
 ---
 

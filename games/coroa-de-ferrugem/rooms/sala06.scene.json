@@ -452,15 +452,15 @@
      "visible": true,
      "sprite": {
       "asset": "assets/tmp/porta.atlas.json",
-      "frame": "porta_3",
+      "frame": "porta_0",
       "flipX": false
      },
      "tags": [],
      "props": {
       "tipo": "porta",
-      "destino": "",
-      "alvo": "",
-      "porta": "saida"
+      "destino": "sala07",
+      "alvo": "inicio",
+      "porta": "normal"
      }
     }
    ]

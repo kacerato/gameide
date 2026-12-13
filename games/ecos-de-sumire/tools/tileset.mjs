@@ -4,7 +4,7 @@
 import { Pixels } from './px.mjs';
 import { INK } from './personagens.mjs';
 
-export const C = {
+const PAPEL = {
   papel: 0xeadbbd, papel2: 0xdcc8a2, papel3: 0xf6ecd8, vinco: 0xc9b28c,
   grama: 0x8db85a, grama2: 0x6c9a48, grama3: 0xb2d47a, gramaE: 0x4e7a3a,
   terra: 0xc99a6a, terra2: 0xa97a50, terra3: 0xdcb488,
@@ -16,6 +16,19 @@ export const C = {
   telhado: 0xc8404a, telhado2: 0x962838, parede: 0xf4e7cf, parede2: 0xd8c4a0,
   templo: 0x8a7aa0, templo2: 0x6a5a80, templo3: 0xb0a0c4,
 };
+
+const BAMBU = {
+  ...PAPEL,
+  papel: 0xdfe2c6, papel2: 0xccd1ad, papel3: 0xeef0dc, vinco: 0xb3b993,
+  grama: 0x6fae5a, grama2: 0x4f8c46, grama3: 0x9fcf78, gramaE: 0x356a3a,
+  terra: 0xa8a69a, terra2: 0x86847a, terra3: 0xc6c4b6,
+  agua: 0x4fb3a0, agua2: 0x2f8a7e, agua3: 0x9fe3d2,
+  carmim: 0x3fa877, carmim2: 0x2a7a55, carmim3: 0x8fd8a8,
+  telhado: 0x4f9a5a, telhado2: 0x356f42, parede: 0xeef0dc, parede2: 0xc9cfae,
+  templo: 0x6e9a86, templo2: 0x4d7562, templo3: 0xa9cdb8,
+};
+export let C = PAPEL;
+export function usarTema(tema) { C = tema === 'bambu' ? BAMBU : PAPEL; return C; }
 
 let seed = 7;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -55,7 +68,8 @@ const T = [];
 const add = (name, img, solid = false) => { T.push({ name, img, solid }); return img; };
 const make = (fn) => { const p = new Pixels(16, 16); fn(p); return p; };
 
-export function buildTiles() {
+export function buildTiles(tema = 'papel') {
+  usarTema(tema);
   T.length = 0;
   // linha 0: chão de papel e variações
   for (let v = 0; v < 4; v++) add('papel' + v, make((p) => paper(p, v)));
@@ -84,9 +98,18 @@ export function buildTiles() {
 
   // linha 4+: decoração (fundo transparente, desenhada na camada de cima)
   const tree = new Pixels(32, 32);
+  if (C.papel === BAMBU.papel) {
+    // touceira de bambu
+    for (const [x, h, c] of [[8, 26, C.grama2], [13, 30, C.grama], [18, 28, C.grama2], [23, 24, C.grama]]) {
+      tree.rect(x, 31 - h, 3, h, c); for (let y = 31 - h + 4; y < 31; y += 6) tree.rect(x, y, 3, 1, C.gramaE);
+      tree.line(x + 1, 31 - h + 2, x - 3, 31 - h - 1, C.grama3); tree.line(x + 1, 31 - h + 5, x + 6, 31 - h + 2, C.grama3);
+    }
+    tree.rect(6, 29, 22, 2, C.gramaE);
+  } else {
   tree.rect(13, 20, 6, 10, C.madeira); tree.rect(13, 20, 2, 10, C.madeira3); tree.rect(11, 29, 10, 2, C.madeira2);
   tree.disc(16, 12, 11, C.carmim); tree.disc(10, 15, 6, C.carmim2); tree.disc(22, 15, 6, C.carmim2); tree.disc(16, 10, 8, C.carmim);
   tree.disc(13, 7, 3, C.carmim3); tree.disc(20, 9, 2, C.carmim3); tree.set(8, 12, C.carmim3); tree.set(24, 13, C.carmim3);
+  }
   tree.outline(INK);
   add('arvore_ne', tree.crop(0, 0, 16, 16)); add('arvore_nd', tree.crop(16, 0, 16, 16));
   add('arvore_se', tree.crop(0, 16, 16, 16), true); add('arvore_sd', tree.crop(16, 16, 16, 16), true);

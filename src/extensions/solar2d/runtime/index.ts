@@ -10,6 +10,7 @@
 import { LuaVM, normalize, type RunStatus } from '../../../runtime/lua';
 import type { Breakpoint, GameRuntime, Resolution, RuntimeFactory, RuntimeHost, RuntimeStartOptions, Scope, Variable } from '../../../core/types';
 import { Renderer } from './renderer';
+import { imageSize } from './image-size';
 import { Physics } from './physics';
 import { SolarAudio } from './audio';
 import CORE from './lua/core.lua?raw';
@@ -96,8 +97,9 @@ class SolarRuntime implements GameRuntime {
     this.queue = [];
     this.physics.reset();
     this.renderer.images = [];
+    this.renderer.sizes = [];
     this.renderer.imageIds.clear();
-    await this.loadImages();
+    this.bootGen++;
     await this.loadFonts();
     this.audio?.close();
     // audio.stop() e falhas de carga terminam o canal dentro de uma chamada Lua: adiar o callback
@@ -142,18 +144,36 @@ class SolarRuntime implements GameRuntime {
     this.job('__solar_event', 'system', 'applicationStart');
   }
 
-  private async loadImages() {
+  private bootGen = 0;
+
+  /**
+   * Imagens são decodificadas sob demanda, no primeiro newImage/newImageSheet: o tamanho sai do
+   * cabeçalho do arquivo (resposta síncrona para o Lua) e os pixels chegam alguns ms depois.
+   */
+  private imageId(path: string): number {
     const r = this.renderer;
-    await Promise.all([...this.files].filter(([p]) => IMAGE_EXT.test(p)).map(async ([p, bytes]) => {
-      const ext = p.split('.').pop()!.toLowerCase();
-      try {
-        const bmp = await createImageBitmap(new Blob([bytes as BlobPart], { type: MIME[ext] ?? 'application/octet-stream' }));
-        r.imageIds.set(p, r.images.length);
-        r.images.push(bmp);
-      } catch {
-        this.host.emit({ type: 'log', level: 'warn', message: `Não foi possível decodificar a imagem ${p}` });
-      }
-    }));
+    const known = r.imageIds.get(path);
+    if (known !== undefined) return known;
+    const bytes = this.files.get(path);
+    if (!bytes || !IMAGE_EXT.test(path)) return -1;
+    const size = imageSize(bytes);
+    if (!size) {
+      this.host.emit({ type: 'log', level: 'warn', message: `Formato de imagem não reconhecido: ${path}` });
+      return -1;
+    }
+    const id = r.images.length;
+    r.images.push(null);
+    r.sizes[id] = size;
+    r.imageIds.set(path, id);
+    const gen = this.bootGen;
+    const ext = path.split('.').pop()!.toLowerCase();
+    decodeImage(bytes, MIME[ext] ?? 'application/octet-stream').then((bmp) => {
+      if (gen !== this.bootGen) { bmp.close(); return; }
+      r.images[id] = bmp;
+    }, () => {
+      if (gen === this.bootGen) this.host.emit({ type: 'log', level: 'warn', message: `Não foi possível decodificar a imagem ${path}` });
+    });
+    return id;
   }
 
   private async loadFonts() {
@@ -226,7 +246,7 @@ class SolarRuntime implements GameRuntime {
     this.fallback = window.setInterval(() => {
       const now = performance.now();
       if (now - this.lastRafAt > 250) this.frameStep(now);
-    }, 1000 / 30);
+    }, 1000 / Math.max(30, this.fps));
   }
 
   private frameStep(t: number) {
@@ -427,9 +447,14 @@ class SolarRuntime implements GameRuntime {
       textFree: (id: number) => r.textFree(id),
       textSet: (id: number, text: string, font: string, size: number, wrap: number, align: string) => r.textSet(id, String(text), String(font), size, wrap ?? 0, String(align ?? 'left')),
       textHeight: (id: number) => r.textHeight(id),
-      imageId: (p: string) => r.imageIds.get(normalize(String(p))) ?? -1,
-      imageW: (id: number) => r.images[id]?.width ?? 0,
-      imageH: (id: number) => r.images[id]?.height ?? 0,
+      imageId: (p: string) => this.imageId(normalize(String(p))),
+      imageW: (id: number) => r.sizes[id]?.[0] ?? 0,
+      imageH: (id: number) => r.sizes[id]?.[1] ?? 0,
+      targetNew: () => r.targetNew(),
+      targetFree: (id: number) => r.targetFree(id),
+      targetBegin: (id: number, w: number, h: number, res: number, clear: boolean, cr: number, cg: number, cb: number, ca: number) =>
+        r.targetBegin(id, w, h, res, !!clear, cr, cg, cb, ca),
+      targetEnd: () => r.targetEnd(),
       // audio
       audioLoad: (p: string) => audio().load(normalize(String(p))),
       audioPlay: (id: number, ch: number, loops: number, dur: number, fade: number) => audio().play(id, ch, loops, dur, fade),
@@ -596,3 +621,18 @@ class SolarRuntime implements GameRuntime {
 
 const factory: RuntimeFactory = () => new SolarRuntime();
 export default factory;
+
+async function decodeImage(bytes: Uint8Array, mime: string): Promise<ImageBitmap> {
+  const blob = new Blob([bytes as BlobPart], { type: mime });
+  if (mime !== 'image/svg+xml') return createImageBitmap(blob);
+  // createImageBitmap não aceita SVG em Blob no Chromium: passa por um <img>
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return await createImageBitmap(img);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

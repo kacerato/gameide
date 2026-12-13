@@ -92,3 +92,6 @@
 @media (hover:hover) {
   .bld-open:hover,.bld-tab:hover,.bld-details summary:hover { color:var(--fw); }
 }
+.bld-pkg { margin-top: 12px; }
+.bld-pkg-summary { margin: 4px 0; }
+.bld-exclude { font: 12px/1.5 var(--mono); resize: vertical; min-height: 88px; }

@@ -94,7 +94,7 @@ public class Porco : Inimigo
     public Porco(float x, float y, int dir)
     {
         X = x; Y = y; Dir = dir == 0 ? -1 : dir;
-        Lw = 14; Lh = 14;
+        CaixaDe("porco", 14, 14);
         Vida = 3;
         Nome = "porco";
         Anim = new Animador("porco", "walk");
@@ -174,7 +174,7 @@ public class PorcoBomba : Inimigo
     public PorcoBomba(float x, float y, int dir)
     {
         X = x; Y = y; Dir = dir == 0 ? -1 : dir;
-        Lw = 14; Lh = 14;
+        CaixaDe("porco_bomba", 14, 14);
         Vida = 2;
         Nome = "bombardeiro";
         Anim = new Animador("porco_bomba", "idle");
@@ -248,7 +248,7 @@ public class Canhao : Inimigo
     public Canhao(float x, float y, int dir, float intervalo, bool sempre)
     {
         X = x; Y = y; Dir = dir == 0 ? -1 : dir;
-        Lw = 22; Lh = 16;
+        CaixaDe("canhao", 22, 16);
         Vida = 2;
         Intervalo = intervalo <= 0 ? 2.4f : intervalo;
         Sempre = sempre;
@@ -329,7 +329,7 @@ public class Corvo : Inimigo
         X = x; Y = y;
         casa = new Vector2(x, y);
         this.raio = raio <= 0 ? 40f : raio;
-        Lw = 12; Lh = 10;
+        CaixaDe("corvo", 12, 10);
         Vida = 1;
         UsaTiles = false;
         Nome = "corvo";

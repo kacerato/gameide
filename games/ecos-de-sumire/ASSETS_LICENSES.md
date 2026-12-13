@@ -10,10 +10,10 @@ A coleção original gerada por `scripts/game-art/worlds/`, incluindo imagens, a
 
 ## Arte, sons e mapas temporários do jogo
 
-Tudo em `assets/tmp/` (spritesheets, tilesets `ilha-papel` com e sem cor, retratos, ícones de itens, controles de toque e os efeitos e músicas em `assets/tmp/sons/`), as imagens assadas em `maps/assado/` e os mapas em `maps/*.tilemap.json` são criações originais deste projeto, distribuídas sob [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Nada foi baixado de terceiros.
+Tudo em `assets/tmp/` (spritesheets, tilesets `ilha-papel` e `ilha-bambu` com e sem cor, retratos, ícones de itens, controles de toque e os efeitos e músicas em `assets/tmp/sons/`), os efeitos em `assets/sons/` (feitos no gerador de SFX da IDE, arquivos `.sfx.json` + `.wav`) e os mapas em `maps/*.tilemap.json` são criações originais deste projeto, distribuídas sob [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Nada foi baixado de terceiros.
 
 Geradores (Node, sem dependências), executados a partir da raiz do repositório:
 - `node games/ecos-de-sumire/tools/gerar-arte.mjs` gera a arte temporária. O jogo resolve cada nome lógico em `assets/manifest.lua`, que aponta para a arte final quando ela existir.
 - `node games/ecos-de-sumire/tools/gerar-sons.mjs` gera efeitos e músicas sintetizados. As pastas de sons ficam no manifesto (`assets/sons/` antes de `assets/tmp/sons/`).
 - `node games/ecos-de-sumire/tools/gerar-mapas.mjs` gera o rascunho dos mapas. Ele não sobrescreve mapas editados na IDE, a menos que receba `--forcar`.
-- `node games/ecos-de-sumire/tools/assar-mapas.mjs` grava as camadas dos mapas em imagens. Rode de novo depois de editar um mapa ou trocar o tileset.
+- `node games/ecos-de-sumire/tools/atualizar-mapas.mjs` atualiza o tileset e os objetos novos em mapas já editados na IDE, sem redesenhá-los.

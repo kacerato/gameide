@@ -5,6 +5,12 @@ type Paint =
   | { kind: 'gradient'; c1: string; c2: string; a: number; dir: string; filter: string; effect: string; params: Record<string, number> }
   | { kind: 'image'; img: number; a: number; filter: string; effect: string; params: Record<string, number> };
 
+/** decoded image or render target (snapshot) */
+export type Tex = ImageBitmap | HTMLCanvasElement;
+
+interface Target { cv: HTMLCanvasElement; ctx: CanvasRenderingContext2D }
+interface SavedCtx { ctx: CanvasRenderingContext2D; k: number; saveDepth: number; curFilter: string; missed: boolean }
+
 interface TextRec { text: string; font: string; size: number; wrap: number; align: string; lines: string[]; widths: number[]; width: number; lineH: number }
 
 const BLEND: Record<string, GlobalCompositeOperation> = {
@@ -38,8 +44,15 @@ export class Renderer {
   private nextPath = 1;
   private texts = new Map<number, TextRec>();
   private nextText = 1;
-  images: (ImageBitmap | null)[] = [];
+  /** textures by id; null while the image is still being decoded (on demand, see SolarRuntime.imageId) */
+  images: (Tex | null)[] = [];
+  /** size of each texture, known before decoding (read from the file header) */
+  sizes: [number, number][] = [];
   imageIds = new Map<string, number>();
+  private targets = new Map<number, Target>();
+  private stack: SavedCtx[] = [];
+  /** a draw referenced an image that is not decoded yet (snapshots re-render on the next frame) */
+  private missed = false;
   private tintCache = new Map<string, HTMLCanvasElement>();
   bg = 'rgb(0,0,0)';
   fontFamilies = new Map<string, string>();
@@ -124,6 +137,8 @@ export class Renderer {
 
   /* ------------------------------------------------------------- frames */
   begin() {
+    while (this.stack.length) this.targetEnd(); // erro no meio de um snapshot no quadro anterior
+    this.missed = false;
     const c = this.ctx;
     while (this.saveDepth > 0) { c.restore(); this.saveDepth--; }
     c.setTransform(1, 0, 0, 1, 0, 0);
@@ -137,6 +152,7 @@ export class Renderer {
     this.drawCalls = 0;
   }
   end() {
+    while (this.stack.length) this.targetEnd();
     while (this.saveDepth > 0) { this.ctx.restore(); this.saveDepth--; }
   }
 
@@ -186,7 +202,7 @@ export class Renderer {
     const c = this.ctx;
     if (p.kind === 'image') {
       const img = this.images[p.img];
-      if (!img) return;
+      if (!img) { this.missed = true; return; }
       c.save();
       c.clip();
       c.drawImage(img, x0, y0, w, h);
@@ -243,7 +259,7 @@ export class Renderer {
 
   drawImage(a: number, b: number, c: number, d: number, e: number, f: number, al: number, img: number, sx: number, sy: number, sw: number, sh: number, x0: number, y0: number, w: number, h: number, tint: number, blend: string) {
     const bmp = this.images[img];
-    if (!bmp) return;
+    if (!bmp) { if (img >= 0) this.missed = true; return; }
     if (sw < 0) { sx = 0; sy = 0; sw = bmp.width; sh = bmp.height; }
     const p = this.paints.get(tint);
     let alpha = al, filter = 'none';
@@ -257,13 +273,24 @@ export class Renderer {
       }
     }
     if (alpha <= 0) return;
-    this.setT(a, b, c, d, e, f);
     this.setState(alpha, blend, filter);
-    this.ctx.drawImage(src, rx, ry, sw, sh, x0, y0, w, h);
+    if (b === 0 && c === 0 && a > 0 && d > 0) {
+      // sem rotação: alinha as bordas ao pixel do dispositivo; tiles vizinhos com câmera em posição
+      // fracionária passam a dividir a mesma borda (sem linhas finas entre eles)
+      const k = this.k;
+      const X0 = Math.round((a * x0 + e) * k), X1 = Math.round((a * (x0 + w) + e) * k);
+      const Y0 = Math.round((d * y0 + f) * k), Y1 = Math.round((d * (y0 + h) + f) * k);
+      if (X1 <= X0 || Y1 <= Y0) return;
+      this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      this.ctx.drawImage(src, rx, ry, sw, sh, X0, Y0, X1 - X0, Y1 - Y0);
+    } else {
+      this.setT(a, b, c, d, e, f);
+      this.ctx.drawImage(src, rx, ry, sw, sh, x0, y0, w, h);
+    }
     this.drawCalls++;
   }
 
-  private tinted(img: number, bmp: ImageBitmap, sx: number, sy: number, sw: number, sh: number, r: number, g: number, b: number): HTMLCanvasElement {
+  private tinted(img: number, bmp: Tex, sx: number, sy: number, sw: number, sh: number, r: number, g: number, b: number): HTMLCanvasElement {
     const q = (v: number) => Math.round(v * 32);
     const key = `${img}:${sx},${sy},${sw},${sh}:${q(r)},${q(g)},${q(b)}`;
     let cv = this.tintCache.get(key);
@@ -305,6 +332,7 @@ export class Renderer {
     this.setT(a, b, c, d, e, f);
     this.setState(al * pa, additive ? 'add' : 'normal', 'none');
     const bmp = tex >= 0 ? this.images[tex] : null;
+    if (tex >= 0 && !bmp) this.missed = true;
     if (bmp) {
       const src = this.tinted(tex, bmp, 0, 0, bmp.width, bmp.height, clamp01(r), clamp01(g), clamp01(bl));
       this.ctx.drawImage(src, x - size / 2, y - size / 2, size, size);
@@ -387,6 +415,68 @@ export class Renderer {
       y += size * 1.3;
       if (y > H - size) break;
     }
+  }
+
+  /* ------------------------------------------------ render targets (snapshot) */
+  targetNew(): number {
+    const cv = document.createElement('canvas');
+    cv.width = 1; cv.height = 1;
+    const id = this.images.length;
+    this.images.push(cv);
+    this.sizes[id] = [0, 0];
+    this.targets.set(id, { cv, ctx: cv.getContext('2d')! });
+    return id;
+  }
+  targetFree(id: number) {
+    const t = this.targets.get(id);
+    if (!t) return;
+    t.cv.width = 0; t.cv.height = 0;
+    this.targets.delete(id);
+    this.images[id] = null;
+    this.dropTint(id);
+  }
+  /** redirects drawing into the target; w,h in content units, res = pixels per content unit (before k) */
+  targetBegin(id: number, w: number, h: number, res: number, clear: boolean, cr: number, cg: number, cb: number, ca: number): boolean {
+    const t = this.targets.get(id);
+    if (!t || !(w > 0) || !(h > 0)) return false;
+    const baseK = this.stack.length ? this.stack[0].k : this.k;
+    let scale = Math.max(0.01, res) * baseK;
+    scale = Math.min(scale, 4096 / Math.max(w, h));
+    const pw = Math.max(1, Math.ceil(w * scale)), ph = Math.max(1, Math.ceil(h * scale));
+    this.stack.push({ ctx: this.ctx, k: this.k, saveDepth: this.saveDepth, curFilter: this.curFilter, missed: this.missed });
+    if (t.cv.width !== pw || t.cv.height !== ph) { t.cv.width = pw; t.cv.height = ph; }
+    const c = t.ctx;
+    this.ctx = c;
+    this.k = pw / w;
+    this.saveDepth = 0;
+    this.missed = false;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+    c.filter = 'none';
+    this.curFilter = 'none';
+    c.imageSmoothingEnabled = this.smoothing;
+    if (clear) {
+      c.clearRect(0, 0, pw, ph);
+      if (ca > 0) { c.fillStyle = rgba(cr, cg, cb, ca); c.fillRect(0, 0, pw, ph); }
+    }
+    this.sizes[id] = [pw, ph];
+    this.dropTint(id);
+    return true;
+  }
+  /** back to the previous surface; true when some image was not decoded yet (render again later) */
+  targetEnd(): boolean {
+    const prev = this.stack.pop();
+    if (!prev) return false;
+    while (this.saveDepth > 0) { this.ctx.restore(); this.saveDepth--; }
+    const incomplete = this.missed;
+    this.ctx = prev.ctx; this.k = prev.k; this.saveDepth = prev.saveDepth; this.curFilter = prev.curFilter;
+    this.missed = prev.missed || incomplete;
+    return incomplete;
+  }
+  private dropTint(id: number) {
+    const pre = `${id}:`;
+    for (const k of this.tintCache.keys()) if (k.startsWith(pre)) this.tintCache.delete(k);
   }
 
   textureMemoryKB(): number {

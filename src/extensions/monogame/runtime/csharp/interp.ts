@@ -48,6 +48,8 @@ export class RtClass {
 export class CsObject {
   f: Record<string, any> = Object.create(null);
   host: any = null;
+  /** argumentos genéricos da instância: new Pool<Bala>() -> { T: 'Bala' } */
+  typeArgs?: Record<string, string>;
   constructor(public cls: RtClass) {}
   toString() { return this.cls.name; }
 }
@@ -72,7 +74,61 @@ class Scope {
   declare(name: string, v: any, t: string): Ref { const r = { v, t }; this.vars.set(name, r); return r; }
 }
 
-interface Frame { self: CsObject | null; cls: RtClass | null; name: string; file: string; line: number; ret?: any; localFns?: Map<string, { m: MethodDecl; scope: Scope }> }
+interface Frame { self: CsObject | null; cls: RtClass | null; name: string; file: string; line: number; ret?: any; localFns?: Map<string, { m: MethodDecl; scope: Scope }>; yields?: any[]; typeArgs?: Record<string, string> }
+
+/** hierarquia das exceções do BCL (para catch (ArgumentException) pegar ArgumentNullException) */
+const EXC_PARENT: Record<string, string> = {
+  ArgumentNullException: 'ArgumentException', ArgumentOutOfRangeException: 'ArgumentException', ArgumentException: 'SystemException',
+  FileNotFoundException: 'IOException', DirectoryNotFoundException: 'IOException', EndOfStreamException: 'IOException', IOException: 'SystemException',
+  KeyNotFoundException: 'SystemException', IndexOutOfRangeException: 'SystemException', NullReferenceException: 'SystemException', InvalidOperationException: 'SystemException',
+  ObjectDisposedException: 'InvalidOperationException', NotSupportedException: 'SystemException', NotImplementedException: 'SystemException', FormatException: 'SystemException',
+  InvalidCastException: 'SystemException', DivideByZeroException: 'ArithmeticException', OverflowException: 'ArithmeticException', ArithmeticException: 'SystemException',
+  StackOverflowException: 'SystemException', ContentLoadException: 'Exception', SystemException: 'Exception',
+};
+
+/** System.Type mínimo (GetType()): compara igual a typeof(X), que chega como o nome */
+export class CsType {
+  static csName = 'Type';
+  constructor(public Name: string) {}
+  get FullName() { return this.Name; }
+  get __struct() { return true; }
+  __clone() { return this; }
+  Equals(o: any) { return o instanceof CsType ? o.Name === this.Name : typeof o === 'string' && o.split('.').pop() === this.Name; }
+  ToString() { return this.Name; }
+  toString() { return this.Name; }
+}
+
+/** índice ^n (a partir do fim) */
+export class CsIndex { static csName = 'Index'; constructor(public v: number, public fromEnd: boolean) {} }
+/** intervalo a..b */
+export class CsRange { static csName = 'Range'; constructor(public a: CsIndex | null, public b: CsIndex | null) {} }
+
+/** resultado de um método iterador (yield return), avaliado de uma vez */
+export class CsEnumerable {
+  static csName = 'IEnumerable';
+  private i = -1;
+  constructor(public items: any[]) {}
+  [Symbol.iterator]() { return this.items[Symbol.iterator](); }
+  GetEnumerator() { return new CsEnumerable(this.items); }
+  MoveNext() { return ++this.i < this.items.length; }
+  get Current() { return this.items[this.i]; }
+  Reset() { this.i = -1; }
+  Dispose() { /* nada */ }
+}
+
+/** o corpo usa yield? (não entra em lambdas/funções locais; cacheado no nó) */
+function hasYield(n: any): boolean {
+  if (n._yield !== undefined) return n._yield;
+  const walk = (x: any): boolean => {
+    if (!x || typeof x !== 'object') return false;
+    if (Array.isArray(x)) return x.some(walk);
+    if (x.k === 'yield' || x.k === 'yieldBreak') return true;
+    if (x.k === 'lambda' || x.k === 'localFn') return false;
+    for (const key in x) { if (key[0] === '_') continue; const v = x[key]; if (v && typeof v === 'object' && walk(v)) return true; }
+    return false;
+  };
+  return (n._yield = walk(n));
+}
 
 const NORMAL = 0, BREAK = 1, CONTINUE = 2, RETURN = 3;
 
@@ -240,17 +296,19 @@ export class Interpreter {
     try { return this.coerce(this.evalWithTarget(node, new Scope(null), type), type); } finally { this.frames.pop(); this.curLine = pl; this.curFile = pf; }
   }
 
-  instantiate(cls: RtClass, args: any[], named?: Record<string, any>): CsObject {
+  instantiate(cls: RtClass, args: any[], named?: Record<string, any>, typeArgs?: Record<string, string>): CsObject {
     if (cls.decl.kind === 'enum' || cls.decl.isStatic) this.fail('InvalidOperationException', `não é possível instanciar ${cls.name}`);
     this.ensureStatics(cls);
     const obj = new CsObject(cls);
+    if (typeArgs) obj.typeArgs = typeArgs;
     this.construct(obj, cls, args, named);
     return obj;
   }
 
   private initFields(obj: CsObject, cls: RtClass) {
-    for (const f of cls.decl.fields) if (!f.isStatic) obj.f[f.name] = f.init ? this.evalIn(f.init, obj, cls, f.type) : this.host.defaultOf(f.type);
-    for (const p of cls.decl.props) if (!p.isStatic && p.auto) obj.f['$p_' + p.name] = p.init ? this.evalIn(p.init, obj, cls, p.type) : this.host.defaultOf(p.type);
+    const dt = (t: string) => this.host.defaultOf(obj.typeArgs?.[t.replace(/\?$/, '')] ?? t);
+    for (const f of cls.decl.fields) if (!f.isStatic) obj.f[f.name] = f.init ? this.evalIn(f.init, obj, cls, f.type) : dt(f.type);
+    for (const p of cls.decl.props) if (!p.isStatic && p.auto) obj.f['$p_' + p.name] = p.init ? this.evalIn(p.init, obj, cls, p.type) : dt(p.type);
   }
 
   private construct(obj: CsObject, cls: RtClass, args: any[], named?: Record<string, any>) {
@@ -324,6 +382,7 @@ export class Interpreter {
     if (this.frames.length > 400) this.fail('StackOverflowException', 'recursão muito profunda');
     const scope = new Scope(null);
     const fr: Frame = { self, cls, name: m.name, file: m.file, line: m.line };
+    if (this.nextTypeArgs) { if (m.typeParams) fr.typeArgs = Object.fromEntries(m.typeParams.map((p, i) => [p, this.nextTypeArgs![i]])); this.nextTypeArgs = null; }
     const top = this.frames[this.frames.length - 1];
     if (top) top.line = this.curLine;
     const pl = this.curLine, pf = this.curFile;
@@ -331,7 +390,10 @@ export class Interpreter {
     try {
       this.bindParams(m, args, scope, named, refs);
       if (!m.body) return undefined;
+      const iter = hasYield(m.body);
+      if (iter) fr.yields = [];
       const sig = this.execBlock(m.body, scope);
+      if (iter) return new CsEnumerable(fr.yields!);
       return sig === RETURN ? fr.ret : undefined;
     } catch (e: any) {
       throw this.annotate(e);
@@ -425,7 +487,7 @@ export class Interpreter {
           const is = new Scope(scope);
           if (s.names) this.deconstructInto(s.names, item, is);
           else {
-            const t = s.type === 'var' ? csTypeName(item) : s.type;
+            const t = s.type === 'var' ? (typeof coll === 'string' ? 'char' : csTypeName(item)) : s.type;
             is.declare(s.name, this.coerce(this.copy(item), t), t);
           }
           const r = this.exec(s.body, is);
@@ -442,10 +504,17 @@ export class Interpreter {
         return RETURN;
       }
       case 'throw': {
-        const v = s.e ? this.eval(s.e, scope) : null;
-        if (v instanceof CsException) throw v;
-        throw new CsException('Exception', String(v));
+        if (!s.e) { const cur = this.caught[this.caught.length - 1]; if (cur) throw cur; }
+        return this.doThrow(s.e ? this.eval(s.e, scope) : null);
       }
+      case 'yield': {
+        const fr = this.frames[this.frames.length - 1];
+        if (!fr?.yields) this.fail('NotSupportedException', 'yield return fora de um método iterador');
+        if (fr.yields.length >= 100000) this.fail('NotSupportedException', 'iterador com mais de 100000 itens: no preview web o yield é avaliado de uma vez (iteradores infinitos não são suportados)');
+        fr.yields.push(this.copy(this.eval(s.e, scope)));
+        return NORMAL;
+      }
+      case 'yieldBreak': return RETURN;
       case 'switch': {
         const d = this.eval(s.disc, scope);
         let start = -1;
@@ -472,11 +541,17 @@ export class Interpreter {
           return this.exec(s.body, scope);
         } catch (e: any) {
           const ex = e instanceof CsException ? e : this.wrapJsError(e);
-          const c = s.catches.find((c: any) => c.type === 'Exception' || c.type === 'System.Exception' || c.type === ex.csType);
+          const val = ex.payload instanceof CsObject ? ex.payload : ex;
+          let cs = new Scope(scope);
+          const c = s.catches.find((c: any) => {
+            if (!this.excMatches(ex, c.type)) return false;
+            cs = new Scope(scope);
+            if (c.name) cs.declare(c.name, val, c.type);
+            return !c.filter || this.truthy(this.eval(c.filter, cs));
+          });
           if (!c) throw ex;
-          const cs = new Scope(scope);
-          if (c.name) cs.declare(c.name, ex, c.type);
-          return this.exec(c.body, cs);
+          this.caught.push(ex);
+          try { return this.exec(c.body, cs); } finally { this.caught.pop(); }
         } finally {
           if (s.fin) this.exec(s.fin, scope);
         }
@@ -580,10 +655,18 @@ export class Interpreter {
     this.fail('InvalidCastException', `${csTypeName(coll)} não é enumerável`);
   }
 
+  private doThrow(v: any): never {
+    if (v instanceof CsException) throw v;
+    // exceção do usuário (class MeuErro : Exception)
+    if (v instanceof CsObject && v.host?.__exception) throw new CsException(v.cls.name, String(v.host.Message), v);
+    if (v == null) throw new CsException('NullReferenceException', 'throw null');
+    throw new CsException('Exception', String(v));
+  }
+
   /* ------------------------------------------------------ type helpers */
   private inferType(init: Node, scope: Scope, v: any): string {
-    if (typeof v === 'number') return this.isInt(init, scope) ? 'int' : 'double';
-    if (typeof v === 'string') return 'string';
+    if (typeof v === 'number') { const en = this.enumOf(init, scope); if (en) return en.name; return this.isInt(init, scope) ? 'int' : 'double'; }
+    if (typeof v === 'string') return v.length === 1 && this.isChar(init, scope) ? 'char' : 'string';
     if (typeof v === 'boolean') return 'bool';
     if (v instanceof CsObject) return v.cls.name;
     if (init.k === 'new' && init.type) return init.type;
@@ -595,8 +678,10 @@ export class Interpreter {
       const names = t.slice(1, -1).split(',').map((x) => { const p = x.trim().split(/\s+/); return p.length > 1 ? p[p.length - 1] : null; });
       if (names.some(Boolean)) return v.withNames(names);
     }
-    if (typeof v === 'number' && INT_TYPES.has(t)) return t === 'char' ? v : Math.trunc(v);
     if (typeof v === 'number' && t === 'char') return String.fromCharCode(v);
+    if (typeof v === 'number' && INT_TYPES.has(t)) return Math.trunc(v);
+    // char -> número (int x = 'a';)
+    if (typeof v === 'string' && v.length === 1 && t !== 'char' && (INT_TYPES.has(t) || FLOAT_TYPES.has(t))) return v.charCodeAt(0);
     return v;
   }
 
@@ -618,11 +703,12 @@ export class Interpreter {
     if (n._int !== undefined) return n._int;
     let r = false;
     switch (n.k) {
-      case 'lit': r = typeof n.v === 'number' && !!n.isInt; break;
+      case 'lit': r = (typeof n.v === 'number' && !!n.isInt) || !!n.isChar; break;
       case 'cast': r = INT_TYPES.has(n.type); break;
+      case 'index': r = this.isChar(n, scope); break;
       case 'paren': case 'postinc': case 'preinc': r = this.isInt(n.e, scope); break;
       case 'unary': r = (n.op === '-' || n.op === '+' || n.op === '~') && this.isInt(n.e, scope); break;
-      case 'bin': r = ['+', '-', '*', '/', '%', '&', '|', '^'].includes(n.op) && this.isInt(n.l, scope) && this.isInt(n.r, scope); break;
+      case 'bin': r = n.op === '<<' || n.op === '>>' || (['+', '-', '*', '/', '%', '&', '|', '^'].includes(n.op) && this.isInt(n.l, scope) && this.isInt(n.r, scope)); break;
       case 'cond': r = this.isInt(n.a, scope) && this.isInt(n.b, scope); break;
       case 'id': {
         const ref = scope.find(n.id);
@@ -654,8 +740,71 @@ export class Interpreter {
       }
     }
     // só cacheia quando não depende de locais
-    if (n.k !== 'id' && n.k !== 'bin' && n.k !== 'member' && n.k !== 'paren' && n.k !== 'unary' && n.k !== 'cond' && n.k !== 'postinc' && n.k !== 'preinc') n._int = r;
+    if (n.k !== 'id' && n.k !== 'bin' && n.k !== 'member' && n.k !== 'paren' && n.k !== 'unary' && n.k !== 'cond' && n.k !== 'postinc' && n.k !== 'preinc' && n.k !== 'index') n._int = r;
     return r;
+  }
+
+  /** tipo declarado (estático) de um id/membro, quando conhecido */
+  private declType(n: Node, scope: Scope): string {
+    try {
+      switch (n.k) {
+        case 'paren': return this.declType(n.e, scope);
+        case 'cast': return n.type;
+        case 'id': {
+          const ref = scope.find(n.id);
+          if (ref) return ref.t;
+          for (let c: RtClass | null = this.frames[this.frames.length - 1]?.cls ?? null; c; c = c.outer ?? null) {
+            const f = c.findField(n.id); if (f) return f.f.type;
+            const p = c.findProp(n.id); if (p) return p.p.type;
+          }
+          return '';
+        }
+        case 'member': {
+          const owner = this.peekValue(n.e, scope);
+          if (owner instanceof CsObject) { const f = owner.cls.findField(n.name); if (f) return f.f.type; const p = owner.cls.findProp(n.name); return p?.p.type ?? ''; }
+          if (owner instanceof TypeRef) { if (owner.cls.enumValues) return owner.cls.name; const f = owner.cls.findField(n.name); if (f) return f.f.type; const p = owner.cls.findProp(n.name); return p?.p.type ?? ''; }
+          return '';
+        }
+      }
+    } catch { /* inferência: sem efeitos */ }
+    return '';
+  }
+
+  /** inferência estática "este nó é um char?" (char é guardado como string de 1 letra) */
+  isChar(n: Node, scope: Scope): boolean {
+    switch (n.k) {
+      case 'lit': return !!n.isChar;
+      case 'cast': return n.type === 'char';
+      case 'paren': case 'postinc': case 'preinc': return this.isChar(n.e, scope);
+      case 'id': case 'member': return this.declType(n, scope) === 'char';
+      case 'index': try { return typeof this.peekValue(n.e, scope) === 'string' || this.declType(n.e, scope) === 'char[]'; } catch { return false; }
+      case 'call': { const c = n.callee; return c.k === 'member' && c.e.k === 'id' && (c.e.id === 'char' || c.e.id === 'Char') && /^To(Upper|Lower)/.test(c.name); }
+    }
+    return false;
+  }
+
+  /** enum (do usuário) do tipo estático do nó, para imprimir o nome em vez do número */
+  enumOf(n: Node, scope: Scope): RtClass | null {
+    const t = this.declType(n, scope).replace(/\?$/, '').split('.').pop()!;
+    const c = t ? this.classes.get(t) : undefined;
+    return c?.enumValues ? c : null;
+  }
+
+  enumName(cls: RtClass, v: number): string {
+    const vals = cls.enumValues!;
+    for (const [k, x] of Object.entries(vals)) if (x === v) return k;
+    // [Flags]: combinação
+    if (v > 0) {
+      const parts = Object.entries(vals).filter(([, x]) => x > 0 && (v & x) === x && (x & (x - 1)) === 0);
+      if (parts.length && parts.reduce((a, [, x]) => a | x, 0) === v) return parts.map(([k]) => k).join(', ');
+    }
+    return String(v);
+  }
+
+  /** str() que conhece o tipo estático (enums pelo nome) */
+  private strNode(v: any, n: Node, scope: Scope, fmt?: string): string {
+    if (typeof v === 'number' && (!fmt || fmt === 'G')) { const en = this.enumOf(n, scope); if (en) return this.enumName(en, v); }
+    return this.str(v, fmt);
   }
 
   /** avalia sem efeitos colaterais (ids/membros) para inferência */
@@ -712,11 +861,11 @@ export class Interpreter {
         for (let i = 0; i < size; i++) arr[i] = this.host.defaultOf(t);
         return arr;
       }
-      case 'interp': return n.parts.map((p: any) => typeof p === 'string' ? p : this.str(this.eval(p.e, scope), p.fmt)).join('');
+      case 'interp': return n.parts.map((p: any) => typeof p === 'string' ? p : padAlign(this.strNode(this.eval(p.e, scope), p.e, scope, p.fmt), p.align)).join('');
       case 'assign': return this.evalAssign(n, scope);
       case 'postinc': case 'preinc': {
         const old = this.eval(n.e, scope);
-        const nv = n.op === '++' ? old + 1 : old - 1;
+        const nv = typeof old === 'string' && old.length === 1 ? String.fromCharCode(old.charCodeAt(0) + (n.op === '++' ? 1 : -1)) : n.op === '++' ? old + 1 : old - 1;
         this.store(n.e, nv, scope);
         return n.k === 'postinc' ? old : nv;
       }
@@ -739,7 +888,7 @@ export class Interpreter {
           if (n.type === 'float') return Math.fround(v);
           return v;
         }
-        if (typeof v === 'string' && v.length === 1 && INT_TYPES.has(n.type)) return v.charCodeAt(0);
+        if (typeof v === 'string' && v.length === 1 && n.type !== 'char' && (INT_TYPES.has(n.type) || FLOAT_TYPES.has(n.type))) return v.charCodeAt(0);
         if (v instanceof CsObject && this.classes.get(n.type)?.enumValues) return v;
         return v;
       }
@@ -766,9 +915,27 @@ export class Interpreter {
       }
       case 'as': { const v = this.eval(n.e, scope); return this.isType(v, n.type) ? v : null; }
       case 'lambda': return this.makeLambda(n, scope);
-      case 'default': return this.host.defaultOf(n.type);
+      case 'default': return this.host.defaultOf(this.resolveTypeParam(n.type));
       case 'tuple': return new CsTuple(n.items.map((i: Node) => this.copy(this.eval(i, scope))), n.names ?? []);
       case 'outDecl': return undefined;
+      case 'fromEnd': return new CsIndex(Math.trunc(this.eval(n.e, scope)), true);
+      case 'range': {
+        const ix = (x: Node | null) => { if (!x) return null; const v = this.eval(x, scope); return v instanceof CsIndex ? v : new CsIndex(Math.trunc(v), false); };
+        return new CsRange(ix(n.a), ix(n.b));
+      }
+      case 'throwExpr': return this.doThrow(this.eval(n.e, scope));
+      case 'withExpr': {
+        const o = this.eval(n.e, scope);
+        let c: any;
+        if (o instanceof CsObject) { c = new CsObject(o.cls); c.host = o.host; for (const k in o.f) c.f[k] = this.copy(o.f[k]); }
+        else if (o?.__struct) c = o.__clone();
+        else if (o && typeof o === 'object') c = Object.assign(Object.create(Object.getPrototypeOf(o)), o);
+        else this.fail('NullReferenceException', 'with em null');
+        const tmp = new Scope(scope);
+        tmp.declare('$with', c, '');
+        for (const it of n.inits) this.store({ k: 'member', e: { k: 'id', id: '$with' }, name: it.name } as Node, this.eval(it.value, scope), tmp);
+        return c;
+      }
     }
     this.fail('NotSupportedException', `expressão '${n.k}' não suportada`);
   }
@@ -815,6 +982,15 @@ export class Interpreter {
   }
 
   binop(op: string, a: any, b: any, n: Node | null, scope: Scope | null): any {
+    // char participa como número: c - '0', c + 1, c >= 65
+    const ca = typeof a === 'string' && a.length === 1, cb = typeof b === 'string' && b.length === 1;
+    if ((ca || cb) && (ca || typeof a === 'number') && (cb || typeof b === 'number')) {
+      let numeric: boolean;
+      if (op === '+') numeric = !!n && !!scope && (!ca || this.isChar(n.l, scope)) && (!cb || this.isChar(n.r, scope));
+      else if (op === '==' || op === '!=') numeric = !(ca && cb);
+      else numeric = ['-', '*', '/', '%', '&', '|', '^', '<', '>', '<=', '>='].includes(op);
+      if (numeric) { if (ca) a = a.charCodeAt(0); if (cb) b = b.charCodeAt(0); }
+    }
     if (typeof a === 'number' && typeof b === 'number') {
       switch (op) {
         case '+': return a + b;
@@ -833,9 +1009,14 @@ export class Interpreter {
         case '&': return a & b;
         case '|': return a | b;
         case '^': return a ^ b;
+        case '<<': return a << b;
+        case '>>': return a >> b;
       }
     }
-    if (op === '+' && (typeof a === 'string' || typeof b === 'string')) return this.str(a) + this.str(b);
+    if (op === '+' && (typeof a === 'string' || typeof b === 'string')) {
+      if (n && scope) return this.strNode(a, n.l, scope) + this.strNode(b, n.r, scope);
+      return this.str(a) + this.str(b);
+    }
     if (typeof a === 'boolean' && typeof b === 'boolean') {
       if (op === '&') return a && b;
       if (op === '|') return a || b;
@@ -883,6 +1064,7 @@ export class Interpreter {
     if (a === b) return true;
     if (a == null || b == null) return false;
     if (a.__struct && typeof a.Equals === 'function') return a.Equals(b);
+    if (b instanceof CsType) return b.Equals(a);
     if (a instanceof CsObject && (a.cls.isStruct || a.cls.decl.isRecord) && b instanceof CsObject && a.cls === b.cls) return Object.keys(a.f).every((k) => this.csEquals(a.f[k], b.f[k]));
     return false;
   }
@@ -930,8 +1112,14 @@ export class Interpreter {
       }
     }
     if (self?.host && name in self.host) return self.host[name];
+    // grupo de método: Op o = Soma; lista.ForEach(Mostrar);
+    for (let c: RtClass | null = fr?.cls ?? null; c; c = c.outer ?? null) {
+      const ms = c.findMethods(name);
+      if (ms.length) return this.methodDelegate(c === fr?.cls && ms.some((m) => !m.isStatic) ? self : null, c, name);
+    }
     const cls = this.classes.get(name);
     if (cls) return new TypeRef(cls);
+    if (name === 'Enum') return this.enumApi();
     const g = this.host.global(name);
     if (g !== undefined) return g;
     for (const su of this.staticUsings) {
@@ -944,6 +1132,79 @@ export class Interpreter {
     if (peek) return undefined;
     if (/^[A-Z]/.test(name) || name === 'System' || name === 'Microsoft') return new NamespaceRef(name);
     this.fail('MissingMemberException', `O nome '${name}' não existe no contexto atual`);
+  }
+
+  /** argumentos genéricos da próxima chamada de método do usuário (Criar<Bala>()) */
+  private nextTypeArgs: string[] | null = null;
+  /** exceções sendo tratadas (para 'throw;') */
+  private caught: CsException[] = [];
+
+  /** resolve um parâmetro genérico (T) pelo método/objeto em execução */
+  resolveTypeParam(t: string): string {
+    const base = t.replace(/\?$/, '');
+    for (let i = this.frames.length - 1; i >= 0; i--) {
+      const fr = this.frames[i];
+      const r = fr.typeArgs?.[base] ?? fr.self?.typeArgs?.[base];
+      if (r) return r + (t.endsWith('?') ? '?' : '');
+      if (fr.name !== 'lambda') break;
+    }
+    return t;
+  }
+
+  private excMatches(ex: CsException, type: string): boolean {
+    const t = type.split('.').pop()!;
+    if (t === 'Exception') return true;
+    if (ex.payload instanceof CsObject) return ex.payload.cls.isSubclassOf(t) || this.excBuiltinIs(ex.payload.cls.hostBase ?? '', t);
+    return this.excBuiltinIs(ex.csType, t);
+  }
+  private excBuiltinIs(name: string, t: string): boolean {
+    for (let n: string | undefined = name; n; n = EXC_PARENT[n]) if (n === t) return true;
+    return false;
+  }
+
+  private enumApiObj: any = null;
+  /** System.Enum para enums do usuário (typeof(X) chega como o nome do tipo) */
+  private enumApi(): any {
+    if (this.enumApiObj) return this.enumApiObj;
+    const cls = (t: any): RtClass => {
+      const c = t instanceof TypeRef ? t.cls : this.classes.get(String(t ?? callInfo.typeArgs?.[0] ?? '').split('.').pop()!);
+      if (!c?.enumValues) this.fail('ArgumentException', `'${t instanceof TypeRef ? t.cls.name : t}' não é um enum do projeto`);
+      return c;
+    };
+    const parse = (c: RtClass, s: string, ignoreCase = false): number | undefined => {
+      const vals = c.enumValues!;
+      const parts = String(s).split(',').map((x) => x.trim());
+      let acc = 0;
+      for (const part of parts) {
+        if (/^-?\d+$/.test(part)) { acc |= +part; continue; }
+        const k = Object.keys(vals).find((x) => (ignoreCase ? x.toLowerCase() === part.toLowerCase() : x === part));
+        if (k === undefined) return undefined;
+        acc |= vals[k];
+      }
+      return acc;
+    };
+    const self = this;
+    this.enumApiObj = {
+      GetValues: (t: any) => Object.values(cls(t).enumValues!),
+      GetNames: (t: any) => Object.keys(cls(t).enumValues!),
+      GetName: (t: any, v: number) => { const c = cls(t); const k = Object.keys(c.enumValues!).find((x) => c.enumValues![x] === v); return k ?? null; },
+      IsDefined: (t: any, v: any) => { const c = cls(t); return typeof v === 'string' ? v in c.enumValues! : Object.values(c.enumValues!).includes(v); },
+      Parse(...a: any[]) {
+        const c = typeof a[0] === 'string' && a.length >= 2 && !(typeof a[1] === 'boolean') || a[0] instanceof TypeRef ? cls(a.shift()) : cls(undefined);
+        const v = parse(c, a[0], !!a[1]);
+        if (v === undefined) self.fail('ArgumentException', `Requested value '${a[0]}' was not found.`);
+        return v;
+      },
+      TryParse(...a: any[]) {
+        const box = a.pop() as OutBox;
+        const c = cls(a[0] instanceof TypeRef || (a.length > 1 && typeof a[1] === 'string') ? a.shift() : undefined);
+        const v = parse(c, a[0], !!a[1]);
+        box.v = v ?? 0;
+        return v !== undefined;
+      },
+      ToObject: (_t: any, v: number) => v,
+    };
+    return this.enumApiObj;
   }
 
   private lazyField(obj: CsObject, cls: RtClass, f: FieldDecl): any {
@@ -985,7 +1246,7 @@ export class Interpreter {
       if (p) return this.getProp(p.p.isStatic ? null : o, p.cls, p.p);
       if (o.host && name in o.host) return o.host[name];
       if (o.cls.findMethods(name).length) return this.methodDelegate(o, o.cls, name);
-      if (name === 'GetType') return () => o.cls.name;
+      if (name === 'GetType') return () => new CsType(o.cls.name);
       if (!strict) return undefined;
       this.fail('MissingMemberException', `'${o.cls.name}' não contém '${name}'`);
     }
@@ -1050,13 +1311,40 @@ export class Interpreter {
     return null;
   }
 
+  /** comprimento para ^n e a..b */
+  private lengthOf(o: any): number {
+    if (typeof o === 'string' || Array.isArray(o)) return o.length;
+    const n = o?.Count ?? o?.Length;
+    if (typeof n !== 'number') this.fail('NotSupportedException', `${csTypeName(o)} não aceita índices ^ ou intervalos`);
+    return n;
+  }
+
+  private resolveIndex(o: any, idx: any[]): any[] {
+    if (idx.length === 1 && idx[0] instanceof CsIndex) { const x = idx[0]; return [x.fromEnd ? this.lengthOf(o) - x.v : x.v]; }
+    return idx;
+  }
+
   getIndex(o: any, idx: any[]): any {
+    if (idx.length === 1 && idx[0] instanceof CsRange) {
+      const r = idx[0], len = this.lengthOf(o);
+      const at = (x: CsIndex | null, d: number) => (x ? (x.fromEnd ? len - x.v : x.v) : d);
+      const a = at(r.a, 0), b = at(r.b, len);
+      if (a < 0 || b > len || a > b) this.fail('ArgumentOutOfRangeException', `intervalo ${a}..${b} fora dos limites (tamanho ${len}).`);
+      if (typeof o === 'string' || Array.isArray(o)) return o.slice(a, b);
+      if (typeof o.GetRange === 'function') return o.GetRange(a, b - a);
+      this.fail('NotSupportedException', `${csTypeName(o)} não aceita intervalos`);
+    }
+    idx = this.resolveIndex(o, idx);
     if (Array.isArray(o)) {
       const i = idx[0];
       if (i < 0 || i >= o.length || !Number.isInteger(i)) this.fail('IndexOutOfRangeException', `Index was outside the bounds of the array (índice ${i}, tamanho ${o.length}).`);
       return o[i];
     }
-    if (typeof o === 'string') return o[idx[0]];
+    if (typeof o === 'string') {
+      const i = idx[0];
+      if (i < 0 || i >= o.length || !Number.isInteger(i)) this.fail('IndexOutOfRangeException', `Index was outside the bounds of the array (índice ${i}, tamanho ${o.length}).`);
+      return o[i];
+    }
     if (typeof o.get_Item === 'function') return o.get_Item(...idx);
     if (o instanceof CsObject) {
       const ix = this.findIndexer(o, idx.length);
@@ -1076,7 +1364,7 @@ export class Interpreter {
       const rhs = this.eval(n.value, scope);
       const op = n.op.slice(0, -1);
       if ((op === '+' || op === '-') && typeof rhs === 'function' && (cur == null || typeof cur === 'function')) v = combineDelegates(cur, rhs, op === '-');
-      else v = this.binop(op, cur, rhs, op === '/' || op === '%' ? { l: n.target, r: n.value } : null, scope);
+      else v = this.binop(op, cur, rhs, { l: n.target, r: n.value }, scope);
     }
     this.store(n.target, this.copy(v), scope);
     return v;
@@ -1148,7 +1436,7 @@ export class Interpreter {
       // eslint-disable-next-line no-fallthrough
       case 'index': {
         const o = this.eval(t.e, scope);
-        const idx = t.args.map((a: Node) => this.eval(a, scope));
+        const idx = this.resolveIndex(o, t.args.map((a: Node) => this.eval(a, scope)));
         if (Array.isArray(o)) {
           const i = idx[0];
           if (i < 0 || i >= o.length) this.fail('IndexOutOfRangeException', `Index was outside the bounds of the array (índice ${i}, tamanho ${o.length}).`);
@@ -1170,14 +1458,17 @@ export class Interpreter {
 
   /* --------------------------------------------------------- new/calls */
   private evalNew(n: Node, scope: Scope): any {
-    const type: string = n.type;
+    const type: string = this.resolveTypeParam(n.type);
     const { positional, named, ints } = this.evalArgs(n.args, scope);
     const base = type.replace(/<.*$/, '');
     const short = base.split('.').pop()!;
-    const typeArgs = /<(.*)>/.exec(type)?.[1].split(',').map((s) => s.trim()) ?? [];
+    const typeArgs = (/<(.*)>/.exec(type)?.[1].split(',').map((s) => this.resolveTypeParam(s.trim())) ?? []);
     let obj: any;
     const cls = this.classes.get(short);
-    if (cls) obj = this.instantiate(cls, positional, named);
+    if (cls) {
+      const tp = cls.decl.typeParams;
+      obj = this.instantiate(cls, positional, named, tp && typeArgs.length ? Object.fromEntries(tp.map((p, i) => [p, typeArgs[i]])) : undefined);
+    }
     else if (type === 'object') obj = {};
     else {
       if (named) positional.push(new NamedArgs(named));
@@ -1247,6 +1538,8 @@ export class Interpreter {
       const m = this.pickOverload(ms, args, ev.named);
       if (!m) this.fail('MissingMethodException', `nenhuma sobrecarga de '${ms[0].name}' aceita ${args.length} argumento(s)`);
       const refs = ev.refs.some(Boolean) ? ev.refs : undefined;
+      const ta = (c as Node).typeArgs as string[] | null | undefined;
+      if (ta && m.typeParams) this.nextTypeArgs = ta.map((x) => this.resolveTypeParam(x));
       const r = this.invoke(m, self, m.isStatic ? this.ownerOf(cls, m) : this.ownerOf(self?.cls ?? cls, m), args, ev.named, refs);
       if (!refs) writeBack();
       return r;
@@ -1287,6 +1580,12 @@ export class Interpreter {
         if (ms.length) return callUser(ms, self && ms.some((m) => !m.isStatic) ? self : null, self ? self.cls : k);
       }
       if (fr?.self?.host && typeof fr.self.host[c.id] === 'function') return callHost(fr.self.host, c.id);
+      // métodos herdados de object
+      if (c.id === 'Equals' && ev.positional.length === 2) return this.csEquals(ev.positional[0], ev.positional[1]);
+      if (c.id === 'ReferenceEquals') return ev.positional[0] === ev.positional[1];
+      if (c.id === 'GetType' && fr?.self) return new CsType(fr.self.cls.name);
+      if (c.id === 'ToString' && fr?.self) return this.str(fr.self);
+      if (c.id === 'GetHashCode') return 0;
       const v = this.lookup(c.id, scope, true);
       if (typeof v === 'function') return v(...ev.positional);
       this.fail('MissingMemberException', `O nome '${c.id}' não existe no contexto atual`);
@@ -1330,7 +1629,7 @@ export class Interpreter {
         if (c.name === 'ToString') return this.str(target);
         if (c.name === 'Equals') return this.csEquals(target, ev.positional[0]);
         if (c.name === 'GetHashCode') return 0;
-        if (c.name === 'GetType') return target.cls.name;
+        if (c.name === 'GetType') return new CsType(target.cls.name);
         this.fail('MissingMethodException', `'${target.cls.name}' não contém o método '${c.name}'`);
       }
       if (target instanceof TypeRef) {
@@ -1342,17 +1641,25 @@ export class Interpreter {
       if (target instanceof NamespaceRef) {
         const t = this.getMember(target, c.name, true);
         if (typeof t === 'function') return t(...ev.positional);
-        this.fail('MissingMethodException', `${target.name}.${c.name}`);
+        this.fail('NotSupportedException', `'${target.name}.${c.name}()': o tipo '${target.name}' não existe ou não é suportado no preview web (use #if WEB / #else para código só do nativo)`);
       }
       if (typeof target === 'object' || typeof target === 'function') {
         if (typeof target[c.name] === 'function') return callHost(target, c.name);
         if (typeof target.__call === 'function') { const r = target.__call(c.name, ev.positional); if (r.ok) { writeBack(); return r.v; } }
       }
+      if (typeof target === 'number' && (c.name === 'ToString' || c.name === 'HasFlag')) {
+        const en = this.enumOf(c.e, scope);
+        if (en && c.name === 'HasFlag') return (target & ev.positional[0]) === ev.positional[0];
+        if (en && (!ev.positional[0] || ev.positional[0] === 'G')) return this.enumName(en, target);
+      }
       if (c.name === 'ToString' && (typeof target === 'number' || typeof target === 'boolean' || typeof target === 'string')) return typeof target === 'number' && ev.positional[0] ? fmtNumber(target, ev.positional[0]) : this.str(target);
-      const pr = this.host.callPrimitive(target, c.name, ev.positional);
+      callInfo.typeArgs = c.typeArgs ?? null;
+      let pr: { ok: boolean; v?: any };
+      try { pr = this.host.callPrimitive(target, c.name, ev.positional); } finally { callInfo.typeArgs = null; }
       if (pr.ok) { writeBack(); return pr.v; }
       if (c.name === 'ToString') return this.str(target);
       if (c.name === 'Equals') return this.csEquals(target, ev.positional[0]);
+      if (c.name === 'GetType') return new CsType(csTypeName(target));
       this.fail('MissingMethodException', `'${csTypeName(target)}' não contém o método '${c.name}' (ou não é suportado no preview web)`);
     }
     // expressão que retorna delegate: getAction()()
@@ -1363,10 +1670,13 @@ export class Interpreter {
 
   /* ------------------------------------------------------------- REPL */
   /** avalia uma expressão no contexto do jogo; type usa a inferência int/float estática */
-  evaluateTyped(self: CsObject | null, src: string): { v: any; type: string } {
+  evaluateTyped(self: CsObject | null, src: string): { v: any; type: string; display?: string } {
     const e = parseExpression(src);
     return this.inRepl(self, (sc) => {
       const v = this.eval(e, sc);
+      const en = typeof v === 'number' ? this.enumOf(e, sc) : null;
+      if (en) return { v, type: en.name, display: this.enumName(en, v) };
+      if (typeof v === 'string' && v.length === 1 && this.isChar(e, sc)) return { v, type: 'Char', display: `'${v}'` };
       const type = typeof v === 'number' ? (this.isInt(e, sc) ? 'Int32' : 'Single') : csTypeName(v);
       return { v, type };
     });
@@ -1428,6 +1738,12 @@ export class CsArray2D {
   get Length() { return this.data.length; }
   get Rank() { return this.dims.length; }
   [Symbol.iterator]() { return this.data[Symbol.iterator](); }
+}
+
+/** alinhamento de {x,5} / {x,-5} */
+export function padAlign(s: string, align?: number): string {
+  if (!align) return s;
+  return align > 0 ? s.padStart(align) : s.padEnd(-align);
 }
 
 /** combina delegates (eventos): a += b */

@@ -85,6 +85,17 @@ public class Roteiro
                 }
                 break;
             case "print": printPendente = p.Args[0]; break;
+            case "vida": { int v = int.Parse(p.Args[0]); m.Rei.VidaMax = v; m.Rei.Vida = v; break; }
+            case "chefevida":
+                if (m.Chefe != null) { m.Chefe.Vida = int.Parse(p.Args[0]); }
+                break;
+            case "bombachefe":
+                if (m.Chefe != null) m.Adicionar(new Bomba(m.Chefe.X, m.Chefe.Y - 20, true, 0.15f));
+                break;
+            case "pegacoroa":
+                foreach (var e in m.Entidades) { var it = e as Item; if (it != null && it.Tipo == "coroa") { m.Rei.X = it.X; m.Rei.Y = it.Y; } }
+                break;
+            case "estadochefe": Log("chefe " + (m.Chefe == null ? "nenhum" : m.Chefe.Estado + " vida=" + m.Chefe.Vida + " fase=" + m.Chefe.Fase)); break;
             case "log": Log(string.Join(" ", p.Args)); break;
             case "fim": jogo.Exit(); break;
         }
@@ -94,7 +105,7 @@ public class Roteiro
     {
         var m = jogo.MundoAtual;
         string estado = m != null && m.Sala != null && m.Rei != null
-            ? $"sala={m.Sala.Id} rei=({m.Rei.X:0},{m.Rei.Y:0}) vida={m.Rei.Vida} moedas={m.Moedas} chaves={m.Chaves} entidades={m.Entidades.Count} inimigos={ContarInimigos(m)} quebrados={m.Quebrados.Count} check={m.CheckSala}/{m.CheckNome} tela={jogo.TelaAtual}"
+            ? $"sala={m.Sala.Id} rei=({m.Rei.X:0},{m.Rei.Y:0}) vida={m.Rei.Vida} moedas={m.Moedas} chaves={m.Chaves} entidades={m.Entidades.Count} inimigos={ContarInimigos(m)} quebrados={m.Quebrados.Count} check={m.CheckSala}/{m.CheckNome} tela={jogo.TelaAtual} sons={Som.Carregados}/{Som.Faltando}"
             : "tela=" + jogo.TelaAtual;
         Console.WriteLine("[teste] " + msg + " | " + estado);
     }

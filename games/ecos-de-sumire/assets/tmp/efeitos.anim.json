@@ -179,6 +179,45 @@
    ],
    "fps": 10,
    "mode": "loop"
+  },
+  {
+   "name": "broto",
+   "frames": [
+    "broto_0",
+    "broto_1",
+    "broto_2",
+    "broto_3"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "onda",
+   "frames": [
+    "onda_0",
+    "onda_1",
+    "onda_2"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "moita",
+   "frames": [
+    "moita_0",
+    "moita_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "rachadura",
+   "frames": [
+    "rachadura_0",
+    "rachadura_1"
+   ],
+   "fps": 1,
+   "mode": "once"
   }
  ]
 }

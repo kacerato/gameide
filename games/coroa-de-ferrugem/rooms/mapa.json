@@ -1,0 +1,143 @@
+{
+ "salas": [
+  {
+   "id": "sala01",
+   "nome": "PORTÃO DOS FUNDOS",
+   "x": 0,
+   "y": 1,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala02",
+   "nome": "DESPENSA",
+   "x": 2,
+   "y": 1,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala03",
+   "nome": "CORREDOR DOS CANHÕES",
+   "x": 4,
+   "y": 1,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala04",
+   "nome": "TORRE DO VIGIA",
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 2,
+   "chefe": false
+  },
+  {
+   "id": "sala05",
+   "nome": "ARSENAL",
+   "x": 7,
+   "y": 0,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala06",
+   "nome": "SALÃO DA GUARDA",
+   "x": 9,
+   "y": 0,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala07",
+   "nome": "PÁTIO DAS CORRENTES",
+   "x": 11,
+   "y": 0,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala08",
+   "nome": "FORJA",
+   "x": 13,
+   "y": 0,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala09",
+   "nome": "CISTERNA",
+   "x": 15,
+   "y": 0,
+   "w": 1,
+   "h": 3,
+   "chefe": false
+  },
+  {
+   "id": "sala10",
+   "nome": "GALERIA DOS RETRATOS",
+   "x": 13,
+   "y": 2,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala11",
+   "nome": "QUARTEL",
+   "x": 11,
+   "y": 2,
+   "w": 2,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala12",
+   "nome": "TORRE DO SINO",
+   "x": 10,
+   "y": 1,
+   "w": 1,
+   "h": 2,
+   "chefe": false
+  },
+  {
+   "id": "sala13",
+   "nome": "PONTE LEVADIÇA",
+   "x": 7,
+   "y": 1,
+   "w": 3,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala14",
+   "nome": "ANTESSALA DO TRONO",
+   "x": 7,
+   "y": 2,
+   "w": 3,
+   "h": 1,
+   "chefe": false
+  },
+  {
+   "id": "sala15",
+   "nome": "SALÃO DO TRONO",
+   "x": 3,
+   "y": 2,
+   "w": 4,
+   "h": 1,
+   "chefe": true
+  }
+ ],
+ "totais": {
+  "moedas": 84,
+  "joias": 5
+ }
+}

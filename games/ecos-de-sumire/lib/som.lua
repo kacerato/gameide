@@ -2,9 +2,7 @@
 local M = {}
 local cache = {}
 M.volumeSfx, M.volumeMusica = 0.7, 0.45
-local canalMusica = 1
 local musicaAtual = nil
-audio.reserveChannels(1)
 
 local function carregar(nome, stream)
 	if cache[nome] ~= nil then return cache[nome] end
@@ -34,15 +32,27 @@ function M.tocar(nome)
 	if ch and ch > 0 then audio.setVolume(M.volumeSfx, { channel = ch }) end
 end
 
+--- música por área com crossfade entre dois canais reservados
+local canais, atual = { 1, 2 }, 1
+audio.reserveChannels(2)
 function M.musica(nome)
 	if musicaAtual == nome then return end
 	musicaAtual = nome
-	audio.stop(canalMusica)
+	local velho = canais[atual]
+	if audio.isChannelPlaying(velho) then audio.fadeOut({ channel = velho, time = 500 }) end
 	if not nome then return end
 	local h = carregar("musica_" .. nome, true)
 	if not h then return end
-	audio.play(h, { channel = canalMusica, loops = -1 })
-	audio.setVolume(M.volumeMusica, { channel = canalMusica })
+	atual = atual % 2 + 1
+	local ch = canais[atual]
+	audio.stop(ch)
+	audio.setVolume(M.volumeMusica, { channel = ch })
+	audio.play(h, { channel = ch, loops = -1, fadein = 600 })
+end
+
+function M.volumes(musica, efeitos)
+	M.volumeMusica, M.volumeSfx = musica, efeitos
+	for _, ch in ipairs(canais) do audio.setVolume(musica, { channel = ch }) end
 end
 
 return M

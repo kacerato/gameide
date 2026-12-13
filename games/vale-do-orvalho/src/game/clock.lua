@@ -60,6 +60,12 @@ function C.tint()
   end
   if g.clima == 'chuva' or g.clima == 'tempestade' then r, gg, b = r * 0.78, gg * 0.82, b * 0.92 end
   if g.clima == 'nublado' then r, gg, b = r * 0.9, gg * 0.9, b * 0.95 end
+  if g.clima == 'neve' then r, gg, b = r * 0.9, gg * 0.94, b * 1.0 end
+  -- luz de cada estação: verão quente, outono dourado, inverno frio
+  local est = State.estacao(g)
+  if est == 'verao' then r, gg, b = r * 1.0, gg * 0.98, b * 0.93
+  elseif est == 'outono' then r, gg, b = r * 1.0, gg * 0.93, b * 0.84
+  elseif est == 'inverno' then r, gg, b = r * 0.88, gg * 0.93, b * 1.0 end
   local k = 1 - n
   return r * (0.25 + 0.75 * k), gg * (0.27 + 0.73 * k), b * (0.45 + 0.55 * k)
 end

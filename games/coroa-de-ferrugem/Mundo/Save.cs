@@ -50,7 +50,9 @@ public static class Save
         j.Set("mortes", JsonValue.Num(m.Mortes));
         j.Set("derrotados", JsonValue.Num(m.Derrotados));
         j.Set("tempo", JsonValue.Num(Math.Floor(m.TempoJogo)));
-        j.Set("vidaMax", JsonValue.Num(m.Rei != null ? m.Rei.VidaMax : 3));
+        j.Set("vidaMax", JsonValue.Num(m.Rei != null ? m.Rei.VidaMax : m.VidaMaxSalva));
+        j.Set("joias", JsonValue.Num(m.Joias));
+        j.Set("coroa", JsonValue.Bool(m.CoroaNaMao));
         j.Set("fim", JsonValue.Bool(m.FimDeFase));
         j.Set("coletados", Lista(m.Coletados));
         j.Set("quebrados", Lista(m.Quebrados));
@@ -74,6 +76,9 @@ public static class Save
             m.Chaves = j.Get("chaves").AsInt();
             m.Mortes = j.Get("mortes").AsInt();
             m.Derrotados = j.Get("derrotados").AsInt();
+            m.Joias = j.Get("joias").AsInt();
+            m.VidaMaxSalva = j.Get("vidaMax").AsInt(3);
+            m.CoroaNaMao = j.Get("coroa").AsBool();
             m.TempoJogo = j.Get("tempo").AsFloat();
             LerLista(j.Get("coletados"), m.Coletados);
             LerLista(j.Get("quebrados"), m.Quebrados);

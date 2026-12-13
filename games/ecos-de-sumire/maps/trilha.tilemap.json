@@ -74,6 +74,127 @@
      63,
      64
     ]
+   },
+   "terrainNames": {
+    "grass": "Grama",
+    "dirt": "Terra",
+    "water": "Água"
+   },
+   "tileProperties": {
+    "67": {
+     "solid": true
+    },
+    "68": {
+     "solid": true
+    },
+    "71": {
+     "solid": true
+    },
+    "72": {
+     "solid": true
+    },
+    "73": {
+     "solid": true
+    },
+    "74": {
+     "solid": true
+    },
+    "78": {
+     "solid": true
+    },
+    "79": {
+     "solid": true
+    },
+    "80": {
+     "solid": true
+    },
+    "81": {
+     "solid": true
+    },
+    "82": {
+     "solid": true
+    },
+    "83": {
+     "solid": true
+    },
+    "87": {
+     "solid": true
+    },
+    "88": {
+     "solid": true
+    },
+    "89": {
+     "solid": true
+    },
+    "90": {
+     "solid": true
+    },
+    "91": {
+     "solid": true
+    },
+    "92": {
+     "solid": true
+    },
+    "93": {
+     "solid": true
+    },
+    "95": {
+     "solid": true
+    },
+    "99": {
+     "solid": true
+    },
+    "101": {
+     "solid": true
+    },
+    "102": {
+     "solid": true
+    },
+    "103": {
+     "solid": true
+    },
+    "104": {
+     "solid": true
+    },
+    "105": {
+     "solid": true
+    },
+    "106": {
+     "solid": true
+    },
+    "107": {
+     "solid": true
+    },
+    "108": {
+     "solid": true
+    },
+    "109": {
+     "solid": true
+    },
+    "110": {
+     "solid": true
+    },
+    "111": {
+     "solid": true
+    },
+    "112": {
+     "solid": true
+    },
+    "113": {
+     "solid": true
+    },
+    "114": {
+     "solid": true
+    },
+    "115": {
+     "solid": true
+    }
+   },
+   "terrainProperties": {
+    "water": {
+     "water": true,
+     "solid": true
+    }
    }
   }
  ],
@@ -3850,7 +3971,8 @@
     0,
     0,
     0
-   ]
+   ],
+   "above": true
   },
   {
    "id": 4,

@@ -100,6 +100,19 @@ export function forgetRed(img) {
     return rgbaOf(Math.round(r + (y - r) * k), Math.round(g + (y - g) * k), Math.round(b + (y - b) * k), a);
   });
 }
+/** "esquece" uma faixa de matiz (graus): o verde da Ilha do Bambu é 65..175 */
+export function forgetHue(img, h0, h1) {
+  return img.clone().map((r, g, b, a) => {
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (d < 14) return rgbaOf(r, g, b, a);
+    let h; if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+    h *= 60; if (h < 0) h += 360;
+    const borda = 15, k = h < h0 - borda || h > h1 + borda ? 0 : h < h0 ? (h - (h0 - borda)) / borda : h > h1 ? ((h1 + borda) - h) / borda : 1;
+    if (k <= 0) return rgbaOf(r, g, b, a);
+    const y = Math.round(0.3 * r + 0.59 * g + 0.11 * b);
+    return rgbaOf(Math.round(r + (y - r) * k), Math.round(g + (y - g) * k), Math.round(b + (y - b) * k), a);
+  });
+}
 /** dessatura tudo parcialmente (para a ilha cujo verde foi esquecido, etc.) */
 export const rgbaOf = (r, g, b, a) => (((r & 255) << 24) | ((g & 255) << 16) | ((b & 255) << 8) | (a & 255)) >>> 0;
 

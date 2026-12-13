@@ -43,6 +43,7 @@ function scene:create(event)
 	local hud = UI.criarHUD(Mundo.gHud)
 	hud.aoPausar = Mundo.pausar
 	Input.criarToque(Mundo.gHud)
+	require("lib.opcoes").aplicar()
 end
 
 function scene:show(event)

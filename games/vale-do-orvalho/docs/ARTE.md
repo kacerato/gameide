@@ -17,12 +17,16 @@ escolhe a primeira opção do manifesto cujo atlas e frame existem.
 | `fonte`, `retratos`, `efeitos`, `icones` | interface | `assets/tmp/fonte.png`, `retratos`, `efeitos`, `ui/icones` |
 
 ## Mapas e terrenos
-Os mapas (`maps/*.tilemap.json`) continuam pintados no editor de tilemap com o tileset provisório
-`assets/tmp/terreno.png`, porque o editor ainda só faz autotile de 3 terrenos com 16 máscaras (FRICTION.md #4).
-Na hora de desenhar, cada tile provisório listado em `terrenos[...].tmp` vira o terreno lógico e é
-redesenhado com a arte final blob (máscara calculada pelos vizinhos da mesma camada; a borda do mapa conecta).
-Quando o editor suportar os tilesets blob, basta pintar com eles e tirar as listas `tmp`.
+Os mapas usam os tilesets finais de `assets/tileset.json` (blob de 47 peças, água animada) e são editados no
+editor de tilemap da IDE. A conversão inicial a partir do rascunho provisório foi feita por `tools/converte-mapas.mjs`.
+A mina é gerada pelo jogo com os mesmos tilesets (chão de caverna, parede de mina, água funda).
+O manifesto não redesenha mais nada nos mapas: a seção `terrenos` serve para saber o terreno lógico
+(passos, água) e para os terrenos que o próprio jogo desenha (solo arado, cerca, caminho colocado).
+Continuam no tileset provisório: paredes internas, capacho, porta interna, teto da gruta e a decoração miúda.
 
 ## Pendências de arte (para o agente de design)
 - Casa do Nilo e oficina da Bia ainda usam as casas da Iara e da Lume; farol, bancada, barril, barco, tocha, galho e concha seguem temporários.
+- Inverno: não há grama/árvores com neve nos terrenos; o inverno hoje é só luz fria + partículas de neve.
+- Itens novos sem ícone final: `espada`, `gel`, `lanterna_papel` (usam `assets/tmp/itens`).
+- Paredes internas e teto da gruta: falta um tileset final usado pelos interiores (`parede_com_rodape` existe, mas os mapas usam 3 linhas de parede).
 - `assets/ui/loja.png` é um mock com texto embutido; a loja do jogo é montada com os painéis 9-slice.

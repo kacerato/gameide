@@ -3,7 +3,7 @@
 -- Variações: rotina.chuva substitui a padrão em dias de chuva; rotina.domingo no dia 7 de cada semana.
 local H = function(h, m) return h * 60 + (m or 0) end
 
-return {
+local NPCS = {
   iara = {
     nome = 'Iara', oficio = 'Florista', retrato = 'iara', sprite = 'npc_iara', aniversario = { 'primavera', 18 },
     ama = { 'flor_silvestre', 'girassol', 'geleia_morango', 'morango' },
@@ -66,3 +66,5 @@ return {
     },
   },
 }
+for id, def in pairs(NPCS) do def.id = id end
+return NPCS

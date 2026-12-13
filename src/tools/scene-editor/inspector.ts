@@ -35,6 +35,8 @@ export function renderInspector(ed: SceneEditor, el: HTMLElement, f: Fields) {
 
   parts.push(sec('obj', `${OBJECT_LABELS[o.type] ?? o.type}`, true,
     f.text('Nome', () => o.name, (v) => { o.name = v; }),
+    (o as any).tiled ? f.text('Tipo', () => (o as any).tiled.type, (v) => { (o as any).tiled.type = v.trim(); o.tags = v.trim() ? [v.trim()] : []; }, { placeholder: 'tipo do objeto no mapa (porta, spawn...)' }) : null,
+    (o as any).tiled ? row(f.num('Larg.', () => o.width, (v) => { o.width = Math.max(1, v); }, { min: 1 }), f.num('Alt.', () => o.height, (v) => { o.height = Math.max(1, v); }, { min: 1 })) : null,
     row(f.check('Visível', () => o.visible, (v) => { o.visible = v; }),
       h('small', { class: 'muted' }, `id: ${o.id}`)),
     !isPrefab(o) ? prefabFields(ed, o, f) : null));
@@ -297,7 +299,26 @@ export function renderScene(ed: SceneEditor, el: HTMLElement, f: Fields) {
   const g = d.gravity;
   const res = ed.ctx.project.manifest?.resolution;
   const objs = allObjects(d);
+  if (ed.tilemapMode) {
+    el.replaceChildren(
+      sec('tmobj', 'Objetos do mapa', true,
+        h('p', { class: 'muted', style: { margin: '4px 0' } }, `Editando as camadas de objetos de ${ed.filePath}. Os tiles aparecem ao fundo (travados). Salvar grava só os objetos; o resto do mapa fica como está.`),
+        row(btn('Ler no jogo', () => ed.showLoader(), 'Loader de runtime', '', 'code'),
+          btn('Abrir no editor de tilemap', () => void ed.ctx.workbench.openFile(ed.filePath), undefined, '', 'tilemap'))),
+      sec('edopts', 'Editor', true,
+        row(f.num('Grade', () => s.opts.grid, (v) => { s.opts.grid = Math.max(1, v); }, { min: 1 })),
+        row(f.check('Mostrar grade', () => s.opts.showGrid, (v) => { s.opts.showGrid = v; }), f.check('Snap', () => s.opts.snap, (v) => { s.opts.snap = v; }))),
+    );
+    return;
+  }
+  const dataOnly = (d as any).generateCode === false;
   el.replaceChildren(
+    sec('code', 'Código', true,
+      f.check('Gerar código ao salvar', () => !dataOnly, (v) => { void ed.setDataOnly(!v); }),
+      h('small', { class: 'muted' }, dataOnly
+        ? 'Só dados: a cena fica em JSON e o jogo a lê com o loader de runtime (bom para mundos com várias salas).'
+        : 'O gerador do framework cria o código da cena ao salvar. Também dá para ler o JSON no jogo com o loader.'),
+      row(btn('Ler no jogo', () => ed.showLoader(), 'Loader de runtime (.scene.json em tempo de execução)', '', 'code'))),
     sec('scene', 'Cena', true,
       f.text('Nome', () => d.name, (v) => { d.name = v; }),
       row(f.num('Largura', () => d.width, (v) => { d.width = v; }, { min: 1 }), f.num('Altura', () => d.height, (v) => { d.height = v; }, { min: 1 })),

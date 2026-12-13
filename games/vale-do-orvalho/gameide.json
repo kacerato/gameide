@@ -11,5 +11,24 @@
   "settings": {
     "repoGame": "vale-do-orvalho"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "builds/**",
+      ".git/**",
+      "docs/**",
+      "tools/**",
+      "bin/**",
+      "obj/**",
+      "FRICTION.md",
+      "README.md",
+      "*.md",
+      "!ASSETS_LICENSES.md",
+      "!LICENSE*",
+      "!CREDITS*",
+      "src/dev/**",
+      "assets/mundo/mapas/**",
+      "*.sfx.json"
+    ]
+  }
 }

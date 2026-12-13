@@ -3,7 +3,7 @@
  * desenhando em Canvas 2D. Membros PascalCase são chamados diretamente pelo interpretador.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { CsException, CsObject, NamedArgs, OutBox, callInfo, type Host, type Interpreter } from './csharp/interp';
+import { CsException, CsObject, CsTuple, NamedArgs, OutBox, callInfo, padAlign, type Host, type Interpreter } from './csharp/interp';
 
 const named = (args: any[]): Record<string, any> => (args[args.length - 1] instanceof NamedArgs ? (args.pop() as NamedArgs).named : {});
 const ex = (type: string, msg: string) => new CsException(type, msg);
@@ -333,10 +333,20 @@ export class CsList<T = any> {
   Exists(p: (v: T) => boolean) { return this.items.some(p); }
   TrueForAll(p: (v: T) => boolean) { return this.items.every(p); }
   ForEach(f: (v: T) => void) { for (const v of this.items.slice()) f(v); }
-  Sort(cmp?: (a: T, b: T) => number) { this.items.sort(cmp ?? ((a: any, b: any) => (a < b ? -1 : a > b ? 1 : 0))); }
+  Sort(cmp?: any) { this.items.sort(typeof cmp === 'function' ? cmp : (a: any, b: any) => cmpKeys(a, b, cmp)); }
   Reverse() { this.items.reverse(); }
   ToArray() { return this.items.slice(); }
   GetRange(i: number, n: number) { return new CsList(this.items.slice(i, i + n)); }
+  ConvertAll<U>(f: (v: T) => U) { return new CsList<U>(this.items.map((v) => f(v))); }
+  FindLast(p: (v: T) => boolean) { for (let i = this.items.length - 1; i >= 0; i--) if (p(this.items[i])) return this.items[i]; return null; }
+  FindLastIndex(p: (v: T) => boolean) { for (let i = this.items.length - 1; i >= 0; i--) if (p(this.items[i])) return i; return -1; }
+  LastIndexOf(v: T) { for (let i = this.items.length - 1; i >= 0; i--) if (eq(this.items[i], v)) return i; return -1; }
+  InsertRange(i: number, v: any) { this.items.splice(i, 0, ...toArray(v)); }
+  CopyTo(dst: any[], at = 0) { this.items.forEach((v, i) => { dst[at + i] = v; }); }
+  BinarySearch(v: any) { let lo = 0, hi = this.items.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1; const x: any = this.items[m]; if (eq(x, v)) return m; if (x < v) lo = m + 1; else hi = m - 1; } return ~lo; }
+  AsReadOnly() { return this; }
+  TrimExcess() { /* nada */ }
+  EnsureCapacity(n: number) { return Math.max(n, this.items.length); }
   [Symbol.iterator]() { return this.items.slice()[Symbol.iterator](); }
   toString() { return 'System.Collections.Generic.List`1'; }
 }
@@ -346,17 +356,32 @@ class CsQueue<T = any> extends CsList<T> {
   Enqueue(v: T) { this.items.push(v); }
   Dequeue() { if (!this.items.length) throw ex('InvalidOperationException', 'Queue empty.'); return this.items.shift()!; }
   Peek() { if (!this.items.length) throw ex('InvalidOperationException', 'Queue empty.'); return this.items[0]; }
+  TryDequeue(box: OutBox) { const ok = this.items.length > 0; box.v = ok ? this.items.shift() : null; return ok; }
+  TryPeek(box: OutBox) { const ok = this.items.length > 0; box.v = ok ? this.items[0] : null; return ok; }
 }
 class CsStack<T = any> extends CsList<T> {
   static override csName = 'Stack';
   Push(v: T) { this.items.push(v); }
   Pop() { if (!this.items.length) throw ex('InvalidOperationException', 'Stack empty.'); return this.items.pop()!; }
   Peek() { if (!this.items.length) throw ex('InvalidOperationException', 'Stack empty.'); return this.items[this.items.length - 1]; }
+  TryPop(box: OutBox) { const ok = this.items.length > 0; box.v = ok ? this.items.pop() : null; return ok; }
+  TryPeek(box: OutBox) { const ok = this.items.length > 0; box.v = ok ? this.items[this.items.length - 1] : null; return ok; }
   override [Symbol.iterator]() { return this.items.slice().reverse()[Symbol.iterator](); }
 }
 class CsHashSet<T = any> extends CsList<T> {
   static override csName = 'HashSet';
   override Add(v: T): any { if (this.Contains(v)) return false; this.items.push(v); return true; }
+  override AddRange(v: any) { for (const x of toArray(v)) this.Add(x); }
+  UnionWith(v: any) { this.AddRange(v); }
+  IntersectWith(v: any) { const o = toArray(v); this.items = this.items.filter((x) => o.some((y) => eq(x, y))); }
+  ExceptWith(v: any) { const o = toArray(v); this.items = this.items.filter((x) => !o.some((y) => eq(x, y))); }
+  SymmetricExceptWith(v: any) { for (const x of toArray(v)) { if (!this.Remove(x)) this.items.push(x); } }
+  IsSubsetOf(v: any) { const o = toArray(v); return this.items.every((x) => o.some((y) => eq(x, y))); }
+  IsSupersetOf(v: any) { return toArray(v).every((x) => this.Contains(x)); }
+  Overlaps(v: any) { return toArray(v).some((x) => this.Contains(x)); }
+  SetEquals(v: any) { const o = new CsHashSet(); o.AddRange(v); return o.Count === this.Count && this.IsSubsetOf(o.items); }
+  RemoveWhere(p: (v: T) => boolean) { return this.RemoveAll(p); }
+  TryGetValue(v: T, box: OutBox) { const i = this.IndexOf(v); box.v = i >= 0 ? this.items[i] : null; return i >= 0; }
 }
 
 class KeyValuePair { static csName = 'KeyValuePair'; constructor(public Key: any, public Value: any) {} Deconstruct(k: OutBox, v: OutBox) { k.v = this.Key; v.v = this.Value; } }
@@ -364,6 +389,8 @@ class KeyValuePair { static csName = 'KeyValuePair'; constructor(public Key: any
 export class CsDictionary {
   static csName = 'Dictionary';
   m = new Map<any, any>();
+  /** default(TValue): 0 para Dictionary<_, int> */
+  vdef: () => any = () => null;
   private key(k: any) { return k && typeof k === 'object' && k.__struct ? k.toString() : k; }
   private keys = new Map<any, any>();
   get Count() { return this.m.size; }
@@ -374,8 +401,11 @@ export class CsDictionary {
   Remove(k: any) { const kk = this.key(k); this.keys.delete(kk); return this.m.delete(kk); }
   ContainsKey(k: any) { return this.m.has(this.key(k)); }
   ContainsValue(v: any) { return [...this.m.values()].some((x) => eq(x, v)); }
-  TryGetValue(k: any, box: OutBox) { const kk = this.key(k); if (this.m.has(kk)) { box.v = this.m.get(kk); return true; } box.v = null; return false; }
-  GetValueOrDefault(k: any, d: any = null) { const kk = this.key(k); return this.m.has(kk) ? this.m.get(kk) : d; }
+  TryGetValue(k: any, box: OutBox) { const kk = this.key(k); if (this.m.has(kk)) { box.v = this.m.get(kk); return true; } box.v = this.vdef(); return false; }
+  GetValueOrDefault(k: any, d?: any) { const kk = this.key(k); return this.m.has(kk) ? this.m.get(kk) : d !== undefined ? d : this.vdef(); }
+  TryRemove(k: any, box: OutBox) { const kk = this.key(k); const ok = this.m.has(kk); box.v = ok ? this.m.get(kk) : this.vdef(); this.Remove(k); return ok; }
+  EnsureCapacity(n: number) { return n; }
+  TrimExcess() { /* nada */ }
   Clear() { this.m.clear(); this.keys.clear(); }
   get Keys() { return new CsList([...this.m.keys()].map((k) => this.keys.get(k) ?? k)); }
   get Values() { return new CsList([...this.m.values()]); }
@@ -383,9 +413,68 @@ export class CsDictionary {
 }
 
 function eq(a: any, b: any) { return a === b || (a && a.__struct && a.Equals?.(b)); }
+/** StringComparison / bool ignoreCase que pede comparação sem caixa */
+function ic(c: any): boolean { return c === true || c === 1 || c === 3 || c === 5; }
+function isCmp(c: any): boolean { return typeof c === 'number' && c >= 0 && c <= 5 && Number.isInteger(c); }
+/** Trim/TrimStart/TrimEnd com chars opcionais (params char[]) */
+function trimChars(s: string, args: any[], start: boolean, end: boolean): string {
+  const set = args.length ? args.flatMap((a) => (typeof a === 'string' ? [...a] : toArray(a))) : null;
+  const is = (c: string) => (set ? set.includes(c) : /\s/.test(c));
+  let a = 0, b = s.length;
+  if (start) while (a < b && is(s[a])) a++;
+  if (end) while (b > a && is(s[b - 1])) b--;
+  return s.slice(a, b);
+}
+/** string.Split com separadores char/string/arrays, count e StringSplitOptions */
+function splitCs(s: string, args: any[]): string[] {
+  const seps: string[] = [];
+  let count = Infinity, opts = 0;
+  const nums = args.filter((a) => typeof a === 'number');
+  for (const a of args) { if (typeof a === 'string') seps.push(a); else if (a && typeof a === 'object') seps.push(...toArray(a).map(String)); }
+  // (sep, count, options) ou (sep, options|count): um número só até 3 é StringSplitOptions
+  if (nums.length >= 2) { count = nums[0]; opts = nums[1]; } else if (nums.length === 1) { if (nums[0] <= 3) opts = nums[0]; else count = nums[0]; }
+  if (!seps.length) seps.push(' ', '\t', '\n', '\r');
+  const parts: string[] = [];
+  let i = 0, last = 0;
+  while (i <= s.length && parts.length < count - 1) {
+    const sep = seps.find((x) => x && s.startsWith(x, i));
+    if (sep !== undefined && i < s.length) { parts.push(s.slice(last, i)); i += sep.length; last = i; } else i++;
+  }
+  parts.push(s.slice(last));
+  let r = parts;
+  if (opts & 2) r = r.map((x) => x.trim());
+  if (opts & 1) r = r.filter((x) => x !== '');
+  return r;
+}
 function toArray(v: any): any[] { if (Array.isArray(v)) return v; if (v instanceof CsList) return v.items; if (v && typeof v[Symbol.iterator] === 'function') return [...v]; if (typeof v === 'string') return [...v]; return []; }
 
 /** LINQ (System.Linq) para arrays, listas e enumeráveis */
+/** IGrouping<K, T> do GroupBy */
+class CsGrouping extends CsList {
+  static override csName = 'Grouping';
+  constructor(public Key: any) { super(); }
+}
+function dedupe(a: any[]): any[] { const out: any[] = []; for (const x of a) if (!out.some((y) => eq(x, y))) out.push(x); return out; }
+/** compara chaves (números, strings, CompareTo de structs/objetos) */
+function cmpKeys(a: any, b: any, comparer?: any): number {
+  if (comparer && typeof comparer.Compare === 'function') return comparer.Compare(a, b);
+  if (a && typeof a === 'object' && typeof a.CompareTo === 'function') return a.CompareTo(b);
+  if (a instanceof CsObject && activeRuntime) { const r = activeRuntime.interp.callVirtual(a, 'CompareTo', [b]); if (r.found) return r.v; }
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+/** OfType<T>: teste de tipo sem o interpretador */
+function isOfType(x: any, t: string): boolean {
+  const n = t.split('.').pop()!;
+  if (x == null) return false;
+  if (['int', 'Int32', 'long', 'short', 'byte'].includes(n)) return typeof x === 'number' && Number.isInteger(x);
+  if (['float', 'double', 'Single', 'Double', 'decimal'].includes(n)) return typeof x === 'number';
+  if (n === 'string' || n === 'String') return typeof x === 'string';
+  if (n === 'bool' || n === 'Boolean') return typeof x === 'boolean';
+  if (n === 'object' || n === 'Object') return true;
+  if (x instanceof CsObject) return x.cls.isSubclassOf(n);
+  return (x.constructor?.csName ?? x.constructor?.name) === n;
+}
+
 function linq(src: any, name: string, args: any[]): { ok: boolean; v?: any } {
   const arr = toArray(src);
   const f = args[0];
@@ -402,11 +491,69 @@ function linq(src: any, name: string, args: any[]): { ok: boolean; v?: any } {
     case 'Last': { const r = (f ? arr.filter(f) : arr).at(-1); if (r === undefined) throw ex('InvalidOperationException', 'Sequence contains no elements'); return { ok: true, v: r }; }
     case 'LastOrDefault': return { ok: true, v: (f ? arr.filter(f) : arr).at(-1) ?? null };
     case 'Sum': return { ok: true, v: num(f).reduce((a, b) => a + b, 0) };
-    case 'Average': { const v = num(f); return { ok: true, v: v.reduce((a, b) => a + b, 0) / v.length }; }
-    case 'Max': return { ok: true, v: Math.max(...num(f)) };
-    case 'Min': return { ok: true, v: Math.min(...num(f)) };
-    case 'OrderBy': return { ok: true, v: new CsList(arr.slice().sort((a, b) => { const x = f(a), y = f(b); return x < y ? -1 : x > y ? 1 : 0; })) };
-    case 'OrderByDescending': return { ok: true, v: new CsList(arr.slice().sort((a, b) => { const x = f(a), y = f(b); return x < y ? 1 : x > y ? -1 : 0; })) };
+    case 'Average': { const v = num(f); if (!v.length) throw ex('InvalidOperationException', 'Sequence contains no elements'); return { ok: true, v: v.reduce((a, b) => a + b, 0) / v.length }; }
+    case 'Max': case 'Min': {
+      const v = num(f);
+      if (!v.length) throw ex('InvalidOperationException', 'Sequence contains no elements');
+      return { ok: true, v: v.reduce((a, b) => (name === 'Max' ? (cmpKeys(b, a) > 0 ? b : a) : (cmpKeys(b, a) < 0 ? b : a))) };
+    }
+    case 'OrderBy': case 'OrderByDescending': case 'ThenBy': case 'ThenByDescending': {
+      const desc = name.endsWith('Descending');
+      const key = f ?? ((x: any) => x);
+      const cmp = (a: any, b: any) => { const r = cmpKeys(key(a), key(b), args[1]); return desc ? -r : r; };
+      const prev: ((a: any, b: any) => number)[] = name.startsWith('Then') && src?.__order ? src.__order.cmps : [];
+      const base: any[] = name.startsWith('Then') && src?.__order ? src.__order.src : arr;
+      const cmps = [...prev, cmp];
+      const out = new CsList(base.slice().sort((a, b) => { for (const c of cmps) { const r = c(a, b); if (r) return r; } return 0; }));
+      (out as any).__order = { src: base, cmps };
+      return { ok: true, v: out };
+    }
+    case 'Order': return { ok: true, v: new CsList(arr.slice().sort((a, b) => cmpKeys(a, b))) };
+    case 'OrderDescending': return { ok: true, v: new CsList(arr.slice().sort((a, b) => -cmpKeys(a, b))) };
+    case 'GroupBy': {
+      const groups: CsGrouping[] = [];
+      for (const x of arr) { const k = f(x); let g = groups.find((gg) => eq(gg.Key, k)); if (!g) { g = new CsGrouping(k); groups.push(g); } g.items.push(args[1] ? args[1](x) : x); }
+      return { ok: true, v: new CsList(groups) };
+    }
+    case 'Aggregate': {
+      if (args.length === 1) { if (!arr.length) throw ex('InvalidOperationException', 'Sequence contains no elements'); return { ok: true, v: arr.slice(1).reduce((a, b) => f(a, b), arr[0]) }; }
+      const r = arr.reduce((a, b) => args[1](a, b), f);
+      return { ok: true, v: args[2] ? args[2](r) : r };
+    }
+    case 'MaxBy': case 'MinBy': {
+      if (!arr.length) return { ok: true, v: null };
+      let best = arr[0], bk = f(best);
+      for (const x of arr.slice(1)) { const k = f(x); if (name === 'MaxBy' ? cmpKeys(k, bk) > 0 : cmpKeys(k, bk) < 0) { best = x; bk = k; } }
+      return { ok: true, v: best };
+    }
+    case 'ToDictionary': { const d = new CsDictionary(); for (const x of arr) d.Add(f(x), args[1] ? args[1](x) : x); return { ok: true, v: d }; }
+    case 'ToHashSet': { const h = new CsHashSet(); h.AddRange(arr); return { ok: true, v: h }; }
+    case 'OfType': { const t = callInfo.typeArgs?.[0] ?? ''; return { ok: true, v: new CsList(arr.filter((x) => isOfType(x, t))) }; }
+    case 'Cast': return { ok: true, v: new CsList(arr) };
+    case 'AsEnumerable': case 'AsReadOnly': return { ok: true, v: src };
+    case 'SelectMany': return { ok: true, v: new CsList(arr.flatMap((x, i) => toArray(f(x, i)))) };
+    case 'Zip': { const o = toArray(f); const n = Math.min(arr.length, o.length); return { ok: true, v: new CsList(Array.from({ length: n }, (_, i) => (args[1] ? args[1](arr[i], o[i]) : new CsTuple([arr[i], o[i]])))) }; }
+    case 'TakeWhile': { const i = arr.findIndex((x, k) => !f(x, k)); return { ok: true, v: new CsList(i < 0 ? arr : arr.slice(0, i)) }; }
+    case 'SkipWhile': { const i = arr.findIndex((x, k) => !f(x, k)); return { ok: true, v: new CsList(i < 0 ? [] : arr.slice(i)) }; }
+    case 'TakeLast': return { ok: true, v: new CsList(arr.slice(Math.max(0, arr.length - f))) };
+    case 'SkipLast': return { ok: true, v: new CsList(arr.slice(0, Math.max(0, arr.length - f))) };
+    case 'Append': return { ok: true, v: new CsList([...arr, f]) };
+    case 'Prepend': return { ok: true, v: new CsList([f, ...arr]) };
+    case 'Union': { const h = new CsHashSet(); h.AddRange(arr); h.AddRange(f); return { ok: true, v: new CsList(h.items) }; }
+    case 'Intersect': { const o = toArray(f); return { ok: true, v: new CsList(dedupe(arr.filter((x) => o.some((y) => eq(x, y))))) }; }
+    case 'Except': { const o = toArray(f); return { ok: true, v: new CsList(dedupe(arr.filter((x) => !o.some((y) => eq(x, y))))) }; }
+    case 'DistinctBy': { const seen: any[] = []; return { ok: true, v: new CsList(arr.filter((x) => { const k = f(x); if (seen.some((s) => eq(s, k))) return false; seen.push(k); return true; })) }; }
+    case 'SequenceEqual': { const o = toArray(f); return { ok: true, v: o.length === arr.length && arr.every((x, i) => eq(x, o[i])) }; }
+    case 'Single': case 'SingleOrDefault': {
+      const m = f ? arr.filter(f) : arr;
+      if (m.length > 1) throw ex('InvalidOperationException', 'Sequence contains more than one element');
+      if (!m.length) { if (name === 'SingleOrDefault') return { ok: true, v: null }; throw ex('InvalidOperationException', 'Sequence contains no elements'); }
+      return { ok: true, v: m[0] };
+    }
+    case 'ElementAtOrDefault': return { ok: true, v: arr[f] ?? null };
+    case 'DefaultIfEmpty': return { ok: true, v: new CsList(arr.length ? arr : [f ?? null]) };
+    case 'Chunk': { const out: any[][] = []; for (let i = 0; i < arr.length; i += f) out.push(arr.slice(i, i + f)); return { ok: true, v: new CsList(out) }; }
+    case 'LongCount': return { ok: true, v: f ? arr.filter(f).length : arr.length };
     case 'ToList': return { ok: true, v: new CsList(arr) };
     case 'ToArray': return { ok: true, v: arr.slice() };
     case 'Contains': return { ok: true, v: arr.some((x) => eq(x, f)) };
@@ -455,6 +602,8 @@ class StreamReader {
     else throw ex('ArgumentNullException', 'stream');
   }
   ReadToEnd() { const r = this.text.slice(this.pos); this.pos = this.text.length; return r; }
+  Peek() { return this.pos < this.text.length ? this.text.charCodeAt(this.pos) : -1; }
+  Read() { return this.pos < this.text.length ? this.text.charCodeAt(this.pos++) : -1; }
   ReadLine() { if (this.pos >= this.text.length) return null; let i = this.text.indexOf('\n', this.pos); if (i < 0) i = this.text.length; const l = this.text.slice(this.pos, i).replace(/\r$/, ''); this.pos = i + 1; return l; }
   get EndOfStream() { return this.pos >= this.text.length; }
   Dispose() { /* nada */ }
@@ -1152,7 +1301,9 @@ class GameBase {
 
 /* ================================================================ runtime */
 
-interface Pointer { id: number; x: number; y: number; sx: number; sy: number; t0: number; state: number; moved: boolean; mouse: boolean; lastX: number; lastY: number; lastT: number }
+const BUTTON_KEY: Record<number, 'l' | 'r' | 'm' | undefined> = { 0: 'l', 1: 'm', 2: 'r' };
+
+interface Pointer { id: number; x: number; y: number; sx: number; sy: number; t0: number; state: number; moved: boolean; mouse: boolean; lastX: number; lastY: number; lastT: number; pendingUp?: boolean }
 
 /** estado compartilhado do "jogo" emulado: tela, entrada, áudio, assets */
 export class XnaRuntime implements Host {
@@ -1165,6 +1316,9 @@ export class XnaRuntime implements Host {
   interp!: Interpreter;
   private keys = new Set<number>();
   private mouse = { x: 0, y: 0, l: 0, r: 0, m: 0, wheel: 0 };
+  /** botões apertados e soltos antes de um Update ver o clique: soltam só no fim do próximo quadro */
+  private mouseSeen = { l: true, r: true, m: true };
+  private mousePendingUp = { l: false, r: false, m: false };
   private pointers = new Map<number, Pointer>();
   private released: Pointer[] = [];
   private gestures: GestureSample[] = [];
@@ -1240,7 +1394,12 @@ export class XnaRuntime implements Host {
       try { c.setPointerCapture?.(e.pointerId); } catch { /* ponteiro já liberado */ }
       if (this.actx?.state === 'suspended') void this.actx.resume();
       const p = this.toGame(e.clientX, e.clientY);
-      if (e.pointerType === 'mouse') { this.mouse.x = p.x; this.mouse.y = p.y; if (e.button === 0) this.mouse.l = 1; if (e.button === 2) this.mouse.r = 1; if (e.button === 1) this.mouse.m = 1; }
+      if (e.pointerType === 'mouse') {
+        this.mouse.x = p.x; this.mouse.y = p.y;
+        const b = BUTTON_KEY[e.button];
+        if (b) { this.mouse[b] = 1; this.mouseSeen[b] = false; this.mousePendingUp[b] = false; }
+      }
+      // mouse (botão esquerdo) também vira toque, como TouchPanel.EnableMouseTouchPoint
       if (e.pointerType !== 'mouse' || e.button === 0) {
         const now = performance.now();
         this.pointers.set(e.pointerId, { id: e.pointerId, x: p.x, y: p.y, sx: p.x, sy: p.y, t0: now, state: TouchLocationState.Pressed, moved: false, mouse: e.pointerType === 'mouse', lastX: p.x, lastY: p.y, lastT: now });
@@ -1264,12 +1423,16 @@ export class XnaRuntime implements Host {
     });
     const up = (e: PointerEvent) => {
       const p = this.toGame(e.clientX, e.clientY);
-      if (e.pointerType === 'mouse') { if (e.button === 0) this.mouse.l = 0; if (e.button === 2) this.mouse.r = 0; if (e.button === 1) this.mouse.m = 0; }
+      if (e.pointerType === 'mouse') {
+        const b = BUTTON_KEY[e.button];
+        if (b) { if (this.mouseSeen[b]) this.mouse[b] = 0; else this.mousePendingUp[b] = true; }
+      }
       const t = this.pointers.get(e.pointerId);
       if (!t) return;
-      this.pointers.delete(e.pointerId);
-      t.x = p.x; t.y = p.y; t.state = TouchLocationState.Released;
-      this.released.push(t);
+      t.x = p.x; t.y = p.y;
+      // toque rápido (apertou e soltou entre dois Updates): o jogo ainda vê Pressed neste quadro
+      if (t.state === TouchLocationState.Pressed) t.pendingUp = true;
+      else { this.pointers.delete(e.pointerId); t.state = TouchLocationState.Released; this.released.push(t); }
       const now = performance.now();
       const g = this.enabledGestures;
       if (!t.moved && now - t.t0 < 400) {
@@ -1297,8 +1460,14 @@ export class XnaRuntime implements Host {
 
   /** chamado após cada Update: Pressed -> Moved, solta os Released */
   endInputFrame() {
+    const pend = [...this.pointers.values()].filter((p) => p.pendingUp);
     for (const p of this.pointers.values()) if (p.state === TouchLocationState.Pressed) p.state = TouchLocationState.Moved;
     this.released = [];
+    for (const p of pend) { this.pointers.delete(p.id); p.pendingUp = false; p.state = TouchLocationState.Released; this.released.push(p); }
+    for (const b of ['l', 'r', 'm'] as const) {
+      if (this.mousePendingUp[b]) { this.mouse[b] = 0; this.mousePendingUp[b] = false; }
+      this.mouseSeen[b] = true;
+    }
     if (this.enabledGestures & GestureType.Hold) {
       const now = performance.now();
       for (const p of this.pointers.values()) if (!p.moved && now - p.t0 > 1000 && !(p as any).held) { (p as any).held = true; this.pushGesture(GestureType.Hold, p); }
@@ -1316,7 +1485,7 @@ export class XnaRuntime implements Host {
     const write = (level: 'log' | 'warn' | 'error') => (...a: any[]) => {
       const loc = rt.interp?.location;
       let msg = a.length ? rt.interp.str(a[0]) : '';
-      if (a.length > 1 && typeof a[0] === 'string') msg = a[0].replace(/\{(\d+)(?::([^}]+))?\}/g, (_m: string, i: string, f?: string) => rt.interp.str(a[+i + 1], f));
+      if (a.length > 1 && typeof a[0] === 'string') msg = rt.global('string').Format(a[0], ...a.slice(1));
       // saída do REPL não aponta para arquivo do jogo
       if (!loc || loc.file === '<repl>') rt.log(level, msg); else rt.log(level, msg, loc.file, loc.line);
     };
@@ -1344,11 +1513,72 @@ export class XnaRuntime implements Host {
     const floatT = { MaxValue: 3.4028235e38, MinValue: -3.4028235e38, Epsilon: 1.401298e-45, PositiveInfinity: Infinity, NegativeInfinity: -Infinity, NaN: NaN, Parse: parseNum(false), TryParse: tryParse(false), IsNaN: Number.isNaN, IsInfinity: (v: number) => !Number.isFinite(v) && !Number.isNaN(v) };
     const stringT = {
       Empty: '', IsNullOrEmpty: (s: any) => s == null || s === '', IsNullOrWhiteSpace: (s: any) => s == null || !String(s).trim(),
-      Format: (f: string, ...a: any[]) => f.replace(/\{(\d+)(?:,-?\d+)?(?::([^}]+))?\}/g, (_m, i, fm) => rt.interp.str(a[+i], fm)),
+      Format: (f: string, ...a: any[]) => { if (a.length === 1 && Array.isArray(a[0])) a = a[0]; return f.replace(/\{\{|\}\}|\{(\d+)(?:,(-?\d+))?(?::([^}]+))?\}/g, (m, i, al, fm) => (m === '{{' ? '{' : m === '}}' ? '}' : padAlign(rt.interp.str(a[+i], fm), al ? +al : undefined))); },
       Join: (sep: string, ...a: any[]) => (a.length === 1 && typeof a[0] === 'object' ? toArray(a[0]) : a).map((x) => rt.interp.str(x)).join(sep),
       Concat: (...a: any[]) => a.map((x) => rt.interp.str(x)).join(''),
-      Compare: (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0),
+      Compare: (a: string, b: string, c?: any) => { if (c === true || ic(c)) { a = a?.toLowerCase(); b = b?.toLowerCase(); } return a < b ? -1 : a > b ? 1 : 0; },
+      CompareOrdinal: (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0),
+      Equals: (a: string, b: string, c?: any) => (ic(c) ? a?.toLowerCase() === b?.toLowerCase() : a === b),
     };
+    const isLetter = (c: string) => /\p{L}/u.test(c);
+    const ch = (f: (c: string) => boolean) => (a: any, i?: number) => { const c = typeof i === 'number' ? String(a)[i] : String(a); return !!c && f(c); };
+    const charT = {
+      MinValue: '\0', MaxValue: '\uffff',
+      IsDigit: ch((c) => /\p{Nd}/u.test(c)), IsNumber: ch((c) => /\p{N}/u.test(c)), IsLetter: ch(isLetter), IsLetterOrDigit: ch((c) => /[\p{L}\p{Nd}]/u.test(c)),
+      IsWhiteSpace: ch((c) => /\s/.test(c)), IsUpper: ch((c) => isLetter(c) && c === c.toUpperCase() && c !== c.toLowerCase()), IsLower: ch((c) => isLetter(c) && c === c.toLowerCase() && c !== c.toUpperCase()),
+      IsPunctuation: ch((c) => /\p{P}/u.test(c)), IsSymbol: ch((c) => /\p{S}/u.test(c)), IsControl: ch((c) => /\p{Cc}/u.test(c)), IsSeparator: ch((c) => /\p{Z}/u.test(c)),
+      IsAscii: ch((c) => c.charCodeAt(0) < 128), IsAsciiDigit: ch((c) => c >= '0' && c <= '9'), IsAsciiLetter: ch((c) => /[A-Za-z]/.test(c)), IsAsciiLetterOrDigit: ch((c) => /[A-Za-z0-9]/.test(c)),
+      IsSurrogate: ch((c) => /[\ud800-\udfff]/.test(c)), IsHighSurrogate: ch((c) => /[\ud800-\udbff]/.test(c)), IsLowSurrogate: ch((c) => /[\udc00-\udfff]/.test(c)),
+      ToUpper: (c: string) => c.toUpperCase(), ToLower: (c: string) => c.toLowerCase(), ToUpperInvariant: (c: string) => c.toUpperCase(), ToLowerInvariant: (c: string) => c.toLowerCase(),
+      GetNumericValue: (c: string, i?: number) => { const x = typeof i === 'number' ? c[i] : c; return /[0-9]/.test(x) ? +x : -1; },
+      Parse: (s: string) => { if (typeof s !== 'string' || s.length !== 1) throw ex('FormatException', 'String must be exactly one character long.'); return s; },
+      TryParse: (s: string, box: OutBox) => { const ok = typeof s === 'string' && s.length === 1; box.v = ok ? s : '\0'; return ok; },
+      ConvertFromUtf32: (n: number) => String.fromCodePoint(n), ConvertToUtf32: (s: string, i = 0) => s.codePointAt(i),
+    };
+    const roundEven = (v: number) => { const r = Math.round(v); return Math.abs(v % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r; };
+    const toNum = (int: boolean) => (v: any, base?: number) => {
+      if (typeof v === 'number') return int ? roundEven(v) : v;
+      if (typeof v === 'boolean') return v ? 1 : 0;
+      if (v == null) return 0;
+      if (typeof v === 'string' && v.length === 1 && !/[0-9]/.test(v) && int) return v.charCodeAt(0);
+      const n = int ? parseInt(String(v), base ?? 10) : parseFloat(String(v));
+      if (Number.isNaN(n)) throw ex('FormatException', `Input string '${v}' was not in a correct format.`);
+      return n;
+    };
+    const Convert = {
+      ToInt32: toNum(true), ToInt64: toNum(true), ToInt16: toNum(true), ToByte: toNum(true), ToUInt32: toNum(true),
+      ToSingle: toNum(false), ToDouble: toNum(false), ToDecimal: toNum(false),
+      ToBoolean: (v: any) => (typeof v === 'string' ? /^true$/i.test(v.trim()) : !!v),
+      ToString: (v: any, b?: number) => (typeof v === 'number' && b ? Math.trunc(v).toString(b) : rt.interp.str(v)),
+      ToChar: (v: any) => (typeof v === 'number' ? String.fromCharCode(v) : String(v)[0]),
+      ToBase64String: (a: any) => btoa(String.fromCharCode(...toArray(a))), FromBase64String: (s: string) => [...atob(s)].map((c) => c.charCodeAt(0)),
+    };
+    const no = () => false;
+    const OperatingSystem = {
+      IsAndroid: no, IsIOS: no, IsWindows: no, IsLinux: no, IsMacOS: no, IsMacCatalyst: no, IsTvOS: no, IsWatchOS: no, IsFreeBSD: no, IsWasi: no,
+      IsBrowser: () => true, IsOSPlatform: (p: string) => /^browser$/i.test(String(p)),
+      IsAndroidVersionAtLeast: no, IsIOSVersionAtLeast: no, IsWindowsVersionAtLeast: no, IsMacOSVersionAtLeast: no,
+    };
+    const OSPlatform = { Windows: 'Windows', Linux: 'Linux', OSX: 'OSX', FreeBSD: 'FreeBSD', Create: (s: string) => s };
+    const RuntimeInformation = { IsOSPlatform: (p: string) => p === 'Browser', OSDescription: 'Browser (GameIDE preview web)', FrameworkDescription: 'GameIDE C# (preview web)', OSArchitecture: 'Wasm', ProcessArchitecture: 'Wasm' };
+    const arr = (a: any) => (Array.isArray(a) ? a : toArray(a));
+    const ArrayT = {
+      Empty: () => [], Reverse: (a: any[], i?: number, n?: number) => { if (i === undefined) a.reverse(); else a.splice(i, n!, ...a.slice(i, i + n!).reverse()); },
+      Sort: (a: any[], b?: any) => { if (Array.isArray(b)) { const idx = a.map((_, i) => i).sort((x, y) => cmpKeys(a[x], a[y])); const ka = idx.map((i) => a[i]), vb = idx.map((i) => b[i]); ka.forEach((v, i) => { a[i] = v; b[i] = vb[i]; }); } else a.sort(typeof b === 'function' ? b : (x: any, y: any) => cmpKeys(x, y, b)); },
+      IndexOf: (a: any[], v: any, from = 0) => a.findIndex((x, i) => i >= from && eq(x, v)), LastIndexOf: (a: any[], v: any) => { for (let i = a.length - 1; i >= 0; i--) if (eq(a[i], v)) return i; return -1; },
+      Clear: (a: any[], i = 0, n?: number) => { const d = typeof a[0] === 'number' ? 0 : typeof a[0] === 'boolean' ? false : null; for (let k = i; k < i + (n ?? a.length - i); k++) a[k] = d; },
+      Copy: (...x: any[]) => { if (x.length === 3) { const [s, d, n] = x; for (let i = 0; i < n; i++) d[i] = s[i]; } else { const [s, si, d, di, n] = x; const tmp = s.slice(si, si + n); for (let i = 0; i < n; i++) d[di + i] = tmp[i]; } },
+      Fill: (a: any[], v: any, i = 0, n?: number) => { for (let k = i; k < i + (n ?? a.length - i); k++) a[k] = v?.__clone ? v.__clone() : v; },
+      ConvertAll: (a: any, f: (v: any) => any) => arr(a).map((v) => f(v)),
+      Find: (a: any, p: (v: any) => boolean) => arr(a).find(p) ?? null, FindAll: (a: any, p: (v: any) => boolean) => arr(a).filter(p),
+      FindIndex: (a: any, p: (v: any) => boolean) => arr(a).findIndex(p), FindLast: (a: any, p: (v: any) => boolean) => [...arr(a)].reverse().find(p) ?? null,
+      Exists: (a: any, p: (v: any) => boolean) => arr(a).some(p), TrueForAll: (a: any, p: (v: any) => boolean) => arr(a).every(p),
+      ForEach: (a: any, f: (v: any) => void) => { for (const v of arr(a)) f(v); },
+      Resize: (box: OutBox, n: number) => { const a: any[] = box.v ?? []; const d = typeof a[0] === 'number' ? 0 : typeof a[0] === 'boolean' ? false : null; box.v = Array.from({ length: n }, (_, i) => (i < a.length ? a[i] : d)); },
+      BinarySearch: (a: any[], v: any) => new CsList(a).BinarySearch(v),
+    };
+    const Tuple = { Create: (...a: any[]) => new CsTuple(a) };
+    const Guid = { NewGuid: () => { const id = crypto.randomUUID?.() ?? Math.random().toString(16).slice(2); return { ToString: () => id, toString: () => id }; }, Empty: { ToString: () => '00000000-0000-0000-0000-000000000000' } };
     const ExceptionT = (name: string) => { const f = function (msg?: string) { return new CsException(name, msg ?? `Exception of type '${name}' was thrown.`); }; (f as any).csName = name; return f; };
     const g: Record<string, any> = {
       Vector2, Vector3, Point, Rectangle, Color, Matrix, MathHelper, Math: MathNet, MathF: MathNet, TimeSpan, GameTime, Random: RandomCs,
@@ -1359,18 +1589,23 @@ export class XnaRuntime implements Host {
       DisplayOrientation, GraphicsProfile, ContentManager, GameWindow,
       List: CsList, Dictionary: CsDictionary, HashSet: CsHashSet, Queue: CsQueue, Stack: CsStack, KeyValuePair,
       Console, Debug, Trace: Debug,
-      int: intT, Int32: intT, long: intT, Int64: intT, float: floatT, Single: floatT, double: floatT, Double: floatT, string: stringT, String: stringT,
+      int: intT, Int32: intT, long: intT, Int64: intT, short: intT, Int16: intT, byte: { ...intT, MaxValue: 255, MinValue: 0 }, Byte: { ...intT, MaxValue: 255, MinValue: 0 }, uint: { ...intT, MaxValue: 4294967295, MinValue: 0 },
+      float: floatT, Single: floatT, double: { ...floatT, MaxValue: Number.MAX_VALUE, MinValue: -Number.MAX_VALUE, Epsilon: Number.MIN_VALUE }, Double: { ...floatT, MaxValue: Number.MAX_VALUE, MinValue: -Number.MAX_VALUE, Epsilon: Number.MIN_VALUE }, decimal: floatT, Decimal: floatT,
+      object: { Equals: (a: any, b: any) => rt.interp.csEquals(a, b), ReferenceEquals: (a: any, b: any) => a === b }, Object: { Equals: (a: any, b: any) => rt.interp.csEquals(a, b), ReferenceEquals: (a: any, b: any) => a === b },
+      string: stringT, String: stringT, char: charT, Char: charT, Convert, OperatingSystem, OSPlatform, RuntimeInformation, Tuple, Guid,
+      StringComparison: enumOf(['CurrentCulture', 'CurrentCultureIgnoreCase', 'InvariantCulture', 'InvariantCultureIgnoreCase', 'Ordinal', 'OrdinalIgnoreCase'], 'StringComparison'),
+      StringSplitOptions: Object.assign(enumOf(['None', 'RemoveEmptyEntries'], 'StringSplitOptions'), { TrimEntries: 2 }),
       bool: { Parse: (s: string) => /^true$/i.test(s.trim()) }, Boolean: { Parse: (s: string) => /^true$/i.test(s.trim()) },
       Exception: ExceptionT('Exception'), InvalidOperationException: ExceptionT('InvalidOperationException'), ArgumentException: ExceptionT('ArgumentException'),
       ArgumentNullException: ExceptionT('ArgumentNullException'), ArgumentOutOfRangeException: ExceptionT('ArgumentOutOfRangeException'), NotImplementedException: ExceptionT('NotImplementedException'),
       NotSupportedException: ExceptionT('NotSupportedException'), IndexOutOfRangeException: ExceptionT('IndexOutOfRangeException'), NullReferenceException: ExceptionT('NullReferenceException'),
       Environment: { get TickCount() { return Math.trunc(performance.now()); }, NewLine: '\n', Exit: () => rt.exit(), GetFolderPath: () => 'appdata', GetEnvironmentVariable: () => null, SpecialFolder: enumOf(['ApplicationData', 'LocalApplicationData', 'Personal', 'MyDocuments', 'UserProfile'], 'SpecialFolder'), get OSVersion() { return { Platform: 'Web' }; } },
       TitleContainer: { OpenStream: (p: string) => { const k = findProjectFile(rt, String(p)); if (!k) throw ex('FileNotFoundException', `Could not find file '${p}'.`); return new CsStream(k, rt.assets.files.get(k)!); } },
-      StreamReader, File: IOFile, Directory: IODirectory, Path: IOPath,
+      StreamReader, StringReader: StreamReader, File: IOFile, Directory: IODirectory, Path: IOPath,
       FileNotFoundException: ExceptionT('FileNotFoundException'), IOException: ExceptionT('IOException'), FormatException: ExceptionT('FormatException'),
-      DateTime: { get Now() { const d = new Date(); return { Hour: d.getHours(), Minute: d.getMinutes(), Second: d.getSeconds(), Millisecond: d.getMilliseconds(), Year: d.getFullYear(), Month: d.getMonth() + 1, Day: d.getDate(), Ticks: d.getTime() * 10000, toString: () => d.toLocaleString() }; } },
+      DateTime: { get UtcNow() { return (g.DateTime as any).Now; }, get Now() { const d = new Date(); return { Hour: d.getHours(), Minute: d.getMinutes(), Second: d.getSeconds(), Millisecond: d.getMilliseconds(), Year: d.getFullYear(), Month: d.getMonth() + 1, Day: d.getDate(), Ticks: d.getTime() * 10000, toString: () => d.toLocaleString() }; } },
       Stopwatch: class { static csName = 'Stopwatch'; private t0 = 0; private acc = 0; private running = false; static StartNew() { const s = new (g.Stopwatch)(); s.Start(); return s; } Start() { if (!this.running) { this.t0 = performance.now(); this.running = true; } } Stop() { if (this.running) { this.acc += performance.now() - this.t0; this.running = false; } } Reset() { this.acc = 0; this.running = false; } Restart() { this.Reset(); this.Start(); } get ElapsedMilliseconds() { return Math.trunc(this.acc + (this.running ? performance.now() - this.t0 : 0)); } get Elapsed() { return new TimeSpan(this.acc + (this.running ? performance.now() - this.t0 : 0)); } get IsRunning() { return this.running; } },
-      Array: { Empty: () => [], Sort: (a: any[]) => a.sort((x, y) => (x < y ? -1 : x > y ? 1 : 0)), Reverse: (a: any[]) => a.reverse(), IndexOf: (a: any[], v: any) => a.findIndex((x) => eq(x, v)), Clear: (a: any[]) => a.fill(0), Copy: (s: any[], d: any[], n: number) => { for (let i = 0; i < n; i++) d[i] = s[i]; } },
+      Array: ArrayT,
       Enumerable: { Range: (s: number, n: number) => new CsList(Array.from({ length: n }, (_, i) => s + i)), Repeat: (v: any, n: number) => new CsList(Array(n).fill(v)), Empty: () => new CsList() },
     };
     return g;
@@ -1386,10 +1621,16 @@ export class XnaRuntime implements Host {
       case 'Texture2D': return new Texture2D(args[0], args[1], args[2]);
       case 'RenderTarget2D': return new RenderTarget2D(args[0], args[1], args[2]);
       case 'List': case 'HashSet': case 'Queue': case 'Stack': { const C = this.globals[type]; const l = new C(); if (args[0] !== undefined && typeof args[0] !== 'number') l.AddRange(args[0]); void typeArgs; return l; }
-      case 'Dictionary': return new CsDictionary();
+      case 'Dictionary': case 'SortedDictionary': {
+        const d = new CsDictionary();
+        if (typeArgs[1]) { const t = typeArgs[1]; d.vdef = () => this.defaultOf(t); }
+        if (args[0] instanceof CsDictionary) for (const kv of args[0]) d.set_Item(kv.Key, kv.Value);
+        return d;
+      }
       case 'SpriteFont': throw ex('NotSupportedException', 'SpriteFont deve ser carregada com Content.Load<SpriteFont>()');
-      case 'string': case 'String': return typeof args[0] === 'string' ? args[0].repeat(args[1] ?? 1) : '';
+      case 'string': case 'String': return typeof args[0] === 'string' ? args[0].repeat(args[1] ?? 1) : args[0] ? toArray(args[0]).slice(args[1] ?? 0, args[2] !== undefined ? (args[1] ?? 0) + args[2] : undefined).join('') : '';
       case 'StringBuilder': return new StringBuilder(args[0]);
+      case 'StringReader': return new StreamReader(new CsStream('<string>', new TextEncoder().encode(String(args[0] ?? ''))));
     }
     const C = this.globals[type];
     if (typeof C === 'function') {
@@ -1426,8 +1667,10 @@ export class XnaRuntime implements Host {
     return null;
   }
 
-  createBase(type: string, self: CsObject, _args: any[]): any {
+  createBase(type: string, self: CsObject, args: any[]): any {
     if (type === 'Game') return new GameBase(this, self);
+    // class MeuErro : Exception { public MeuErro(string m) : base(m) {} }
+    if (/Exception$/.test(type)) return { __exception: true, Message: args[0] ?? `Exception of type '${self.cls.name}' was thrown.`, InnerException: args[1] ?? null, StackTrace: '', Source: '', HelpLink: null, Data: new CsDictionary(), HResult: 0, ToString: () => `${self.cls.name}: ${args[0] ?? ''}` };
     throw ex('NotSupportedException', `herdar de '${type}' não é suportado no preview web`);
   }
 
@@ -1466,23 +1709,31 @@ export class XnaRuntime implements Host {
       switch (name) {
         case 'ToUpper': case 'ToUpperInvariant': return { ok: true, v: s.toUpperCase() };
         case 'ToLower': case 'ToLowerInvariant': return { ok: true, v: s.toLowerCase() };
-        case 'Trim': return { ok: true, v: s.trim() };
-        case 'TrimStart': return { ok: true, v: s.trimStart() };
-        case 'TrimEnd': return { ok: true, v: s.trimEnd() };
+        case 'Trim': return { ok: true, v: trimChars(s, args, true, true) };
+        case 'TrimStart': return { ok: true, v: trimChars(s, args, true, false) };
+        case 'TrimEnd': return { ok: true, v: trimChars(s, args, false, true) };
         case 'Substring': return { ok: true, v: args.length > 1 ? s.substr(args[0], args[1]) : s.slice(args[0]) };
-        case 'Contains': return { ok: true, v: s.includes(args[0]) };
-        case 'StartsWith': return { ok: true, v: s.startsWith(args[0]) };
-        case 'EndsWith': return { ok: true, v: s.endsWith(args[0]) };
-        case 'IndexOf': return { ok: true, v: s.indexOf(args[0], args[1]) };
-        case 'LastIndexOf': return { ok: true, v: s.lastIndexOf(args[0]) };
+        case 'Contains': return { ok: true, v: ic(args[1]) ? s.toLowerCase().includes(String(args[0]).toLowerCase()) : s.includes(args[0]) };
+        case 'StartsWith': return { ok: true, v: ic(args[1]) ? s.toLowerCase().startsWith(String(args[0]).toLowerCase()) : s.startsWith(args[0]) };
+        case 'EndsWith': return { ok: true, v: ic(args[1]) ? s.toLowerCase().endsWith(String(args[0]).toLowerCase()) : s.endsWith(args[0]) };
+        case 'IndexOf': {
+          const cmp = args.length > 1 && isCmp(args[args.length - 1]) ? args.pop() : undefined;
+          const from = typeof args[1] === 'number' ? args[1] : 0;
+          const r = ic(cmp) ? s.toLowerCase().indexOf(String(args[0]).toLowerCase(), from) : s.indexOf(args[0], from);
+          return { ok: true, v: typeof args[2] === 'number' && r >= from + args[2] ? -1 : r };
+        }
+        case 'LastIndexOf': return { ok: true, v: typeof args[1] === 'number' ? s.lastIndexOf(args[0], args[1]) : s.lastIndexOf(args[0]) };
+        case 'IndexOfAny': { const set = toArray(args[0]); const from = args[1] ?? 0; for (let i = from; i < s.length; i++) if (set.includes(s[i])) return { ok: true, v: i }; return { ok: true, v: -1 }; }
+        case 'LastIndexOfAny': { const set = toArray(args[0]); for (let i = s.length - 1; i >= 0; i--) if (set.includes(s[i])) return { ok: true, v: i }; return { ok: true, v: -1 }; }
+        case 'Clone': case 'Normalize': case 'ToString': return { ok: true, v: s };
         case 'Replace': return { ok: true, v: s.split(args[0]).join(args[1]) };
-        case 'Split': return { ok: true, v: s.split(args.length > 1 ? new RegExp(`[${args.filter((a) => typeof a === 'string').map((a) => a.replace(/[\]\\^-]/g, '\\$&')).join('')}]`) : args[0] ?? ' ') };
+        case 'Split': return { ok: true, v: splitCs(s, args) };
         case 'PadLeft': return { ok: true, v: s.padStart(args[0], args[1] ?? ' ') };
         case 'PadRight': return { ok: true, v: s.padEnd(args[0], args[1] ?? ' ') };
         case 'Insert': return { ok: true, v: s.slice(0, args[0]) + args[1] + s.slice(args[0]) };
         case 'Remove': return { ok: true, v: args.length > 1 ? s.slice(0, args[0]) + s.slice(args[0] + args[1]) : s.slice(0, args[0]) };
-        case 'ToCharArray': return { ok: true, v: [...s] };
-        case 'Equals': return { ok: true, v: s === args[0] };
+        case 'ToCharArray': return { ok: true, v: args.length ? [...s.substr(args[0], args[1])] : [...s] };
+        case 'Equals': return { ok: true, v: ic(args[1]) ? typeof args[0] === 'string' && s.toLowerCase() === args[0].toLowerCase() : s === args[0] };
         case 'CompareTo': return { ok: true, v: s < args[0] ? -1 : s > args[0] ? 1 : 0 };
         case 'GetHashCode': { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return { ok: true, v: h }; }
       }
@@ -1492,6 +1743,7 @@ export class XnaRuntime implements Host {
         case 'CompareTo': return { ok: true, v: v < args[0] ? -1 : v > args[0] ? 1 : 0 };
         case 'Equals': return { ok: true, v: v === args[0] };
         case 'GetHashCode': return { ok: true, v: v | 0 };
+        case 'HasFlag': return { ok: true, v: (v & args[0]) === args[0] };
       }
     }
     if (Array.isArray(v) || v instanceof CsList || (v && typeof v[Symbol.iterator] === 'function' && typeof v !== 'string')) {
@@ -1512,14 +1764,24 @@ export class XnaRuntime implements Host {
   }
 }
 
+const strOf = (v: any) => (typeof v === 'string' ? v : activeRuntime?.interp ? activeRuntime.interp.str(v) : String(v ?? ''));
 class StringBuilder {
   static csName = 'StringBuilder';
   private s: string;
   constructor(init?: any) { this.s = typeof init === 'string' ? init : ''; }
-  Append(v: any) { this.s += typeof v === 'string' ? v : String(v ?? ''); return this; }
-  AppendLine(v: any = '') { this.s += String(v) + '\n'; return this; }
+  Append(v: any, n?: number) { this.s += typeof n === 'number' && typeof v === 'string' && v.length === 1 ? v.repeat(n) : strOf(v); return this; }
+  AppendLine(v: any = '') { this.s += strOf(v) + '\n'; return this; }
+  AppendFormat(f: string, ...a: any[]) { this.s += activeRuntime!.global('string').Format(f, ...a); return this; }
+  AppendJoin(sep: any, ...a: any[]) { this.s += activeRuntime!.global('string').Join(sep, ...a); return this; }
+  Insert(i: number, v: any) { this.s = this.s.slice(0, i) + strOf(v) + this.s.slice(i); return this; }
+  Remove(i: number, n: number) { this.s = this.s.slice(0, i) + this.s.slice(i + n); return this; }
+  Replace(a: string, b: string) { this.s = this.s.split(a).join(b); return this; }
+  get_Item(i: number) { return this.s[i]; }
+  set_Item(i: number, c: string) { this.s = this.s.slice(0, i) + c + this.s.slice(i + 1); }
   Clear() { this.s = ''; return this; }
   get Length() { return this.s.length; }
+  set Length(n: number) { this.s = n <= this.s.length ? this.s.slice(0, n) : this.s.padEnd(n, '\0'); }
+  get Capacity() { return Math.max(16, this.s.length); }
   toString() { return this.s; }
   ToString() { return this.s; }
 }

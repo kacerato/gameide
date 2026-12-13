@@ -18,7 +18,61 @@
    "spacing": 0,
    "columns": 8,
    "tileCount": 32,
-   "firstGid": 1
+   "firstGid": 1,
+   "tileProperties": {
+    "1": {
+     "solid": true
+    },
+    "2": {
+     "solid": true
+    },
+    "3": {
+     "solid": true
+    },
+    "4": {
+     "platform": true
+    },
+    "5": {
+     "ladder": true
+    },
+    "6": {
+     "spike": true
+    },
+    "7": {
+     "solid": true,
+     "breakable": "explosao"
+    },
+    "8": {
+     "solid": true,
+     "breakable": "martelo"
+    },
+    "16": {
+     "solid": true
+    },
+    "17": {
+     "spike": true,
+     "ceiling": true
+    },
+    "18": {
+     "ladder": true,
+     "platform": true
+    },
+    "19": {
+     "platform": true
+    },
+    "20": {
+     "platform": true
+    },
+    "22": {
+     "solid": true
+    },
+    "24": {
+     "platform": true
+    },
+    "25": {
+     "solid": true
+    }
+   }
   }
  ],
  "layers": [

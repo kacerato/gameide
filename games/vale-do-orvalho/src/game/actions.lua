@@ -13,6 +13,10 @@ local DIALOGS = require 'src.data.dialogues'
 local FX = require 'src.fx.fx'
 local Cam = require 'src.world.camera'
 local Events = require 'src.core.events'
+local Mine = require 'src.game.mine'
+local Fishing = require 'src.game.fishing'
+local Festival = require 'src.game.festival'
+local MINEDATA = require 'src.data.mine'
 
 local A = {}
 local W -- mundo (injetado)
@@ -20,7 +24,7 @@ local UI -- interface (injetada)
 
 function A.setup(world, ui) W, UI = world, ui end
 
-A.CUSTO = { enxada = 2, regador = 1, machado = 2, picareta = 2, foice = 1, vara = 2 }
+A.CUSTO = { enxada = 2, regador = 1, machado = 2, picareta = 2, foice = 1, vara = 0, espada = 1 }
 
 local function energia(n)
   local g = State.current
@@ -84,6 +88,7 @@ TOOLS.regador = function(tx, ty, f)
   Events.emit('som', 'regar')
   if f.solo then
     Farm.water(mapId(), tx, ty)
+    Farm.pop(tx, ty)
     if f.solo.planta and g.minutos < Farm.ORVALHO_ATE then FX.anim('orvalho', cx(tx), cy(ty) - 6) end
   end
 end
@@ -95,8 +100,14 @@ local function hitResource(tool, tx, ty, f)
   local kind = (T and T.som == 'pedra' or tool == 'picareta') and 'pedra' or (tool == 'machado' and 'madeira' or 'folha')
   FX.burst(cx(tx), cy(ty), kind, r == 'break' and 10 or 4)
   Events.emit('som', kind)
+  if r == 'hit' then Cam.shake(0.5, 0.05) end
   if r == 'break' then
     Cam.shake(1, 0.1)
+    if W.map.props.mina and Mine.onRockBroken(W.map, tx, ty) then
+      W.buildStatic()
+      UI.toast('Uma escada para baixo!', 'icones:menu_confirmar')
+      Events.emit('som', 'escada')
+    end
     if kind == 'folha' then FX.anim('folhas', cx(tx), cy(ty)) end
     give(drops, cx(tx), cy(ty))
   end
@@ -134,14 +145,41 @@ TOOLS.foice = function(tx, ty, f)
   FX.burst(cx(tx), cy(ty) + 4, 'folha', 2)
 end
 
-TOOLS.vara = function(tx, ty, f)
-  if f.agua then UI.toast('Nada mordeu... O Bento ainda vai te ensinar a pescar.', 'icones:kit_vara')
-  else UI.toast('Mire na água para lançar a linha.', 'icones:kit_vara') end
+TOOLS.espada = function(tx, ty, f)
+  FX.burst(cx(tx), cy(ty), 'pedra', 2)
 end
+
+--- golpe em inimigos à frente (mina); retorna true se acertou algum
+local function hitEnemies(tool)
+  if not W.enemies then return false end
+  local p = W.player
+  local v = p.DIRV[p.dir]
+  local hx, hy = p.x + v[1] * 12, p.y - 4 + v[2] * 12
+  local dano = tool == 'espada' and 2 + ((State.current.ferramentas.espada or 1) - 1) or 1
+  local acertou = false
+  for _, e in ipairs(W.enemies) do
+    if e.estado ~= 'morto' and math.abs(e.x - hx) < 14 and math.abs(e.y - 4 - hy) < 14 then
+      acertou = true
+      local morreu = e:hit(dano, p.x, p.y)
+      FX.float(e.x, e.y - 16, '-' .. dano, { 1, 0.95, 0.6 })
+      FX.burst(e.x, e.y - 6, 'brilho', 5)
+      Cam.shake(1, 0.08)
+      Events.emit('som', morreu and 'inimigo_morre' or 'golpe')
+      if morreu then
+        State.current.stats.inimigos = (State.current.stats.inimigos or 0) + 1
+        give(e:drops(), e.x, e.y)
+      end
+    end
+  end
+  return acertou
+end
+A.hitEnemies = hitEnemies
 
 function A.harvest(tx, ty)
   local id, n, q = Farm.harvest(mapId(), tx, ty)
   if not id then return false end
+  Farm.pop(tx, ty)
+  Cam.shake(0.4, 0.05)
   FX.anim('colheita', cx(tx), cy(ty) - 4)
   FX.burst(cx(tx), cy(ty), 'brilho', 6)
   FX.float(cx(tx), cy(ty) - 6, '+' .. n .. (q == 2 and ' ouro' or q == 1 and ' prata' or ''), q == 2 and { 1, 0.85, 0.3 } or q == 1 and { 0.8, 0.85, 0.95 } or { 1, 1, 1 })
@@ -159,13 +197,33 @@ function A.use()
   local f = W.facing()
   if not it then
     -- mão vazia: colhe/coleta/interage
-    return A.interact(true)
+    --- vida zerou na mina: Lia acorda em casa, duas horas depois, um pouco mais pobre
+function A.mineFaint()
+  local g = State.current
+  local perda = math.min(300, math.floor(g.dinheiro * 0.1))
+  g.dinheiro = g.dinheiro - perda
+  g.vida = math.floor((g.vidaMax or 10) / 2)
+  g.minutos = math.min(Clock.FIM - 30, g.minutos + 120)
+  W.enemiesByMap = {}
+  W.go('casa', 'cama')
+  UI.say(nil, { 'Tudo ficou escuro... Lia acordou em casa. Alguém a trouxe da mina.' .. (perda > 0 and (' Ela perdeu ' .. perda .. ' moedas no caminho.') or '') })
+end
+
+return A.interact(true)
   end
   if it.tipo == 'ferramenta' then
     local custo = A.CUSTO[it.id] or 1
     if it.id == 'regador' and f.agua then custo = 0 end
     if not energia(custo) then return end
-    p:startAction(it.id, function() TOOLS[it.id](tx, ty, f) end, it.id == 'regador' and 14 or 18)
+    if it.id == 'vara' then
+      if Fishing.start(W, UI) then return end
+      UI.toast('Mire na água (até 3 passos à frente) para lançar a linha.', it.icone)
+      return
+    end
+    p:startAction(it.id == 'espada' and 'machado' or it.id, function()
+      if hitEnemies(it.id) then return end
+      TOOLS[it.id](tx, ty, f)
+    end, it.id == 'regador' and 14 or (it.id == 'espada' and 22 or 18))
     return
   end
   if it.tipo == 'semente' then
@@ -196,9 +254,33 @@ function A.use()
     else UI.toast('Não há espaço aqui.') end
     return
   end
-  if it.energia then return A.eat(slot, it) end
+  if it.energia then --- vida zerou na mina: Lia acorda em casa, duas horas depois, um pouco mais pobre
+function A.mineFaint()
+  local g = State.current
+  local perda = math.min(300, math.floor(g.dinheiro * 0.1))
+  g.dinheiro = g.dinheiro - perda
+  g.vida = math.floor((g.vidaMax or 10) / 2)
+  g.minutos = math.min(Clock.FIM - 30, g.minutos + 120)
+  W.enemiesByMap = {}
+  W.go('casa', 'cama')
+  UI.say(nil, { 'Tudo ficou escuro... Lia acordou em casa. Alguém a trouxe da mina.' .. (perda > 0 and (' Ela perdeu ' .. perda .. ' moedas no caminho.') or '') })
+end
+
+return A.eat(slot, it) end
   -- outros: interação normal (ex.: presente)
-  return A.interact()
+  --- vida zerou na mina: Lia acorda em casa, duas horas depois, um pouco mais pobre
+function A.mineFaint()
+  local g = State.current
+  local perda = math.min(300, math.floor(g.dinheiro * 0.1))
+  g.dinheiro = g.dinheiro - perda
+  g.vida = math.floor((g.vidaMax or 10) / 2)
+  g.minutos = math.min(Clock.FIM - 30, g.minutos + 120)
+  W.enemiesByMap = {}
+  W.go('casa', 'cama')
+  UI.say(nil, { 'Tudo ficou escuro... Lia acordou em casa. Alguém a trouxe da mina.' .. (perda > 0 and (' Ela perdeu ' .. perda .. ' moedas no caminho.') or '') })
+end
+
+return A.interact()
 end
 
 function A.eat(slot, it)
@@ -235,7 +317,63 @@ OBJ.balcao = function(o)
 end
 OBJ.placa = function(o) UI.say(nil, { o.properties.texto or '...' }) end
 OBJ.quadro_avisos = OBJ.placa
-OBJ.mina = OBJ.placa
+
+--- descer para um andar da mina
+function A.goFloor(n)
+  W.go(Mine.mapId(n), 'entrada')
+end
+
+OBJ.mina = function()
+  local g = State.current
+  local function escolher()
+    local fundo = (g.mina and g.mina.maisFundo) or 0
+    local opcoes = { { 'Andar 1', acao = function() A.goFloor(1) end } }
+    if fundo >= 5 then opcoes[#opcoes + 1] = { 'Andar 5', acao = function() A.goFloor(5) end } end
+    if fundo >= 10 then opcoes[#opcoes + 1] = { 'Andar 10', acao = function() A.goFloor(10) end } end
+    opcoes[#opcoes + 1] = { 'Agora não' }
+    if #opcoes == 2 then UI.confirm('Descer para a mina?', function() A.goFloor(1) end) return end
+    UI.say(nil, { { pergunta = 'Até onde descer? (mais fundo: andar ' .. fundo .. ')', opcoes = opcoes } })
+  end
+  if not State.flag('espada_tome') then
+    State.setFlag('espada_tome')
+    Inv.add('espada', 1)
+    UI.say(nil, { 'Encostada na escada há uma espada velha com um bilhete: "Para as gosmas. Volte antes das 2h! — Tomé"', 'A rocha esconde a escada de cada andar. Quebre as pedras para achar o caminho.' }, escolher)
+    return
+  end
+  escolher()
+end
+OBJ.mina_sobe = function()
+  local n = W.map.props.andar or 1
+  if n <= 1 then W.go('caverna', 'entrada') else UI.confirm('Subir para o andar ' .. (n - 1) .. '?', function() A.goFloor(n - 1) end) end
+end
+OBJ.mina_desce = function()
+  local n = (W.map.props.andar or 0) + 1
+  A.goFloor(n)
+  Events.emit('som', 'escada')
+end
+OBJ.mina_tesouro = function()
+  if State.flag('tesouro_mina') then UI.toast('O baú está vazio.') return end
+  State.setFlag('tesouro_mina')
+  local drops = {}
+  for _, t in ipairs(MINEDATA.tesouro) do drops[#drops + 1] = { t[1], t[2] } end
+  give(drops, W.player.x, W.player.y - 10)
+  UI.say(nil, { 'No fundo da mina, um baú antigo com o brasão da família de Lia. Dentro, cristais e barras de metal... e um mapa desenhado pela vovó Rosa.' })
+  State.setFlag('mapa_rosa')
+  Events.emit('som', 'tesouro')
+end
+OBJ.festival = function()
+  local D = Festival.DATA
+  if not Festival.active() then UI.toast('A barraca de lanternas abre às ' .. math.floor(D.inicio / 60) .. 'h.') return end
+  if Festival.soltouHoje() then UI.toast('Sua lanterna já está lá no céu.') return end
+  UI.confirm('Soltar uma lanterna de papel?', function()
+    State.setFlag('festival_' .. D.id .. '_' .. State.current.ano)
+    FX.particles('lanternas', W.player.x, W.player.y - 16, 9)
+    for _, n in ipairs(NPCs.inMap(D.mapa)) do NPCs.addPontos(n.id, D.amizade) end
+    Inv.add(D.brinde, 1)
+    Events.emit('som', 'festival')
+    UI.say(nil, { 'A lanterna sobe devagar e se junta às outras, rumo ao farol. Todos na praça aplaudem.', 'Você ganhou uma lanterna de papel de lembrança.' })
+  end)
+end
 
 function A.talk(n)
   local _, it = Inv.selected()
@@ -256,7 +394,7 @@ function A.talk(n)
       if not NPCs.amizade(n.id).falouHoje then NPCs.amizade(n.id).falouHoje = true NPCs.addPontos(n.id, 15) end
       UI.say(n.id, { txt }, function()
         n.falando = 0.5
-        if subiu then UI.toast(def.nome .. ': ' .. NPCs.coracoes(n.id) .. ' coração(ões)!', 'icones:status_coracao') end
+        if subiu then UI.toast(def.nome .. ': ' .. NPCs.coracoes(n.id) .. ' coração(ões)!', 'icones:status_coracao') Events.emit('som', 'coracao') end
       end)
       Events.emit('som', gosto == 'odeia' and 'erro' or 'presente')
     end, function() n.falando = 0.5 end)
@@ -268,7 +406,7 @@ function A.talk(n)
   UI.say(n.id, c.falas, function()
     n.falando = 0.5
     if c.receita then UI.toast('Nova receita: ' .. ITEMS[c.receita].nome .. '!', ITEMS[c.receita].icone) end
-    if NPCs.coracoes(n.id) > antes then UI.toast(def.nome .. ': ' .. NPCs.coracoes(n.id) .. ' coração(ões)!', 'icones:status_coracao') end
+    if NPCs.coracoes(n.id) > antes then UI.toast(def.nome .. ': ' .. NPCs.coracoes(n.id) .. ' coração(ões)!', 'icones:status_coracao') Events.emit('som', 'coracao') end
   end)
 end
 
@@ -278,7 +416,19 @@ function A.interact(fromUse)
   if p.acao then return end
   local f = W.facing()
   local tx, ty = f.tx, f.ty
-  if f.npc then return A.talk(f.npc) end
+  if f.npc then --- vida zerou na mina: Lia acorda em casa, duas horas depois, um pouco mais pobre
+function A.mineFaint()
+  local g = State.current
+  local perda = math.min(300, math.floor(g.dinheiro * 0.1))
+  g.dinheiro = g.dinheiro - perda
+  g.vida = math.floor((g.vidaMax or 10) / 2)
+  g.minutos = math.min(Clock.FIM - 30, g.minutos + 120)
+  W.enemiesByMap = {}
+  W.go('casa', 'cama')
+  UI.say(nil, { 'Tudo ficou escuro... Lia acordou em casa. Alguém a trouxe da mina.' .. (perda > 0 and (' Ela perdeu ' .. perda .. ' moedas no caminho.') or '') })
+end
+
+return A.talk(f.npc) end
   if f.obj then return OBJ[f.obj.type](f.obj) end
   if Farm.ready(f.solo) then
     p:startAction('mao', function() A.harvest(tx, ty) end, 20)
@@ -305,7 +455,7 @@ function A.contextLabel()
   end
   if f.obj then
     local t = f.obj.type
-    return ({ cama = 'Dormir', caixa_envio = 'Enviar', bancada = 'Criar', fogao = 'Cozinhar', balcao = 'Loja' })[t] or 'Ler'
+    return ({ cama = 'Dormir', caixa_envio = 'Enviar', bancada = 'Criar', fogao = 'Cozinhar', balcao = 'Loja', mina = 'Descer', mina_sobe = 'Subir', mina_desce = 'Descer', mina_tesouro = 'Abrir', festival = 'Lanterna' })[t] or 'Ler'
   end
   if Farm.ready(f.solo) then return 'Colher' end
   if f.recurso and Res.tipo(f.recurso).coleta and not f.recurso.colhido then return 'Pegar' end
@@ -315,7 +465,19 @@ end
 
 -- dormir / novo dia ------------------------------------------------------------------
 function A.sleep(desmaio)
-  UI.sleep(desmaio, function() return A.endDay(desmaio) end)
+  UI.sleep(desmaio, function() --- vida zerou na mina: Lia acorda em casa, duas horas depois, um pouco mais pobre
+function A.mineFaint()
+  local g = State.current
+  local perda = math.min(300, math.floor(g.dinheiro * 0.1))
+  g.dinheiro = g.dinheiro - perda
+  g.vida = math.floor((g.vidaMax or 10) / 2)
+  g.minutos = math.min(Clock.FIM - 30, g.minutos + 120)
+  W.enemiesByMap = {}
+  W.go('casa', 'cama')
+  UI.say(nil, { 'Tudo ficou escuro... Lia acordou em casa. Alguém a trouxe da mina.' .. (perda > 0 and (' Ela perdeu ' .. perda .. ' moedas no caminho.') or '') })
+end
+
+return A.endDay(desmaio) end)
 end
 
 --- processamento da noite (separado para testes automáticos)
@@ -328,6 +490,8 @@ function A.endDay(desmaio)
     Clock.proximoDia()
     local est = State.estacao()
     local chuva = Clock.chovendo()
+    Mine.reset(W)
+    W.enemiesByMap = {}
     for id, _ in pairs(g.mapas) do
       local map = W.getMap(id)
       if map.props.fazenda or next(State.mapa(id).solo) then Farm.newDay(id, est, chuva and not map.props.interior, State.mapa(id).colocados) end
@@ -343,12 +507,25 @@ function A.endDay(desmaio)
     elseif tarde then g.energia = math.floor(g.energiaMax * 0.75)
     else g.energia = g.energiaMax end
     A.avisouCansaco = false
+    g.vida = g.vidaMax or 10
     g.ultimoResumo = { vendas = vendas, lista = lista, perda = perda, energia = g.energia, dia = g.dia, estacao = est, clima = g.clima, climaAmanha = g.climaAmanha }
     W.enter('casa', 'cama')
     NPCs.snap(W)
     Events.emit('novodia', g.ultimoResumo)
     return g.ultimoResumo
   end
+end
+
+--- vida zerou na mina: Lia acorda em casa, duas horas depois, um pouco mais pobre
+function A.mineFaint()
+  local g = State.current
+  local perda = math.min(300, math.floor(g.dinheiro * 0.1))
+  g.dinheiro = g.dinheiro - perda
+  g.vida = math.floor((g.vidaMax or 10) / 2)
+  g.minutos = math.min(Clock.FIM - 30, g.minutos + 120)
+  W.enemiesByMap = {}
+  W.go('casa', 'cama')
+  UI.say(nil, { 'Tudo ficou escuro... Lia acordou em casa. Alguém a trouxe da mina.' .. (perda > 0 and (' Ela perdeu ' .. perda .. ' moedas no caminho.') or '') })
 end
 
 return A

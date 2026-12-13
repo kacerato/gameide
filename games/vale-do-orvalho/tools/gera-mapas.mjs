@@ -1,3 +1,5 @@
+// OBSOLETO: os mapas já foram convertidos para os terrenos finais (tools/converte-mapas.mjs) e são
+// editados no editor de tilemap. Rodar este script de novo APAGA essas edições.
 // Gera o RASCUNHO dos 6 mapas no formato .tilemap.json do editor de tilemap do GameIDE.
 // Depois de gerados, os mapas são ajustados no próprio editor (pintar, autotile, objetos).
 // ATENÇÃO: rodar de novo sobrescreve maps/*.tilemap.json. Use --so=<id> para gerar só um.

@@ -1,0 +1,33 @@
+# tour por todas as salas: dotnet run -- --teste tools/roteiro-salas.txt --prints docs/nativo
+0.3 novo
+0.6 sala sala01 inicio
+0.1 print sala01
+0.6 sala sala02 inicio
+0.1 print sala02
+0.6 sala sala03 inicio
+0.1 print sala03
+0.6 sala sala04 baixo
+0.1 print sala04
+0.6 sala sala05 esq
+0.1 print sala05
+0.6 sala sala06 inicio
+0.1 print sala06
+0.6 sala sala07 inicio
+0.1 print sala07
+0.6 sala sala08 inicio
+0.1 print sala08
+0.6 sala sala09 topo
+0.1 print sala09
+0.6 sala sala10 dir
+0.1 print sala10
+0.6 sala sala11 esq
+0.1 print sala11
+0.6 sala sala12 fundo
+0.1 print sala12
+0.6 sala sala13 dir
+0.1 print sala13
+0.6 sala sala14 esq
+0.1 print sala14
+0.6 sala sala15 dir
+0.1 print sala15
+0.1 log fim

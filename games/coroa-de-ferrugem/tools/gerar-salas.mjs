@@ -19,6 +19,21 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'rooms');
 const T = 16;
 
+// propriedades por tile do editor de tilemap (solid/platform/ladder/spike) + as do jogo (breakable, ceiling)
+const TILE_PROPS = {
+  1: { solid: true }, 2: { solid: true }, 3: { solid: true }, 16: { solid: true }, 22: { solid: true }, 25: { solid: true },
+  4: { platform: true }, 19: { platform: true }, 20: { platform: true }, 24: { platform: true },
+  5: { ladder: true }, 18: { ladder: true, platform: true },
+  6: { spike: true }, 17: { spike: true, ceiling: true },
+  7: { solid: true, breakable: 'explosao' }, 8: { solid: true, breakable: 'martelo' },
+};
+// posição de cada sala no mapa do castelo (células de 1 "tela")
+const MAPA = {
+  sala01: [0, 1, 2, 1], sala02: [2, 1, 2, 1], sala03: [4, 1, 2, 1], sala04: [6, 0, 1, 2], sala05: [7, 0, 2, 1],
+  sala06: [9, 0, 2, 1], sala07: [11, 0, 2, 1], sala08: [13, 0, 2, 1], sala09: [15, 0, 1, 3], sala10: [13, 2, 2, 1],
+  sala11: [11, 2, 2, 1], sala12: [10, 1, 1, 2], sala13: [7, 1, 3, 1], sala14: [7, 2, 3, 1], sala15: [3, 2, 4, 1],
+};
+
 const SOLID = { '#': 1, T: 2, B: 3, '=': 4, H: 5, M: 6, '%': 7, X: 8, I: 16, W: 17, m: 22, '-': 24 };
 const BG = { w: 11, t: 13, n: 14, '|': 12, r: 15, y: 21, a: 23 };
 
@@ -158,7 +173,7 @@ const salas = {
       '#                   v                  #',
       '#            $ $   $ $   $ $           #',
       '#                                  C   #',
-      '# e  F  ?   ===   ===   ===   p   TTT E#',
+      '# e  F  ?   ===   ===   ===   p   TTT D#',
       'TTTTTTTTTTMMMMMMMMMMMMMMMMMMMMTTTTTTTTTT',
       '########################################',
     ],
@@ -166,12 +181,240 @@ const salas = {
     placas: ['A BALA VOA NA ALTURA DO PEITO: PULE NA HORA CERTA OU REBATA.'],
     canhoes: [{ intervalo: 2.2, sempre: true }],
     corvos: [{ raio: 70 }],
+    portas: [{ nome: 'porta', destino: 'sala07', alvo: 'inicio' }],
+  },
+  sala07: {
+    nome: 'PÁTIO DAS CORRENTES',
+    fala: 'A ALA OESTE É MINHA DE NOVO. AGORA, O PÁTIO.',
+    mapa: [
+      '#..................................#',
+      '#.........v........................#',
+      '#..................................#',
+      '#..........$.$.$...........G.......#',
+      '#.........=======.......======.....#',
+      '#   |                |             #',
+      '#   |   n        t   |      n      #',
+      '#      ===           ===            ',
+      '#                                   ',
+      '# e   $ $     j      ?       BBB p  ',
+      'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+      '####################################',
+    ],
+    entradas: ['inicio'],
+    placas: ['JAVALI DE FERRO: A FRENTE É BLINDADA. FAÇA ELE BATER NA PAREDE E MARTELE ENQUANTO ESTÁ TONTO (OU PELAS COSTAS).'],
+    passagens: [{ col: 35, row: 7, w: 1, h: 3, destino: 'sala08', alvo: 'inicio' }],
+  },
+  sala08: {
+    nome: 'FORJA',
+    fala: 'A FORJA AINDA ESTÁ QUENTE...',
+    mapa: [
+      '########################################',
+      '#   w       w       w       w       w  #',
+      '#                                      #',
+      '#  t     n       t      n       t      #',
+      '#                                      #',
+      '#           $ $       $ $         %%%%#',
+      '#          =====     =====        %G %#',
+      '#   ?                             %%%%#',
+      '#  ===             b                   ',
+      '# e   O   XX    TTTTT       F       e  ',
+      'TTTTTTTTTTTTMMMMTTTTTMMMMTTTTTTTTTTTTTTT',
+      '########################################',
+    ],
+    entradas: ['inicio', 'dir'],
+    placas: ['UMA JOIA DA COROA ATRÁS DA PEDRA RACHADA! LEVE UMA BOMBA DO BARRIL ATÉ LÁ.'],
+    passagens: [{ col: 39, row: 8, w: 1, h: 2, destino: 'sala09', alvo: 'topo' }],
+  },
+  sala09: {
+    nome: 'CISTERNA',
+    fala: 'A CISTERNA. DESÇA COM CUIDADO, MAJESTADE.',
+    mapa: [
+      '######################',
+      '                     #',
+      '                     #',
+      ' e    $ $     v      #',
+      'TTTTTTTTTTTTTTTTTTHTTT',
+      '#                 H  #',
+      '#  t    $ $       H  #',
+      '#        ===      H  #',
+      '#   p             H  #',
+      'TTTHTTTTTTMMMMTTTTTTTT',
+      '#  H                 #',
+      '#  H     v     $     #',
+      '#  H         ====    #',
+      '#  H   ?             #',
+      'TTTTTTTTTTTTTTTTTTHTTT',
+      '#                 H  #',
+      '#   V             H  #',
+      '#  ===   $ $      H  #',
+      '#                 H  #',
+      'TTTHTTTTTTTTTTTTTTTTTT',
+      '   H                 #',
+      '   H    $ $          #',
+      ' e H         n       #',
+      '   H                 #',
+      'TTTTTTTTTTTTTTTTTTTTTT',
+      '######################',
+    ],
+    entradas: ['topo', 'fundo'],
+    placas: ['ESPINHOS NO CHÃO: PULE POR CIMA. ESCADAS: CIMA E BAIXO.'],
+    corvos: [{ raio: 50 }, { raio: 40 }],
+    passagens: [{ col: 0, row: 1, w: 1, h: 3, destino: 'sala08', alvo: 'dir' }, { col: 0, row: 20, w: 1, h: 4, destino: 'sala10', alvo: 'dir' }],
+  },
+  sala10: {
+    nome: 'GALERIA DOS RETRATOS',
+    fala: 'MEUS RETRATOS! RISCARAM BIGODES EM TODOS.',
+    mapa: [
+      '########################################',
+      '#   w      w       w        w       w  #',
+      '#                   G                  #',
+      '#  t    n     t   =====    n     t     #',
+      '#                                      #',
+      '#            ===                       #',
+      '#                                      #',
+      '#       ===                             ',
+      '#                                       ',
+      '# D   ?     N         j      j     e    ',
+      'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+      '########################################',
+    ],
+    entradas: ['dir'],
+    placas: ['AS CINCO JOIAS DA COROA FORAM ESPALHADAS PELO CASTELO. ACHE TODAS!'],
+    npcs: [{ nome: 'BENTO', falas: 'MAJESTADE! O REGENTE DA FORNALHA PÔS A SUA COROA NA CABEÇA DE FERRO DELE.|ELE ESTÁ NO SALÃO DO TRONO, DEPOIS DA PONTE LEVADIÇA.|A PONTE ESTÁ TRANCADA. A CHAVE FICA NO QUARTEL, AQUI AO LADO.|DICA DE COZINHA: FERRO QUENTE AMOLECE QUANDO BATE NA PAREDE.' }],
+    portas: [{ nome: 'porta', destino: 'sala11', alvo: 'porta' }],
+    passagens: [{ col: 39, row: 7, w: 1, h: 3, destino: 'sala09', alvo: 'fundo' }],
+  },
+  sala11: {
+    nome: 'QUARTEL',
+    fala: 'O QUARTEL. A CHAVE DA PONTE DEVE ESTAR AQUI.',
+    mapa: [
+      '####################################',
+      '#   w        w        w        w   #',
+      '#                                  #',
+      '#  t    n     k    t      n     t  #',
+      '#         =====                    #',
+      '#                   b              #',
+      '#     ===         TTTTT    ===     #',
+      '                  #####            #',
+      '  ===  p                 p         #',
+      ' e        p    F            V  D   #',
+      'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+      '####################################',
+    ],
+    entradas: ['esq'],
+    portas: [{ nome: 'porta', destino: 'sala10', alvo: 'porta' }],
+    passagens: [{ col: 0, row: 7, w: 1, h: 3, destino: 'sala12', alvo: 'fundo' }],
+  },
+  sala12: {
+    nome: 'TORRE DO SINO',
+    fala: 'A TORRE DO SINO. LÁ EM CIMA FICA A PONTE.',
+    mapa: [
+      '######################',
+      '                     #',
+      '                     #',
+      ' e     $ $   G       #',
+      'TTTTTTTTTTTTTTTTTTHTTT',
+      '#                 H  #',
+      '#   v       n     H  #',
+      '#    $ $          H  #',
+      '#        c        H  #',
+      'TTTHTTTTTTTTTTTTTTTTTT',
+      '#  H                 #',
+      '#  H   $ $     +     #',
+      '#  H       ===       #',
+      '#  H    p            #',
+      'TTTTTTTTTTTTTTTTTTHTTT',
+      '#                 H  #',
+      '#  n     v        H  #',
+      '#      $ $ $      H  #',
+      '#   ?             H  #',
+      'TTTHTTTTTTTTTTTTTTTTTT',
+      '#  H                  ',
+      '#  H     $ $          ',
+      '#  H           t   e  ',
+      '#  H                  ',
+      'TTTTTTTTTTTTTTTTTTTTTT',
+      '######################',
+    ],
+    entradas: ['topo', 'fundo'],
+    placas: ['O CANHÃO VIGIA A ESCADA. SUBA ENTRE UM TIRO E OUTRO.'],
+    canhoes: [{ intervalo: 2.6 }],
+    corvos: [{ raio: 50 }, { raio: 50 }],
+    passagens: [{ col: 0, row: 1, w: 1, h: 3, destino: 'sala13', alvo: 'dir' }, { col: 21, row: 20, w: 1, h: 4, destino: 'sala11', alvo: 'esq' }],
+  },
+  sala13: {
+    nome: 'PONTE LEVADIÇA',
+    fala: 'A PONTE LEVADIÇA. MELHOR NÃO OLHAR PARA BAIXO.',
+    mapa: [
+      '################################################',
+      '#..............................................#',
+      '#..............................................#',
+      '#...........v......................v...........#',
+      '#..............................................#',
+      '#.......$.$...........$.$...........$.G........#',
+      '#......=====.........=====.........=====.......#',
+      '#...............................................',
+      '#........--............--............--.........',
+      '#L..c.........................................e.',
+      'TTTTTTT----..----..----..----..----..----TTTTTTT',
+      '#######MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM#######',
+    ],
+    entradas: ['dir'],
+    canhoes: [{ intervalo: 2.0 }],
+    corvos: [{ raio: 60 }, { raio: 60 }],
+    portas: [{ nome: 'porta', destino: 'sala14', alvo: 'porta' }],
+    passagens: [{ col: 47, row: 7, w: 1, h: 3, destino: 'sala12', alvo: 'topo' }],
+  },
+  sala14: {
+    nome: 'ANTESSALA DO TRONO',
+    fala: 'A ANTESSALA. SINTO CHEIRO DE FORNALHA.',
+    mapa: [
+      '################################',
+      '#   w      w        w      w   #',
+      '#                              #',
+      '#  n    t      n       t    n  #',
+      '#                              #',
+      '#                              #',
+      '#         $ $ $ $ $            #',
+      '         ===========           #',
+      '                               #',
+      ' e    ?      N        F    D   #',
+      'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+      '################################',
+    ],
+    entradas: ['esq'],
+    placas: ['NO SALÃO DO TRONO HÁ BARRIS DE PÓLVORA. EXPLOSÃO SEMPRE FERE O REGENTE.'],
+    npcs: [{ nome: 'CLARA', falas: 'O REGENTE TEM TRÊS FÚRIAS, MAJESTADE.|PRIMEIRO ELE INVESTE. DEPOIS SALTA E SOLTA BRASAS PELO CHÃO: PULE!|NO FIM ELE JOGA BOMBAS. DEVOLVA CADA UMA NAQUELA CARA DE FERRO.' }],
+    portas: [{ nome: 'porta', destino: 'sala13', alvo: 'porta' }],
+    passagens: [{ col: 0, row: 7, w: 1, h: 3, destino: 'sala15', alvo: 'dir' }],
+  },
+  sala15: {
+    nome: 'SALÃO DO TRONO',
+    fala: '',
+    mapa: [
+      '########################################',
+      '#   w        w        w        w       #',
+      '#                                      #',
+      '#  n     t      n       t      n       #',
+      '#                                      #',
+      '#                                      #',
+      '#                                      #',
+      '#       ====              ====         #',
+      '#                                      #',
+      '#                                   g  #',
+      '#              ======               g   ',
+      '#  R                                g   ',
+      '#      O                 O          g e ',
+      'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    ],
+    entradas: ['dir'],
+    passagens: [{ col: 39, row: 10, w: 1, h: 3, destino: 'sala14', alvo: 'esq' }],
   },
 };
 
 const SHEETS = {
   rei: [32, 32, 16, 30], porco: [32, 32, 15, 30], porco_bomba: [32, 32, 15, 30], canhao: [32, 32, 16, 30], corvo: [24, 24, 12, 12],
-  bomba: [16, 16, 8, 10], itens: [16, 16, 8, 8], bandeira: [16, 32, 4, 31], porta: [32, 48, 16, 47], objetos: [16, 16, 8, 15],
+  bomba: [16, 16, 8, 10], itens: [16, 16, 8, 8], javali: [32, 32, 16, 30], joia: [16, 16, 8, 8], vida: [16, 16, 8, 8], servo: [32, 32, 16, 30], chefe: [48, 48, 24, 46], bandeira: [16, 32, 4, 31], porta: [32, 48, 16, 47], objetos: [16, 16, 8, 15],
 };
 let nid = 1;
 const sprite = (name, tipo, x, y, sheet, frame, props = {}, flip = false) => {
@@ -187,12 +430,17 @@ const rect = (name, tipo, x, y, w, h, color, props = {}, ox = 0.5, oy = 0.5) => 
 });
 
 function gerar(id, def) {
-  const H = def.mapa.length, W = def.mapa[0].length;
-  def.mapa.forEach((l, i) => { if (l.length !== W) throw new Error(`${id}: linha ${i} tem ${l.length} colunas (esperado ${W})`); });
+  const H = def.mapa.length, W = Math.max(...def.mapa.map((l) => l.length));
+  def.mapa = def.mapa.map((l, i) => {
+    if (l.length > W) throw new Error(`${id}: linha ${i} tem ${l.length} colunas (máximo ${W})`);
+    if (l.length < W) { console.warn(`  ${id}: linha ${i} completada (${l.length} -> ${W})`); return l.slice(0, -1) + ' '.repeat(W - l.length) + l.slice(-1); }
+    return l;
+  });
   const at = (c, r) => (r < 0 || r >= H || c < 0 || c >= W ? ' ' : def.mapa[r][c]);
   const solid = new Array(W * H).fill(0), fundo = new Array(W * H).fill(0);
   const objs = [];
   const fila = (k) => (def[k] ?? []).slice();
+  const npcs = fila('npcs');
   const placas = fila('placas'), portas = fila('portas'), entradas = fila('entradas'), canhoes = fila('canhoes'), corvos = fila('corvos');
   let nBand = 0, nMoeda = 0;
   for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
@@ -228,6 +476,12 @@ function gerar(id, def) {
       case 'O': objs.push(sprite('barril', 'barril', x, y, 'bomba', 0)); break;
       case 'o': objs.push(sprite('bomba', 'bomba', x, y, 'bomba', 0)); break;
       case '?': objs.push(sprite('placa', 'placa', x, y, 'objetos', 0, { texto: placas.shift() ?? '...' })); break;
+      case 'j': objs.push(sprite('javali', 'javali', x, y, 'javali', 0, { dir: -1 }, true)); break;
+      case 'G': objs.push(sprite('joia', 'joia', x, y - 2, 'joia', 0)); break;
+      case 'V': objs.push(sprite('vida', 'vida', x, y - 2, 'vida', 0)); break;
+      case 'N': { const o = npcs.shift() ?? {}; objs.push(sprite(o.nome ?? 'servo', 'npc', x, y, 'servo', 0, { nome: o.nome ?? 'SERVO', falas: o.falas ?? '...', dir: -1 })); break; }
+      case 'R': objs.push(sprite('regente', 'chefe', x, y, 'chefe', 0, { dir: 1 })); break;
+      case 'g': objs.push(rect('grade', 'grade', x, y - 8, 16, 16, '#8a92a880')); break;
     }
   }
   for (const p of def.passagens ?? []) {
@@ -235,7 +489,7 @@ function gerar(id, def) {
   }
   const tilemap = {
     format: 'gameide-tilemap', version: 1, width: W, height: H, tileWidth: T, tileHeight: T, background: '#1b1424',
-    tilesets: [{ name: 'castelo', image: 'assets/tmp/tiles.png', imageWidth: 128, imageHeight: 64, tileWidth: 16, tileHeight: 16, margin: 0, spacing: 0, columns: 8, tileCount: 32, firstGid: 1 }],
+    tilesets: [{ name: 'castelo', image: 'assets/tmp/tiles.png', imageWidth: 128, imageHeight: 64, tileWidth: 16, tileHeight: 16, margin: 0, spacing: 0, columns: 8, tileCount: 32, firstGid: 1, tileProperties: TILE_PROPS }],
     layers: [
       { id: 1, name: 'Fundo', type: 'tile', visible: true, opacity: 1, collision: false, data: fundo },
       { id: 2, name: 'Sólido', type: 'tile', visible: true, opacity: 1, collision: true, data: solid },
@@ -260,6 +514,17 @@ function gerar(id, def) {
   return { tm, scene: JSON.stringify(scene, null, 1) };
 }
 
+function contar(def, ch) { return def.mapa.join('').split(ch).length - 1; }
+function escreverMapa() {
+  const lista = Object.entries(salas).map(([id, def]) => {
+    const [x, y, w, h] = MAPA[id] ?? [0, 0, 1, 1];
+    return { id, nome: def.nome, x, y, w, h, chefe: def.mapa.join('').includes('R') };
+  });
+  const totais = { moedas: Object.values(salas).reduce((a, d) => a + contar(d, '$'), 0), joias: Object.values(salas).reduce((a, d) => a + contar(d, 'G'), 0) };
+  writeFileSync(join(OUT, 'mapa.json'), JSON.stringify({ salas: lista, totais }, null, 1));
+  console.log('mapa.json:', lista.length, 'salas', JSON.stringify(totais));
+}
+
 mkdirSync(OUT, { recursive: true });
 const force = process.argv.includes('--force');
 const so = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -272,3 +537,5 @@ for (const [id, def] of Object.entries(salas)) {
   writeFileSync(a, tm); writeFileSync(b, scene);
   console.log('gerada', id);
 }
+
+escreverMapa();

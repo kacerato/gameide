@@ -41,7 +41,7 @@ export const displayDocs: ApiDoc[] = [
     returns: 'GroupObject', example: 'local mundo = display.newGroup()\nlocal hud = display.newGroup()\nmundo:insert( jogador )',
   }),
   fn('display.newContainer', 'display.newContainer( [parent,] width, height )', 'Cria um container: um grupo que recorta (clip) os filhos aos seus limites.', { params: [P, 'width:number', 'height:number'], returns: 'ContainerObject' }),
-  fn('display.newSnapshot', 'display.newSnapshot( [parent,] width, height )', 'Cria um snapshot (objeto que renderiza um grupo em textura). Use snapshot.group e snapshot:invalidate(). No preview web funciona como container.', { params: [P, 'width:number', 'height:number'], returns: 'SnapshotObject' }),
+  fn('display.newSnapshot', 'display.newSnapshot( [parent,] width, height )', 'Cria um snapshot: o conteúdo de snapshot.group é desenhado uma vez numa textura e só volta a ser desenhado em snapshot:invalidate(). Bom para agrupar tiles e cenários estáticos (1 draw por snapshot). Os filhos não recebem toque; o snapshot recebe.', { params: [P, 'width:number', 'height:number'], returns: 'SnapshotObject' }),
   fn('display.newSprite', 'display.newSprite( [parent,] imageSheet, sequenceData )', 'Cria um sprite animado. sequenceData: { name, start, count, time, loopCount, loopDirection } ou { name, frames = {...}, time, ... } (ou lista delas).', {
     params: [P, 'imageSheet:ImageSheet criado com graphics.newImageSheet', 'sequenceData:table uma ou mais sequências'], returns: 'SpriteObject',
     example: 'local folha = graphics.newImageSheet( "assets/heroi.png", { width = 32, height = 32, numFrames = 8 } )\nlocal seq = { { name = "andar", start = 1, count = 8, time = 800 } }\nlocal heroi = display.newSprite( folha, seq )\nheroi:play()',

@@ -200,4 +200,6 @@ textarea.se-in { resize:vertical; }
 .se-list-item small.num { font-family:var(--mono); color:var(--faint); }
 .se-head { display:flex; align-items:center; gap:6px; padding:8px 10px; border-bottom:1px solid var(--line); background:var(--panel); }
 .se-head b { flex:1; display:flex; align-items:center; gap:8px; }
+.se-sub { padding:14px 10px 6px; border-bottom:1px solid var(--line); }
+.se-sub b { font-size:14px; }
 `;

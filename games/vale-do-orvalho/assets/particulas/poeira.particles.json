@@ -1,0 +1,55 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "",
+  "pixelTexture": true,
+  "maxParticles": 60,
+  "emissionRate": 0,
+  "emitterLifetime": -1,
+  "lifetime": [
+    0.25,
+    0.45
+  ],
+  "speed": [
+    6,
+    16
+  ],
+  "direction": -90,
+  "spread": 120,
+  "gravity": {
+    "x": 0,
+    "y": 10
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1,
+    1
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#eaa56ccc",
+    "#bd6c4a00"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 3,
+    "dy": 1
+  }
+}

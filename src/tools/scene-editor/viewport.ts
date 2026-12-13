@@ -130,6 +130,8 @@ export class Viewport {
   size(o: SceneObject): [number, number] {
     switch (o.type) {
       case 'sprite': {
+        // Tiled objects keep their own rectangle (the sprite is drawn anchored at its bottom center)
+        if ((o as any).tiled && o.width && o.height) return [o.width, o.height];
         const s = this.spriteSource(o);
         if (s?.f) return [s.f.w, s.f.h];
         return [o.width ?? 64, o.height ?? 64];
@@ -263,7 +265,17 @@ export class Viewport {
       case 'circle': g.fillStyle = cssColor(o.color, '#ef8f5b'); g.beginPath(); g.ellipse(x + w / 2, y + h / 2, Math.abs(w / 2), Math.abs(h / 2), 0, 0, Math.PI * 2); g.fill(); break;
       case 'sprite': {
         const s = this.spriteSource(o);
-        if (s?.img && s.f) {
+        if (s?.img && s.f && (o as any).tiled) {
+          // Tiled object: frame at its own size, bottom center on the bottom center of the object rect
+          const fw = s.f.w, fh = s.f.h;
+          g.save();
+          g.globalAlpha *= 0.12; g.fillStyle = cssColor(o.color, '#ffffff'); g.fillRect(x, y, w, h); g.globalAlpha /= 0.12;
+          g.translate(x + w / 2, y + h - fh / 2);
+          g.scale(o.sprite?.flipX ? -1 : 1, o.sprite?.flipY ? -1 : 1);
+          g.imageSmoothingEnabled = false;
+          g.drawImage(s.img, s.f.x, s.f.y, fw, fh, -fw / 2, -fh / 2, fw, fh);
+          g.restore();
+        } else if (s?.img && s.f) {
           g.save();
           g.translate(x + w / 2, y + h / 2);
           g.scale(o.sprite?.flipX ? -1 : 1, o.sprite?.flipY ? -1 : 1);

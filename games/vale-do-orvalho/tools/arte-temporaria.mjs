@@ -226,6 +226,9 @@ const ITEM_DRAW = {
   picareta: (s) => { s.line(4, 14, 9, 4, 'terra'); s.line(5, 14, 10, 4, 'marrom'); s.line(3, 5, 8, 2, 'cinza1'); s.line(8, 2, 14, 6, 'cinza1'); s.line(3, 6, 8, 3, 'cinza2'); },
   foice: (s) => { s.line(4, 14, 7, 6, 'marrom'); s.line(7, 6, 10, 2, 'cinza1'); s.line(10, 2, 14, 4, 'cinza1'); s.line(10, 3, 13, 5, 'cinza2'); },
   vara: (s) => { s.line(3, 14, 13, 2, 'terra'); s.line(13, 2, 13, 10, 'cinza1'); s.rect(12, 10, 3, 2, 'vermelho'); s.disc(5, 12, 1.5, 'cinza2'); },
+  espada: (s) => { s.line(4, 12, 12, 4, 'cinza1'); s.line(5, 12, 13, 4, 'neve'); s.line(3, 10, 6, 13, 'terra'); s.rect(2, 12, 3, 3, 'marrom'); },
+  gel: (s) => { s.ellipse(8, 10, 5, 4, 'menta'); s.px(6, 8, 'branco'); s.ellipse(9, 11, 2, 1, 'verdeazul'); },
+  lanterna_papel: (s) => { s.rect(5, 4, 6, 9, 'vermelho'); s.hline(5, 6, 6, 'salmao'); s.hline(5, 10, 6, 'salmao'); s.rect(6, 7, 4, 3, 'amarelo'); s.rect(6, 2, 4, 2, 'marrom'); },
   // recursos
   madeira: (s) => { s.rect(2, 6, 12, 6, 'terra'); s.hline(2, 8, 12, 'marrom'); s.ellipse(13, 9, 2, 3, 'creme'); s.px(13, 9, 'terra'); },
   pedra: (s) => { s.ellipse(8, 9, 6, 4, 'cinza1'); s.hline(4, 11, 8, 'cinza2'); s.px(6, 7, 'branco'); },

@@ -1,0 +1,108 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/chefe.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "chefe_0",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_1",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_2",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_3",
+   "x": 144,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_4",
+   "x": 192,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_5",
+   "x": 240,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_6",
+   "x": 288,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_7",
+   "x": 336,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_8",
+   "x": 384,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_9",
+   "x": 432,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_10",
+   "x": 480,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_11",
+   "x": 528,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "chefe_12",
+   "x": 576,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

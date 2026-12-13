@@ -79,6 +79,9 @@ public static class Arte
     /// <summary>o manifesto tem este nome lógico?</summary>
     public static bool Tem(string nome) { return manifesto.Has(nome); }
 
+    /// <summary>entrada crua do manifesto (JsonValue.Null se não houver)</summary>
+    public static JsonValue Info(string nome) { return manifesto.Get(nome); }
+
     public static bool Existe(string caminho)
     {
         try

@@ -24,6 +24,8 @@ class MonoGameWebRuntime implements GameRuntime {
   private interp: Interpreter | null = null;
   private game: CsObject | null = null;
   private raf = 0;
+  /** timer de reserva: com o painel/aba oculto o rAF para; o jogo segue a ~30 FPS */
+  private kick = 0;
   private running = false;
   private paused = false;
   private dead = false;
@@ -77,7 +79,7 @@ class MonoGameWebRuntime implements GameRuntime {
     this.running = true;
     this.last = performance.now();
     this.metrics.t0 = this.last;
-    this.raf = requestAnimationFrame(this.frame);
+    this.schedule();
   }
 
   private parseAll(fatal = true): TypeDecl[] | null {
@@ -97,9 +99,16 @@ class MonoGameWebRuntime implements GameRuntime {
     return types;
   }
 
+  private schedule() {
+    cancelAnimationFrame(this.raf);
+    clearTimeout(this.kick);
+    this.raf = requestAnimationFrame(this.frame);
+    this.kick = window.setTimeout(() => this.frame(performance.now()), 34);
+  }
+
   private frame = (now: number) => {
     if (!this.running) return;
-    this.raf = requestAnimationFrame(this.frame);
+    this.schedule();
     if (this.paused || this.dead || !this.game || !this.rt) { this.last = now; return; }
     const host = this.game.host;
     const target = host.TargetElapsedTime.TotalMilliseconds || 1000 / 60;
@@ -182,7 +191,7 @@ class MonoGameWebRuntime implements GameRuntime {
     }
   }
 
-  private halt() { this.running = false; cancelAnimationFrame(this.raf); }
+  private halt() { this.running = false; cancelAnimationFrame(this.raf); clearTimeout(this.kick); }
 
   stop(): void {
     this.halt();
@@ -213,8 +222,8 @@ class MonoGameWebRuntime implements GameRuntime {
 
   async evaluate(expr: string): Promise<Variable> {
     if (!this.interp) throw new Error('jogo não está rodando');
-    const { v, type } = this.interp.evaluateTyped(this.game, expr);
-    return { name: expr, value: this.describe(v), type, ref: 0 };
+    const { v, type, display } = this.interp.evaluateTyped(this.game, expr);
+    return { name: expr, value: display ?? this.describe(v), type, ref: 0 };
   }
 
   async repl(code: string): Promise<string> {

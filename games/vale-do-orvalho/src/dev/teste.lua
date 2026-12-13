@@ -10,6 +10,7 @@ local NPCs = require 'src.game.npcs'
 local Economy = require 'src.game.economy'
 local Actions = require 'src.game.actions'
 local Save = require 'src.game.save'
+local Res = require 'src.game.resources'
 local World = require 'src.world.world'
 local UI = require 'src.ui.ui'
 local Play = require 'src.scenes.play'
@@ -139,7 +140,85 @@ function T.run()
   check(State.current.dinheiro == dinheiro, 'dinheiro restaurado')
   check(State.current.amizade.iara.pontos > 0, 'amizade restaurada')
   Save.delete(3)
+  g = State.current -- o save/load acima trocou a tabela do estado
+  -- M7: mina
+  local Mine = require 'src.game.mine'
+  local ok2, err2 = pcall(World.enter, 'mina_1', 'entrada')
+  check(ok2, 'entrar na mina: ' .. tostring(err2))
+  frame(3)
+  local stm = State.mapa('mina_1')
+  local nr = 0 for _ in pairs(stm.recursos) do nr = nr + 1 end
+  check(nr > 10, 'mina com rochas (' .. nr .. ')')
+  check(stm.escada ~= nil, 'escada escondida sob uma rocha')
+  check(World.enemies and #World.enemies > 0, 'inimigos no andar 1')
+  local ex, ey = Res.parse(stm.escada)
+  stm.recursos[stm.escada].hp = 1
+  Res.hit('mina_1', ex, ey, 'picareta', 5)
+  check(Mine.onRockBroken(World.map, ex, ey), 'quebrar a rocha certa abre a escada')
+  local temDesce = false
+  for _, o in ipairs(World.map.objects) do if o.type == 'mina_desce' then temDesce = true end end
+  check(temDesce, 'objeto da escada para baixo')
+  local e = World.enemies[1]
+  local morreu = false
+  for _ = 1, 10 do if e:hit(2, e.x - 10, e.y) then morreu = true break end end
+  check(morreu, 'inimigo morre com golpes')
+  local vida0 = g.vida
+  World.invul = 0
+  World.hurtPlayer(1, World.player.x + 5, World.player.y)
+  check(g.vida == vida0 - 1, 'dano na jogadora')
+  for _ = 1, 30 do frame(1) end
+  World.enter('mina_10', 'entrada')
+  local tesouro = false
+  for _, o in ipairs(World.map.objects) do if o.type == 'mina_tesouro' then tesouro = true end end
+  check(tesouro, 'baú do tesouro no andar 10')
+  check(g.mina.maisFundo == 10, 'progresso da mina registrado')
+  for n = 2, 9 do local okn, en = pcall(World.getMap, 'mina_' .. n) check(okn, 'gerar andar ' .. n .. ': ' .. tostring(en)) end
+  -- M7: pesca
+  local Fishing = require 'src.game.fishing'
+  g.minutos = 10 * 60
+  check(#Fishing.candidatos('mar') > 0, 'peixes no mar na primavera')
+  check(#Fishing.candidatos('lago') > 0, 'peixes no lago')
+  World.enter('praia', 'vila')
+  World.player.x, World.player.y, World.player.dir = 20 * 16 + 8, 13 * 16 + 14, 'sul'
+  check(Fishing.alvo(World) ~= nil, 'água à frente na praia')
+  UI.stack = {}
+  check(Fishing.start(World, UI), 'lançar a linha')
+  local L = UI.top()
+  L.fase, L.peixe = 'mini', require('src.data.fish')[1]
+  L.tensao, L.progresso, L.zona, L.zonaV, L.largura, L.forca, L.picos, L.t = 0.5, 0.995, 0.5, 0, 0.9, 0, 0, 0
+  local antesP = Inv.count('sardinha')
+  L:update(1 / 60)
+  check(Inv.count('sardinha') == antesP + 1, 'pescar uma sardinha no minigame')
+  UI.stack = {}
+  -- M8: festival
+  local Festival = require 'src.game.festival'
+  g.estacao, g.dia, g.minutos = 2, 24, 18 * 60
+  check(Festival.active(), 'festival ativo no dia 24 do verão às 18h')
+  World.enter('vila', 'oeste')
+  NPCs.snap(World)
+  local naPraca = 0
+  for _, n in ipairs(NPCs.list) do if n.mapa == 'vila' and n.ponto and n.ponto:match('^festival') then naPraca = naPraca + 1 end end
+  check(naPraca == 6, 'os 6 moradores na praça (' .. naPraca .. ')')
+  check(NPCs.conversa('bento').id:match('^festival'), 'fala especial do festival')
+  local FXm = require 'src.fx.fx'
+  FXm.particles('lanternas', World.player.x, World.player.y - 16, 14)
+  frame(30)
+  check(#FXm.systems == 1 and FXm.systems[1].sys.ps:getCount() > 0, 'lanternas sobem (' .. #FXm.systems .. ')')
+  for _ = 1, 20 do frame(1) end
+  g.estacao, g.dia = 1, 5
+  -- partículas e clima
+  local Particles = require 'src.fx.particles'
+  for _, nome in ipairs({ 'chuva', 'tempestade', 'neve', 'folhas', 'vaga_lumes', 'lanternas', 'poeira' }) do
+    local okp, ep = pcall(Particles.new, require('src.core.manifest').particulas(nome))
+    check(okp, 'partículas ' .. nome .. ': ' .. tostring(ep))
+  end
+  for _, clima in ipairs({ 'chuva', 'tempestade', 'neve' }) do g.clima = clima World.enter('fazenda', 'casa') for _ = 1, 20 do frame(1) end end
+  g.clima = 'sol'
+  -- paginação de falas longas
+  local pages = UI.paginate('iara', { string.rep('palavra comprida ', 40) })
+  check(#pages > 1, 'fala longa é dividida em páginas (' .. #pages .. ')')
   -- interface: abre cada menu e desenha
+  local mi = UI.open('inventario') frame(2) mi.tab = 'mapa' frame(2) mi.tab = 'amigos' mi.detalhe = 'iara' frame(2)
   for _, name in ipairs({ 'inventario', 'envio', 'pausa', 'opcoes' }) do
     UI.stack = {}
     UI.open(name)

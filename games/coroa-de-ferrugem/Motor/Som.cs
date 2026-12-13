@@ -12,6 +12,8 @@ public static class Som
     static HashSet<string> faltando = new HashSet<string>();
     public static float Volume = 0.6f;
     public static bool Mudo;
+    public static int Carregados => cache.Count;
+    public static int Faltando => faltando.Count;
 
     static SoundEffect Abrir(string caminho)
     {

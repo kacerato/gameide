@@ -14,7 +14,7 @@ import { CsSyntaxError, tokenize, type InterpPart, type Token } from './lexer';
 export type Node = any;
 
 export interface ParamDecl { name: string; type: string; def?: Node; mod?: string; params?: boolean; isThis?: boolean }
-export interface MethodDecl { name: string; ret: string; params: ParamDecl[]; body: Node | null; isStatic: boolean; line: number; file: string; init?: { kind: 'base' | 'this'; args: Node[] } }
+export interface MethodDecl { name: string; ret: string; params: ParamDecl[]; body: Node | null; isStatic: boolean; line: number; file: string; init?: { kind: 'base' | 'this'; args: Node[] }; typeParams?: string[] }
 export interface FieldDecl { name: string; type: string; init: Node | null; isStatic: boolean; isConst: boolean; line: number }
 export interface PropDecl { name: string; type: string; isStatic: boolean; get: Node | null; set: Node | null; auto: boolean; init: Node | null; line: number }
 export interface TypeDecl {
@@ -33,6 +33,8 @@ export interface TypeDecl {
   /** indexadores this[...] */
   indexers: { params: ParamDecl[]; get: Node | null; set: Node | null; line: number }[];
   isRecord?: boolean;
+  /** parâmetros genéricos: class Pool<T> */
+  typeParams?: string[];
   file: string;
   line: number;
   namespace: string;
@@ -215,9 +217,9 @@ export class Parser {
     let kw = this.tok.v; this.i++;
     if (kw === 'record') { if (this.is('class') || this.is('struct')) this.i++; kw = 'class'; }
     const name = this.ident();
-    if (this.isOp('<')) this.tryTypeArgs();
+    const typeParams = this.isOp('<') ? this.tryTypeArgs() ?? undefined : undefined;
     const isRecord = kwTok.v === 'record';
-    const decl: TypeDecl = { kind: kw as TypeDecl['kind'], name, base: null, bases: [], indexers: [], isStatic: mods.has('static'), fields: [], props: [], methods: [], ctors: [], nested: [], file: this.file, line: kwTok.line, namespace: ns, isRecord };
+    const decl: TypeDecl = { kind: kw as TypeDecl['kind'], name, base: null, bases: [], indexers: [], isStatic: mods.has('static'), fields: [], props: [], methods: [], ctors: [], nested: [], file: this.file, line: kwTok.line, namespace: ns, isRecord, typeParams };
     if (this.isOp('(')) {
       // construtor primário: record Ponto(int X, int Y) / class Foo(int a)
       const params = this.parseParams();
@@ -321,12 +323,12 @@ export class Parser {
     }
     let name = this.ident();
     while (this.accept('.')) name = this.ident(); // implementação explícita de interface
-    if (this.isOp('<')) this.tryTypeArgs();
+    const typeParams = this.isOp('<') ? this.tryTypeArgs() ?? undefined : undefined;
     if (this.isOp('(')) {
       const params = this.parseParams();
       while (this.is('where')) { while (!this.isOp('{') && !this.isOp('=>') && !this.isOp(';')) this.i++; }
       const body = this.parseMethodBody();
-      decl.methods.push({ name, ret: type, params, body, isStatic, line, file: this.file });
+      decl.methods.push({ name, ret: type, params, body, isStatic, line, file: this.file, typeParams });
       return;
     }
     if (this.isOp('{')) { decl.props.push(this.parseProperty(name, type, isStatic, line)); return; }
@@ -476,13 +478,14 @@ export class Parser {
         case 'try': {
           this.i++;
           const body = this.block();
-          const catches: { type: string; name: string | null; body: Node }[] = [];
+          const catches: { type: string; name: string | null; filter: Node | null; body: Node }[] = [];
           while (this.is('catch')) {
             this.i++;
             let type = 'Exception', name: string | null = null;
             if (this.accept('(')) { type = this.parseType(); if (this.isIdent()) name = this.ident(); this.expect(')'); }
-            if (this.is('when')) { this.i++; this.expect('('); this.expr(); this.expect(')'); }
-            catches.push({ type, name, body: this.block() });
+            let filter: Node | null = null;
+            if (this.is('when')) { this.i++; this.expect('('); filter = this.expr(); this.expect(')'); }
+            catches.push({ type, name, filter, body: this.block() });
           }
           const fin = this.accept('finally') ? this.block() : null;
           return this.node('try', { body, catches, fin }, t);
@@ -510,7 +513,15 @@ export class Parser {
           this.expect(';');
           return d;
         }
-        case 'yield': case 'goto': this.err(`'${t.v}' não é suportado no preview web`);
+        case 'yield': {
+          this.i++;
+          if (this.accept('break')) { this.expect(';'); return this.node('yieldBreak', {}, t); }
+          this.expect('return');
+          const e = this.expr();
+          this.expect(';');
+          return this.node('yield', { e }, t);
+        }
+        case 'goto': this.err(`'goto' não é suportado no preview web`);
       }
     }
     // desconstrução: var (a, b) = expr;
@@ -661,6 +672,11 @@ export class Parser {
     const lam = this.tryLambda();
     if (lam) return lam;
     const left = this.ternary();
+    // <<= e >>= chegam como '<' '<=' / '>' '>=' (o lexer separa '<<' por causa dos genéricos)
+    if (this.tok.t === 'op' && (this.tok.v === '<' || this.tok.v === '>') && this.isOp(this.tok.v + '=', this.peek()) && !this.peek().space) {
+      const t = this.tok; this.i += 2;
+      return this.node('assign', { op: t.v + t.v + '=', target: left, value: this.assignment() }, t);
+    }
     if (this.tok.t === 'op' && ASSIGN_OPS.has(this.tok.v)) {
       const t = this.tok; this.i++;
       const right = this.isOp('{') && t.v === '=' ? this.arrayInitializer('') : this.assignment();
@@ -728,7 +744,19 @@ export class Parser {
     return left;
   }
 
-  private static LEVELS: string[][] = [['||'], ['&&'], ['|'], ['^'], ['&'], ['==', '!='], ['<', '>', '<=', '>=', 'is', 'as'], ['+', '-'], ['*', '/', '%']];
+  private static LEVELS: string[][] = [['||'], ['&&'], ['|'], ['^'], ['&'], ['==', '!='], ['<', '>', '<=', '>=', 'is', 'as'], ['<<', '>>'], ['+', '-'], ['*', '/', '%']];
+
+  /** '<' '<' / '>' '>' colados formam um deslocamento (o lexer separa por causa dos genéricos) */
+  private shiftOp(): string | null {
+    const t = this.tok;
+    if (t.t !== 'op' || (t.v !== '<' && t.v !== '>')) return null;
+    const n = this.peek();
+    if (n.t !== 'op' || n.v !== t.v || n.space) return null;
+    // >>= / <<= ficam para a atribuição
+    const n2 = this.toks[this.i + 2];
+    if (n2 && n2.t === 'op' && (n2.v === '=' || n2.v === '==') && !n2.space) return null;
+    return t.v + t.v;
+  }
 
   private binary(level: number): Node {
     if (level >= Parser.LEVELS.length) return this.unary();
@@ -736,6 +764,14 @@ export class Parser {
     const ops = Parser.LEVELS[level];
     for (;;) {
       const t = this.tok;
+      if (ops[0] === '<<') {
+        const sh = this.shiftOp();
+        if (!sh) break;
+        this.i += 2;
+        left = this.node('bin', { op: sh, l: left, r: this.binary(level + 1) }, t);
+        continue;
+      }
+      if ((t.v === '<' || t.v === '>') && this.shiftOp()) break;
       if (!((t.t === 'op' || t.t === 'id') && ops.includes(t.v))) break;
       if (t.v === 'is' || t.v === 'as') {
         this.i++;
@@ -754,6 +790,9 @@ export class Parser {
   private unary(): Node {
     const t = this.tok;
     if (t.t === 'op' && ['-', '+', '!', '~'].includes(t.v)) { this.i++; return this.node('unary', { op: t.v, e: this.unary() }, t); }
+    // índice a partir do fim: ^1
+    if (t.t === 'op' && t.v === '^') { this.i++; return this.node('fromEnd', { e: this.unary() }, t); }
+    if (this.is('throw')) { this.i++; return this.node('throwExpr', { e: this.unary() }, t); }
     if (t.t === 'op' && (t.v === '++' || t.v === '--')) { this.i++; return this.node('preinc', { op: t.v, e: this.unary() }, t); }
     if (this.is('await')) { this.i++; return this.unary(); }
     // cast: (Tipo)expr
@@ -810,8 +849,8 @@ export class Parser {
         this.i++;
         const nullSafe = t.v === '?';
         if (nullSafe) this.i++;
-        const args: Node[] = [this.expr()];
-        while (this.accept(',')) args.push(this.expr());
+        const args: Node[] = [this.indexArg()];
+        while (this.accept(',')) args.push(this.indexArg());
         this.expect(']');
         e = this.node('index', { e, args, nullSafe }, t);
         continue;
@@ -822,9 +861,27 @@ export class Parser {
         continue;
       }
       if (t.t === 'op' && (t.v === '++' || t.v === '--')) { this.i++; e = this.node('postinc', { op: t.v, e }, t); continue; }
+      // record/struct with { X = 1 }
+      if (this.is('with') && this.isOp('{', this.peek())) {
+        this.i += 2;
+        const inits: { name: string; value: Node }[] = [];
+        while (!this.isOp('}')) { const name = this.ident(); this.expect('='); inits.push({ name, value: this.expr() }); if (!this.accept(',')) break; }
+        this.expect('}');
+        e = this.node('withExpr', { e, inits }, t);
+        continue;
+      }
       if (this.isOp('!') && (this.isOp('.', this.peek()) || this.isOp(';', this.peek()) || this.isOp(')', this.peek()))) { this.i++; continue; } // null-forgiving
       return e;
     }
+  }
+
+  /** argumento de indexador, aceitando intervalo: a[1..], a[..^1], a[i..j] */
+  private indexArg(): Node {
+    const t = this.tok;
+    if (this.accept('..')) return this.node('range', { a: null, b: this.isOp(']') || this.isOp(',') ? null : this.expr() }, t);
+    const a = this.expr();
+    if (this.accept('..')) return this.node('range', { a, b: this.isOp(']') || this.isOp(',') ? null : this.expr() }, t);
+    return a;
   }
 
   parseArgs(): Node[] {
@@ -856,10 +913,10 @@ export class Parser {
     const t = this.tok;
     switch (t.t) {
       case 'num': this.i++; return this.node('lit', { v: t.n, isInt: t.isInt }, t);
-      case 'str': this.i++; return this.node('lit', { v: t.v }, t);
+      case 'str': this.i++; return this.node('lit', t.isChar ? { v: t.v, isChar: true } : { v: t.v }, t);
       case 'istr': {
         this.i++;
-        const parts = t.parts!.map((p) => typeof p === 'string' ? p : { e: this.subExpr(p), fmt: p.fmt });
+        const parts = t.parts!.map((p) => typeof p === 'string' ? p : { e: this.subExpr(p), fmt: p.fmt, align: p.align });
         return this.node('interp', { parts }, t);
       }
       case 'op':

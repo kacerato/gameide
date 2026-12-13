@@ -15,6 +15,7 @@ export async function runCodegen(ctx: ExtensionContext, scene: SceneDocument, sc
   const manifest = ctx.project.manifest;
   const pctx = ctx.project.context();
   if (!manifest || !pctx) { ctx.notify.warn('Nenhum projeto aberto'); return null; }
+  if ((scene as any).generateCode === false) return null; // "só dados": o jogo lê o JSON com o loader
   const fw = ctx.registry.frameworks.get(manifest.framework);
   const cg = fw?.sceneCodegen;
   if (!cg) {
@@ -62,4 +63,29 @@ export function showUsage(ctx: ExtensionContext, r: CodegenResult) {
         icon('file'), h('span', { class: 'nm' }, VFS.basename(f.path), h('small', null, f.path)), h('span', { class: 'muted' }, icon('right')))),
     );
   });
+}
+
+/** paths the framework's generator would write for this scene that exist in the project now */
+export async function generatedFiles(ctx: ExtensionContext, scene: SceneDocument, scenePath: string): Promise<string[]> {
+  const fw = ctx.project.manifest ? ctx.registry.frameworks.get(ctx.project.manifest.framework) : undefined;
+  const pctx = ctx.project.context();
+  if (!fw?.sceneCodegen || !pctx) return [];
+  try {
+    const files = await fw.sceneCodegen.generate(JSON.parse(JSON.stringify(scene)), scenePath, pctx);
+    // files other scenes still generate (shared helpers such as a common base class) must stay
+    const shared = new Set<string>();
+    for (const other of (await pctx.listFiles()).filter((f) => /\.scene\.json$/i.test(f) && f !== scenePath)) {
+      try {
+        const d = JSON.parse(await pctx.readText(other));
+        if (d?.generateCode === false) continue;
+        for (const g of await fw.sceneCodegen.generate(d, other, pctx)) shared.add(g.path.replace(/^\/+/, ''));
+      } catch { /* ignore broken scenes */ }
+    }
+    const out: string[] = [];
+    for (const f of files) {
+      const rel = f.path.replace(/^\/+/, '');
+      if (rel !== scenePath && !shared.has(rel) && await ctx.fs.exists(ctx.project.abs(rel))) out.push(rel);
+    }
+    return out;
+  } catch { return []; }
 }

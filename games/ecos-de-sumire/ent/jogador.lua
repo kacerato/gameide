@@ -187,6 +187,7 @@ return function(mundo, x, y, dir)
 		Som.tocar("dano")
 		mundo.tremer(3)
 		mundo.congelar(0.07)
+		require("lib.opcoes").vibrar()
 		if not (hb and hb.semKb) then
 			local dx, dy = j.x - fx, j.y - fy
 			local l = math.max(0.01, math.sqrt(dx * dx + dy * dy))

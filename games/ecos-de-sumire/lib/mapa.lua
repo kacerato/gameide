@@ -1,7 +1,10 @@
 -- Mapas do editor de tilemap da IDE (maps/<id>.tilemap.json).
 -- Camadas: "Chão" e "Decoração" abaixo das entidades, "Acima" por cima,
--- "Colisão" (sólido) e "Entidades" (objetos). Os tiles são agrupados em
--- blocos de 8×8 e só os blocos visíveis são desenhados.
+-- "Colisão" (sólido) e "Entidades" (objetos). Camadas com above=true (ou nome
+-- "Acima") ficam por cima das entidades. Os tiles de cada bloco de 8×8 são
+-- desenhados uma vez num display.newSnapshot (textura em cache) e só os blocos
+-- visíveis entram no quadro. Sólidos: camada de colisão + propriedades
+-- "solid"/"water" do tileset (por tile, por terreno ou do tileset inteiro).
 local Atlas = require("lib.atlas")
 
 local M = {}
@@ -28,10 +31,24 @@ function M.carregar(id)
 	m.fendas = {}
 	for g in tostring(m.props.fendas or ""):gmatch("%d+") do m.fendas[tonumber(g)] = true end
 	m.ts = dados.tilesets[1]
-	-- tiles do terreno "água" são sólidos mesmo sem pintar a camada de colisão
-	m.agua = {}
-	local regras = m.ts and m.ts.terrainRules
-	if regras and regras.water then for _, t in ipairs(regras.water) do m.agua[math.floor(t) + m.ts.firstGid] = true end end
+	-- propriedades por tile do tileset: solid / water bloqueiam a passagem
+	m.solidos = {}
+	local ts = m.ts
+	if ts then
+		local fg = math.floor(ts.firstGid)
+		local function bloqueia(pr) return pr and (pr.solid == true or pr.water == true) end
+		if bloqueia(ts.properties) then for i = 0, ts.tileCount - 1 do m.solidos[fg + i] = true end end
+		for idx, pr in pairs(ts.tileProperties or {}) do if bloqueia(pr) then m.solidos[fg + math.floor(tonumber(idx))] = true end end
+		for chave, pr in pairs(ts.terrainProperties or {}) do
+			if bloqueia(pr) then
+				for _, t in ipairs((ts.terrainRules or {})[chave] or {}) do m.solidos[fg + math.floor(t)] = true end
+				if ts.blob and ts.blob.type == chave then
+					for _, t in pairs(ts.blob.indices or {}) do m.solidos[fg + math.floor(t)] = true end
+					for _, t in ipairs(ts.blob.fills or {}) do m.solidos[fg + math.floor(t)] = true end
+				end
+			end
+		end
+	end
 	return m
 end
 
@@ -40,7 +57,9 @@ function Mapa:dentro(tx, ty) return tx >= 0 and ty >= 0 and tx < self.w and ty <
 function Mapa:solido(tx, ty)
 	if not self:dentro(tx, ty) then return true end
 	local i = self:idx(tx, ty)
-	return (self.colisao[i] or 0) ~= 0 or self.agua[self.chao[i] or 0] == true
+	if (self.colisao[i] or 0) ~= 0 then return true end
+	for _, l in ipairs(self.camadas) do if self.solidos[l.data[i] or 0] then return true end end
+	return false
 end
 function Mapa:fenda(tx, ty)
 	if not self:dentro(tx, ty) then return false end
@@ -64,34 +83,43 @@ local function folha(img, ts)
 	return graphics.newImageSheet(img, { width = ts.tileWidth, height = ts.tileHeight, numFrames = ts.tileCount })
 end
 
---- constrói os tiles; variante "cor" ou "semcor"
+local function acima(camada) return camada.above == true or (camada.name or ""):lower():match("^acima") ~= nil end
+
+--- constrói os blocos de tiles (variante "cor" ou "semcor"), cada um num snapshot
 function Mapa:construirVariante(grupos, variante)
 	local ts = self.ts
 	local cor, semCor = Atlas.tileset(ts.name or "ilha-papel")
 	local sh = folha(variante == "semcor" and semCor or cor, ts)
 	local blocos = {}
 	local nbx, nby = math.ceil(self.w / BLOCO), math.ceil(self.h / BLOCO)
-	for li, camada in ipairs(self.camadas) do
-		if camada.visible ~= false then
-			local destino = (camada.name == "Acima") and grupos.acima or grupos.chao
-			for by = 0, nby - 1 do
-				for bx = 0, nbx - 1 do
-					local g = nil
-					for ty = by * BLOCO, math.min(self.h, (by + 1) * BLOCO) - 1 do
-						for tx = bx * BLOCO, math.min(self.w, (bx + 1) * BLOCO) - 1 do
-							local gid = camada.data[ty * self.w + tx + 1]
-							if gid and gid > 0 then
-								g = g or display.newGroup()
-								local t = display.newImage(g, sh, gid - ts.firstGid + 1)
-								t.anchorX, t.anchorY = 0, 0
-								t.x, t.y = tx * self.tw, ty * self.th
+	local tam = BLOCO * self.tw
+	for _, cima in ipairs({ false, true }) do
+		local destino = cima and grupos.acima or grupos.chao
+		for by = 0, nby - 1 do
+			for bx = 0, nbx - 1 do
+				local snap = nil
+				for _, camada in ipairs(self.camadas) do
+					if camada.visible ~= false and acima(camada) == cima then
+						for ty = by * BLOCO, math.min(self.h, (by + 1) * BLOCO) - 1 do
+							for tx = bx * BLOCO, math.min(self.w, (bx + 1) * BLOCO) - 1 do
+								local gid = camada.data[ty * self.w + tx + 1]
+								if gid and gid > 0 then
+									if not snap then
+										snap = display.newSnapshot(destino, tam, tam)
+										snap.anchorX, snap.anchorY = 0, 0
+										snap.x, snap.y = bx * tam, by * tam
+									end
+									local t = display.newImage(snap.group, sh, gid - ts.firstGid + 1)
+									t.anchorX, t.anchorY = 0, 0
+									t.x, t.y = (tx - bx * BLOCO) * self.tw - tam / 2, (ty - by * BLOCO) * self.th - tam / 2
+								end
 							end
 						end
 					end
-					if g then
-						destino:insert(g)
-						blocos[#blocos + 1] = { g = g, x = bx * BLOCO * self.tw, y = by * BLOCO * self.th, cx = (bx + 0.5) * BLOCO * self.tw, cy = (by + 0.5) * BLOCO * self.th }
-					end
+				end
+				if snap then
+					snap:invalidate()
+					blocos[#blocos + 1] = { g = snap, x = bx * tam, y = by * tam, cx = (bx + 0.5) * tam, cy = (by + 0.5) * tam }
 				end
 			end
 		end
@@ -99,47 +127,10 @@ function Mapa:construirVariante(grupos, variante)
 	return blocos
 end
 
---- mesmo hash de tools/assar-mapas.mjs
-function Mapa:hash()
-	local h = 7
-	for _, l in ipairs(self.camadas) do
-		for i, g in ipairs(l.data) do h = (h * 31 + math.floor(g) + ((i - 1) % 977)) % 2147483647 end
-	end
-	return h
-end
-
---- imagens assadas (1 draw por camada); nil se faltarem ou estiverem velhas
-function Mapa:construirAssado(grupos, variante)
-	local info = self.assado
-	if info == nil then
-		info = Atlas.lerJson("maps/assado/" .. self.id .. ".json") or false
-		local tsAtual = (Atlas.tileset(self.ts.name or "ilha-papel"))
-		if info and info.tileset and info.tileset ~= tsAtual then
-			print("[mapa] " .. self.id .. ": tileset trocado (" .. tsAtual .. "); desenhando tile a tile. Rode tools/assar-mapas.mjs.")
-			info = false
-		elseif info and math.floor(info.hash) ~= self:hash() then
-			print("[mapa] " .. self.id .. ": tilemap editado depois de assado; desenhando tile a tile. Rode tools/assar-mapas.mjs.")
-			info = false
-		end
-		self.assado = info
-	end
-	if not info then return nil end
-	local cam = info.camadas[variante]
-	local blocos = {}
-	for k, arq in pairs(cam) do
-		local img = display.newImageRect(k == "acima" and grupos.acima or grupos.chao, arq, self.pw, self.ph)
-		img.anchorX, img.anchorY = 0, 0
-		blocos[#blocos + 1] = { g = img, x = 0, y = 0, cx = self.pw / 2, cy = self.ph / 2, inteiro = true, camada = k }
-	end
-	-- o chão fica sempre por baixo
-	for _, b in ipairs(blocos) do if b.camada == "baixo" then b.g:toBack() end end
-	return blocos
-end
-
 function Mapa:construir(grupos, comCor)
 	self.grupos = grupos
 	self.variante = comCor and "cor" or "semcor"
-	self.blocos = self:construirAssado(grupos, self.variante) or self:construirVariante(grupos, self.variante)
+	self.blocos = self:construirVariante(grupos, self.variante)
 end
 
 function Mapa:cullar(cx, cy, W, H)
@@ -148,7 +139,7 @@ function Mapa:cullar(cx, cy, W, H)
 		if not lista then return end
 		for i = 1, #lista do
 			local b = lista[i]
-			if not b.inteiro then b.g.isVisible = (b.x + tam > cx - 4) and (b.x < cx + W + 4) and (b.y + tam > cy - 4) and (b.y < cy + H + 4) end
+			b.g.isVisible = (b.x + tam > cx - 4) and (b.x < cx + W + 4) and (b.y + tam > cy - 4) and (b.y < cy + H + 4)
 		end
 	end
 	cull(self.blocos)
@@ -170,12 +161,6 @@ function Mapa:restaurarCor(ox, oy, aoTerminar)
 	end
 	timer.performWithDelay(maxAtraso + 460, function()
 		for _, b in ipairs(self.blocos) do display.remove(b.g) end
-		-- troca os tiles da onda pelas imagens assadas coloridas, se houver
-		local assado = self:construirAssado(self.grupos, "cor")
-		if assado then
-			for _, b in ipairs(novos) do display.remove(b.g) end
-			novos = assado
-		end
 		self.blocos = novos
 		self.blocosCor = nil
 		self.variante = "cor"

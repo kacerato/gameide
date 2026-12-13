@@ -56,407 +56,428 @@
    "h": 16
   },
   {
-   "name": "madeira",
+   "name": "espada",
    "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "gel",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_papel",
+   "x": 128,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "madeira",
+   "x": 144,
    "y": 0,
    "w": 16,
    "h": 16
   },
   {
    "name": "pedra",
-   "x": 112,
+   "x": 160,
    "y": 0,
    "w": 16,
    "h": 16
   },
   {
    "name": "fibra",
-   "x": 128,
+   "x": 176,
    "y": 0,
    "w": 16,
    "h": 16
   },
   {
    "name": "carvao",
-   "x": 144,
-   "y": 0,
+   "x": 0,
+   "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "minerio_cobre",
-   "x": 160,
-   "y": 0,
+   "x": 16,
+   "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "minerio_ferro",
-   "x": 176,
-   "y": 0,
+   "x": 32,
+   "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "barra_cobre",
-   "x": 0,
+   "x": 48,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "barra_ferro",
-   "x": 16,
+   "x": 64,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "cristal",
-   "x": 32,
+   "x": 80,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "seiva",
-   "x": 48,
+   "x": 96,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "maca",
-   "x": 64,
+   "x": 112,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "amora",
-   "x": 80,
+   "x": 128,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "cogumelo",
-   "x": 96,
+   "x": 144,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "concha",
-   "x": 112,
+   "x": 160,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "coral",
-   "x": 128,
+   "x": 176,
    "y": 16,
    "w": 16,
    "h": 16
   },
   {
    "name": "flor_silvestre",
-   "x": 144,
-   "y": 16,
+   "x": 0,
+   "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "torta_maca",
-   "x": 160,
-   "y": 16,
+   "x": 16,
+   "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "cha_ervas",
-   "x": 176,
-   "y": 16,
+   "x": 32,
+   "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "pao_milho",
-   "x": 0,
+   "x": 48,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "geleia_morango",
-   "x": 16,
+   "x": 64,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "sopa_abobora",
-   "x": 32,
+   "x": 80,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "bolo_cenoura",
-   "x": 48,
+   "x": 96,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "cerca",
-   "x": 64,
+   "x": 112,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "espantalho",
-   "x": 80,
+   "x": 128,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "aspersor",
-   "x": 96,
+   "x": 144,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "bau",
-   "x": 112,
+   "x": 160,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "adubo",
-   "x": 128,
+   "x": 176,
    "y": 32,
    "w": 16,
    "h": 16
   },
   {
    "name": "adubo_bom",
-   "x": 144,
-   "y": 32,
+   "x": 0,
+   "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "caminho_pedra",
-   "x": 160,
-   "y": 32,
+   "x": 16,
+   "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "tocha",
-   "x": 176,
-   "y": 32,
+   "x": 32,
+   "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "nabo",
-   "x": 0,
+   "x": 48,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_nabo",
-   "x": 16,
+   "x": 64,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "cenoura",
-   "x": 32,
+   "x": 80,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_cenoura",
-   "x": 48,
+   "x": 96,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "batata",
-   "x": 64,
+   "x": 112,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_batata",
-   "x": 80,
+   "x": 128,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "morango",
-   "x": 96,
+   "x": 144,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_morango",
-   "x": 112,
+   "x": 160,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "tomate",
-   "x": 128,
+   "x": 176,
    "y": 48,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_tomate",
-   "x": 144,
-   "y": 48,
+   "x": 0,
+   "y": 64,
    "w": 16,
    "h": 16
   },
   {
    "name": "milho",
-   "x": 160,
-   "y": 48,
+   "x": 16,
+   "y": 64,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_milho",
-   "x": 176,
-   "y": 48,
+   "x": 32,
+   "y": 64,
    "w": 16,
    "h": 16
   },
   {
    "name": "abobora",
-   "x": 0,
+   "x": 48,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
    "name": "semente_abobora",
-   "x": 16,
-   "y": 64,
-   "w": 16,
-   "h": 16
-  },
-  {
-   "name": "girassol",
-   "x": 32,
-   "y": 64,
-   "w": 16,
-   "h": 16
-  },
-  {
-   "name": "semente_girassol",
-   "x": 48,
-   "y": 64,
-   "w": 16,
-   "h": 16
-  },
-  {
-   "name": "melancia",
    "x": 64,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "semente_melancia",
+   "name": "girassol",
    "x": 80,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "uva",
+   "name": "semente_girassol",
    "x": 96,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "semente_uva",
+   "name": "melancia",
    "x": 112,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "sardinha",
+   "name": "semente_melancia",
    "x": 128,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "tilapia",
+   "name": "uva",
    "x": 144,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "robalo",
+   "name": "semente_uva",
    "x": 160,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "linguado",
+   "name": "sardinha",
    "x": 176,
    "y": 64,
    "w": 16,
    "h": 16
   },
   {
-   "name": "carpa",
+   "name": "tilapia",
    "x": 0,
    "y": 80,
    "w": 16,
    "h": 16
   },
   {
-   "name": "bagre",
+   "name": "robalo",
    "x": 16,
    "y": 80,
    "w": 16,
    "h": 16
   },
   {
-   "name": "peixe_lua",
+   "name": "linguado",
    "x": 32,
    "y": 80,
    "w": 16,
    "h": 16
   },
   {
-   "name": "enguia_cega",
+   "name": "carpa",
    "x": 48,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bagre",
+   "x": 64,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "peixe_lua",
+   "x": 80,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "enguia_cega",
+   "x": 96,
    "y": 80,
    "w": 16,
    "h": 16

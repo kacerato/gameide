@@ -32,6 +32,14 @@ public class Entidade
     public Vector2 Centro => new Vector2(X, Y - Lh / 2f);
     public Rectangle Caixa => new Rectangle((int)Math.Round(X - Lw / 2f), (int)Math.Round(Y - Lh), Lw, Lh);
 
+    /// <summary>caixa de colisão: "caixa": [w, h] no manifesto da folha, senão o padrão do código</summary>
+    protected void CaixaDe(string folha, int w, int h)
+    {
+        var c = Arte.Info(folha).Get("caixa");
+        Lw = c.Count >= 2 ? c.At(0).AsInt(w) : w;
+        Lh = c.Count >= 2 ? c.At(1).AsInt(h) : h;
+    }
+
     public virtual bool EhInimigo => false;
     public virtual bool Solida => false;
 

@@ -36,6 +36,7 @@ function App.load(args)
   love.graphics.setDefaultFilter('nearest', 'nearest')
   Screen.load()
   love.graphics.setFont(Assets.font())
+  Screen.font = Assets.font()
   loadOptions()
   -- eventos permanentes do app
   Events.on('opcoes', saveOptions)

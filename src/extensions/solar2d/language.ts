@@ -4,7 +4,8 @@
  *   - lint de eventos: listener de touch/tap sem `return true`, `event.phase`
  *     comparado com fase inexistente, nome de evento com caixa errada,
  *     `onComplete = f()` chamando a função em vez de passá-la, física antes de
- *     physics.start()
+ *     physics.start(), propriedade de forma/texto atribuída a grupo,
+ *     `setFocus(obj, nil)`, divisão "/" que vira float (Lua 5.4) em texto da UI
  *   - completion de propriedades de DisplayObject para receptores desconhecidos
  *     ("player." → x, y, alpha, rotation...)
  */
@@ -54,6 +55,17 @@ export function blockEnd(masked: string, from: number): number {
       // `for ... do` / `while ... do` count once (only `do` opens the block)
       depth++;
     } else depth++;
+  }
+  return masked.length;
+}
+
+/** position of the ")" closing a call whose arguments start at `from` (masked text) */
+function callEnd(masked: string, from: number): number {
+  let depth = 1;
+  for (let i = from; i < masked.length; i++) {
+    const ch = masked[i];
+    if (ch === '(' || ch === '{' || ch === '[') depth++;
+    else if (ch === ')' || ch === '}' || ch === ']') { if (--depth === 0) return i; }
   }
   return masked.length;
 }
@@ -136,6 +148,62 @@ export function lintSolar(file: string, text: string): Diagnostic[] {
     const callTo = m.index! + m[0].length;
     diag(callFrom, callTo, 'warning', `${m[1]} recebe o resultado de ${m[2]}() (a função é chamada agora). Passe a função sem parênteses.`,
       [{ title: `Passar ${m[2]} sem chamar`, edits: [{ from: callFrom, to: callTo, insert: m[2] }] }]);
+  }
+
+  // propriedades de forma/texto atribuídas a grupos (o grupo não tem fill/stroke/path/text)
+  const groups = new Set<string>();
+  for (const m of masked.matchAll(/(?:\blocal\s+)?([A-Za-z_][\w.]*)\s*=\s*display\s*\.\s*(newGroup|newContainer)\s*\(/g)) groups.add(m[1]);
+  for (const m of masked.matchAll(/\b([A-Za-z_][\w.]*)\s*\.\s*(fill|stroke|path|text|size|font|strokeWidth)\s*=(?!=)/g)) {
+    if (!groups.has(m[1])) continue;
+    const at = m.index! + m[0].lastIndexOf(m[2]);
+    diag(at, at + m[2].length, 'warning',
+      `"${m[1]}" é um grupo: "${m[2]}" é propriedade reservada de forma/texto no Solar2D. Em grupo ela não desenha nada, e guardar dados com esse nome confunde (ex.: depois chamar ${m[1]}.${m[2]}:setFillColor). Use outro nome de campo ou aplique no objeto filho.`);
+  }
+
+  // stage:setFocus(obj, nil) foca obj em todos os toques em vez de soltar o foco
+  for (const m of masked.matchAll(/:\s*setFocus\s*\(\s*([^,()]+?)\s*,\s*nil\s*\)/g)) {
+    if (m[1] === 'nil') continue;
+    const from = m.index! + m[0].indexOf('setFocus');
+    const to = m.index! + m[0].length;
+    diag(from, to, 'warning',
+      `setFocus(${m[1]}, nil) dá o foco a ${m[1]} para todos os toques, não solta o foco. Para soltar, use setFocus(nil) (ou setFocus(nil, event.id) com multitoque).`,
+      [{ title: 'Trocar por setFocus(nil)', edits: [{ from, to, insert: 'setFocus(nil)' }] }]);
+  }
+
+  // Lua 5.4: "/" sempre gera float, e o texto mostra "4.0" (no Solar2D real, Lua 5.1, mostra "4")
+  const divIn = (exprFrom: number, exprTo: number, where: string) => {
+    const expr = masked.slice(exprFrom, exprTo);
+    if (/\b(?:math\s*\.\s*(?:floor|ceil|round)|string\s*\.\s*format)\s*\(/.test(expr) || /%[\d.]*f/.test(text.slice(exprFrom, exprTo))) return;
+    for (const d of expr.matchAll(/[\w)\]]\s*\/(?!\/)\s*[\w(]/g)) {
+      const at = exprFrom + d.index! + d[0].indexOf('/');
+      if (masked[at - 1] === '/') continue;
+      diag(at, at + 1, 'info',
+        `Divisão "/" ${where}: no Lua 5.4 o resultado é sempre float, e 8 / 2 aparece como "4.0" (no Solar2D real, Lua 5.1, aparece "4"). Use "//" para divisão inteira ou math.floor/string.format.`,
+        [{ title: 'Usar divisão inteira (//)', edits: [{ from: at, to: at + 1, insert: '//' }] }]);
+    }
+  };
+  for (const m of masked.matchAll(/\.\s*text\s*=(?!=)/g)) {
+    const from = m.index! + m[0].length;
+    const nl = masked.indexOf('\n', from);
+    divIn(from, nl < 0 ? masked.length : nl, 'em texto da UI');
+  }
+  for (const m of masked.matchAll(/\bdisplay\s*\.\s*newText\s*\(/g)) {
+    const from = m.index! + m[0].length;
+    const end = callEnd(masked, from);
+    divIn(from, end, 'em display.newText');
+  }
+  // string.format("%d", a / b) quebra no Lua 5.4 quando o resultado não é inteiro
+  for (const m of masked.matchAll(/\bstring\s*\.\s*format\s*\(/g)) {
+    const from = m.index! + m[0].length;
+    const s = stringAt(text, from);
+    if (!s || !/%[-\d]*d/.test(s.value)) continue;
+    const end = callEnd(masked, from);
+    const args = masked.slice(s.to + 1, end);
+    const d = /[\w)\]]\s*\/(?!\/)\s*[\w(]/.exec(args);
+    if (!d || /math\s*\.\s*(floor|ceil)/.test(args)) continue;
+    const at = s.to + 1 + d.index + d[0].indexOf('/');
+    diag(at, at + 1, 'warning', 'string.format com %d e divisão "/": no Lua 5.4 dá erro "number has no integer representation" quando a divisão não é exata. Use "//" ou math.floor.',
+      [{ title: 'Usar divisão inteira (//)', edits: [{ from: at, to: at + 1, insert: '//' }] }]);
   }
 
   // physics.addBody antes de physics.start (mesmo arquivo)

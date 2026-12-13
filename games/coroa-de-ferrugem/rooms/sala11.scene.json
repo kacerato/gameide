@@ -1,0 +1,315 @@
+{
+ "format": "gameide-scene",
+ "version": 1,
+ "name": "sala11",
+ "width": 576,
+ "height": 192,
+ "background": "#1b1424ff",
+ "gravity": {
+  "x": 0,
+  "y": 900
+ },
+ "camera": {
+  "x": 160,
+  "y": 90,
+  "zoom": 1,
+  "rotation": 0,
+  "bounds": true
+ },
+ "layers": [
+  {
+   "id": "mapa",
+   "name": "Mapa",
+   "visible": true,
+   "locked": true,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "mapa",
+     "name": "tilemap",
+     "type": "tilemap",
+     "x": 0,
+     "y": 0,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0,
+     "originY": 0,
+     "width": 576,
+     "height": 192,
+     "opacity": 1,
+     "visible": true,
+     "tilemap": {
+      "asset": "rooms/sala11.tilemap.json"
+     },
+     "tags": [],
+     "props": {}
+    }
+   ]
+  },
+  {
+   "id": "entidades",
+   "name": "Entidades",
+   "visible": true,
+   "locked": false,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "o1",
+     "name": "chave",
+     "type": "sprite",
+     "x": 232,
+     "y": 62,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_8",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "chave"
+     }
+    },
+    {
+     "id": "o2",
+     "name": "bombardeiro",
+     "type": "sprite",
+     "x": 328,
+     "y": 96,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco_bomba.atlas.json",
+      "frame": "porco_bomba_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bombardeiro",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o3",
+     "name": "porco",
+     "type": "sprite",
+     "x": 120,
+     "y": 144,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco.atlas.json",
+      "frame": "porco_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porco",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o4",
+     "name": "porco",
+     "type": "sprite",
+     "x": 408,
+     "y": 144,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco.atlas.json",
+      "frame": "porco_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porco",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o5",
+     "name": "esq",
+     "type": "rect",
+     "x": 24,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 1,
+     "width": 12,
+     "height": 18,
+     "opacity": 1,
+     "visible": true,
+     "color": "#4fa3ff80",
+     "tags": [],
+     "props": {
+      "tipo": "entrada"
+     }
+    },
+    {
+     "id": "o6",
+     "name": "porco",
+     "type": "sprite",
+     "x": 168,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco.atlas.json",
+      "frame": "porco_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porco",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o7",
+     "name": "bandeira1",
+     "type": "sprite",
+     "x": 248,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.25,
+     "originY": 0.96875,
+     "width": 16,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/bandeira.atlas.json",
+      "frame": "bandeira_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bandeira"
+     }
+    },
+    {
+     "id": "o8",
+     "name": "vida",
+     "type": "sprite",
+     "x": 456,
+     "y": 158,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/vida.atlas.json",
+      "frame": "vida_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "vida"
+     }
+    },
+    {
+     "id": "o9",
+     "name": "porta",
+     "type": "sprite",
+     "x": 504,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9791666666666666,
+     "width": 32,
+     "height": 48,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porta.atlas.json",
+      "frame": "porta_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porta",
+      "destino": "sala10",
+      "alvo": "porta",
+      "porta": "normal"
+     }
+    },
+    {
+     "id": "o10",
+     "name": "passagem-sala12",
+     "type": "rect",
+     "x": 8,
+     "y": 136,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 48,
+     "opacity": 1,
+     "visible": true,
+     "color": "#f2b43a60",
+     "tags": [],
+     "props": {
+      "tipo": "passagem",
+      "destino": "sala12",
+      "alvo": "fundo"
+     }
+    }
+   ]
+  }
+ ]
+}

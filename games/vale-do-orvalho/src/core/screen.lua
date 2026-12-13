@@ -16,6 +16,9 @@ function S.resize(ww, wh)
   S.scale = s
   S.ox = math.floor((ww - S.w * s) / 2)
   S.oy = math.floor((wh - S.h * s) / 2)
+  S.retrato = wh > ww * 1.1
+  -- em retrato o jogo fica no terço de cima e o aviso de girar vai embaixo
+  if S.retrato then S.oy = math.floor(wh * 0.18) end
 end
 
 function S.toVirtual(x, y) return (x - S.ox) / S.scale, (y - S.oy) / S.scale end
@@ -35,6 +38,18 @@ function S.finish()
   love.graphics.setBlendMode('alpha', 'premultiplied')
   love.graphics.draw(S.canvas, S.ox, S.oy, 0, S.scale, S.scale)
   love.graphics.setBlendMode('alpha')
+  if S.retrato and S.font then
+    local ww, wh = love.graphics.getDimensions()
+    local k = math.max(2, math.floor(S.scale * 1.5))
+    local msg = { 'Gire o aparelho', 'para jogar na horizontal' }
+    for i, m in ipairs(msg) do
+      local w = S.font:getWidth(m) * k
+      love.graphics.setFont(S.font)
+      love.graphics.setColor(0.97, 0.76, 0.51, 1)
+      love.graphics.print(m, math.floor((ww - w) / 2), math.floor(S.oy + S.h * S.scale + 40 + (i - 1) * 12 * k), 0, k, k)
+    end
+    love.graphics.setColor(1, 1, 1, 1)
+  end
 end
 
 return S

@@ -6,15 +6,18 @@ local DIALOGS = require 'src.data.dialogues'
 local ITEMS = require 'src.data.items'
 local Clock = require 'src.game.clock'
 local U = require 'src.lib.util'
+local Festival = require 'src.game.festival'
 
 local N = { list = {}, byId = {}, PONTOS_CORACAO = 100, MAX_CORACOES = 10, VEL = 38 }
 
 local function routineFor(def)
   local g = State.current
   local r = def.rotina
-  if Clock.chovendo() and r.chuva then return r.chuva end
-  if (g.dia % 7) == 0 and r.domingo then return r.domingo end
-  return r.padrao
+  local base = r.padrao
+  if Clock.chovendo() and r.chuva then base = r.chuva
+  elseif (g.dia % 7) == 0 and r.domingo then base = r.domingo end
+  if Festival.isDay(g) then return Festival.routine(def.id, base) end
+  return base
 end
 
 --- entrada atual da rotina { hora, mapa, ponto }
@@ -221,6 +224,9 @@ function N.presentear(id, itemId)
   if N.aniversario(id) and pts > 0 then pts = pts * 3 end
   a.presenteHoje = true
   local mudou, subiu = N.addPontos(id, pts)
+  local pc = State.current.presentesConhecidos
+  pc[id] = pc[id] or {}
+  pc[id][itemId] = gosto
   local txt = DIALOGS[id].presentes[gosto]
   if N.aniversario(id) and gosto ~= 'odeia' then txt = DIALOGS[id].presentes.aniversario end
   return gosto, txt, subiu
@@ -247,6 +253,8 @@ end
 
 --- escolhe a conversa de hoje; retorna a tabela da conversa (falas etc.)
 function N.conversa(id)
+  local fest = Festival.conversa(id, N.byId[id])
+  if fest and not N.amizade(id).conversasHoje[fest.id] then return fest end
   local d = DIALOGS[id]
   local best, bp
   local pool = {}

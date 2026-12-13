@@ -47,7 +47,7 @@ function scene:create(event)
 	else
 		UI.texto(view, "Ecos de Sumirê", W / 2, 60, 24, UI.cores.tinta, { ax = 0.5 })
 	end
-	UI.texto(view, "fatia vertical 0.1 · arte temporária", display.screenOriginX + 6, display.screenOriginY + display.actualContentHeight - 12, 7, UI.cores.tinta)
+	UI.texto(view, "fatia vertical 0.2 · arte temporária", display.screenOriginX + 6, display.screenOriginY + display.actualContentHeight - 12, 7, UI.cores.tinta)
 end
 
 function scene:show(event)
@@ -56,11 +56,22 @@ function scene:show(event)
 		if lista then display.remove(lista) lista = nil end
 		local ops = {}
 		local temSave = E.existe()
+		local view = self.view
+		local function reabrir() Input.empilharMenu(acao) end
 		if temSave then ops[#ops + 1] = { rotulo = "Continuar", acao = function() iniciar(true) end } end
-		ops[#ops + 1] = { rotulo = "Novo jogo", acao = function() iniciar(false) end }
+		ops[#ops + 1] = { rotulo = "Novo jogo", acao = function()
+			if not temSave then iniciar(false) return end
+			Input.desempilharMenu(acao)
+			require("lib.ui").dialogo(view, { linhas = { { t = "Começar um novo jogo apaga o progresso salvo. Confirme em \"Novo jogo\" de novo para apagar." } } }, function()
+				temSave = false
+				reabrir()
+			end)
+		end }
+		ops[#ops + 1] = { rotulo = "Opções", acao = function() Input.desempilharMenu(acao); require("lib.opcoes").tela(view, reabrir) end }
+		ops[#ops + 1] = { rotulo = "Créditos", acao = function() Input.desempilharMenu(acao); require("lib.opcoes").creditos(view, reabrir) end }
 		local g = display.newGroup(); self.view:insert(g)
-		local bg = UI.painel(g, UI.W - 118, 96, 104, #ops * 20 + 10)
-		lista = UI.lista(g, UI.W - 114, 101, 96, ops, { altura = 20 })
+		local bg = UI.painel(g, UI.W - 118, 124, 104, #ops * 20 + 10)
+		lista = UI.lista(g, UI.W - 114, 129, 96, ops, { altura = 20 })
 		lista.grupo = g
 		acao = function(a) lista.acao(a) end
 		Input.empilharMenu(acao)

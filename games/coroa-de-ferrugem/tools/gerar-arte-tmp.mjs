@@ -280,6 +280,71 @@ sheet('bala', 12, 12, [(f) => { f.oval(6, 6, 4, 4, P.iron0); f.oval(5, 5, 2, 2, 
   sheet('objetos', 16, 16, [sign, lever(false), lever(true)], { placa: A([0], 1), alavanca_off: A([1], 1), alavanca_on: A([2], 1) }, { ox: 8, oy: 15 });
 }
 
+/* ================================================================ JAVALI, CHEFE, SERVO */
+function boar(f, o = {}) {
+  const { step = 0, hurt = false, dead = 0, charge = false, dizzy = false } = o;
+  const col = (c) => (hurt ? P.white : c);
+  const X = 16, B = 30;
+  if (dead) { f.oval(X, B - 3, 11, 3, col(P.iron1)); f.oval(X + 8, B - 4, 3, 2, col(P.rust1)); return; }
+  const y = B - 13 + (charge ? 1 : 0);
+  f.rect(X - 8 + step, B - 3, 3, 3, col(P.ink2)); f.rect(X + 4 - step, B - 3, 3, 3, col(P.ink2));
+  f.oval(X - 1, y + 5, 10, 6, col(P.rust1)); f.oval(X - 2, y + 3, 8, 3, col(P.rust2));
+  f.rect(X - 9, y + 1, 13, 3, col(P.iron1)); f.rect(X - 9, y + 1, 13, 1, col(P.iron2));
+  f.oval(X + 9, y + 6, 4, 4, col(P.iron2)); f.rect(X + 12, y + 7, 3, 3, col(P.iron1));
+  f.set(X + 14, y + 10, P.gold3); f.set(X + 14, y + 9, P.gold3); f.set(X + 10, y + 4, dizzy ? P.gold2 : P.red3);
+  if (dizzy) { f.set(X + 6, y - 4, P.gold3); f.set(X + 9, y - 6, P.gold3); f.set(X + 12, y - 4, P.gold3); }
+}
+{
+  const fr = [], an = {};
+  const add = (name, list, fps, loop = true) => { an[name] = A(range(fr.length, list.length), fps, loop); fr.push(...list); };
+  add('idle', [(f) => boar(f)], 1);
+  add('walk', [0, 1, 0, -1].map((s) => (f) => boar(f, { step: s })), 8);
+  add('alert', [(f) => boar(f, { step: 1 }), (f) => boar(f, { step: -1 })], 10);
+  add('attack', [0, 2, 0, -2].map((s) => (f) => boar(f, { step: s, charge: true })), 14);
+  add('hurt', [(f) => boar(f, { hurt: true, dizzy: true }), (f) => boar(f, { dizzy: true })], 8);
+  add('dead', [1, 2].map((d) => (f) => boar(f, { dead: d })), 6, false);
+  sheet('javali', 32, 32, fr, an, { ox: 16, oy: 30 });
+}
+function regent(f, o = {}) {
+  const { bob = 0, hurt = false, arms = 0, glow = 0 } = o;
+  const col = (c) => (hurt ? P.white : c);
+  const X = 24, B = 46, y = 10 + bob;
+  f.rect(X - 10, B - 6, 7, 6, col(P.ink2)); f.rect(X + 3, B - 6, 7, 6, col(P.ink2));
+  f.oval(X, y + 20, 15, 14, col(P.iron0)); f.oval(X, y + 18, 13, 11, col(P.iron1));
+  f.oval(X, y + 22, 6, 6, col(P.fire1)); f.oval(X, y + 22, 4 + glow, 4 + glow, col(P.fire2)); f.oval(X, y + 22, 2, 2, col(P.fire3));
+  f.rect(X - 19, y + 14 - arms, 6, 12, col(P.rust1)); f.rect(X + 13, y + 14 - arms, 6, 12, col(P.rust1));
+  f.rect(X - 8, y + 7, 16, 3, col(P.ink)); f.rect(X + 2, y + 8, 4, 1, P.red3);
+  f.rect(X - 7, y + 2, 14, 4, col(P.gold1)); f.set(X - 7, y + 1, P.gold2); f.set(X, y, P.gold2); f.set(X + 6, y + 1, P.gold2); f.set(X, y + 3, P.red3);
+}
+{
+  const fr = [], an = {};
+  const add = (name, list, fps, loop = true) => { an[name] = A(range(fr.length, list.length), fps, loop); fr.push(...list); };
+  add('idle', [0, 1].map((b) => (f) => regent(f, { bob: b })), 3);
+  add('walk', [0, 1, 0, 1].map((b, i) => (f) => regent(f, { bob: b, glow: i % 2 })), 6);
+  add('alert', [0, 1].map((g) => (f) => regent(f, { arms: 3, glow: g + 1 })), 10);
+  add('attack', [0, 1].map((g) => (f) => regent(f, { arms: 6, glow: 2 - g })), 12);
+  add('hurt', [(f) => regent(f, { hurt: true }), (f) => regent(f, { bob: 1 })], 10);
+  add('dead', [(f) => regent(f, { bob: 2 })], 1, false);
+  sheet('chefe', 48, 48, fr, an, { ox: 24, oy: 46 });
+}
+function servant(f, o = {}) {
+  const { talk = false, bob = 0 } = o;
+  const X = 16, B = 30, y = B - 20 + bob;
+  f.rect(X - 4, y + 8, 9, 10, '#7a6a52'); f.rect(X - 4, y + 13, 9, 1, P.wood0);
+  f.rect(X - 3, B - 3, 3, 3, P.ink2); f.rect(X + 1, B - 3, 3, 3, P.ink2);
+  f.oval(X + 1, y + 4, 4, 4, P.skin1); f.rect(X - 3, y - 1, 9, 3, P.white); f.rect(X - 1, y - 3, 5, 2, P.white);
+  f.set(X + 3, y + 3, P.ink); if (talk) f.rect(X + 3, y + 6, 2, 1, P.ink); else f.set(X + 3, y + 6, P.skin0);
+}
+sheet('servo', 32, 32, [(f) => servant(f), (f) => servant(f, { bob: 1 }), (f) => servant(f, { talk: true }), (f) => servant(f)], { idle: A([0, 1], 2), talk: A([2, 3, 2, 3], 8, false) }, { ox: 16, oy: 30 });
+{
+  const gem = (s) => (f) => { f.oval(8, 8, 5, 5, '#2a8fd0'); f.oval(7, 7, 3, 3, '#6fd0ff'); f.set(6, 5, P.white); if (s) { f.set(13, 3, P.white); f.set(12, 2, '#cff4ff'); } };
+  sheet('joia', 16, 16, [gem(0), gem(1)], { idle: A([0, 0, 0, 1], 6) }, { ox: 8, oy: 8 });
+  const big = (s) => (f) => { f.oval(5, 7, 4 + s, 4 + s, P.red2); f.oval(11, 7, 4 + s, 4 + s, P.red2); for (let y = 0; y < 7; y++) f.hline(2 + y, 9 + y, 13 - 2 * y, P.red2); f.rect(7, 6, 2, 6, P.gold2); f.rect(5, 8, 6, 2, P.gold2); };
+  sheet('vida', 16, 16, [big(0), big(1)], { idle: A([0, 1], 3) }, { ox: 8, oy: 8 });
+  const crown = (s) => (f) => { f.rect(2, 7, 12, 5, P.gold1); f.rect(2, 11, 12, 1, P.gold0); f.set(2, 6, P.gold2); f.set(2, 5, P.gold2); f.set(7, 4, P.gold2); f.set(8, 4, P.gold2); f.set(7, 5, P.gold2); f.set(8, 5, P.gold2); f.set(13, 6, P.gold2); f.set(13, 5, P.gold2); f.set(8, 9, P.red3); f.set(4, 9, '#6fd0ff'); f.set(11, 9, '#6fd0ff'); if (s) f.set(3, 8, P.white); };
+  sheet('coroa', 16, 16, [crown(0), crown(1)], { idle: A([0, 1], 4) }, { ox: 8, oy: 8 });
+}
+
 /* ================================================================ TILES (16x16, 8 colunas) */
 {
   const cols = 8, rows = 4, T = 16;
@@ -379,8 +444,9 @@ sheet('bala', 12, 12, [(f) => { f.oval(6, 6, 4, 4, P.iron0); f.oval(5, 5, 2, 2, 
   img.oval(23, 4, 3, 3, P.gold1); img.set(22, 3, P.gold3); img.vline(23, 2, 4, P.gold0);
   img.oval(31, 4, 2, 2, P.gold1); img.rect(33, 4, 4, 1, P.gold1); img.rect(35, 5, 1, 2, P.gold1);
   img.oval(43, 5, 3, 3, P.iron0); img.set(42, 4, P.iron3); img.line(44, 1, 46, 0, P.wood3);
-  const hud = new Px(48, 10); hud.blit(img, 0, 0, 48, 10, 0, 0); hud.outline(P.ink, 0, 0, 48, 10);
-  img.rect(0, 0, 48, 10, [0, 0, 0, 0]); img.blit(hud, 0, 0, 48, 10, 0, 0);
+  img.oval(53, 4, 3, 3, '#2a8fd0'); img.oval(52, 3, 1, 1, '#6fd0ff'); img.set(51, 2, P.white);
+  const hud = new Px(60, 10); hud.blit(img, 0, 0, 60, 10, 0, 0); hud.outline(P.ink, 0, 0, 60, 10);
+  img.rect(0, 0, 60, 10, [0, 0, 0, 0]); img.blit(hud, 0, 0, 60, 10, 0, 0);
   // botões 32x32 (linha 1, y=16): esquerda, direita, cima, baixo, pulo, martelo, mão, pausa
   const btn = (i, icon) => {
     const x = i * 32, y = 16;
@@ -396,7 +462,7 @@ sheet('bala', 12, 12, [(f) => { f.oval(6, 6, 4, 4, P.iron0); f.oval(5, 5, 2, 2, 
   btn(6, (x, y) => { img.oval(x, y + 2, 5, 5, P.iron1); img.set(x - 2, y, W); img.line(x + 1, y - 3, x + 4, y - 7, P.wood3); img.set(x + 5, y - 8, P.fire3); });
   btn(7, (x, y) => { img.rect(x - 5, y - 6, 4, 12, W); img.rect(x + 2, y - 6, 4, 12, W); });
   img.save(join(OUT, 'ui.png'));
-  sheets.ui = { image: 'ui', w: 32, h: 32, ox: 0, oy: 0, anims: {}, regions: { coracao: [0, 0, 10, 9], coracao_vazio: [10, 0, 10, 9], moeda: [19, 0, 9, 9], chave: [28, 0, 10, 9], bomba: [39, 0, 9, 10], btn_esq: [0, 16, 32, 32], btn_dir: [32, 16, 32, 32], btn_cima: [64, 16, 32, 32], btn_baixo: [96, 16, 32, 32], btn_pulo: [128, 16, 32, 32], btn_martelo: [160, 16, 32, 32], btn_mao: [192, 16, 32, 32], btn_pausa: [224, 16, 32, 32] } };
+  sheets.ui = { image: 'ui', w: 32, h: 32, ox: 0, oy: 0, anims: {}, regions: { coracao: [0, 0, 10, 9], coracao_vazio: [10, 0, 10, 9], moeda: [19, 0, 9, 9], chave: [28, 0, 10, 9], bomba: [39, 0, 9, 10], joia: [49, 0, 9, 9], btn_esq: [0, 16, 32, 32], btn_dir: [32, 16, 32, 32], btn_cima: [64, 16, 32, 32], btn_baixo: [96, 16, 32, 32], btn_pulo: [128, 16, 32, 32], btn_martelo: [160, 16, 32, 32], btn_mao: [192, 16, 32, 32], btn_pausa: [224, 16, 32, 32] } };
 }
 
 /* ================================================================ FONTE 5x7 (maiúsculas, acentos) */

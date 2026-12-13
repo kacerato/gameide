@@ -13,11 +13,30 @@ export interface Tileset {
   /** Optional four-neighbor masks. Values are local tile indices, independent of firstGid. */
   terrainRules?: TerrainRules;
   /** Optional 47-tile family. Diagonal bits NE, SE, SW, NW follow the cardinal bits. */
-  blob?: {type: keyof TerrainRules; indices: Record<number, number>; fills: number[]; frames: number; fps: number};
+  blob?: {type: string; indices: Record<number, number>; fills: number[]; frames: number; fps: number};
+  /** stable id from tileset.json (terrain id for one-terrain tilesets) */
+  id?: string;
+  /** display names of terrainRules keys (any key is a terrain, not only grass/dirt/water) */
+  terrainNames?: Record<string, string>;
+  /** properties of every tile of this tileset (solid, platform, ladder, spike, water…) */
+  properties?: Record<string, PropValue>;
+  /** properties per terrain key (multi-terrain tilesets) */
+  terrainProperties?: Record<string, Record<string, PropValue>>;
+  /** properties per local tile index */
+  tileProperties?: Record<string, Record<string, PropValue>>;
 }
+
+/** standard per-tile flags understood by the editor (collision sync) and exporters */
+export const TILE_FLAGS = [
+  { key: 'solid', label: 'Sólido' },
+  { key: 'platform', label: 'Plataforma' },
+  { key: 'ladder', label: 'Escada' },
+  { key: 'spike', label: 'Espinho' },
+  { key: 'water', label: 'Água' },
+] as const;
 export type PropValue = string | number | boolean;
 export interface MapObject { id: number; name: string; type: string; x: number; y: number; width: number; height: number; properties: Record<string, PropValue> }
-export interface TileLayer { id: number; name: string; type: 'tile'; visible: boolean; opacity: number; collision: boolean; data: number[] }
+export interface TileLayer { id: number; name: string; type: 'tile'; visible: boolean; opacity: number; collision: boolean; data: number[]; /** drawn over entities (roofs, treetops) */ above?: boolean }
 export interface ObjectLayer { id: number; name: string; type: 'object'; visible: boolean; opacity: number; color: string; objects: MapObject[] }
 export type MapLayer = TileLayer | ObjectLayer;
 
@@ -32,7 +51,11 @@ export interface TilemapFile {
   nextLayerId: number;
   nextObjectId: number;
   properties: Record<string, PropValue>;
+  /** autotile options: map border counts as the same terrain (default true) */
+  autotile?: { edgeConnects?: boolean };
 }
+
+export const ABOVE_NAME = /^(acima|above|topo|frente|overlay|sobre)/i;
 
 export function newTilemap(w = 30, h = 20, tw = 16, th = 16): TilemapFile {
   return {
@@ -54,10 +77,47 @@ export function normalizeTilemap(m: Partial<TilemapFile>): TilemapFile {
     tilesets: m.tilesets ?? [],
     layers: (m.layers ?? d.layers).map((l) => l.type === 'object'
       ? { ...l, color: l.color ?? '#4fa3ff', objects: (l.objects ?? []).map((o) => ({ ...o, properties: o.properties ?? {} })) }
-      : { ...l, collision: !!l.collision, data: l.data?.length === n ? l.data : [...(l.data ?? []), ...new Array(Math.max(0, n - (l.data?.length ?? 0))).fill(0)].slice(0, n) }),
+      : { ...l, collision: !!l.collision, ...(l.above === undefined && !l.collision && ABOVE_NAME.test(l.name) ? { above: true } : {}), data: l.data?.length === n ? l.data : [...(l.data ?? []), ...new Array(Math.max(0, n - (l.data?.length ?? 0))).fill(0)].slice(0, n) }),
     properties: m.properties ?? {},
     format: 'gameide-tilemap', version: 1,
   };
+}
+
+/** effective properties of a gid: tileset < terrain < tile */
+export function tileProps(map: TilemapFile, gid: number): Record<string, PropValue> {
+  const ts = tilesetFor(map, gid);
+  if (!ts) return {};
+  const local = gid - ts.firstGid;
+  let terrain: Record<string, PropValue> | undefined;
+  if (ts.terrainProperties) {
+    for (const [k, rule] of Object.entries(ts.terrainRules ?? {})) if (rule?.includes(local) && ts.terrainProperties[k]) { terrain = ts.terrainProperties[k]; break; }
+  }
+  return { ...(ts.properties ?? {}), ...(terrain ?? {}), ...(ts.tileProperties?.[local] ?? {}) };
+}
+
+/** true when some visible-or-not drawable tile layer has a solid tile at cell index k */
+export function solidCell(map: TilemapFile, k: number): boolean {
+  for (const l of map.layers) if (l.type === 'tile' && !l.collision && l.data[k] && tileProps(map, l.data[k]).solid === true) return true;
+  return false;
+}
+
+/**
+ * Stable, diff-friendly JSON: 2-space indentation, one map row per line in
+ * tile layers, keys in the order they were loaded.
+ */
+export function stringifyMap(map: TilemapFile): string {
+  const rows = new Map<string, string>();
+  const tmp = { ...map, layers: map.layers.map((l, i) => {
+    if (l.type !== 'tile') return l;
+    const key = `@@rows${i}@@`;
+    const lines: string[] = [];
+    for (let r = 0; r < l.data.length; r += map.width) lines.push('        ' + l.data.slice(r, r + map.width).join(', '));
+    rows.set(key, lines.length ? '[\n' + lines.join(',\n') + '\n      ]' : '[]');
+    return { ...l, data: key };
+  }) };
+  let out = JSON.stringify(tmp, null, 2);
+  for (const [k, v] of rows) out = out.replace(`"${k}"`, v);
+  return out + '\n';
 }
 
 export function tilesetFor(map: TilemapFile, gid: number): Tileset | undefined {
@@ -113,6 +173,19 @@ function tiledProps(p: Record<string, PropValue>): { name: string; type: string;
   return Object.entries(p).map(([name, value]) => ({ name, type: typeof value === 'boolean' ? 'bool' : typeof value === 'number' ? (Number.isInteger(value) ? 'int' : 'float') : 'string', value }));
 }
 
+/** local tiles that carry terrain- or tile-level properties (tileset-wide ones go on the tileset) */
+function tilePropEntries(map: TilemapFile, ts: Tileset): [number, Record<string, PropValue>][] {
+  const out: [number, Record<string, PropValue>][] = [];
+  if (!ts.terrainProperties && !ts.tileProperties) return out;
+  for (let i = 0; i < ts.tileCount; i++) {
+    const all = tileProps(map, ts.firstGid + i);
+    const own: Record<string, PropValue> = {};
+    for (const [k, v] of Object.entries(all)) if (ts.properties?.[k] !== v) own[k] = v;
+    if (Object.keys(own).length) out.push([i, own]);
+  }
+  return out;
+}
+
 /** Tiled JSON map object (images relative to `mapRel`) */
 export function toTiled(map: TilemapFile, mapRel: string): any {
   return {
@@ -123,13 +196,15 @@ export function toTiled(map: TilemapFile, mapRel: string): any {
     tilesets: map.tilesets.map((ts) => ({
       firstgid: ts.firstGid, name: ts.name, image: relativeTo(mapRel, ts.image), imagewidth: ts.imageWidth, imageheight: ts.imageHeight,
       tilewidth: ts.tileWidth, tileheight: ts.tileHeight, margin: ts.margin, spacing: ts.spacing, columns: ts.columns, tilecount: ts.tileCount,
+      ...(ts.properties ? { properties: tiledProps(ts.properties) } : {}),
+      ...(tilePropEntries(map, ts).length ? { tiles: tilePropEntries(map, ts).map(([id, p]) => ({ id, properties: tiledProps(p) })) } : {}),
     })),
     layers: map.layers.map((l) => l.type === 'tile'
       ? {
         id: l.id, name: l.name, type: 'tilelayer', x: 0, y: 0, width: map.width, height: map.height, opacity: l.opacity, visible: l.visible,
         // collision cells store 1; give them the first tile so engines see a solid cell
         data: l.collision ? l.data.map((v) => (v ? 1 : 0)) : l.data,
-        properties: l.collision ? [{ name: 'collision', type: 'bool', value: true }] : [],
+        properties: l.collision ? [{ name: 'collision', type: 'bool', value: true }] : l.above ? [{ name: 'above', type: 'bool', value: true }] : [],
       }
       : {
         id: l.id, name: l.name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: l.opacity, visible: l.visible, color: l.color,
@@ -368,6 +443,17 @@ const lstr = (s: string) => JSON.stringify(s);
 const luaProps = (p: Record<string, PropValue>) => '{ ' + Object.entries(p).map(([k, v]) => `[${lstr(k)}] = ${typeof v === 'string' ? lstr(v) : String(v)}`).join(', ') + ' }';
 
 /** map data as a Lua table body shared by the LÖVE and Solar2D modules (no external library needed) */
+function luaPropsTable(map: TilemapFile): string {
+  const used = new Set<number>();
+  for (const l of map.layers) if (l.type === 'tile' && !l.collision) for (const g of l.data) if (g) used.add(g);
+  const out: string[] = [];
+  for (const g of [...used].sort((a, b) => a - b)) {
+    const p = tileProps(map, g);
+    if (Object.keys(p).length) out.push(`  [${g}] = ${luaProps(p)},`);
+  }
+  return out.join('\n');
+}
+
 function luaMapData(map: TilemapFile): string {
   const rows = (data: number[]) => { const out: string[] = []; for (let i = 0; i < data.length; i += map.width) out.push('      ' + data.slice(i, i + map.width).join(', ') + ','); return out.join('\n'); };
   return `local M = { width = ${map.width}, height = ${map.height}, tilewidth = ${map.tileWidth}, tileheight = ${map.tileHeight} }
@@ -377,11 +463,16 @@ ${map.tilesets.map((ts) => `  { name = ${lstr(ts.name)}, image = ${lstr(ts.image
 }
 
 M.layers = {
-${map.layers.filter((l): l is TileLayer => l.type === 'tile').map((l) => `  { name = ${lstr(l.name)}, visible = ${l.visible}, opacity = ${l.opacity}, collision = ${l.collision}, data = {\n${rows(l.data)}\n    } },`).join('\n')}
+${map.layers.filter((l): l is TileLayer => l.type === 'tile').map((l) => `  { name = ${lstr(l.name)}, visible = ${l.visible}, opacity = ${l.opacity}, collision = ${l.collision}, above = ${!!l.above}, data = {\n${rows(l.data)}\n    } },`).join('\n')}
 }
 
 M.objects = {
 ${map.layers.filter((l): l is ObjectLayer => l.type === 'object').flatMap((l) => l.objects.map((o) => `  { layer = ${lstr(l.name)}, id = ${o.id}, name = ${lstr(o.name)}, type = ${lstr(o.type)}, x = ${o.x}, y = ${o.y}, width = ${o.width}, height = ${o.height}, properties = ${luaProps(o.properties)} },`)).join('\n')}
+}
+
+-- propriedades por gid (sólido, plataforma, escada, espinho, água…)
+M.props = {
+${luaPropsTable(map)}
 }
 
 local function tilesetOf(gid)
@@ -399,9 +490,22 @@ end
 function M.isSolid(tx, ty)
   if tx < 0 or ty < 0 or tx >= M.width or ty >= M.height then return true end
   for _, l in ipairs(M.layers) do
-    if l.collision and l.data[ty * M.width + tx + 1] ~= 0 then return true end
+    local gid = l.data[ty * M.width + tx + 1]
+    if l.collision and gid ~= 0 then return true end
+    if not l.collision and gid > 0 and M.props[gid] and M.props[gid].solid then return true end
   end
   return false
+end
+
+-- propriedades do tile mais alto na célula (em tiles)
+function M.propsAt(tx, ty)
+  local k = ty * M.width + tx + 1
+  for i = #M.layers, 1, -1 do
+    local l = M.layers[i]
+    local gid = not l.collision and l.data[k] or 0
+    if gid > 0 and M.props[gid] then return M.props[gid] end
+  end
+  return {}
 end
 
 -- mesmo teste em pixels
@@ -419,7 +523,7 @@ end
 /** LÖVE module: tilemap drawn with quads, no library required. */
 export function toLoveModule(map: TilemapFile, src: string): string {
   return `-- Gerado pelo GameIDE a partir de ${src}. Edite o .tilemap.json, não este arquivo.
--- Uso: local map = require("...")  |  love.draw: map.draw()  |  map.solidAt(x, y)
+-- Uso: local map = require("...")  |  love.draw: map.draw() ... entidades ... map.drawAbove()  |  map.solidAt(x, y), map.propsAt(tx, ty)
 ${luaMapData(map)}
 local loaded = false
 local function load()
@@ -436,12 +540,13 @@ local function load()
   loaded = true
 end
 
-function M.draw(ox, oy)
+-- camadas normais (antes das entidades); camadas marcadas "acima" ficam para M.drawAbove()
+local function drawLayers(ox, oy, above)
   if not loaded then load() end
   ox, oy = ox or 0, oy or 0
   local r, g, b, a = love.graphics.getColor()
   for _, l in ipairs(M.layers) do
-    if l.visible and not l.collision then
+    if l.visible and not l.collision and l.above == above then
       love.graphics.setColor(1, 1, 1, l.opacity)
       for i, gid in ipairs(l.data) do
         if gid > 0 then
@@ -458,6 +563,9 @@ function M.draw(ox, oy)
   love.graphics.setColor(r, g, b, a)
 end
 
+function M.draw(ox, oy) drawLayers(ox, oy, false) end
+function M.drawAbove(ox, oy) drawLayers(ox, oy, true) end
+
 return M
 `;
 }
@@ -470,6 +578,10 @@ ${luaMapData(map)}
 function M.new(parent)
   local group = display.newGroup()
   if parent then parent:insert(group) end
+  -- camadas "acima das entidades": insira as entidades entre group e group.above
+  local above = display.newGroup()
+  if parent then parent:insert(above) end
+  group.above = above
   local sheets = {}
   for i, ts in ipairs(M.tilesets) do
     local frames = {}
@@ -481,7 +593,7 @@ function M.new(parent)
   end
   for _, l in ipairs(M.layers) do
     local lg = display.newGroup()
-    group:insert(lg)
+    if l.above then above:insert(lg) else group:insert(lg) end
     lg.alpha = l.opacity
     lg.isVisible = l.visible and not l.collision
     if not l.collision then
