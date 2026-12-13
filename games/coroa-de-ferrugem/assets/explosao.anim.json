@@ -1,0 +1,22 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/explosao.atlas.json",
+ "clips": [
+  {
+   "name": "explosao",
+   "frames": [
+    "explosao_0",
+    "explosao_1",
+    "explosao_2",
+    "explosao_3",
+    "explosao_4",
+    "explosao_5",
+    "explosao_6",
+    "explosao_7"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  }
+ ]
+}

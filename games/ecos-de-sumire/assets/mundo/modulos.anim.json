@@ -1,0 +1,71 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/modulos.atlas.json",
+ "clips": [
+  {
+   "name": "porta",
+   "frames": [
+    "porta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fechadura_aberta",
+   "frames": [
+    "fechadura_aberta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coluna",
+   "frames": [
+    "coluna_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lava",
+   "frames": [
+    "lava_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "janela",
+   "frames": [
+    "janela_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "janela_azul",
+   "frames": [
+    "janela_azul_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "rodape",
+   "frames": [
+    "rodape_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "degrau",
+   "frames": [
+    "degrau_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

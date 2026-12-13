@@ -1,0 +1,63 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/paredes.atlas.json",
+ "clips": [
+  {
+   "name": "casa_lia",
+   "frames": [
+    "casa_lia_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mercearia",
+   "frames": [
+    "mercearia_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ferreiro",
+   "frames": [
+    "ferreiro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_bento",
+   "frames": [
+    "casa_bento_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_iara",
+   "frames": [
+    "casa_iara_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_lume",
+   "frames": [
+    "casa_lume_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "galinheiro",
+   "frames": [
+    "galinheiro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

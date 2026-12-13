@@ -1,0 +1,163 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/moradores/orihime.atlas.json",
+ "clips": [
+  {
+   "name": "parado_sul",
+   "frames": [
+    "parado_sul_0",
+    "parado_sul_1",
+    "parado_sul_2",
+    "parado_sul_3",
+    "parado_sul_4",
+    "parado_sul_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_sul",
+   "frames": [
+    "andar_sul_0",
+    "andar_sul_1",
+    "andar_sul_2",
+    "andar_sul_3",
+    "andar_sul_4",
+    "andar_sul_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "falar_sul",
+   "frames": [
+    "falar_sul_0",
+    "falar_sul_1",
+    "falar_sul_2",
+    "falar_sul_3",
+    "falar_sul_4",
+    "falar_sul_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "parado_leste",
+   "frames": [
+    "parado_leste_0",
+    "parado_leste_1",
+    "parado_leste_2",
+    "parado_leste_3",
+    "parado_leste_4",
+    "parado_leste_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_leste",
+   "frames": [
+    "andar_leste_0",
+    "andar_leste_1",
+    "andar_leste_2",
+    "andar_leste_3",
+    "andar_leste_4",
+    "andar_leste_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "falar_leste",
+   "frames": [
+    "falar_leste_0",
+    "falar_leste_1",
+    "falar_leste_2",
+    "falar_leste_3",
+    "falar_leste_4",
+    "falar_leste_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "parado_norte",
+   "frames": [
+    "parado_norte_0",
+    "parado_norte_1",
+    "parado_norte_2",
+    "parado_norte_3",
+    "parado_norte_4",
+    "parado_norte_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_norte",
+   "frames": [
+    "andar_norte_0",
+    "andar_norte_1",
+    "andar_norte_2",
+    "andar_norte_3",
+    "andar_norte_4",
+    "andar_norte_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "falar_norte",
+   "frames": [
+    "falar_norte_0",
+    "falar_norte_1",
+    "falar_norte_2",
+    "falar_norte_3",
+    "falar_norte_4",
+    "falar_norte_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "parado_oeste",
+   "frames": [
+    "parado_oeste_0",
+    "parado_oeste_1",
+    "parado_oeste_2",
+    "parado_oeste_3",
+    "parado_oeste_4",
+    "parado_oeste_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_oeste",
+   "frames": [
+    "andar_oeste_0",
+    "andar_oeste_1",
+    "andar_oeste_2",
+    "andar_oeste_3",
+    "andar_oeste_4",
+    "andar_oeste_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "falar_oeste",
+   "frames": [
+    "falar_oeste_0",
+    "falar_oeste_1",
+    "falar_oeste_2",
+    "falar_oeste_3",
+    "falar_oeste_4",
+    "falar_oeste_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  }
+ ]
+}

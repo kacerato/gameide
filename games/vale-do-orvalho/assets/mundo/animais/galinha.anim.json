@@ -1,0 +1,163 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/animais/galinha.atlas.json",
+ "clips": [
+  {
+   "name": "parado_sul",
+   "frames": [
+    "parado_sul_0",
+    "parado_sul_1",
+    "parado_sul_2",
+    "parado_sul_3",
+    "parado_sul_4",
+    "parado_sul_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_sul",
+   "frames": [
+    "andar_sul_0",
+    "andar_sul_1",
+    "andar_sul_2",
+    "andar_sul_3",
+    "andar_sul_4",
+    "andar_sul_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "comer_sul",
+   "frames": [
+    "comer_sul_0",
+    "comer_sul_1",
+    "comer_sul_2",
+    "comer_sul_3",
+    "comer_sul_4",
+    "comer_sul_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "parado_leste",
+   "frames": [
+    "parado_leste_0",
+    "parado_leste_1",
+    "parado_leste_2",
+    "parado_leste_3",
+    "parado_leste_4",
+    "parado_leste_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_leste",
+   "frames": [
+    "andar_leste_0",
+    "andar_leste_1",
+    "andar_leste_2",
+    "andar_leste_3",
+    "andar_leste_4",
+    "andar_leste_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "comer_leste",
+   "frames": [
+    "comer_leste_0",
+    "comer_leste_1",
+    "comer_leste_2",
+    "comer_leste_3",
+    "comer_leste_4",
+    "comer_leste_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "parado_norte",
+   "frames": [
+    "parado_norte_0",
+    "parado_norte_1",
+    "parado_norte_2",
+    "parado_norte_3",
+    "parado_norte_4",
+    "parado_norte_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_norte",
+   "frames": [
+    "andar_norte_0",
+    "andar_norte_1",
+    "andar_norte_2",
+    "andar_norte_3",
+    "andar_norte_4",
+    "andar_norte_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "comer_norte",
+   "frames": [
+    "comer_norte_0",
+    "comer_norte_1",
+    "comer_norte_2",
+    "comer_norte_3",
+    "comer_norte_4",
+    "comer_norte_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "parado_oeste",
+   "frames": [
+    "parado_oeste_0",
+    "parado_oeste_1",
+    "parado_oeste_2",
+    "parado_oeste_3",
+    "parado_oeste_4",
+    "parado_oeste_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_oeste",
+   "frames": [
+    "andar_oeste_0",
+    "andar_oeste_1",
+    "andar_oeste_2",
+    "andar_oeste_3",
+    "andar_oeste_4",
+    "andar_oeste_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "comer_oeste",
+   "frames": [
+    "comer_oeste_0",
+    "comer_oeste_1",
+    "comer_oeste_2",
+    "comer_oeste_3",
+    "comer_oeste_4",
+    "comer_oeste_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  }
+ ]
+}

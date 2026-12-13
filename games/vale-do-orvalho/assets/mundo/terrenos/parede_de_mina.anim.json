@@ -1,0 +1,455 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/terrenos/parede_de_mina.atlas.json",
+ "clips": [
+  {
+   "name": "mascara_0",
+   "frames": [
+    "mascara_0_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_1",
+   "frames": [
+    "mascara_1_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_2",
+   "frames": [
+    "mascara_2_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_19",
+   "frames": [
+    "mascara_19_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_4",
+   "frames": [
+    "mascara_4_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_5",
+   "frames": [
+    "mascara_5_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_38",
+   "frames": [
+    "mascara_38_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_55",
+   "frames": [
+    "mascara_55_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_8",
+   "frames": [
+    "mascara_8_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_137",
+   "frames": [
+    "mascara_137_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_10",
+   "frames": [
+    "mascara_10_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_155",
+   "frames": [
+    "mascara_155_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_76",
+   "frames": [
+    "mascara_76_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_205",
+   "frames": [
+    "mascara_205_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_110",
+   "frames": [
+    "mascara_110_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_255",
+   "frames": [
+    "mascara_255_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_3",
+   "frames": [
+    "mascara_3_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_6",
+   "frames": [
+    "mascara_6_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_7",
+   "frames": [
+    "mascara_7_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_9",
+   "frames": [
+    "mascara_9_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_11",
+   "frames": [
+    "mascara_11_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_12",
+   "frames": [
+    "mascara_12_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_13",
+   "frames": [
+    "mascara_13_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_14",
+   "frames": [
+    "mascara_14_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_15",
+   "frames": [
+    "mascara_15_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_23",
+   "frames": [
+    "mascara_23_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_27",
+   "frames": [
+    "mascara_27_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_31",
+   "frames": [
+    "mascara_31_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_39",
+   "frames": [
+    "mascara_39_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_46",
+   "frames": [
+    "mascara_46_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_47",
+   "frames": [
+    "mascara_47_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_63",
+   "frames": [
+    "mascara_63_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_77",
+   "frames": [
+    "mascara_77_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_78",
+   "frames": [
+    "mascara_78_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_79",
+   "frames": [
+    "mascara_79_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_95",
+   "frames": [
+    "mascara_95_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_111",
+   "frames": [
+    "mascara_111_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_127",
+   "frames": [
+    "mascara_127_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_139",
+   "frames": [
+    "mascara_139_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_141",
+   "frames": [
+    "mascara_141_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_143",
+   "frames": [
+    "mascara_143_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_159",
+   "frames": [
+    "mascara_159_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_175",
+   "frames": [
+    "mascara_175_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_191",
+   "frames": [
+    "mascara_191_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_207",
+   "frames": [
+    "mascara_207_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_223",
+   "frames": [
+    "mascara_223_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_239",
+   "frames": [
+    "mascara_239_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_1",
+   "frames": [
+    "variante_1_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_2",
+   "frames": [
+    "variante_2_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_3",
+   "frames": [
+    "variante_3_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_4",
+   "frames": [
+    "variante_4_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_5",
+   "frames": [
+    "variante_5_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_6",
+   "frames": [
+    "variante_6_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_7",
+   "frames": [
+    "variante_7_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_8",
+   "frames": [
+    "variante_8_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_9",
+   "frames": [
+    "variante_9_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

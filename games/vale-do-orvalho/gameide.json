@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "entry": "main.lua",
   "resolution": {
-    "width": 480,
-    "height": 270
+    "width": 1280,
+    "height": 720
   },
   "orientation": "landscape",
   "settings": {

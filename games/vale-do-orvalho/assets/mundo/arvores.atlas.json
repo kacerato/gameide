@@ -1,0 +1,101 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/arvores.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 64,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "macieira_primavera_0",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "macieira_verao_0",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "macieira_outono_0",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "macieira_inverno_0",
+   "x": 144,
+   "y": 0,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "pinheiro_primavera_0",
+   "x": 0,
+   "y": 64,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "pinheiro_verao_0",
+   "x": 48,
+   "y": 64,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "pinheiro_outono_0",
+   "x": 96,
+   "y": 64,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "pinheiro_inverno_0",
+   "x": 144,
+   "y": 64,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "carvalho_primavera_0",
+   "x": 0,
+   "y": 128,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "carvalho_verao_0",
+   "x": 48,
+   "y": 128,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "carvalho_outono_0",
+   "x": 96,
+   "y": 128,
+   "w": 48,
+   "h": 64
+  },
+  {
+   "name": "carvalho_inverno_0",
+   "x": 144,
+   "y": 128,
+   "w": 48,
+   "h": 64
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/efeitos.atlas.json",
+ "clips": [
+  {
+   "name": "golpe",
+   "frames": [
+    "golpe_0",
+    "golpe_1",
+    "golpe_2",
+    "golpe_3",
+    "golpe_4",
+    "golpe_5",
+    "golpe_6",
+    "golpe_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "impacto",
+   "frames": [
+    "impacto_0",
+    "impacto_1",
+    "impacto_2",
+    "impacto_3",
+    "impacto_4",
+    "impacto_5",
+    "impacto_6",
+    "impacto_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "restaurar_cor",
+   "frames": [
+    "restaurar_cor_0",
+    "restaurar_cor_1",
+    "restaurar_cor_2",
+    "restaurar_cor_3",
+    "restaurar_cor_4",
+    "restaurar_cor_5",
+    "restaurar_cor_6",
+    "restaurar_cor_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "aviso",
+   "frames": [
+    "aviso_0",
+    "aviso_1",
+    "aviso_2",
+    "aviso_3",
+    "aviso_4",
+    "aviso_5",
+    "aviso_6",
+    "aviso_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "petalas",
+   "frames": [
+    "petalas_0",
+    "petalas_1",
+    "petalas_2",
+    "petalas_3",
+    "petalas_4",
+    "petalas_5",
+    "petalas_6",
+    "petalas_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "pincel",
+   "frames": [
+    "pincel_0",
+    "pincel_1",
+    "pincel_2",
+    "pincel_3",
+    "pincel_4",
+    "pincel_5",
+    "pincel_6",
+    "pincel_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  }
+ ]
+}

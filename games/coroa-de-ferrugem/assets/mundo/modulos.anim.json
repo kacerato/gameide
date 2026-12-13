@@ -1,0 +1,135 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/modulos.atlas.json",
+ "clips": [
+  {
+   "name": "plataforma_inicio",
+   "frames": [
+    "plataforma_inicio_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "plataforma",
+   "frames": [
+    "plataforma_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "plataforma_fim",
+   "frames": [
+    "plataforma_fim_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "escada",
+   "frames": [
+    "escada_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "escada_topo",
+   "frames": [
+    "escada_topo_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "espinhos",
+   "frames": [
+    "espinhos_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "braseiro",
+   "frames": [
+    "braseiro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "corrente",
+   "frames": [
+    "corrente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta",
+   "frames": [
+    "porta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fechadura_aberta",
+   "frames": [
+    "fechadura_aberta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coluna",
+   "frames": [
+    "coluna_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lava",
+   "frames": [
+    "lava_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "janela",
+   "frames": [
+    "janela_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "janela_azul",
+   "frames": [
+    "janela_azul_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "rodape",
+   "frames": [
+    "rodape_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "degrau",
+   "frames": [
+    "degrau_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

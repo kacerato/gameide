@@ -1,0 +1,577 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/cultivos.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 32,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "nabo_semente_0",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_broto_0",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_muda_0",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_folhas_0",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_flor_0",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_madura_0",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_murcha_0",
+   "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "nabo_morta_0",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_semente_0",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_broto_0",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_muda_0",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_folhas_0",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_flor_0",
+   "x": 64,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_madura_0",
+   "x": 80,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_murcha_0",
+   "x": 96,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "cenoura_morta_0",
+   "x": 112,
+   "y": 32,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_semente_0",
+   "x": 0,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_broto_0",
+   "x": 16,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_muda_0",
+   "x": 32,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_folhas_0",
+   "x": 48,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_flor_0",
+   "x": 64,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_madura_0",
+   "x": 80,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_murcha_0",
+   "x": 96,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "batata_morta_0",
+   "x": 112,
+   "y": 64,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_semente_0",
+   "x": 0,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_broto_0",
+   "x": 16,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_muda_0",
+   "x": 32,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_folhas_0",
+   "x": 48,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_flor_0",
+   "x": 64,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_madura_0",
+   "x": 80,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_murcha_0",
+   "x": 96,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "morango_morta_0",
+   "x": 112,
+   "y": 96,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_semente_0",
+   "x": 0,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_broto_0",
+   "x": 16,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_muda_0",
+   "x": 32,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_folhas_0",
+   "x": 48,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_flor_0",
+   "x": 64,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_madura_0",
+   "x": 80,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_murcha_0",
+   "x": 96,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "tomate_morta_0",
+   "x": 112,
+   "y": 128,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_semente_0",
+   "x": 0,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_broto_0",
+   "x": 16,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_muda_0",
+   "x": 32,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_folhas_0",
+   "x": 48,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_flor_0",
+   "x": 64,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_madura_0",
+   "x": 80,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_murcha_0",
+   "x": 96,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "milho_morta_0",
+   "x": 112,
+   "y": 160,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_semente_0",
+   "x": 0,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_broto_0",
+   "x": 16,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_muda_0",
+   "x": 32,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_folhas_0",
+   "x": 48,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_flor_0",
+   "x": 64,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_madura_0",
+   "x": 80,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_murcha_0",
+   "x": 96,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "abobora_morta_0",
+   "x": 112,
+   "y": 192,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_semente_0",
+   "x": 0,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_broto_0",
+   "x": 16,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_muda_0",
+   "x": 32,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_folhas_0",
+   "x": 48,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_flor_0",
+   "x": 64,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_madura_0",
+   "x": 80,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_murcha_0",
+   "x": 96,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "girassol_morta_0",
+   "x": 112,
+   "y": 224,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_semente_0",
+   "x": 0,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_broto_0",
+   "x": 16,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_muda_0",
+   "x": 32,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_folhas_0",
+   "x": 48,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_flor_0",
+   "x": 64,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_madura_0",
+   "x": 80,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_murcha_0",
+   "x": 96,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "melancia_morta_0",
+   "x": 112,
+   "y": 256,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_semente_0",
+   "x": 0,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_broto_0",
+   "x": 16,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_muda_0",
+   "x": 32,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_folhas_0",
+   "x": 48,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_flor_0",
+   "x": 64,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_madura_0",
+   "x": 80,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_murcha_0",
+   "x": 96,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  },
+  {
+   "name": "uva_morta_0",
+   "x": 112,
+   "y": 288,
+   "w": 16,
+   "h": 32
+  }
+ ]
+}

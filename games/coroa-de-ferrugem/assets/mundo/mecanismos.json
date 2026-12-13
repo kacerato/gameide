@@ -1,0 +1,129 @@
+{
+ "image": "mecanismos.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "bomba",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "explosao",
+   "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "canhao",
+   "frames": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "alavanca",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "chave",
+   "frames": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "moeda",
+   "frames": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "fps": 9,
+   "mode": "loop"
+  },
+  {
+   "name": "coracao",
+   "frames": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "checkpoint",
+   "frames": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "fps": 10,
+   "mode": "loop"
+  }
+ ]
+}

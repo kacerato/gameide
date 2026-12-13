@@ -1,0 +1,187 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/rei.atlas.json",
+ "clips": [
+  {
+   "name": "parado",
+   "frames": [
+    "parado_0",
+    "parado_1",
+    "parado_2",
+    "parado_3",
+    "parado_4",
+    "parado_5",
+    "parado_6",
+    "parado_7"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "correr",
+   "frames": [
+    "correr_0",
+    "correr_1",
+    "correr_2",
+    "correr_3",
+    "correr_4",
+    "correr_5",
+    "correr_6",
+    "correr_7"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  },
+  {
+   "name": "pular",
+   "frames": [
+    "pular_0",
+    "pular_1",
+    "pular_2",
+    "pular_3",
+    "pular_4",
+    "pular_5",
+    "pular_6",
+    "pular_7"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "cair",
+   "frames": [
+    "cair_0",
+    "cair_1",
+    "cair_2",
+    "cair_3",
+    "cair_4",
+    "cair_5",
+    "cair_6",
+    "cair_7"
+   ],
+   "fps": 9,
+   "mode": "loop"
+  },
+  {
+   "name": "aterrissar",
+   "frames": [
+    "aterrissar_0",
+    "aterrissar_1",
+    "aterrissar_2",
+    "aterrissar_3",
+    "aterrissar_4",
+    "aterrissar_5",
+    "aterrissar_6",
+    "aterrissar_7"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "martelo",
+   "frames": [
+    "martelo_0",
+    "martelo_1",
+    "martelo_2",
+    "martelo_3",
+    "martelo_4",
+    "martelo_5",
+    "martelo_6",
+    "martelo_7"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "dano",
+   "frames": [
+    "dano_0",
+    "dano_1",
+    "dano_2",
+    "dano_3",
+    "dano_4",
+    "dano_5",
+    "dano_6",
+    "dano_7"
+   ],
+   "fps": 11,
+   "mode": "once"
+  },
+  {
+   "name": "morte",
+   "frames": [
+    "morte_0",
+    "morte_1",
+    "morte_2",
+    "morte_3",
+    "morte_4",
+    "morte_5",
+    "morte_6",
+    "morte_7"
+   ],
+   "fps": 9,
+   "mode": "once"
+  },
+  {
+   "name": "pegar_bomba",
+   "frames": [
+    "pegar_bomba_0",
+    "pegar_bomba_1",
+    "pegar_bomba_2",
+    "pegar_bomba_3",
+    "pegar_bomba_4",
+    "pegar_bomba_5",
+    "pegar_bomba_6",
+    "pegar_bomba_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "arremessar_bomba",
+   "frames": [
+    "arremessar_bomba_0",
+    "arremessar_bomba_1",
+    "arremessar_bomba_2",
+    "arremessar_bomba_3",
+    "arremessar_bomba_4",
+    "arremessar_bomba_5",
+    "arremessar_bomba_6",
+    "arremessar_bomba_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "carregar_bomba",
+   "frames": [
+    "carregar_bomba_0",
+    "carregar_bomba_1",
+    "carregar_bomba_2",
+    "carregar_bomba_3",
+    "carregar_bomba_4",
+    "carregar_bomba_5",
+    "carregar_bomba_6",
+    "carregar_bomba_7"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  },
+  {
+   "name": "escalada",
+   "frames": [
+    "escalada_0",
+    "escalada_1",
+    "escalada_2",
+    "escalada_3",
+    "escalada_4",
+    "escalada_5",
+    "escalada_6",
+    "escalada_7"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  }
+ ]
+}

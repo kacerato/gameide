@@ -1,0 +1,67 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/inimigos/alquimista.atlas.json",
+ "clips": [
+  {
+   "name": "andar",
+   "frames": [
+    "andar_0",
+    "andar_1",
+    "andar_2",
+    "andar_3",
+    "andar_4",
+    "andar_5",
+    "andar_6",
+    "andar_7"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "aviso",
+   "frames": [
+    "aviso_0",
+    "aviso_1",
+    "aviso_2",
+    "aviso_3",
+    "aviso_4",
+    "aviso_5",
+    "aviso_6",
+    "aviso_7"
+   ],
+   "fps": 8,
+   "mode": "once"
+  },
+  {
+   "name": "atacar",
+   "frames": [
+    "atacar_0",
+    "atacar_1",
+    "atacar_2",
+    "atacar_3",
+    "atacar_4",
+    "atacar_5",
+    "atacar_6",
+    "atacar_7"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "morrer",
+   "frames": [
+    "morrer_0",
+    "morrer_1",
+    "morrer_2",
+    "morrer_3",
+    "morrer_4",
+    "morrer_5",
+    "morrer_6",
+    "morrer_7"
+   ],
+   "fps": 11,
+   "mode": "once"
+  }
+ ]
+}

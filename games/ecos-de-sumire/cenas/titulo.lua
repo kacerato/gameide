@@ -1,0 +1,82 @@
+-- Tela de título: usa a composição de assets/titulo.json (arte do design).
+local composer = require("composer")
+local Atlas = require("lib.atlas")
+local UI = require("lib.ui")
+local Input = require("lib.input")
+local E = require("lib.estado")
+local Som = require("lib.som")
+
+local scene = composer.newScene()
+local lista, acao
+
+local function iniciar(continuar)
+	Input.desempilharMenu(acao)
+	if continuar then E.carregar() else E.reiniciar() end
+	Som.tocar("confirmar")
+	composer.removeScene("cenas.mundo")
+	composer.gotoScene("cenas.mundo", { effect = "fade", time = 500 })
+end
+
+function scene:create(event)
+	local view = self.view
+	local W, H = UI.W, UI.H
+	local fundo = display.newRect(view, W / 2, H / 2, display.actualContentWidth, display.actualContentHeight)
+	fundo:setFillColor(0.96, 0.91, 0.81)
+	local arqTitulo = Atlas.arquivo("titulo")
+	local pastaTitulo = arqTitulo:match("^(.*/)") or "assets/"
+	local t = Atlas.lerJson(arqTitulo)
+	local esc = t and (W / t.width) or 1
+	local comp = display.newGroup(); view:insert(comp)
+	comp.xScale, comp.yScale = esc, esc
+	scene.botao = nil
+	if t then
+		for _, l in ipairs(t.layers) do
+			local img = display.newImage(comp, pastaTitulo .. l.image)
+			if img then
+				img.anchorX, img.anchorY = 0, 0
+				img.x, img.y = l.x, l.y
+				if l.action == "iniciar" then
+					scene.botao = img
+					img:addEventListener("touch", function(e) if e.phase == "ended" then iniciar(E.existe()) end return true end)
+				end
+				if l.image == "logo.png" then
+					transition.to(img, { y = l.y + 2, time = 1400, iterations = 0, transition = easing.continuousLoop })
+				end
+			end
+		end
+	else
+		UI.texto(view, "Ecos de Sumirê", W / 2, 60, 24, UI.cores.tinta, { ax = 0.5 })
+	end
+	UI.texto(view, "fatia vertical 0.1 · arte temporária", display.screenOriginX + 6, display.screenOriginY + display.actualContentHeight - 12, 7, UI.cores.tinta)
+end
+
+function scene:show(event)
+	if event.phase == "will" then
+		Input.limpar()
+		if lista then display.remove(lista) lista = nil end
+		local ops = {}
+		local temSave = E.existe()
+		if temSave then ops[#ops + 1] = { rotulo = "Continuar", acao = function() iniciar(true) end } end
+		ops[#ops + 1] = { rotulo = "Novo jogo", acao = function() iniciar(false) end }
+		local g = display.newGroup(); self.view:insert(g)
+		local bg = UI.painel(g, UI.W - 118, 96, 104, #ops * 20 + 10)
+		lista = UI.lista(g, UI.W - 114, 101, 96, ops, { altura = 20 })
+		lista.grupo = g
+		acao = function(a) lista.acao(a) end
+		Input.empilharMenu(acao)
+		Som.musica("titulo")
+		if scene.botao then scene.botao.alpha = 1 end
+	end
+end
+
+function scene:hide(event)
+	if event.phase == "will" then
+		Input.desempilharMenu(acao)
+		if lista and lista.grupo then display.remove(lista.grupo) lista = nil end
+	end
+end
+
+scene:addEventListener("create", scene)
+scene:addEventListener("show", scene)
+scene:addEventListener("hide", scene)
+return scene

@@ -1,0 +1,465 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/itens.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "enxada",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "regador",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "machado",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "picareta",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "foice",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "vara",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "madeira",
+   "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pedra",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "fibra",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carvao",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "minerio_cobre",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "minerio_ferro",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "barra_cobre",
+   "x": 64,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "barra_ferro",
+   "x": 80,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cristal",
+   "x": 96,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "seiva",
+   "x": 112,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "maca",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amora",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cogumelo",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "concha",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "coral",
+   "x": 64,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "flor_silvestre",
+   "x": 80,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "torta_maca",
+   "x": 96,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cha_ervas",
+   "x": 112,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pao_milho",
+   "x": 0,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "geleia_morango",
+   "x": 16,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "sopa_abobora",
+   "x": 32,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bolo_cenoura",
+   "x": 48,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cerca",
+   "x": 64,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "espantalho",
+   "x": 80,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "aspersor",
+   "x": 96,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bau",
+   "x": 112,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "adubo",
+   "x": 0,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "adubo_bom",
+   "x": 16,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "caminho_pedra",
+   "x": 32,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tocha",
+   "x": 48,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "nabo",
+   "x": 64,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_nabo",
+   "x": 80,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cenoura",
+   "x": 96,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_cenoura",
+   "x": 112,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "batata",
+   "x": 0,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_batata",
+   "x": 16,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "morango",
+   "x": 32,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_morango",
+   "x": 48,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tomate",
+   "x": 64,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_tomate",
+   "x": 80,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "milho",
+   "x": 96,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_milho",
+   "x": 112,
+   "y": 80,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "abobora",
+   "x": 0,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_abobora",
+   "x": 16,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "girassol",
+   "x": 32,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_girassol",
+   "x": 48,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "melancia",
+   "x": 64,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_melancia",
+   "x": 80,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "uva",
+   "x": 96,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_uva",
+   "x": 112,
+   "y": 96,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "sardinha",
+   "x": 0,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tilapia",
+   "x": 16,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "robalo",
+   "x": 32,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "linguado",
+   "x": 48,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carpa",
+   "x": 64,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bagre",
+   "x": 80,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "peixe_lua",
+   "x": 96,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "enguia_cega",
+   "x": 112,
+   "y": 112,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

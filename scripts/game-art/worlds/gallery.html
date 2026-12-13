@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GameIDE · Mundos em pixel art</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.35 'Segoe UI',
+          sans-serif;
+        background: #101320;
+        color: #f3f6ff;
+        --accent: #83edc0;
+        --border: #30394f;
+        color-scheme: dark;
+      }
+      button,
+      input,
+      select,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      a {
+        cursor: pointer;
+      }
+      button,
+      a {
+        border: 0;
+        background: none;
+        text-decoration: none;
+      }
+      button,
+      select,
+      input,
+      a {
+        min-height: 44px;
+      }
+      button:hover,
+      a:hover {
+        color: var(--accent);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      button.active {
+        color: var(--accent);
+        background: #253149;
+      }
+      select,
+      input {
+        border: 1px solid #414d67;
+        background: #191e2e;
+        padding: 0 10px;
+        border-radius: 5px;
+        min-width: 0;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        padding: 0 24px;
+        gap: 24px;
+        min-height: 72px;
+      }
+      header img {
+        width: 126px;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+      }
+      nav button {
+        font-weight: 600;
+        border-bottom: 3px solid transparent;
+        padding: 0 16px;
+        min-height: 72px;
+      }
+      nav button.active {
+        background: transparent;
+        border-color: currentColor;
+      }
+      header small {
+        color: #c6d3e4;
+        font: 14px monospace;
+        margin-left: auto;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        height: calc(100dvh - 73px);
+      }
+      aside {
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: #151a29;
+      }
+      aside > input {
+        margin: 18px 14px 10px;
+      }
+      #list {
+        overflow: auto;
+        padding: 0 8px 32px;
+      }
+      #list h3 {
+        padding: 6px 10px;
+        color: #a7b6cf;
+        font-size: 13px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        margin: 16px 0 4px;
+      }
+      #list button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        line-height: 1.2;
+        border-radius: 4px;
+        width: 100%;
+        padding: 5px 10px;
+      }
+      #list canvas {
+        image-rendering: pixelated;
+        width: 34px;
+        height: 34px;
+        flex: none;
+      }
+      #list p {
+        margin: 18px;
+      }
+      #quick {
+        display: none;
+      }
+      article {
+        padding: 24px clamp(16px, 3vw, 56px);
+        overflow: auto;
+      }
+      section {
+        max-width: 1280px;
+        margin: auto;
+      }
+      h1 {
+        font-size: clamp(25px, 2.3vw, 40px);
+        margin: 0 0 4px;
+        letter-spacing: -0.025em;
+      }
+      #details {
+        color: #acbcd5;
+        margin: 0 0 18px;
+      }
+      #viewport {
+        background: #1b2133;
+        display: grid;
+        place-items: center;
+        min-height: 300px;
+        overflow: auto;
+        padding: 12px;
+        border: 1px solid var(--border);
+        height: clamp(360px, 55dvh, 840px);
+        position: relative;
+      }
+      #screen {
+        image-rendering: pixelated;
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      #screen.paint {
+        touch-action: none;
+        cursor: crosshair;
+      }
+      #tools,
+      #downloads,
+      #anim,
+      #scrub {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 13px;
+      }
+      .action,
+      #downloads a,
+      #scrub button {
+        display: inline-flex;
+        align-items: center;
+        background: #222b3e;
+        border: 1px solid #354058;
+        padding: 0 14px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      #downloads a:first-child,
+      #tools .active {
+        background: var(--accent);
+        border-color: transparent;
+        color: #101320;
+      }
+      #scrub input {
+        accent-color: var(--accent);
+        flex: 1;
+        min-width: 80px;
+        height: 30px;
+      }
+      #scrub button {
+        min-width: 92px;
+        justify-content: center;
+      }
+      #meter {
+        font: 14px monospace;
+        min-width: 110px;
+        color: #bac9e2;
+      }
+      #hint {
+        font-size: 15px;
+        color: #bac9e2;
+        margin: 14px 0 0;
+      }
+      #downloads {
+        padding: 14px 0 20px;
+        border-top: 1px solid var(--border);
+      }
+      #clips {
+        flex: 1;
+        min-width: 120px;
+      }
+      #tools:empty,
+      #anim[hidden],
+      #scrub[hidden],
+      #hint:empty {
+        display: none;
+      }
+      #source {
+        font: 13px/1.6 monospace;
+        color: #abb9d0;
+        overflow-wrap: anywhere;
+        margin-bottom: 22px;
+      }
+      @media (max-width: 1000px) {
+        main {
+          grid-template-columns: 225px minmax(0, 1fr);
+        }
+        header small {
+          display: none;
+        }
+        header {
+          padding: 0 12px;
+          gap: 12px;
+        }
+        nav button {
+          font-size: 14px;
+          padding: 0 8px;
+        }
+        article {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 760px) {
+        main {
+          display: block;
+          height: auto;
+        }
+        aside {
+          border: none;
+          padding: 10px 12px;
+        }
+        #quick {
+          display: block;
+          width: 100%;
+        }
+        aside > input,
+        #list {
+          display: none;
+        }
+        article {
+          padding: 12px;
+        }
+        header {
+          padding: 8px 12px 0;
+          display: grid;
+          grid-template-columns: auto 1fr;
+          gap: 5px;
+        }
+        header img {
+          width: 106px;
+        }
+        header small {
+          display: block;
+          font-size: 11px;
+        }
+        nav {
+          grid-row: 2;
+          grid-column: span 2;
+          gap: 0;
+        }
+        nav button {
+          flex: 1;
+          font-size: 13px;
+          min-height: 50px;
+          line-height: 1.2;
+          padding: 0 6px;
+        }
+        #viewport {
+          height: clamp(224px, 36dvh, 430px);
+          min-height: 0;
+          padding: 4px;
+        }
+        #hint {
+          margin: 8px 0;
+        }
+        #downloads,
+        #tools {
+          gap: 6px;
+        }
+        .action,
+        #downloads a {
+          font-size: 14px;
+          padding: 0 9px;
+        }
+        #details {
+          font-size: 14px;
+          margin-bottom: 10px;
+        }
+        #anim {
+          margin-top: 10px;
+        }
+        #meter {
+          min-width: 86px;
+          font-size: 12px;
+        }
+        #scrub {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="@logo" alt="GameIDE" />
+      <nav id="games" aria-label="Jogos"></nav>
+      <small>PIXEL ART &nbsp; / &nbsp; CC0</small>
+    </header>
+    <main>
+      <aside>
+        <input type="search" id="search" placeholder="Buscar arte" aria-label="Buscar arte" />
+        <div id="list"></div>
+        <select id="quick" aria-label="Escolha uma imagem"></select>
+      </aside>
+      <article>
+        <section>
+          <h1 id="title"></h1>
+          <p id="details"></p>
+          <div id="viewport"><canvas id="screen" width="1" height="1" aria-label="Prévia em pixel art"></canvas></div>
+          <div id="tools"></div>
+          <div id="anim"><select id="clips" aria-label="Animação ou peça"></select></div>
+          <div id="scrub">
+            <button id="play"></button><input type="range" min="0" step="1" id="frame" aria-label="Quadro" /><span
+              id="meter"
+            ></span>
+          </div>
+          <p id="hint"></p>
+          <div id="downloads"></div>
+          <div id="source"></div>
+        </section>
+      </article>
+    </main>
+    <script type="text/plain" id="catalog">
+      @data
+    </script>
+    <script>
+      const packs = JSON.parse(document.getElementById('catalog').textContent);
+      const $ = (k) => document.getElementById(k),
+        screenArt = $('screen'),
+        g = screenArt.getContext('2d');
+      const nice = (str) => str.replaceAll('_', ' ').replace(/^./, (s) => s.toUpperCase());
+      const norm = (s) =>
+        s
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      let game,
+        item,
+        bitmap,
+        mode,
+        clip,
+        playing,
+        frame,
+        timer,
+        session = 0;
+      const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cells = new Set();
+      function reset() {
+        cells.clear();
+        for (let x = 1; x <= 12; x++)
+          for (let y = 1; y < 8; y++)
+            if (((x < 5 || y >= 4 || x > 9) && !(y === 1 && (x === 1 || x === 12))) || (y === 1 && x === 7))
+              cells.add(x + y * 14);
+      }
+      function btn(label, fn, active = false) {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.onclick = fn;
+        b.className = active ? 'active' : '';
+        return b;
+      }
+      function link(label, href, name) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        a.download = name;
+        $('downloads').append(a);
+      }
+      function sheetCell(ctx, image, id, r, x, y, w = r.width, h = r.height) {
+        ctx.drawImage(
+          image,
+          (id % r.columns) * r.width,
+          Math.floor(id / r.columns) * r.height,
+          r.width,
+          r.height,
+          x,
+          y,
+          w,
+          h
+        );
+      }
+      function fit() {
+        const el = $('viewport'),
+          a = Math.min((el.clientWidth - 24) / screenArt.width, (el.clientHeight - 24) / screenArt.height);
+        const k = a < 1 ? a : Math.floor(a);
+        screenArt.style.width = Math.max(1, Math.round(k * screenArt.width)) + 'px';
+        screenArt.style.height = Math.max(1, Math.round(k * screenArt.height)) + 'px';
+      }
+      new ResizeObserver(fit).observe($('viewport'));
+      function paint() {
+        if (!bitmap?.naturalWidth) return;
+        const edit = mode === 'Pintar',
+          one = mode === 'Clipe';
+        const w = edit ? 224 : one ? item.width : bitmap.width,
+          h = edit ? 144 : one ? item.height : bitmap.height;
+        if (screenArt.width !== w || screenArt.height !== h) {
+          screenArt.width = w;
+          screenArt.height = h;
+          fit();
+        }
+        g.imageSmoothingEnabled = false;
+        g.clearRect(0, 0, w, h);
+        screenArt.className = edit ? 'paint' : '';
+        if (edit) {
+          const have = (x, y) => x >= 0 && x < 14 && y >= 0 && y < 9 && cells.has(y * 14 + x);
+          for (let y = 0; y < 9; y++)
+            for (let x = 0; x < 14; x++) {
+              g.fillStyle = (x + y) % 2 ? '#313b50' : '#283247';
+              g.fillRect(x * 16, y * 16, 16, 16);
+              if (!have(x, y)) continue;
+              let m = 0;
+              for (const [dx, dy, bit, needs] of [
+                [0, -1, 1, 0],
+                [1, 0, 2, 0],
+                [0, 1, 4, 0],
+                [-1, 0, 8, 0],
+                [1, -1, 16, 3],
+                [1, 1, 32, 6],
+                [-1, 1, 64, 12],
+                [-1, -1, 128, 9],
+              ])
+                if ((m & needs) === needs && have(x + dx, y + dy)) m |= bit;
+              sheetCell(g, bitmap, item.blob.indices[m] + frame, item, x * 16, y * 16);
+            }
+        } else if (one) sheetCell(g, bitmap, clip.frames[frame], item, 0, 0);
+        else g.drawImage(bitmap, 0, 0);
+        $('frame').value = frame;
+        if (clip) $('meter').textContent = frame + 1 + ' / ' + clip.frames.length + ' · ' + clip.fps + ' fps';
+      }
+      function animate() {
+        clearInterval(timer);
+        paint();
+        $('play').textContent = playing ? 'Pausar' : 'Animar';
+        if (!playing || document.hidden || !clip || clip.frames.length <= 1) return;
+        timer = setInterval(() => {
+          frame = (frame + 1) % clip.frames.length;
+          paint();
+        }, 1000 / clip.fps);
+      }
+      function controls() {
+        const edit = mode === 'Pintar',
+          one = mode === 'Clipe';
+        clip = item.rows?.[one ? Number($('clips').value) : 0];
+        frame = 0;
+        playing = motion() && (edit || one);
+        $('anim').hidden = !one;
+        $('scrub').hidden = !(one || edit) || !clip || clip.frames.length <= 1;
+        $('frame').max = (clip?.frames.length || 1) - 1;
+        $('hint').textContent = edit
+          ? 'Arraste em uma área vazia para pintar. Comece sobre um bloco para apagar. A experiência não altera os arquivos.'
+          : item.map
+            ? 'A prancha mostra os atores em posição. O mapa editável guarda os pontos dos atores e as colisões em uma camada separada.'
+            : one && clip.mode === 'once' && clip.frames.length > 1
+              ? 'No jogo, o clipe toca uma vez. Aqui ele se repete para facilitar a inspeção.'
+              : '';
+        $('tools').replaceChildren();
+        if (item.rows) {
+          for (const name of item.blob ? ['Pintar', 'Folha', 'Clipe'] : ['Folha', 'Clipe']) {
+            const b = btn(
+              name,
+              () => {
+                mode = name;
+                controls();
+              },
+              mode === name
+            );
+            b.classList.add('action');
+            $('tools').append(b);
+          }
+          if (edit) {
+            const b = btn('Recomeçar', () => {
+              reset();
+              paint();
+            });
+            b.classList.add('action');
+            $('tools').append(b);
+          }
+        }
+        animate();
+      }
+      $('play').onclick = () => {
+        playing = !playing;
+        animate();
+      };
+      $('frame').oninput = () => {
+        frame = Number($('frame').value);
+        playing = false;
+        animate();
+      };
+      $('clips').onchange = controls;
+      document.addEventListener('visibilitychange', animate);
+      let pen = null;
+      function stroke(e, start) {
+        if (mode !== 'Pintar') return;
+        const r = screenArt.getBoundingClientRect(),
+          x = Math.floor(((e.clientX - r.left) * 14) / r.width),
+          y = Math.floor(((e.clientY - r.top) * 9) / r.height);
+        if (x < 0 || x >= 14 || y < 0 || y >= 9) return;
+        const key = x + y * 14;
+        if (start) {
+          screenArt.setPointerCapture(e.pointerId);
+          pen = { add: !cells.has(key), id: e.pointerId };
+        }
+        if (pen?.id !== e.pointerId) return;
+        if (pen.add) cells.add(key);
+        else cells.delete(key);
+        paint();
+      }
+      screenArt.onpointerdown = (e) => stroke(e, true);
+      screenArt.onpointermove = (e) => stroke(e, false);
+      screenArt.onlostpointercapture = () => (pen = null);
+      function choose(i) {
+        clearInterval(timer);
+        const now = ++session;
+        item = game.images[i];
+        $('quick').value = i;
+        for (const b of $('list').querySelectorAll('button')) b.classList.toggle('active', Number(b.dataset.i) === i);
+        $('title').textContent = item.title;
+        $('details').textContent = item.map
+          ? game.name + ' · Mapa de ' + item.map.width + ' × ' + item.map.height + ' blocos'
+          : (item.blob ? '47 conexões e 9 variações · ' : '') +
+            item.width +
+            ' × ' +
+            item.height +
+            ' px' +
+            (item.frames ? ' · ' + item.frames + ' quadros' : '');
+        $('clips').replaceChildren();
+        $('downloads').replaceChildren();
+        $('source').textContent = item.path;
+        if (item.rows) for (const [j, c] of item.rows.entries()) $('clips').add(new Option(nice(c.name), j));
+        mode = item.blob ? 'Pintar' : item.rows && item.rows[0].frames.length > 1 ? 'Clipe' : 'Folha';
+        reset();
+        const im = new Image();
+        bitmap = im;
+        im.onload = () => {
+          if (session === now) {
+            controls();
+            fit();
+          }
+        };
+        im.src = item.src;
+        link(item.map ? 'Salvar prancha' : 'Salvar PNG', item.src, item.name + '.png');
+        for (const [key, label] of [
+          ['map', 'Mapa'],
+          ['atlas', 'Atlas'],
+          ['anim', 'Animação'],
+          ['meta', 'Metadados'],
+        ]) {
+          const payload = item[key];
+          if (!payload) continue;
+          const ext = key === 'map' ? '.tilemap' : key === 'meta' ? '' : '.' + key;
+          link(
+            label,
+            'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 1)),
+            item.name + ext + '.json'
+          );
+        }
+      }
+      function list() {
+        const box = $('list'),
+          sel = $('quick'),
+          str = norm($('search').value);
+        box.replaceChildren();
+        sel.replaceChildren();
+        let group, opt;
+        for (const [i, r] of game.images.entries()) {
+          if (
+            !norm(
+              r.category + ' ' + r.title + ' ' + r.path + ' ' + (r.rows || []).map((x) => x.name).join(' ')
+            ).includes(str)
+          )
+            continue;
+          if (group !== r.category) {
+            const h = document.createElement('h3');
+            group = r.category;
+            h.textContent = group;
+            box.append(h);
+            opt = document.createElement('optgroup');
+            opt.label = group;
+            sel.append(opt);
+          }
+          opt.append(new Option(r.title, i));
+          const b = btn(r.title, () => choose(i), item === r);
+          b.dataset.i = i;
+          const c = document.createElement('canvas'),
+            im = new Image();
+          c.width = c.height = 34;
+          im.onload = () => {
+            const ctx = c.getContext('2d'),
+              w = r.width,
+              h = r.height,
+              a = Math.min(34 / w, 34 / h),
+              u = Math.round(w * a),
+              v = Math.round(h * a),
+              x = (34 - u) >> 1,
+              y = (34 - v) >> 1;
+            ctx.imageSmoothingEnabled = false;
+            if (r.rows) sheetCell(ctx, im, r.blob?.indices[255] || 0, r, x, y, u, v);
+            else ctx.drawImage(im, x, y, u, v);
+          };
+          im.src = r.src;
+          b.prepend(c);
+          box.append(b);
+        }
+        if (!box.children.length) {
+          const p = document.createElement('p');
+          p.textContent = 'Nenhuma imagem encontrada.';
+          box.append(p);
+        }
+        sel.value = game.images.indexOf(item);
+      }
+      function pick(i) {
+        game = packs[i];
+        document.body.style.setProperty('--accent', game.accent);
+        $('search').value = '';
+        list();
+        choose(0);
+        $('list').scrollTop = 0;
+        document.querySelector('article').scrollTop = 0;
+        [...$('games').children].forEach((b, j) => b.classList.toggle('active', i === j));
+      }
+      $('search').oninput = list;
+      $('quick').onchange = () => choose(Number($('quick').value));
+      for (const [i, entry] of packs.entries()) $('games').append(btn(entry.name, () => pick(i)));
+      pick(0);
+    </script>
+  </body>
+</html>

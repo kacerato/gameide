@@ -53,3 +53,6 @@ for(let j=0;j<10;j++){
 }
 board.stamp(ui,468,630);
 board.save(sheetPreview,'prancha');
+
+// Também disponível como gerador independente da arte de mundo.
+await import('./worlds/build.mjs');

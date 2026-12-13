@@ -1,0 +1,46 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/tmp/chefes.atlas.json",
+ "clips": [
+  {
+   "name": "pipa_voo",
+   "frames": [
+    "pipa_voo_0",
+    "pipa_voo_1",
+    "pipa_voo_2",
+    "pipa_voo_3"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "pipa_aviso",
+   "frames": [
+    "pipa_aviso_0",
+    "pipa_aviso_1"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "pipa_dano",
+   "frames": [
+    "pipa_dano_0"
+   ],
+   "fps": 1,
+   "mode": "loop"
+  },
+  {
+   "name": "pipa_furia",
+   "frames": [
+    "pipa_furia_0",
+    "pipa_furia_1",
+    "pipa_furia_2",
+    "pipa_furia_3"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  }
+ ]
+}

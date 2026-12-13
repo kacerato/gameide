@@ -1,0 +1,561 @@
+{
+ "image": "mensageira.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 6,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "parado_sul",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 4,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "parado_leste",
+   "frames": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "fps": 4,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "parado_norte",
+   "frames": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "fps": 4,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "parado_oeste",
+   "frames": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "fps": 4,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "andar_sul",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "andar_leste",
+   "frames": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "andar_norte",
+   "frames": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "andar_oeste",
+   "frames": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "golpe_sul",
+   "frames": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+   ],
+   "fps": 13,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "golpe_leste",
+   "frames": [
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+   ],
+   "fps": 13,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "golpe_norte",
+   "frames": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "fps": 13,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "golpe_oeste",
+   "frames": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "fps": 13,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "esquiva_sul",
+   "frames": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "fps": 15,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "esquiva_leste",
+   "frames": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+   ],
+   "fps": 15,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "esquiva_norte",
+   "frames": [
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "fps": 15,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "esquiva_oeste",
+   "frames": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+   ],
+   "fps": 15,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "dano_sul",
+   "frames": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+   ],
+   "fps": 10,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "dano_leste",
+   "frames": [
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+   ],
+   "fps": 10,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "dano_norte",
+   "frames": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+   ],
+   "fps": 10,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "dano_oeste",
+   "frames": [
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+   ],
+   "fps": 10,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "morte_sul",
+   "frames": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ],
+   "fps": 8,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "morte_leste",
+   "frames": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131
+   ],
+   "fps": 8,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "morte_norte",
+   "frames": [
+    132,
+    133,
+    134,
+    135,
+    136,
+    137
+   ],
+   "fps": 8,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  },
+  {
+   "name": "morte_oeste",
+   "frames": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ],
+   "fps": 8,
+   "mode": "once",
+   "anchor": [
+    16,
+    26
+   ],
+   "collision": [
+    12,
+    23,
+    8,
+    4
+   ]
+  }
+ ]
+}

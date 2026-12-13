@@ -1,0 +1,108 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/ui.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "coracao_cheio",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "coracao_meio",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "coracao_vazio",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "moeda",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "fragmento",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pausa",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "seta",
+   "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "vento",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pincel",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "mochila",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "balao",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "exclamacao",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cursor",
+   "x": 64,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

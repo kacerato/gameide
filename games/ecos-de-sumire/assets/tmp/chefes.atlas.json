@@ -1,0 +1,94 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/chefes.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "pipa_voo_0",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_voo_1",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_voo_2",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_voo_3",
+   "x": 144,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_aviso_0",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_aviso_1",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_dano_0",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_furia_0",
+   "x": 144,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_furia_1",
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_furia_2",
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pipa_furia_3",
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

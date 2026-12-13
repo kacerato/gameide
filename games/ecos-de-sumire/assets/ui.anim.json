@@ -1,0 +1,111 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/ui.atlas.json",
+ "clips": [
+  {
+   "name": "coracao_cheio",
+   "frames": [
+    "coracao_cheio"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coracao_meio",
+   "frames": [
+    "coracao_meio"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coracao_vazio",
+   "frames": [
+    "coracao_vazio"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "moeda",
+   "frames": [
+    "moeda"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fragmento",
+   "frames": [
+    "fragmento"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pausa",
+   "frames": [
+    "pausa"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "seta",
+   "frames": [
+    "seta"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "vento",
+   "frames": [
+    "vento"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pincel",
+   "frames": [
+    "pincel"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mochila",
+   "frames": [
+    "mochila"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "balao",
+   "frames": [
+    "balao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "exclamacao",
+   "frames": [
+    "exclamacao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cursor",
+   "frames": [
+    "cursor"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

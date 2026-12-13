@@ -1,0 +1,101 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/luzes.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "janela_0",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "janela_1",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "janela_2",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "janela_3",
+   "x": 144,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lanterna_0",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lanterna_1",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lanterna_2",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lanterna_3",
+   "x": 144,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lareira_0",
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lareira_1",
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lareira_2",
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lareira_3",
+   "x": 144,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

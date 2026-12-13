@@ -1,0 +1,178 @@
+{
+ "image": "guardiao_de_jade.png",
+ "frameWidth": 80,
+ "frameHeight": 80,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "fase_1_espera",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 6,
+   "mode": "loop",
+   "phase": 1,
+   "telegraph": false,
+   "contact": []
+  },
+  {
+   "name": "fase_1_aviso",
+   "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 8,
+   "mode": "once",
+   "phase": 1,
+   "telegraph": true,
+   "contact": []
+  },
+  {
+   "name": "fase_1_ataque",
+   "frames": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "fps": 13,
+   "mode": "once",
+   "phase": 1,
+   "telegraph": false,
+   "contact": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "fase_1_recuperacao",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "fps": 9,
+   "mode": "once",
+   "phase": 1,
+   "telegraph": false,
+   "contact": []
+  },
+  {
+   "name": "fase_2_espera",
+   "frames": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "fps": 6,
+   "mode": "loop",
+   "phase": 2,
+   "telegraph": false,
+   "contact": []
+  },
+  {
+   "name": "fase_2_aviso",
+   "frames": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "fps": 8,
+   "mode": "once",
+   "phase": 2,
+   "telegraph": true,
+   "contact": []
+  },
+  {
+   "name": "fase_2_ataque",
+   "frames": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "fps": 13,
+   "mode": "once",
+   "phase": 2,
+   "telegraph": false,
+   "contact": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "fase_2_recuperacao",
+   "frames": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "fps": 9,
+   "mode": "once",
+   "phase": 2,
+   "telegraph": false,
+   "contact": []
+  },
+  {
+   "name": "morte",
+   "frames": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "fps": 9,
+   "mode": "once"
+  }
+ ]
+}

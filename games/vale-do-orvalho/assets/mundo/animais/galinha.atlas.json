@@ -1,0 +1,521 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/animais/galinha.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 32,
+  "cellH": 24,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "parado_sul_0",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_sul_1",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_sul_2",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_sul_3",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_sul_4",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_sul_5",
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_sul_0",
+   "x": 0,
+   "y": 24,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_sul_1",
+   "x": 32,
+   "y": 24,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_sul_2",
+   "x": 64,
+   "y": 24,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_sul_3",
+   "x": 96,
+   "y": 24,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_sul_4",
+   "x": 128,
+   "y": 24,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_sul_5",
+   "x": 160,
+   "y": 24,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_sul_0",
+   "x": 0,
+   "y": 48,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_sul_1",
+   "x": 32,
+   "y": 48,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_sul_2",
+   "x": 64,
+   "y": 48,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_sul_3",
+   "x": 96,
+   "y": 48,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_sul_4",
+   "x": 128,
+   "y": 48,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_sul_5",
+   "x": 160,
+   "y": 48,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_leste_0",
+   "x": 0,
+   "y": 72,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_leste_1",
+   "x": 32,
+   "y": 72,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_leste_2",
+   "x": 64,
+   "y": 72,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_leste_3",
+   "x": 96,
+   "y": 72,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_leste_4",
+   "x": 128,
+   "y": 72,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_leste_5",
+   "x": 160,
+   "y": 72,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_leste_0",
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_leste_1",
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_leste_2",
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_leste_3",
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_leste_4",
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_leste_5",
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_leste_0",
+   "x": 0,
+   "y": 120,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_leste_1",
+   "x": 32,
+   "y": 120,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_leste_2",
+   "x": 64,
+   "y": 120,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_leste_3",
+   "x": 96,
+   "y": 120,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_leste_4",
+   "x": 128,
+   "y": 120,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_leste_5",
+   "x": 160,
+   "y": 120,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_norte_0",
+   "x": 0,
+   "y": 144,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_norte_1",
+   "x": 32,
+   "y": 144,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_norte_2",
+   "x": 64,
+   "y": 144,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_norte_3",
+   "x": 96,
+   "y": 144,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_norte_4",
+   "x": 128,
+   "y": 144,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_norte_5",
+   "x": 160,
+   "y": 144,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_norte_0",
+   "x": 0,
+   "y": 168,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_norte_1",
+   "x": 32,
+   "y": 168,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_norte_2",
+   "x": 64,
+   "y": 168,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_norte_3",
+   "x": 96,
+   "y": 168,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_norte_4",
+   "x": 128,
+   "y": 168,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_norte_5",
+   "x": 160,
+   "y": 168,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_norte_0",
+   "x": 0,
+   "y": 192,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_norte_1",
+   "x": 32,
+   "y": 192,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_norte_2",
+   "x": 64,
+   "y": 192,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_norte_3",
+   "x": 96,
+   "y": 192,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_norte_4",
+   "x": 128,
+   "y": 192,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_norte_5",
+   "x": 160,
+   "y": 192,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_oeste_0",
+   "x": 0,
+   "y": 216,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_oeste_1",
+   "x": 32,
+   "y": 216,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_oeste_2",
+   "x": 64,
+   "y": 216,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_oeste_3",
+   "x": 96,
+   "y": 216,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_oeste_4",
+   "x": 128,
+   "y": 216,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "parado_oeste_5",
+   "x": 160,
+   "y": 216,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_oeste_0",
+   "x": 0,
+   "y": 240,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_oeste_1",
+   "x": 32,
+   "y": 240,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_oeste_2",
+   "x": 64,
+   "y": 240,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_oeste_3",
+   "x": 96,
+   "y": 240,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_oeste_4",
+   "x": 128,
+   "y": 240,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "andar_oeste_5",
+   "x": 160,
+   "y": 240,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_oeste_0",
+   "x": 0,
+   "y": 264,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_oeste_1",
+   "x": 32,
+   "y": 264,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_oeste_2",
+   "x": 64,
+   "y": 264,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_oeste_3",
+   "x": 96,
+   "y": 264,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_oeste_4",
+   "x": 128,
+   "y": 264,
+   "w": 32,
+   "h": 24
+  },
+  {
+   "name": "comer_oeste_5",
+   "x": 160,
+   "y": 264,
+   "w": 32,
+   "h": 24
+  }
+ ]
+}

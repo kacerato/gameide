@@ -1,0 +1,271 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/retratos.atlas.json",
+ "clips": [
+  {
+   "name": "sumire_neutro",
+   "frames": [
+    "sumire_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sumire_feliz",
+   "frames": [
+    "sumire_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sumire_triste",
+   "frames": [
+    "sumire_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "anciao_neutro",
+   "frames": [
+    "anciao_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "anciao_feliz",
+   "frames": [
+    "anciao_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "anciao_triste",
+   "frames": [
+    "anciao_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lojista_neutro",
+   "frames": [
+    "lojista_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lojista_feliz",
+   "frames": [
+    "lojista_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lojista_triste",
+   "frames": [
+    "lojista_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carteiro_neutro",
+   "frames": [
+    "carteiro_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carteiro_feliz",
+   "frames": [
+    "carteiro_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carteiro_triste",
+   "frames": [
+    "carteiro_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menina_neutro",
+   "frames": [
+    "menina_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menina_feliz",
+   "frames": [
+    "menina_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "menina_triste",
+   "frames": [
+    "menina_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pescador_neutro",
+   "frames": [
+    "pescador_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pescador_feliz",
+   "frames": [
+    "pescador_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pescador_triste",
+   "frames": [
+    "pescador_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tecela_neutro",
+   "frames": [
+    "tecela_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tecela_feliz",
+   "frames": [
+    "tecela_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tecela_triste",
+   "frames": [
+    "tecela_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "guarda_neutro",
+   "frames": [
+    "guarda_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "guarda_feliz",
+   "frames": [
+    "guarda_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "guarda_triste",
+   "frames": [
+    "guarda_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "monge_neutro",
+   "frames": [
+    "monge_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "monge_feliz",
+   "frames": [
+    "monge_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "monge_triste",
+   "frames": [
+    "monge_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ferreira_neutro",
+   "frames": [
+    "ferreira_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ferreira_feliz",
+   "frames": [
+    "ferreira_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ferreira_triste",
+   "frames": [
+    "ferreira_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "poeta_neutro",
+   "frames": [
+    "poeta_neutro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "poeta_feliz",
+   "frames": [
+    "poeta_feliz"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "poeta_triste",
+   "frames": [
+    "poeta_triste"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

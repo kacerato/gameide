@@ -1,0 +1,40 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/luzes.atlas.json",
+ "clips": [
+  {
+   "name": "janela",
+   "frames": [
+    "janela_0",
+    "janela_1",
+    "janela_2",
+    "janela_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lanterna",
+   "frames": [
+    "lanterna_0",
+    "lanterna_1",
+    "lanterna_2",
+    "lanterna_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lareira",
+   "frames": [
+    "lareira_0",
+    "lareira_1",
+    "lareira_2",
+    "lareira_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  }
+ ]
+}

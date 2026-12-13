@@ -1,0 +1,265 @@
+{
+ "image": "objetos.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "portao",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "portao_aberto",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "caixa_envio",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bau",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bau_aberto",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "espantalho",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "aspersor",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cama",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mesa",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cadeira_sul",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cadeira_norte",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cadeira_leste",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cadeira_oeste",
+   "frames": [
+    12
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fogao",
+   "frames": [
+    13
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "estante",
+   "frames": [
+    14
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "balcao",
+   "frames": [
+    15
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bigorna",
+   "frames": [
+    16
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "planta",
+   "frames": [
+    17
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "quadro_dia",
+   "frames": [
+    18
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "quadro_noite",
+   "frames": [
+    19
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "janela",
+   "frames": [
+    20
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta",
+   "frames": [
+    21
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta_aberta",
+   "frames": [
+    22
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "escada_subir",
+   "frames": [
+    23
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "escada_descer",
+   "frames": [
+    24
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "parede_esquerda",
+   "frames": [
+    25
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "parede_direita",
+   "frames": [
+    26
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "escadaria",
+   "frames": [
+    27
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lampiao",
+   "frames": [
+    28
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "caixote",
+   "frames": [
+    29
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "caixa_correio",
+   "frames": [
+    30
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "floreira",
+   "frames": [
+    31
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

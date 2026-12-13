@@ -1,0 +1,163 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/inimigos/tanuki.atlas.json",
+ "clips": [
+  {
+   "name": "andar_sul",
+   "frames": [
+    "andar_sul_0",
+    "andar_sul_1",
+    "andar_sul_2",
+    "andar_sul_3",
+    "andar_sul_4",
+    "andar_sul_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "atacar_sul",
+   "frames": [
+    "atacar_sul_0",
+    "atacar_sul_1",
+    "atacar_sul_2",
+    "atacar_sul_3",
+    "atacar_sul_4",
+    "atacar_sul_5"
+   ],
+   "fps": 11,
+   "mode": "once"
+  },
+  {
+   "name": "morrer_sul",
+   "frames": [
+    "morrer_sul_0",
+    "morrer_sul_1",
+    "morrer_sul_2",
+    "morrer_sul_3",
+    "morrer_sul_4",
+    "morrer_sul_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "andar_leste",
+   "frames": [
+    "andar_leste_0",
+    "andar_leste_1",
+    "andar_leste_2",
+    "andar_leste_3",
+    "andar_leste_4",
+    "andar_leste_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "atacar_leste",
+   "frames": [
+    "atacar_leste_0",
+    "atacar_leste_1",
+    "atacar_leste_2",
+    "atacar_leste_3",
+    "atacar_leste_4",
+    "atacar_leste_5"
+   ],
+   "fps": 11,
+   "mode": "once"
+  },
+  {
+   "name": "morrer_leste",
+   "frames": [
+    "morrer_leste_0",
+    "morrer_leste_1",
+    "morrer_leste_2",
+    "morrer_leste_3",
+    "morrer_leste_4",
+    "morrer_leste_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "andar_norte",
+   "frames": [
+    "andar_norte_0",
+    "andar_norte_1",
+    "andar_norte_2",
+    "andar_norte_3",
+    "andar_norte_4",
+    "andar_norte_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "atacar_norte",
+   "frames": [
+    "atacar_norte_0",
+    "atacar_norte_1",
+    "atacar_norte_2",
+    "atacar_norte_3",
+    "atacar_norte_4",
+    "atacar_norte_5"
+   ],
+   "fps": 11,
+   "mode": "once"
+  },
+  {
+   "name": "morrer_norte",
+   "frames": [
+    "morrer_norte_0",
+    "morrer_norte_1",
+    "morrer_norte_2",
+    "morrer_norte_3",
+    "morrer_norte_4",
+    "morrer_norte_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "andar_oeste",
+   "frames": [
+    "andar_oeste_0",
+    "andar_oeste_1",
+    "andar_oeste_2",
+    "andar_oeste_3",
+    "andar_oeste_4",
+    "andar_oeste_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "atacar_oeste",
+   "frames": [
+    "atacar_oeste_0",
+    "atacar_oeste_1",
+    "atacar_oeste_2",
+    "atacar_oeste_3",
+    "atacar_oeste_4",
+    "atacar_oeste_5"
+   ],
+   "fps": 11,
+   "mode": "once"
+  },
+  {
+   "name": "morrer_oeste",
+   "frames": [
+    "morrer_oeste_0",
+    "morrer_oeste_1",
+    "morrer_oeste_2",
+    "morrer_oeste_3",
+    "morrer_oeste_4",
+    "morrer_oeste_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  }
+ ]
+}

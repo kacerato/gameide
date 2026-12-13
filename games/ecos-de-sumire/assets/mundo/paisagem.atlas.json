@@ -1,0 +1,73 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/paisagem.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "cerejeira_0",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bordo_0",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "bambuzal_0",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "torii_0",
+   "x": 144,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "casa_papel_0",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "casa_bambu_0",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lanterna_0",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lotus_0",
+   "x": 144,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

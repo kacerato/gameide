@@ -1,0 +1,33 @@
+{
+ "image": "objetos.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 3,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "caixa",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta_trancada",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta_aberta",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

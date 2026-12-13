@@ -1,0 +1,506 @@
+{
+ "image": "paralelepipedo.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "mascara_0",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_1",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_2",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_19",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_4",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_5",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_38",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_55",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_8",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_137",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_10",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_155",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_76",
+   "frames": [
+    12
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_205",
+   "frames": [
+    13
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_110",
+   "frames": [
+    14
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_255",
+   "frames": [
+    15
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_3",
+   "frames": [
+    16
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_6",
+   "frames": [
+    17
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_7",
+   "frames": [
+    18
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_9",
+   "frames": [
+    19
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_11",
+   "frames": [
+    20
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_12",
+   "frames": [
+    21
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_13",
+   "frames": [
+    22
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_14",
+   "frames": [
+    23
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_15",
+   "frames": [
+    24
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_23",
+   "frames": [
+    25
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_27",
+   "frames": [
+    26
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_31",
+   "frames": [
+    27
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_39",
+   "frames": [
+    28
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_46",
+   "frames": [
+    29
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_47",
+   "frames": [
+    30
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_63",
+   "frames": [
+    31
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_77",
+   "frames": [
+    32
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_78",
+   "frames": [
+    33
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_79",
+   "frames": [
+    34
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_95",
+   "frames": [
+    35
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_111",
+   "frames": [
+    36
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_127",
+   "frames": [
+    37
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_139",
+   "frames": [
+    38
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_141",
+   "frames": [
+    39
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_143",
+   "frames": [
+    40
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_159",
+   "frames": [
+    41
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_175",
+   "frames": [
+    42
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_191",
+   "frames": [
+    43
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_207",
+   "frames": [
+    44
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_223",
+   "frames": [
+    45
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mascara_239",
+   "frames": [
+    46
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_1",
+   "frames": [
+    47
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_2",
+   "frames": [
+    48
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_3",
+   "frames": [
+    49
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_4",
+   "frames": [
+    50
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_5",
+   "frames": [
+    51
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_6",
+   "frames": [
+    52
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_7",
+   "frames": [
+    53
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_8",
+   "frames": [
+    54
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "variante_9",
+   "frames": [
+    55
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ],
+ "masks": [
+  0,
+  1,
+  2,
+  19,
+  4,
+  5,
+  38,
+  55,
+  8,
+  137,
+  10,
+  155,
+  76,
+  205,
+  110,
+  255,
+  3,
+  6,
+  7,
+  9,
+  11,
+  12,
+  13,
+  14,
+  15,
+  23,
+  27,
+  31,
+  39,
+  46,
+  47,
+  63,
+  77,
+  78,
+  79,
+  95,
+  111,
+  127,
+  139,
+  141,
+  143,
+  159,
+  175,
+  191,
+  207,
+  223,
+  239
+ ]
+}

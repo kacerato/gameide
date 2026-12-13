@@ -1,0 +1,163 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/clima_pesca.atlas.json",
+ "clips": [
+  {
+   "name": "chuva",
+   "frames": [
+    "chuva_0",
+    "chuva_1",
+    "chuva_2",
+    "chuva_3",
+    "chuva_4",
+    "chuva_5"
+   ],
+   "fps": 14,
+   "mode": "loop"
+  },
+  {
+   "name": "respingo",
+   "frames": [
+    "respingo_0",
+    "respingo_1",
+    "respingo_2",
+    "respingo_3",
+    "respingo_4",
+    "respingo_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "folha",
+   "frames": [
+    "folha_0",
+    "folha_1",
+    "folha_2",
+    "folha_3",
+    "folha_4",
+    "folha_5"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  },
+  {
+   "name": "neve",
+   "frames": [
+    "neve_0",
+    "neve_1",
+    "neve_2",
+    "neve_3",
+    "neve_4",
+    "neve_5"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "orvalho",
+   "frames": [
+    "orvalho_0",
+    "orvalho_1",
+    "orvalho_2",
+    "orvalho_3",
+    "orvalho_4",
+    "orvalho_5"
+   ],
+   "fps": 7,
+   "mode": "once"
+  },
+  {
+   "name": "polen",
+   "frames": [
+    "polen_0",
+    "polen_1",
+    "polen_2",
+    "polen_3",
+    "polen_4",
+    "polen_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "flutuador",
+   "frames": [
+    "flutuador_0",
+    "flutuador_1",
+    "flutuador_2",
+    "flutuador_3",
+    "flutuador_4",
+    "flutuador_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "peixe",
+   "frames": [
+    "peixe_0",
+    "peixe_1",
+    "peixe_2",
+    "peixe_3",
+    "peixe_4",
+    "peixe_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "bolha",
+   "frames": [
+    "bolha_0",
+    "bolha_1",
+    "bolha_2",
+    "bolha_3",
+    "bolha_4",
+    "bolha_5"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "vento",
+   "frames": [
+    "vento_0",
+    "vento_1",
+    "vento_2",
+    "vento_3",
+    "vento_4",
+    "vento_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "vaga_lume",
+   "frames": [
+    "vaga_lume_0",
+    "vaga_lume_1",
+    "vaga_lume_2",
+    "vaga_lume_3",
+    "vaga_lume_4",
+    "vaga_lume_5"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "anel",
+   "frames": [
+    "anel_0",
+    "anel_1",
+    "anel_2",
+    "anel_3",
+    "anel_4",
+    "anel_5"
+   ],
+   "fps": 8,
+   "mode": "once"
+  }
+ ]
+}

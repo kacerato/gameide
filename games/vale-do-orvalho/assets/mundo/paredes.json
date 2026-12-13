@@ -1,0 +1,205 @@
+{
+ "image": "paredes.png",
+ "frameWidth": 96,
+ "frameHeight": 96,
+ "columns": 7,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "casa_lia",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    10,
+    55,
+    76,
+    33
+   ],
+   "occlusion": [
+    4,
+    19,
+    88,
+    35
+   ]
+  },
+  {
+   "name": "mercearia",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    5,
+    55,
+    86,
+    33
+   ],
+   "occlusion": [
+    -1,
+    19,
+    98,
+    35
+   ]
+  },
+  {
+   "name": "ferreiro",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    10,
+    55,
+    76,
+    33
+   ],
+   "occlusion": [
+    4,
+    19,
+    88,
+    35
+   ]
+  },
+  {
+   "name": "casa_bento",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    10,
+    55,
+    76,
+    33
+   ],
+   "occlusion": [
+    4,
+    19,
+    88,
+    35
+   ]
+  },
+  {
+   "name": "casa_iara",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    10,
+    55,
+    76,
+    33
+   ],
+   "occlusion": [
+    4,
+    19,
+    88,
+    35
+   ]
+  },
+  {
+   "name": "casa_lume",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    16,
+    55,
+    64,
+    33
+   ],
+   "occlusion": [
+    10,
+    27,
+    76,
+    27
+   ]
+  },
+  {
+   "name": "galinheiro",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once",
+   "door": [
+    48,
+    87
+   ],
+   "anchor": [
+    48,
+    88
+   ],
+   "collision": [
+    22,
+    69,
+    52,
+    19
+   ],
+   "occlusion": [
+    16,
+    37,
+    64,
+    17
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/tmp/efeitos.atlas.json",
+ "clips": [
+  {
+   "name": "corte",
+   "frames": [
+    "corte_0",
+    "corte_1",
+    "corte_2"
+   ],
+   "fps": 18,
+   "mode": "once"
+  },
+  {
+   "name": "impacto",
+   "frames": [
+    "impacto_0",
+    "impacto_1",
+    "impacto_2"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "poeira",
+   "frames": [
+    "poeira_0",
+    "poeira_1",
+    "poeira_2",
+    "poeira_3"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "cor",
+   "frames": [
+    "cor_0",
+    "cor_1",
+    "cor_2",
+    "cor_3"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "brilho",
+   "frames": [
+    "brilho_0",
+    "brilho_1",
+    "brilho_2",
+    "brilho_3"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "gota",
+   "frames": [
+    "gota_0",
+    "gota_1"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "pena",
+   "frames": [
+    "pena_0",
+    "pena_1"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "aviso",
+   "frames": [
+    "aviso_0",
+    "aviso_1"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "sombra",
+   "frames": [
+    "sombra_0"
+   ],
+   "fps": 1,
+   "mode": "loop"
+  },
+  {
+   "name": "moeda",
+   "frames": [
+    "moeda_0",
+    "moeda_1",
+    "moeda_2",
+    "moeda_3"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "coracao",
+   "frames": [
+    "coracao_0",
+    "coracao_1"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "fragmento",
+   "frames": [
+    "fragmento_0",
+    "fragmento_1",
+    "fragmento_2",
+    "fragmento_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "lanterna_save",
+   "frames": [
+    "lanterna_save_0",
+    "lanterna_save_1",
+    "lanterna_save_2",
+    "lanterna_save_3"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "bau",
+   "frames": [
+    "bau_0",
+    "bau_1"
+   ],
+   "fps": 1,
+   "mode": "loop"
+  },
+  {
+   "name": "portao",
+   "frames": [
+    "portao_0",
+    "portao_1"
+   ],
+   "fps": 1,
+   "mode": "loop"
+  },
+  {
+   "name": "selo_porta",
+   "frames": [
+    "selo_porta_0",
+    "selo_porta_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "estilhaco",
+   "frames": [
+    "estilhaco_0",
+    "estilhaco_1"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "papel_voando",
+   "frames": [
+    "papel_voando_0",
+    "papel_voando_1",
+    "papel_voando_2",
+    "papel_voando_3"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/retratos.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "sumi_neutro_0",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "sumi_feliz_0",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "sumi_triste_0",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "orihime_neutro_0",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "orihime_feliz_0",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "orihime_triste_0",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "kaito_neutro_0",
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "kaito_feliz_0",
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "kaito_triste_0",
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ume_neutro_0",
+   "x": 0,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ume_feliz_0",
+   "x": 48,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ume_triste_0",
+   "x": 96,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ren_neutro_0",
+   "x": 0,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ren_feliz_0",
+   "x": 48,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ren_triste_0",
+   "x": 96,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nagi_neutro_0",
+   "x": 0,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nagi_feliz_0",
+   "x": 48,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nagi_triste_0",
+   "x": 96,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "iro_neutro_0",
+   "x": 0,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "iro_feliz_0",
+   "x": 48,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "iro_triste_0",
+   "x": 96,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "momo_neutro_0",
+   "x": 0,
+   "y": 336,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "momo_feliz_0",
+   "x": 48,
+   "y": 336,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "momo_triste_0",
+   "x": 96,
+   "y": 336,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "akari_neutro_0",
+   "x": 0,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "akari_feliz_0",
+   "x": 48,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "akari_triste_0",
+   "x": 96,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ao_neutro_0",
+   "x": 0,
+   "y": 432,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ao_feliz_0",
+   "x": 48,
+   "y": 432,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ao_triste_0",
+   "x": 96,
+   "y": 432,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "kiyo_neutro_0",
+   "x": 0,
+   "y": 480,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "kiyo_feliz_0",
+   "x": 48,
+   "y": 480,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "kiyo_triste_0",
+   "x": 96,
+   "y": 480,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

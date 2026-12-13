@@ -1,0 +1,371 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/sumire.atlas.json",
+ "clips": [
+  {
+   "name": "parada_sul",
+   "frames": [
+    "parada_sul_0",
+    "parada_sul_1",
+    "parada_sul_2",
+    "parada_sul_3",
+    "parada_sul_4",
+    "parada_sul_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_sul",
+   "frames": [
+    "andar_sul_0",
+    "andar_sul_1",
+    "andar_sul_2",
+    "andar_sul_3",
+    "andar_sul_4",
+    "andar_sul_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "golpe_sul",
+   "frames": [
+    "golpe_sul_0",
+    "golpe_sul_1",
+    "golpe_sul_2",
+    "golpe_sul_3",
+    "golpe_sul_4",
+    "golpe_sul_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "esquiva_sul",
+   "frames": [
+    "esquiva_sul_0",
+    "esquiva_sul_1",
+    "esquiva_sul_2",
+    "esquiva_sul_3",
+    "esquiva_sul_4",
+    "esquiva_sul_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "dano_sul",
+   "frames": [
+    "dano_sul_0",
+    "dano_sul_1",
+    "dano_sul_2",
+    "dano_sul_3",
+    "dano_sul_4",
+    "dano_sul_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "usar_sul",
+   "frames": [
+    "usar_sul_0",
+    "usar_sul_1",
+    "usar_sul_2",
+    "usar_sul_3",
+    "usar_sul_4",
+    "usar_sul_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "morte_sul",
+   "frames": [
+    "morte_sul_0",
+    "morte_sul_1",
+    "morte_sul_2",
+    "morte_sul_3",
+    "morte_sul_4",
+    "morte_sul_5"
+   ],
+   "fps": 8,
+   "mode": "once"
+  },
+  {
+   "name": "parada_leste",
+   "frames": [
+    "parada_leste_0",
+    "parada_leste_1",
+    "parada_leste_2",
+    "parada_leste_3",
+    "parada_leste_4",
+    "parada_leste_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_leste",
+   "frames": [
+    "andar_leste_0",
+    "andar_leste_1",
+    "andar_leste_2",
+    "andar_leste_3",
+    "andar_leste_4",
+    "andar_leste_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "golpe_leste",
+   "frames": [
+    "golpe_leste_0",
+    "golpe_leste_1",
+    "golpe_leste_2",
+    "golpe_leste_3",
+    "golpe_leste_4",
+    "golpe_leste_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "esquiva_leste",
+   "frames": [
+    "esquiva_leste_0",
+    "esquiva_leste_1",
+    "esquiva_leste_2",
+    "esquiva_leste_3",
+    "esquiva_leste_4",
+    "esquiva_leste_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "dano_leste",
+   "frames": [
+    "dano_leste_0",
+    "dano_leste_1",
+    "dano_leste_2",
+    "dano_leste_3",
+    "dano_leste_4",
+    "dano_leste_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "usar_leste",
+   "frames": [
+    "usar_leste_0",
+    "usar_leste_1",
+    "usar_leste_2",
+    "usar_leste_3",
+    "usar_leste_4",
+    "usar_leste_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "morte_leste",
+   "frames": [
+    "morte_leste_0",
+    "morte_leste_1",
+    "morte_leste_2",
+    "morte_leste_3",
+    "morte_leste_4",
+    "morte_leste_5"
+   ],
+   "fps": 8,
+   "mode": "once"
+  },
+  {
+   "name": "parada_norte",
+   "frames": [
+    "parada_norte_0",
+    "parada_norte_1",
+    "parada_norte_2",
+    "parada_norte_3",
+    "parada_norte_4",
+    "parada_norte_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_norte",
+   "frames": [
+    "andar_norte_0",
+    "andar_norte_1",
+    "andar_norte_2",
+    "andar_norte_3",
+    "andar_norte_4",
+    "andar_norte_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "golpe_norte",
+   "frames": [
+    "golpe_norte_0",
+    "golpe_norte_1",
+    "golpe_norte_2",
+    "golpe_norte_3",
+    "golpe_norte_4",
+    "golpe_norte_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "esquiva_norte",
+   "frames": [
+    "esquiva_norte_0",
+    "esquiva_norte_1",
+    "esquiva_norte_2",
+    "esquiva_norte_3",
+    "esquiva_norte_4",
+    "esquiva_norte_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "dano_norte",
+   "frames": [
+    "dano_norte_0",
+    "dano_norte_1",
+    "dano_norte_2",
+    "dano_norte_3",
+    "dano_norte_4",
+    "dano_norte_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "usar_norte",
+   "frames": [
+    "usar_norte_0",
+    "usar_norte_1",
+    "usar_norte_2",
+    "usar_norte_3",
+    "usar_norte_4",
+    "usar_norte_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "morte_norte",
+   "frames": [
+    "morte_norte_0",
+    "morte_norte_1",
+    "morte_norte_2",
+    "morte_norte_3",
+    "morte_norte_4",
+    "morte_norte_5"
+   ],
+   "fps": 8,
+   "mode": "once"
+  },
+  {
+   "name": "parada_oeste",
+   "frames": [
+    "parada_oeste_0",
+    "parada_oeste_1",
+    "parada_oeste_2",
+    "parada_oeste_3",
+    "parada_oeste_4",
+    "parada_oeste_5"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_oeste",
+   "frames": [
+    "andar_oeste_0",
+    "andar_oeste_1",
+    "andar_oeste_2",
+    "andar_oeste_3",
+    "andar_oeste_4",
+    "andar_oeste_5"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "golpe_oeste",
+   "frames": [
+    "golpe_oeste_0",
+    "golpe_oeste_1",
+    "golpe_oeste_2",
+    "golpe_oeste_3",
+    "golpe_oeste_4",
+    "golpe_oeste_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "esquiva_oeste",
+   "frames": [
+    "esquiva_oeste_0",
+    "esquiva_oeste_1",
+    "esquiva_oeste_2",
+    "esquiva_oeste_3",
+    "esquiva_oeste_4",
+    "esquiva_oeste_5"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "dano_oeste",
+   "frames": [
+    "dano_oeste_0",
+    "dano_oeste_1",
+    "dano_oeste_2",
+    "dano_oeste_3",
+    "dano_oeste_4",
+    "dano_oeste_5"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "usar_oeste",
+   "frames": [
+    "usar_oeste_0",
+    "usar_oeste_1",
+    "usar_oeste_2",
+    "usar_oeste_3",
+    "usar_oeste_4",
+    "usar_oeste_5"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "morte_oeste",
+   "frames": [
+    "morte_oeste_0",
+    "morte_oeste_1",
+    "morte_oeste_2",
+    "morte_oeste_3",
+    "morte_oeste_4",
+    "morte_oeste_5"
+   ],
+   "fps": 8,
+   "mode": "once"
+  }
+ ]
+}

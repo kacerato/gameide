@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifyWorlds} from './worlds/verify.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { crc32, inflateSync } from 'node:zlib';
@@ -105,3 +106,7 @@ for(const id of ['vale-do-orvalho','ecos-de-sumire','coroa-de-ferrugem']){
   assert.deepEqual(test.data,title.data);
   console.log(spec.title,'320×180',spec.layers.length+' camadas');
 }
+
+verifyWorlds(png,info,palette);
+const {verifyEditor} = await import('./worlds/verify-editor.mjs');
+await verifyEditor();

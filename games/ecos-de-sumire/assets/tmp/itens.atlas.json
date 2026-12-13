@@ -1,0 +1,234 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/itens.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "cha_petala",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cha_forte",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "elixir_tinta",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "agua_fonte",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "onigiri",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "dango",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bolinho_lua",
+   "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bomba_tinta",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "papel_dourado",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "fita_seda",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinta_azul",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "linha_vermelha",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "concha",
+   "x": 64,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pena_grou",
+   "x": 80,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "fragmento_carmim",
+   "x": 96,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "fragmento_verde",
+   "x": 112,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "chave_santuario",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "chave_bambu",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "carta_selada",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "mapa_ilhas",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pincel_bambu",
+   "x": 64,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pincel_ferro",
+   "x": 80,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amuleto_vento",
+   "x": 96,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amuleto_folha",
+   "x": 112,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "coracao_papel",
+   "x": 0,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_bolso",
+   "x": 16,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "semente_cor",
+   "x": 32,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "sino_vento",
+   "x": 48,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "pedra_lua",
+   "x": 64,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "origami_sapo",
+   "x": 80,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "bilhete_barco",
+   "x": 96,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

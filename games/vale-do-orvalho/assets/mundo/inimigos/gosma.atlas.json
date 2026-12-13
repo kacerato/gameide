@@ -1,0 +1,521 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/inimigos/gosma.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 32,
+  "cellH": 32,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "andar_sul_0",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_sul_1",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_sul_2",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_sul_3",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_sul_4",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_sul_5",
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_sul_0",
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_sul_1",
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_sul_2",
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_sul_3",
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_sul_4",
+   "x": 128,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_sul_5",
+   "x": 160,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_sul_0",
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_sul_1",
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_sul_2",
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_sul_3",
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_sul_4",
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_sul_5",
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_leste_0",
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_leste_1",
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_leste_2",
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_leste_3",
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_leste_4",
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_leste_5",
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_leste_0",
+   "x": 0,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_leste_1",
+   "x": 32,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_leste_2",
+   "x": 64,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_leste_3",
+   "x": 96,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_leste_4",
+   "x": 128,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_leste_5",
+   "x": 160,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_leste_0",
+   "x": 0,
+   "y": 160,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_leste_1",
+   "x": 32,
+   "y": 160,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_leste_2",
+   "x": 64,
+   "y": 160,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_leste_3",
+   "x": 96,
+   "y": 160,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_leste_4",
+   "x": 128,
+   "y": 160,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_leste_5",
+   "x": 160,
+   "y": 160,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_norte_0",
+   "x": 0,
+   "y": 192,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_norte_1",
+   "x": 32,
+   "y": 192,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_norte_2",
+   "x": 64,
+   "y": 192,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_norte_3",
+   "x": 96,
+   "y": 192,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_norte_4",
+   "x": 128,
+   "y": 192,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_norte_5",
+   "x": 160,
+   "y": 192,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_norte_0",
+   "x": 0,
+   "y": 224,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_norte_1",
+   "x": 32,
+   "y": 224,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_norte_2",
+   "x": 64,
+   "y": 224,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_norte_3",
+   "x": 96,
+   "y": 224,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_norte_4",
+   "x": 128,
+   "y": 224,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_norte_5",
+   "x": 160,
+   "y": 224,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_norte_0",
+   "x": 0,
+   "y": 256,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_norte_1",
+   "x": 32,
+   "y": 256,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_norte_2",
+   "x": 64,
+   "y": 256,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_norte_3",
+   "x": 96,
+   "y": 256,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_norte_4",
+   "x": 128,
+   "y": 256,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_norte_5",
+   "x": 160,
+   "y": 256,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_oeste_0",
+   "x": 0,
+   "y": 288,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_oeste_1",
+   "x": 32,
+   "y": 288,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_oeste_2",
+   "x": 64,
+   "y": 288,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_oeste_3",
+   "x": 96,
+   "y": 288,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_oeste_4",
+   "x": 128,
+   "y": 288,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "andar_oeste_5",
+   "x": 160,
+   "y": 288,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_oeste_0",
+   "x": 0,
+   "y": 320,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_oeste_1",
+   "x": 32,
+   "y": 320,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_oeste_2",
+   "x": 64,
+   "y": 320,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_oeste_3",
+   "x": 96,
+   "y": 320,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_oeste_4",
+   "x": 128,
+   "y": 320,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "atacar_oeste_5",
+   "x": 160,
+   "y": 320,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_oeste_0",
+   "x": 0,
+   "y": 352,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_oeste_1",
+   "x": 32,
+   "y": 352,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_oeste_2",
+   "x": 64,
+   "y": 352,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_oeste_3",
+   "x": 96,
+   "y": 352,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_oeste_4",
+   "x": 128,
+   "y": 352,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "morrer_oeste_5",
+   "x": 160,
+   "y": 352,
+   "w": 32,
+   "h": 32
+  }
+ ]
+}

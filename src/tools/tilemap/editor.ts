@@ -5,7 +5,7 @@ import { History } from '../asset-kit/history';
 import { AutoSaver, IMAGE_RE, baseOf, download, loadImage, pickProjectFile, readJSON, readText, sibling, stem, writeChecked, writeFile } from '../asset-kit/io';
 import { btn, colorField, iconBtn, injectStyles, intField, numField, section, sep, smallBtn, textField, token } from '../asset-kit/ui';
 import { CanvasView, drawGrid, type ToolHandler } from '../asset-kit/view';
-import { assignRule, names, retile, retileAll, steps, terrainIndex, terrains, type Terrain, valid } from './autotile';
+import { assignRule, blobFor, names, retile, retileAll, neighbors, terrainIndex, terrains, type Terrain, valid } from './autotile';
 import { terrainKit, terrainSample } from './terrain-kit';
 import { configureRules, tileSwatch } from './terrain-rules';
 import './terrain.css';
@@ -160,7 +160,7 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
       L.data[y * map.width + x] = gid;
       if (L.collision || !families.size) return;
       retile(map, L, families, x, y);
-      for (const step of steps) retile(map, L, families, x + step.dx, y + step.dy);
+      for (const step of neighbors) retile(map, L, families, x + step.dx, y + step.dy);
     };
     if (erase) put(cx, cy, 0);
     else if (tool === 'terrain') {
@@ -450,12 +450,15 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     const ts = map.tilesets[tsIdx];
     const img = ts && images.get(ts.image);
     const pane = h('div', { class: 'ak-sec tr-pane' });
-    const options = h('div', { class: 'tr-options' }, ...terrains.map(type => {
+    const blob = ts?.blob && blobFor(ts, ts.blob.type);
+    if (blob && terrains.includes(blob.type)) terrain = blob.type;
+    const options = h('div', { class: 'tr-options' }, ...(blob ? [terrain] : terrains).map(type => {
       const rule = ts?.terrainRules?.[type];
       const sample = img && valid(rule, ts) ? tileSwatch(ts, img, rule[15]) : terrainSample(type);
       return h('button', { 'aria-pressed': String(tool === 'terrain' && type === terrain),
-        onclick: () => { terrain = type; setTool('terrain'); } }, sample, names[type]);
+        onclick: () => { terrain = type; setTool('terrain'); } }, sample, blob ? ts.name : names[type]);
     }));
+    if (blob) options.style.gridTemplateColumns = '1fr';
     pane.append(options);
     if (ts) {
       const select = h('select', { class: 'input', 'aria-label': 'Tileset do terreno' },
@@ -469,7 +472,7 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         });
       }, { disabled: !img })));
       if (!img) pane.append(h('p', null, 'Verifique a imagem do tileset em ' + ts.image));
-      else if (valid(ts.terrainRules?.[terrain], ts)) pane.append(h('p', null, 'Arraste para pintar com bordas automáticas.'));
+      else if (valid(ts.terrainRules?.[terrain], ts)) pane.append(h('p', null, blob ? '47 peças com cantos automáticos. Arraste para pintar.' : 'Arraste para pintar com bordas automáticas.'));
       else pane.append(h('p', null, 'Configure 16 combinações ou adicione o conjunto pronto.'));
     } else pane.append(h('p', null, 'Comece com 48 tiles de grama, terra e água, ou use a sua imagem.'));
     if (!map.tilesets.some(t => t.name === 'Vale do Broto' && t.terrainRules && t.tileWidth === TW() && t.tileHeight === TH())) {

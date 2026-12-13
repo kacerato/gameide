@@ -6,3 +6,8 @@ ios
 
 # entregas do agente de design (pacotes originais, mantidos fora do git)
 docs/*.zip
+
+# saídas de build dos jogos
+games/*/builds/
+games/*/bin/
+games/*/obj/

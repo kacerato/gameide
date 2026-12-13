@@ -1,0 +1,137 @@
+{
+ "image": "icones.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "vida",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "meia_vida",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "dano",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "moeda",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "chave",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bomba",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "jade",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tsuru",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pocao",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pergaminho",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pincel",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sakura",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coroa",
+   "frames": [
+    12
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cadeado",
+   "frames": [
+    13
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bandeira",
+   "frames": [
+    14
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "seta",
+   "frames": [
+    15
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

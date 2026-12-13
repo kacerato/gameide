@@ -1,0 +1,81 @@
+{
+ "image": "modulos.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "porta",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "fechadura_aberta",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "coluna",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "lava",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "hazard"
+  },
+  {
+   "name": "janela",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "janela_azul",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "rodape",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "degrau",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  }
+ ]
+}

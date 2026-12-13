@@ -1,0 +1,38 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/objetos.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 32,
+  "cellH": 32,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "caixa_0",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "porta_trancada_0",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "porta_aberta_0",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  }
+ ]
+}

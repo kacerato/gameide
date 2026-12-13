@@ -1,0 +1,87 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/tmp/npc_iara.atlas.json",
+ "clips": [
+  {
+   "name": "parada_sul",
+   "frames": [
+    "parada_sul_0",
+    "parada_sul_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_sul",
+   "frames": [
+    "andar_sul_0",
+    "andar_sul_1",
+    "andar_sul_2",
+    "andar_sul_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "parada_leste",
+   "frames": [
+    "parada_leste_0",
+    "parada_leste_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_leste",
+   "frames": [
+    "andar_leste_0",
+    "andar_leste_1",
+    "andar_leste_2",
+    "andar_leste_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "parada_norte",
+   "frames": [
+    "parada_norte_0",
+    "parada_norte_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_norte",
+   "frames": [
+    "andar_norte_0",
+    "andar_norte_1",
+    "andar_norte_2",
+    "andar_norte_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "parada_oeste",
+   "frames": [
+    "parada_oeste_0",
+    "parada_oeste_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "andar_oeste",
+   "frames": [
+    "andar_oeste_0",
+    "andar_oeste_1",
+    "andar_oeste_2",
+    "andar_oeste_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  }
+ ]
+}

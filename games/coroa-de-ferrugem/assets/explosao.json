@@ -1,0 +1,25 @@
+{
+ "image": "explosao.png",
+ "frameWidth": 48,
+ "frameHeight": 48,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "explosao",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "mode": "loop"
+  }
+ ],
+ "runtime": true
+}

@@ -1,0 +1,647 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/cultivos.atlas.json",
+ "clips": [
+  {
+   "name": "nabo_semente",
+   "frames": [
+    "nabo_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_broto",
+   "frames": [
+    "nabo_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_muda",
+   "frames": [
+    "nabo_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_folhas",
+   "frames": [
+    "nabo_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_flor",
+   "frames": [
+    "nabo_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_madura",
+   "frames": [
+    "nabo_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_murcha",
+   "frames": [
+    "nabo_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_morta",
+   "frames": [
+    "nabo_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_semente",
+   "frames": [
+    "cenoura_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_broto",
+   "frames": [
+    "cenoura_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_muda",
+   "frames": [
+    "cenoura_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_folhas",
+   "frames": [
+    "cenoura_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_flor",
+   "frames": [
+    "cenoura_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_madura",
+   "frames": [
+    "cenoura_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_murcha",
+   "frames": [
+    "cenoura_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_morta",
+   "frames": [
+    "cenoura_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_semente",
+   "frames": [
+    "batata_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_broto",
+   "frames": [
+    "batata_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_muda",
+   "frames": [
+    "batata_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_folhas",
+   "frames": [
+    "batata_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_flor",
+   "frames": [
+    "batata_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_madura",
+   "frames": [
+    "batata_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_murcha",
+   "frames": [
+    "batata_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_morta",
+   "frames": [
+    "batata_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_semente",
+   "frames": [
+    "morango_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_broto",
+   "frames": [
+    "morango_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_muda",
+   "frames": [
+    "morango_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_folhas",
+   "frames": [
+    "morango_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_flor",
+   "frames": [
+    "morango_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_madura",
+   "frames": [
+    "morango_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_murcha",
+   "frames": [
+    "morango_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_morta",
+   "frames": [
+    "morango_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_semente",
+   "frames": [
+    "tomate_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_broto",
+   "frames": [
+    "tomate_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_muda",
+   "frames": [
+    "tomate_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_folhas",
+   "frames": [
+    "tomate_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_flor",
+   "frames": [
+    "tomate_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_madura",
+   "frames": [
+    "tomate_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_murcha",
+   "frames": [
+    "tomate_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_morta",
+   "frames": [
+    "tomate_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_semente",
+   "frames": [
+    "milho_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_broto",
+   "frames": [
+    "milho_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_muda",
+   "frames": [
+    "milho_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_folhas",
+   "frames": [
+    "milho_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_flor",
+   "frames": [
+    "milho_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_madura",
+   "frames": [
+    "milho_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_murcha",
+   "frames": [
+    "milho_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_morta",
+   "frames": [
+    "milho_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_semente",
+   "frames": [
+    "abobora_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_broto",
+   "frames": [
+    "abobora_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_muda",
+   "frames": [
+    "abobora_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_folhas",
+   "frames": [
+    "abobora_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_flor",
+   "frames": [
+    "abobora_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_madura",
+   "frames": [
+    "abobora_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_murcha",
+   "frames": [
+    "abobora_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_morta",
+   "frames": [
+    "abobora_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_semente",
+   "frames": [
+    "girassol_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_broto",
+   "frames": [
+    "girassol_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_muda",
+   "frames": [
+    "girassol_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_folhas",
+   "frames": [
+    "girassol_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_flor",
+   "frames": [
+    "girassol_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_madura",
+   "frames": [
+    "girassol_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_murcha",
+   "frames": [
+    "girassol_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_morta",
+   "frames": [
+    "girassol_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_semente",
+   "frames": [
+    "melancia_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_broto",
+   "frames": [
+    "melancia_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_muda",
+   "frames": [
+    "melancia_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_folhas",
+   "frames": [
+    "melancia_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_flor",
+   "frames": [
+    "melancia_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_madura",
+   "frames": [
+    "melancia_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_murcha",
+   "frames": [
+    "melancia_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_morta",
+   "frames": [
+    "melancia_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_semente",
+   "frames": [
+    "uva_semente_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_broto",
+   "frames": [
+    "uva_broto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_muda",
+   "frames": [
+    "uva_muda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_folhas",
+   "frames": [
+    "uva_folhas_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_flor",
+   "frames": [
+    "uva_flor_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_madura",
+   "frames": [
+    "uva_madura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_murcha",
+   "frames": [
+    "uva_murcha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_morta",
+   "frames": [
+    "uva_morta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

@@ -12,6 +12,8 @@ export interface Tileset {
   firstGid: number;
   /** Optional four-neighbor masks. Values are local tile indices, independent of firstGid. */
   terrainRules?: TerrainRules;
+  /** Optional 47-tile family. Diagonal bits NE, SE, SW, NW follow the cardinal bits. */
+  blob?: {type: keyof TerrainRules; indices: Record<number, number>; fills: number[]; frames: number; fps: number};
 }
 export type PropValue = string | number | boolean;
 export interface MapObject { id: number; name: string; type: string; x: number; y: number; width: number; height: number; properties: Record<string, PropValue> }

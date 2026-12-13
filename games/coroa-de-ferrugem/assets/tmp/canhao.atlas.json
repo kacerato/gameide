@@ -1,0 +1,59 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/canhao.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 32,
+  "cellH": 32,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "canhao_0",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "canhao_1",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "canhao_2",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "canhao_3",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "canhao_4",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "canhao_5",
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  }
+ ]
+}

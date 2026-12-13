@@ -1,0 +1,25 @@
+{
+ "image": "bomba.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "bomba",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "mode": "loop"
+  }
+ ],
+ "runtime": true
+}

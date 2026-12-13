@@ -1,0 +1,153 @@
+{
+ "image": "modulos.png",
+ "frameWidth": 16,
+ "frameHeight": 16,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "plataforma_inicio",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "oneWay"
+  },
+  {
+   "name": "plataforma",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "oneWay"
+  },
+  {
+   "name": "plataforma_fim",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "oneWay"
+  },
+  {
+   "name": "escada",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "ladder"
+  },
+  {
+   "name": "escada_topo",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "ladder"
+  },
+  {
+   "name": "espinhos",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "hazard"
+  },
+  {
+   "name": "braseiro",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "corrente",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "porta",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "fechadura_aberta",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "coluna",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "lava",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "hazard"
+  },
+  {
+   "name": "janela",
+   "frames": [
+    12
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "janela_azul",
+   "frames": [
+    13
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "rodape",
+   "frames": [
+    14
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  },
+  {
+   "name": "degrau",
+   "frames": [
+    15
+   ],
+   "fps": 1,
+   "mode": "once",
+   "collision": "none"
+  }
+ ]
+}

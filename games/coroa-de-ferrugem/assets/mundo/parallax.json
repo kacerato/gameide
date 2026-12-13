@@ -1,0 +1,21 @@
+{
+ "width": 320,
+ "height": 180,
+ "layers": [
+  {
+   "image": "assets/mundo/parallax/ceu.png",
+   "factor": 0.08,
+   "repeatX": true
+  },
+  {
+   "image": "assets/mundo/parallax/torres.png",
+   "factor": 0.33,
+   "repeatX": true
+  },
+  {
+   "image": "assets/mundo/parallax/muralha.png",
+   "factor": 0.73,
+   "repeatX": true
+  }
+ ]
+}

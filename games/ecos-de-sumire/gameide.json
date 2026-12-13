@@ -1,0 +1,15 @@
+{
+  "name": "Ecos de Sumirê",
+  "framework": "solar2d",
+  "version": "0.1.0",
+  "entry": "main.lua",
+  "resolution": {
+    "width": 480,
+    "height": 270
+  },
+  "orientation": "landscape",
+  "settings": {
+    "repoGame": "ecos-de-sumire"
+  },
+  "dependencies": {}
+}

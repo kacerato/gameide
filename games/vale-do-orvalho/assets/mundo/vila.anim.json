@@ -1,0 +1,43 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/vila.atlas.json",
+ "clips": [
+  {
+   "name": "cais",
+   "frames": [
+    "cais_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "quadro_de_avisos",
+   "frames": [
+    "quadro_de_avisos_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "poco",
+   "frames": [
+    "poco_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fonte",
+   "frames": [
+    "fonte_0",
+    "fonte_1",
+    "fonte_2",
+    "fonte_3",
+    "fonte_4"
+   ],
+   "fps": 7,
+   "mode": "loop"
+  }
+ ]
+}

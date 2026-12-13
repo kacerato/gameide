@@ -1,0 +1,135 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/ui/icones.atlas.json",
+ "clips": [
+  {
+   "name": "vida",
+   "frames": [
+    "vida_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "meia_vida",
+   "frames": [
+    "meia_vida_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "dano",
+   "frames": [
+    "dano_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "moeda",
+   "frames": [
+    "moeda_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "chave",
+   "frames": [
+    "chave_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bomba",
+   "frames": [
+    "bomba_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "jade",
+   "frames": [
+    "jade_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tsuru",
+   "frames": [
+    "tsuru_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pocao",
+   "frames": [
+    "pocao_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pergaminho",
+   "frames": [
+    "pergaminho_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pincel",
+   "frames": [
+    "pincel_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sakura",
+   "frames": [
+    "sakura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coroa",
+   "frames": [
+    "coroa_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cadeado",
+   "frames": [
+    "cadeado_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bandeira",
+   "frames": [
+    "bandeira_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "seta",
+   "frames": [
+    "seta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

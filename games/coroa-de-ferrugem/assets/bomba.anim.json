@@ -1,0 +1,22 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/bomba.atlas.json",
+ "clips": [
+  {
+   "name": "bomba",
+   "frames": [
+    "bomba_0",
+    "bomba_1",
+    "bomba_2",
+    "bomba_3",
+    "bomba_4",
+    "bomba_5",
+    "bomba_6",
+    "bomba_7"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  }
+ ]
+}

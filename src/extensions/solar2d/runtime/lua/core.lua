@@ -847,7 +847,9 @@ end
 
 ---------------------------------------------------------------- render
 local function renderNode(o, pa, pb, pc, pd, pe, pf, palpha)
-  if not o.isVisible then return end
+  -- invisível + isHitTestable: não desenha, mas guarda a transformação para receber toques (como no Solar2D)
+  local oculto = not o.isVisible
+  if oculto and (not o.isHitTestable or rawget(o, "_p").children) then return end
   local al = palpha * o.alpha
   local p = rawget(o, "_p")
   local r = o.rotation
@@ -874,7 +876,7 @@ local function renderNode(o, pa, pb, pc, pd, pe, pf, palpha)
     if p.clip then nClipPush(a, b, c, d, e, f, -o.anchorX * p.w, -o.anchorY * p.h, p.w, p.h) end
     for i = 1, #ch do renderNode(ch[i], a, b, c, d, e, f, al) end
     if p.clip then nClipPop() end
-  elseif al > 0 and p.draw then
+  elseif al > 0 and p.draw and not oculto then
     p.draw(o, p, a, b, c, d, e, f, al)
   end
 end
@@ -926,7 +928,7 @@ local function collectHits(g, X, Y, out, seen)
     local p = rawget(o, "_p")
     if p.children then
       collectHits(o, X, Y, out, seen)
-    elseif o.isVisible and hitObject(o, p, X, Y) then
+    elseif (o.isVisible or o.isHitTestable) and hitObject(o, p, X, Y) then
       local cur = o
       while cur do
         if not seen[cur] then seen[cur] = true; out[#out + 1] = cur end

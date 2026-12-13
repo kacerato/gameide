@@ -1,0 +1,231 @@
+{
+ "id": "coroa-de-ferrugem",
+ "license": "CC0-1.0",
+ "sampling": "nearest",
+ "outline": "#3F2631",
+ "tileset": "assets/tileset.json",
+ "entries": [
+  {
+   "key": "terrenos/pedra_do_castelo",
+   "path": "assets/mundo/terrenos/pedra_do_castelo",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/madeira_antiga",
+   "path": "assets/mundo/terrenos/madeira_antiga",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/ladrilho_real",
+   "path": "assets/mundo/terrenos/ladrilho_real",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/muralha",
+   "path": "assets/mundo/terrenos/muralha",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/tapete_real",
+   "path": "assets/mundo/terrenos/tapete_real",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/metal_oxidado",
+   "path": "assets/mundo/terrenos/metal_oxidado",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "modulos",
+   "path": "assets/mundo/modulos",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 16,
+   "clips": 16
+  },
+  {
+   "key": "rei",
+   "path": "assets/mundo/rei",
+   "columns": 8,
+   "width": 56,
+   "height": 56,
+   "frames": 96,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/sentinela",
+   "path": "assets/mundo/inimigos/sentinela",
+   "columns": 8,
+   "width": 40,
+   "height": 40,
+   "frames": 32,
+   "clips": 4
+  },
+  {
+   "key": "inimigos/vespa_mecanica",
+   "path": "assets/mundo/inimigos/vespa_mecanica",
+   "columns": 8,
+   "width": 40,
+   "height": 40,
+   "frames": 32,
+   "clips": 4
+  },
+  {
+   "key": "inimigos/javali_de_ferro",
+   "path": "assets/mundo/inimigos/javali_de_ferro",
+   "columns": 8,
+   "width": 40,
+   "height": 40,
+   "frames": 32,
+   "clips": 4
+  },
+  {
+   "key": "inimigos/alquimista",
+   "path": "assets/mundo/inimigos/alquimista",
+   "columns": 8,
+   "width": 40,
+   "height": 40,
+   "frames": 32,
+   "clips": 4
+  },
+  {
+   "key": "chefes/regente_da_fornalha",
+   "path": "assets/mundo/chefes/regente_da_fornalha",
+   "columns": 8,
+   "width": 72,
+   "height": 72,
+   "frames": 32,
+   "clips": 4
+  },
+  {
+   "key": "mecanismos",
+   "path": "assets/mundo/mecanismos",
+   "columns": 8,
+   "width": 32,
+   "height": 32,
+   "frames": 64,
+   "clips": 8
+  },
+  {
+   "key": "objetos",
+   "path": "assets/mundo/objetos",
+   "columns": 3,
+   "width": 32,
+   "height": 32,
+   "frames": 3,
+   "clips": 3
+  },
+  {
+   "key": "parallax/ceu",
+   "path": "assets/mundo/parallax/ceu",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "key": "parallax/torres",
+   "path": "assets/mundo/parallax/torres",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "key": "parallax/muralha",
+   "path": "assets/mundo/parallax/muralha",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "key": "ui/icones",
+   "path": "assets/mundo/ui/icones",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 16,
+   "clips": 16
+  },
+  {
+   "key": "ui/slot",
+   "path": "assets/mundo/ui/slot",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "key": "ui/pausa",
+   "path": "assets/mundo/ui/pausa",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "key": "ui/fim_de_fase",
+   "path": "assets/mundo/ui/fim_de_fase",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "key": "ui/hud",
+   "path": "assets/mundo/ui/hud",
+   "width": 320,
+   "height": 36
+  },
+  {
+   "key": "jogo/rei",
+   "path": "assets/rei",
+   "columns": 8,
+   "width": 32,
+   "height": 32,
+   "frames": 96,
+   "clips": 12
+  },
+  {
+   "key": "jogo/bomba",
+   "path": "assets/bomba",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 8,
+   "clips": 1
+  },
+  {
+   "key": "jogo/bandeira",
+   "path": "assets/bandeira",
+   "columns": 8,
+   "width": 16,
+   "height": 32,
+   "frames": 8,
+   "clips": 1
+  },
+  {
+   "key": "jogo/explosao",
+   "path": "assets/explosao",
+   "columns": 8,
+   "width": 48,
+   "height": 48,
+   "frames": 8,
+   "clips": 1
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "image": "efeitos.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "golpe",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "impacto",
+   "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "restaurar_cor",
+   "frames": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "aviso",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "petalas",
+   "frames": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "pincel",
+   "frames": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "fps": 12,
+   "mode": "once"
+  }
+ ]
+}

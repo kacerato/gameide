@@ -1,0 +1,187 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/rei.atlas.json",
+ "clips": [
+  {
+   "name": "parado",
+   "frames": [
+    "rei_0",
+    "rei_1",
+    "rei_2",
+    "rei_3",
+    "rei_4",
+    "rei_5",
+    "rei_6",
+    "rei_7"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "correr",
+   "frames": [
+    "rei_8",
+    "rei_9",
+    "rei_10",
+    "rei_11",
+    "rei_12",
+    "rei_13",
+    "rei_14",
+    "rei_15"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  },
+  {
+   "name": "pular",
+   "frames": [
+    "rei_16",
+    "rei_17",
+    "rei_18",
+    "rei_19",
+    "rei_20",
+    "rei_21",
+    "rei_22",
+    "rei_23"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "cair",
+   "frames": [
+    "rei_24",
+    "rei_25",
+    "rei_26",
+    "rei_27",
+    "rei_28",
+    "rei_29",
+    "rei_30",
+    "rei_31"
+   ],
+   "fps": 9,
+   "mode": "loop"
+  },
+  {
+   "name": "aterrissar",
+   "frames": [
+    "rei_32",
+    "rei_33",
+    "rei_34",
+    "rei_35",
+    "rei_36",
+    "rei_37",
+    "rei_38",
+    "rei_39"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "martelo",
+   "frames": [
+    "rei_40",
+    "rei_41",
+    "rei_42",
+    "rei_43",
+    "rei_44",
+    "rei_45",
+    "rei_46",
+    "rei_47"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "dano",
+   "frames": [
+    "rei_48",
+    "rei_49",
+    "rei_50",
+    "rei_51",
+    "rei_52",
+    "rei_53",
+    "rei_54",
+    "rei_55"
+   ],
+   "fps": 11,
+   "mode": "once"
+  },
+  {
+   "name": "morte",
+   "frames": [
+    "rei_56",
+    "rei_57",
+    "rei_58",
+    "rei_59",
+    "rei_60",
+    "rei_61",
+    "rei_62",
+    "rei_63"
+   ],
+   "fps": 9,
+   "mode": "once"
+  },
+  {
+   "name": "pegar_bomba",
+   "frames": [
+    "rei_64",
+    "rei_65",
+    "rei_66",
+    "rei_67",
+    "rei_68",
+    "rei_69",
+    "rei_70",
+    "rei_71"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "arremessar_bomba",
+   "frames": [
+    "rei_72",
+    "rei_73",
+    "rei_74",
+    "rei_75",
+    "rei_76",
+    "rei_77",
+    "rei_78",
+    "rei_79"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "carregar_bomba",
+   "frames": [
+    "rei_80",
+    "rei_81",
+    "rei_82",
+    "rei_83",
+    "rei_84",
+    "rei_85",
+    "rei_86",
+    "rei_87"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  },
+  {
+   "name": "escalada",
+   "frames": [
+    "rei_88",
+    "rei_89",
+    "rei_90",
+    "rei_91",
+    "rei_92",
+    "rei_93",
+    "rei_94",
+    "rei_95"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  }
+ ]
+}

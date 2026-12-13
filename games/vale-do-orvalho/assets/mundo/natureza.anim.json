@@ -1,0 +1,167 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/natureza.atlas.json",
+ "clips": [
+  {
+   "name": "arbusto",
+   "frames": [
+    "arbusto_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "amora",
+   "frames": [
+    "amora_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "mirtilo",
+   "frames": [
+    "mirtilo_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "azaleia",
+   "frames": [
+    "azaleia_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cascalho",
+   "frames": [
+    "cascalho_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pedra",
+   "frames": [
+    "pedra_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "rocha",
+   "frames": [
+    "rocha_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cobre",
+   "frames": [
+    "cobre_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ferro",
+   "frames": [
+    "ferro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "geodo",
+   "frames": [
+    "geodo_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "toco",
+   "frames": [
+    "toco_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tronco",
+   "frames": [
+    "tronco_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "capim",
+   "frames": [
+    "capim_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "papoula",
+   "frames": [
+    "papoula_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "dente_de_leao",
+   "frames": [
+    "dente_de_leao_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "malva",
+   "frames": [
+    "malva_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "margarida",
+   "frames": [
+    "margarida_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "hibisco",
+   "frames": [
+    "hibisco_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cogumelos",
+   "frames": [
+    "cogumelos_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "taboa",
+   "frames": [
+    "taboa_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

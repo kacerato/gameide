@@ -1,0 +1,521 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/chefes/guardiao_de_jade.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 80,
+  "cellH": 80,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "fase_1_espera_0",
+   "x": 0,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_1",
+   "x": 80,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_2",
+   "x": 160,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_3",
+   "x": 240,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_4",
+   "x": 320,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_5",
+   "x": 400,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_6",
+   "x": 480,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_espera_7",
+   "x": 560,
+   "y": 0,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_0",
+   "x": 0,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_1",
+   "x": 80,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_2",
+   "x": 160,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_3",
+   "x": 240,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_4",
+   "x": 320,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_5",
+   "x": 400,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_6",
+   "x": 480,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_aviso_7",
+   "x": 560,
+   "y": 80,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_0",
+   "x": 0,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_1",
+   "x": 80,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_2",
+   "x": 160,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_3",
+   "x": 240,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_4",
+   "x": 320,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_5",
+   "x": 400,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_6",
+   "x": 480,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_ataque_7",
+   "x": 560,
+   "y": 160,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_0",
+   "x": 0,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_1",
+   "x": 80,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_2",
+   "x": 160,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_3",
+   "x": 240,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_4",
+   "x": 320,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_5",
+   "x": 400,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_6",
+   "x": 480,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_1_recuperacao_7",
+   "x": 560,
+   "y": 240,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_0",
+   "x": 0,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_1",
+   "x": 80,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_2",
+   "x": 160,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_3",
+   "x": 240,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_4",
+   "x": 320,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_5",
+   "x": 400,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_6",
+   "x": 480,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_espera_7",
+   "x": 560,
+   "y": 320,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_0",
+   "x": 0,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_1",
+   "x": 80,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_2",
+   "x": 160,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_3",
+   "x": 240,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_4",
+   "x": 320,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_5",
+   "x": 400,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_6",
+   "x": 480,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_aviso_7",
+   "x": 560,
+   "y": 400,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_0",
+   "x": 0,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_1",
+   "x": 80,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_2",
+   "x": 160,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_3",
+   "x": 240,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_4",
+   "x": 320,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_5",
+   "x": 400,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_6",
+   "x": 480,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_ataque_7",
+   "x": 560,
+   "y": 480,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_0",
+   "x": 0,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_1",
+   "x": 80,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_2",
+   "x": 160,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_3",
+   "x": 240,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_4",
+   "x": 320,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_5",
+   "x": 400,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_6",
+   "x": 480,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "fase_2_recuperacao_7",
+   "x": 560,
+   "y": 560,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_0",
+   "x": 0,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_1",
+   "x": 80,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_2",
+   "x": 160,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_3",
+   "x": 240,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_4",
+   "x": 320,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_5",
+   "x": 400,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_6",
+   "x": 480,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  },
+  {
+   "name": "morte_7",
+   "x": 560,
+   "y": 640,
+   "w": 80,
+   "h": 80
+  }
+ ]
+}

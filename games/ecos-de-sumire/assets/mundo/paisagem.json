@@ -1,0 +1,73 @@
+{
+ "image": "paisagem.png",
+ "frameWidth": 48,
+ "frameHeight": 48,
+ "columns": 4,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "cerejeira",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bordo",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bambuzal",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "torii",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_papel",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_bambu",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lanterna",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lotus",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

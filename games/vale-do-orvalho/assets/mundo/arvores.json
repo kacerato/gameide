@@ -1,0 +1,237 @@
+{
+ "image": "arvores.png",
+ "frameWidth": 48,
+ "frameHeight": 64,
+ "columns": 4,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "macieira_primavera",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "macieira_verao",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "macieira_outono",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "macieira_inverno",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "pinheiro_primavera",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "pinheiro_verao",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "pinheiro_outono",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "pinheiro_inverno",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "carvalho_primavera",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "carvalho_verao",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "carvalho_outono",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  },
+  {
+   "name": "carvalho_inverno",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    24,
+    59
+   ],
+   "collision": [
+    20,
+    54,
+    8,
+    7
+   ],
+   "stump": "toco"
+  }
+ ]
+}

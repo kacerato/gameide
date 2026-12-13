@@ -1,0 +1,59 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/controles.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "base",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pino",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "golpe",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "esquiva",
+   "x": 144,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "item",
+   "x": 192,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "falar",
+   "x": 240,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

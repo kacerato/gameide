@@ -1,0 +1,45 @@
+{
+ "image": "vila.png",
+ "frameWidth": 64,
+ "frameHeight": 64,
+ "columns": 4,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "cais",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "quadro_de_avisos",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "poco",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fonte",
+   "frames": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 7,
+   "mode": "loop"
+  }
+ ]
+}

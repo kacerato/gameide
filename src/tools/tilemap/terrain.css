@@ -19,6 +19,7 @@
 .tr-bit-2 { right:5px; }
 .tr-bit-4 { bottom:5px; }
 .tr-bit-8 { left:5px; }
+.tr-masks.tr-blob { max-height:38dvh; overflow-y:auto; overscroll-behavior:contain; }
 .tr-hint { margin:14px 0 6px; display:block; }
 .tr-picker .input { flex:1; min-width:60px; text-align:center; }
 .tr-picker .tb-btn { background:var(--raised); }

@@ -1,0 +1,142 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/chefes/kitsune_das_dobras.atlas.json",
+ "clips": [
+  {
+   "name": "fase_1_espera",
+   "frames": [
+    "fase_1_espera_0",
+    "fase_1_espera_1",
+    "fase_1_espera_2",
+    "fase_1_espera_3",
+    "fase_1_espera_4",
+    "fase_1_espera_5",
+    "fase_1_espera_6",
+    "fase_1_espera_7"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "fase_1_aviso",
+   "frames": [
+    "fase_1_aviso_0",
+    "fase_1_aviso_1",
+    "fase_1_aviso_2",
+    "fase_1_aviso_3",
+    "fase_1_aviso_4",
+    "fase_1_aviso_5",
+    "fase_1_aviso_6",
+    "fase_1_aviso_7"
+   ],
+   "fps": 8,
+   "mode": "once"
+  },
+  {
+   "name": "fase_1_ataque",
+   "frames": [
+    "fase_1_ataque_0",
+    "fase_1_ataque_1",
+    "fase_1_ataque_2",
+    "fase_1_ataque_3",
+    "fase_1_ataque_4",
+    "fase_1_ataque_5",
+    "fase_1_ataque_6",
+    "fase_1_ataque_7"
+   ],
+   "fps": 13,
+   "mode": "once"
+  },
+  {
+   "name": "fase_1_recuperacao",
+   "frames": [
+    "fase_1_recuperacao_0",
+    "fase_1_recuperacao_1",
+    "fase_1_recuperacao_2",
+    "fase_1_recuperacao_3",
+    "fase_1_recuperacao_4",
+    "fase_1_recuperacao_5",
+    "fase_1_recuperacao_6",
+    "fase_1_recuperacao_7"
+   ],
+   "fps": 9,
+   "mode": "once"
+  },
+  {
+   "name": "fase_2_espera",
+   "frames": [
+    "fase_2_espera_0",
+    "fase_2_espera_1",
+    "fase_2_espera_2",
+    "fase_2_espera_3",
+    "fase_2_espera_4",
+    "fase_2_espera_5",
+    "fase_2_espera_6",
+    "fase_2_espera_7"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "fase_2_aviso",
+   "frames": [
+    "fase_2_aviso_0",
+    "fase_2_aviso_1",
+    "fase_2_aviso_2",
+    "fase_2_aviso_3",
+    "fase_2_aviso_4",
+    "fase_2_aviso_5",
+    "fase_2_aviso_6",
+    "fase_2_aviso_7"
+   ],
+   "fps": 8,
+   "mode": "once"
+  },
+  {
+   "name": "fase_2_ataque",
+   "frames": [
+    "fase_2_ataque_0",
+    "fase_2_ataque_1",
+    "fase_2_ataque_2",
+    "fase_2_ataque_3",
+    "fase_2_ataque_4",
+    "fase_2_ataque_5",
+    "fase_2_ataque_6",
+    "fase_2_ataque_7"
+   ],
+   "fps": 13,
+   "mode": "once"
+  },
+  {
+   "name": "fase_2_recuperacao",
+   "frames": [
+    "fase_2_recuperacao_0",
+    "fase_2_recuperacao_1",
+    "fase_2_recuperacao_2",
+    "fase_2_recuperacao_3",
+    "fase_2_recuperacao_4",
+    "fase_2_recuperacao_5",
+    "fase_2_recuperacao_6",
+    "fase_2_recuperacao_7"
+   ],
+   "fps": 9,
+   "mode": "once"
+  },
+  {
+   "name": "morte",
+   "frames": [
+    "morte_0",
+    "morte_1",
+    "morte_2",
+    "morte_3",
+    "morte_4",
+    "morte_5",
+    "morte_6",
+    "morte_7"
+   ],
+   "fps": 9,
+   "mode": "once"
+  }
+ ]
+}

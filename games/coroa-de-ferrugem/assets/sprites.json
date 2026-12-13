@@ -1,0 +1,229 @@
+{
+ "rei": {
+  "image": "rei",
+  "w": 32,
+  "h": 32,
+  "ox": 14,
+  "oy": 30,
+  "anims": {
+   "idle": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "fps": 14,
+    "loop": true
+   },
+   "jump": {
+    "frames": [
+     21
+    ],
+    "fps": 1,
+    "loop": true
+   },
+   "fall": {
+    "frames": [
+     26
+    ],
+    "fps": 1,
+    "loop": true
+   },
+   "land": {
+    "frames": [
+     35
+    ],
+    "fps": 1,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     40,
+     42,
+     44,
+     46
+    ],
+    "fps": 20,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     49,
+     51
+    ],
+    "fps": 12,
+    "loop": true
+   },
+   "dead": {
+    "frames": [
+     57,
+     59,
+     61,
+     63
+    ],
+    "fps": 6,
+    "loop": false
+   },
+   "carry_idle": {
+    "frames": [
+     80,
+     84
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "carry_run": {
+    "frames": [
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87
+    ],
+    "fps": 14,
+    "loop": true
+   },
+   "throw": {
+    "frames": [
+     74,
+     78
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "climb": {
+    "frames": [
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95
+    ],
+    "fps": 11,
+    "loop": true
+   }
+  }
+ },
+ "bomba": {
+  "image": "bomba",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 10,
+  "anims": {
+   "idle": {
+    "frames": [
+     0
+    ],
+    "fps": 1,
+    "loop": true
+   },
+   "lit": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fps": 10,
+    "loop": true
+   },
+   "fast": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fps": 16,
+    "loop": true
+   }
+  }
+ },
+ "bandeira": {
+  "image": "bandeira",
+  "w": 16,
+  "h": 32,
+  "ox": 4,
+  "oy": 31,
+  "anims": {
+   "baixa": {
+    "frames": [
+     0
+    ],
+    "fps": 1,
+    "loop": true
+   },
+   "alta": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fps": 10,
+    "loop": true
+   }
+  }
+ },
+ "explosao": {
+  "image": "explosao",
+  "w": 48,
+  "h": 48,
+  "ox": 24,
+  "oy": 24,
+  "anims": {
+   "boom": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fps": 16,
+    "loop": false
+   }
+  }
+ }
+}

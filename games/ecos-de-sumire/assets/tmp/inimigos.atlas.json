@@ -1,0 +1,269 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/inimigos.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "amassado_0",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amassado_1",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amassado_2",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amassado_3",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amassado_atk_0",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "amassado_atk_1",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "grou_0",
+   "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "grou_1",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "grou_2",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "grou_3",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "grou_atk_0",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "grou_atk_1",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinteiro_0",
+   "x": 64,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinteiro_1",
+   "x": 80,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinteiro_2",
+   "x": 96,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinteiro_3",
+   "x": 112,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinteiro_atk_0",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tinteiro_atk_1",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanceiro_0",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanceiro_1",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanceiro_2",
+   "x": 64,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanceiro_3",
+   "x": 80,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanceiro_atk_0",
+   "x": 96,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanceiro_atk_1",
+   "x": 112,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tesoura_0",
+   "x": 0,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tesoura_1",
+   "x": 16,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tesoura_2",
+   "x": 32,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tesoura_3",
+   "x": 48,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tesoura_atk_0",
+   "x": 64,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "tesoura_atk_1",
+   "x": 80,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_0",
+   "x": 96,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_1",
+   "x": 112,
+   "y": 48,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_2",
+   "x": 0,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_3",
+   "x": 16,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_atk_0",
+   "x": 32,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_atk_1",
+   "x": 48,
+   "y": 64,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

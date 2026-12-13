@@ -100,7 +100,9 @@ class SolarRuntime implements GameRuntime {
     await this.loadImages();
     await this.loadFonts();
     this.audio?.close();
-    this.audio = new SolarAudio(this.files, (ch, completed) => this.job('__solar_event', 'audio', ch, completed));
+    // audio.stop() e falhas de carga terminam o canal dentro de uma chamada Lua: adiar o callback
+    // evita reentrar na VM ("cannot resume non-suspended coroutine")
+    this.audio = new SolarAudio(this.files, (ch, completed) => queueMicrotask(() => this.job('__solar_event', 'audio', ch, completed)));
     this.vm?.dispose();
     this.vm = await LuaVM.create({
       files: this.files,

@@ -1,0 +1,22 @@
+{
+ "width": 320,
+ "height": 180,
+ "hearts": {
+  "x": 9,
+  "y": 7,
+  "count": 5,
+  "spacing": 18
+ },
+ "icons": "assets/mundo/ui/icones.atlas.json",
+ "action": [
+  102,
+  124,
+  116,
+  21
+ ],
+ "counters": [
+  201,
+  7,
+  38
+ ]
+}

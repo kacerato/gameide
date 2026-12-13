@@ -1,0 +1,315 @@
+{
+ "image": "rei.png",
+ "frameWidth": 56,
+ "frameHeight": 56,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "parado",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 6,
+   "mode": "loop",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "correr",
+   "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 12,
+   "mode": "loop",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "pular",
+   "frames": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "fps": 14,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "cair",
+   "frames": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "fps": 9,
+   "mode": "loop",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "aterrissar",
+   "frames": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "fps": 14,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "martelo",
+   "frames": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "fps": 14,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ],
+   "contact": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "dano",
+   "frames": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "fps": 11,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "morte",
+   "frames": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "fps": 9,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "pegar_bomba",
+   "frames": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "fps": 12,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "arremessar_bomba",
+   "frames": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+   ],
+   "fps": 12,
+   "mode": "once",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ],
+   "release": 5
+  },
+  {
+   "name": "carregar_bomba",
+   "frames": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+   ],
+   "fps": 12,
+   "mode": "loop",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  },
+  {
+   "name": "escalada",
+   "frames": [
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+   ],
+   "fps": 10,
+   "mode": "loop",
+   "anchor": [
+    25,
+    51
+   ],
+   "collision": [
+    18,
+    15,
+    15,
+    35
+   ]
+  }
+ ]
+}

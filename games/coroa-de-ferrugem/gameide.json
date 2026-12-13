@@ -1,0 +1,18 @@
+{
+  "name": "Coroa de Ferrugem",
+  "framework": "monogame",
+  "version": "0.1.0",
+  "entry": "Game1.cs",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "orientation": "landscape",
+  "settings": {
+    "platform": "DesktopGL",
+    "targetFramework": "net8.0",
+    "namespace": "CoroaDeFerrugem",
+    "repoGame": "coroa-de-ferrugem"
+  },
+  "dependencies": {}
+}

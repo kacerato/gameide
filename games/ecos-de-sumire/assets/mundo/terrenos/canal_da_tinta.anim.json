@@ -1,0 +1,623 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/terrenos/canal_da_tinta.atlas.json",
+ "clips": [
+  {
+   "name": "mascara_0",
+   "frames": [
+    "mascara_0_0",
+    "mascara_0_1",
+    "mascara_0_2",
+    "mascara_0_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_1",
+   "frames": [
+    "mascara_1_0",
+    "mascara_1_1",
+    "mascara_1_2",
+    "mascara_1_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_2",
+   "frames": [
+    "mascara_2_0",
+    "mascara_2_1",
+    "mascara_2_2",
+    "mascara_2_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_19",
+   "frames": [
+    "mascara_19_0",
+    "mascara_19_1",
+    "mascara_19_2",
+    "mascara_19_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_4",
+   "frames": [
+    "mascara_4_0",
+    "mascara_4_1",
+    "mascara_4_2",
+    "mascara_4_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_5",
+   "frames": [
+    "mascara_5_0",
+    "mascara_5_1",
+    "mascara_5_2",
+    "mascara_5_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_38",
+   "frames": [
+    "mascara_38_0",
+    "mascara_38_1",
+    "mascara_38_2",
+    "mascara_38_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_55",
+   "frames": [
+    "mascara_55_0",
+    "mascara_55_1",
+    "mascara_55_2",
+    "mascara_55_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_8",
+   "frames": [
+    "mascara_8_0",
+    "mascara_8_1",
+    "mascara_8_2",
+    "mascara_8_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_137",
+   "frames": [
+    "mascara_137_0",
+    "mascara_137_1",
+    "mascara_137_2",
+    "mascara_137_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_10",
+   "frames": [
+    "mascara_10_0",
+    "mascara_10_1",
+    "mascara_10_2",
+    "mascara_10_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_155",
+   "frames": [
+    "mascara_155_0",
+    "mascara_155_1",
+    "mascara_155_2",
+    "mascara_155_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_76",
+   "frames": [
+    "mascara_76_0",
+    "mascara_76_1",
+    "mascara_76_2",
+    "mascara_76_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_205",
+   "frames": [
+    "mascara_205_0",
+    "mascara_205_1",
+    "mascara_205_2",
+    "mascara_205_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_110",
+   "frames": [
+    "mascara_110_0",
+    "mascara_110_1",
+    "mascara_110_2",
+    "mascara_110_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_255",
+   "frames": [
+    "mascara_255_0",
+    "mascara_255_1",
+    "mascara_255_2",
+    "mascara_255_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_3",
+   "frames": [
+    "mascara_3_0",
+    "mascara_3_1",
+    "mascara_3_2",
+    "mascara_3_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_6",
+   "frames": [
+    "mascara_6_0",
+    "mascara_6_1",
+    "mascara_6_2",
+    "mascara_6_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_7",
+   "frames": [
+    "mascara_7_0",
+    "mascara_7_1",
+    "mascara_7_2",
+    "mascara_7_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_9",
+   "frames": [
+    "mascara_9_0",
+    "mascara_9_1",
+    "mascara_9_2",
+    "mascara_9_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_11",
+   "frames": [
+    "mascara_11_0",
+    "mascara_11_1",
+    "mascara_11_2",
+    "mascara_11_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_12",
+   "frames": [
+    "mascara_12_0",
+    "mascara_12_1",
+    "mascara_12_2",
+    "mascara_12_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_13",
+   "frames": [
+    "mascara_13_0",
+    "mascara_13_1",
+    "mascara_13_2",
+    "mascara_13_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_14",
+   "frames": [
+    "mascara_14_0",
+    "mascara_14_1",
+    "mascara_14_2",
+    "mascara_14_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_15",
+   "frames": [
+    "mascara_15_0",
+    "mascara_15_1",
+    "mascara_15_2",
+    "mascara_15_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_23",
+   "frames": [
+    "mascara_23_0",
+    "mascara_23_1",
+    "mascara_23_2",
+    "mascara_23_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_27",
+   "frames": [
+    "mascara_27_0",
+    "mascara_27_1",
+    "mascara_27_2",
+    "mascara_27_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_31",
+   "frames": [
+    "mascara_31_0",
+    "mascara_31_1",
+    "mascara_31_2",
+    "mascara_31_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_39",
+   "frames": [
+    "mascara_39_0",
+    "mascara_39_1",
+    "mascara_39_2",
+    "mascara_39_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_46",
+   "frames": [
+    "mascara_46_0",
+    "mascara_46_1",
+    "mascara_46_2",
+    "mascara_46_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_47",
+   "frames": [
+    "mascara_47_0",
+    "mascara_47_1",
+    "mascara_47_2",
+    "mascara_47_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_63",
+   "frames": [
+    "mascara_63_0",
+    "mascara_63_1",
+    "mascara_63_2",
+    "mascara_63_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_77",
+   "frames": [
+    "mascara_77_0",
+    "mascara_77_1",
+    "mascara_77_2",
+    "mascara_77_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_78",
+   "frames": [
+    "mascara_78_0",
+    "mascara_78_1",
+    "mascara_78_2",
+    "mascara_78_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_79",
+   "frames": [
+    "mascara_79_0",
+    "mascara_79_1",
+    "mascara_79_2",
+    "mascara_79_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_95",
+   "frames": [
+    "mascara_95_0",
+    "mascara_95_1",
+    "mascara_95_2",
+    "mascara_95_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_111",
+   "frames": [
+    "mascara_111_0",
+    "mascara_111_1",
+    "mascara_111_2",
+    "mascara_111_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_127",
+   "frames": [
+    "mascara_127_0",
+    "mascara_127_1",
+    "mascara_127_2",
+    "mascara_127_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_139",
+   "frames": [
+    "mascara_139_0",
+    "mascara_139_1",
+    "mascara_139_2",
+    "mascara_139_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_141",
+   "frames": [
+    "mascara_141_0",
+    "mascara_141_1",
+    "mascara_141_2",
+    "mascara_141_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_143",
+   "frames": [
+    "mascara_143_0",
+    "mascara_143_1",
+    "mascara_143_2",
+    "mascara_143_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_159",
+   "frames": [
+    "mascara_159_0",
+    "mascara_159_1",
+    "mascara_159_2",
+    "mascara_159_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_175",
+   "frames": [
+    "mascara_175_0",
+    "mascara_175_1",
+    "mascara_175_2",
+    "mascara_175_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_191",
+   "frames": [
+    "mascara_191_0",
+    "mascara_191_1",
+    "mascara_191_2",
+    "mascara_191_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_207",
+   "frames": [
+    "mascara_207_0",
+    "mascara_207_1",
+    "mascara_207_2",
+    "mascara_207_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_223",
+   "frames": [
+    "mascara_223_0",
+    "mascara_223_1",
+    "mascara_223_2",
+    "mascara_223_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "mascara_239",
+   "frames": [
+    "mascara_239_0",
+    "mascara_239_1",
+    "mascara_239_2",
+    "mascara_239_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_1",
+   "frames": [
+    "variante_1_0",
+    "variante_1_1",
+    "variante_1_2",
+    "variante_1_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_2",
+   "frames": [
+    "variante_2_0",
+    "variante_2_1",
+    "variante_2_2",
+    "variante_2_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_3",
+   "frames": [
+    "variante_3_0",
+    "variante_3_1",
+    "variante_3_2",
+    "variante_3_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_4",
+   "frames": [
+    "variante_4_0",
+    "variante_4_1",
+    "variante_4_2",
+    "variante_4_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_5",
+   "frames": [
+    "variante_5_0",
+    "variante_5_1",
+    "variante_5_2",
+    "variante_5_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_6",
+   "frames": [
+    "variante_6_0",
+    "variante_6_1",
+    "variante_6_2",
+    "variante_6_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_7",
+   "frames": [
+    "variante_7_0",
+    "variante_7_1",
+    "variante_7_2",
+    "variante_7_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_8",
+   "frames": [
+    "variante_8_0",
+    "variante_8_1",
+    "variante_8_2",
+    "variante_8_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "variante_9",
+   "frames": [
+    "variante_9_0",
+    "variante_9_1",
+    "variante_9_2",
+    "variante_9_3"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  }
+ ]
+}

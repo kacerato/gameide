@@ -1,0 +1,71 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/paisagem.atlas.json",
+ "clips": [
+  {
+   "name": "cerejeira",
+   "frames": [
+    "cerejeira_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bordo",
+   "frames": [
+    "bordo_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bambuzal",
+   "frames": [
+    "bambuzal_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "torii",
+   "frames": [
+    "torii_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_papel",
+   "frames": [
+    "casa_papel_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "casa_bambu",
+   "frames": [
+    "casa_bambu_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lanterna",
+   "frames": [
+    "lanterna_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "lotus",
+   "frames": [
+    "lotus_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

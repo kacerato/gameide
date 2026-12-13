@@ -1,0 +1,527 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/npcs.atlas.json",
+ "clips": [
+  {
+   "name": "anciao_sul",
+   "frames": [
+    "anciao_sul_0",
+    "anciao_sul_1",
+    "anciao_sul_2",
+    "anciao_sul_3",
+    "anciao_sul_4",
+    "anciao_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "anciao_leste",
+   "frames": [
+    "anciao_leste_0",
+    "anciao_leste_1",
+    "anciao_leste_2",
+    "anciao_leste_3",
+    "anciao_leste_4",
+    "anciao_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "anciao_norte",
+   "frames": [
+    "anciao_norte_0",
+    "anciao_norte_1",
+    "anciao_norte_2",
+    "anciao_norte_3",
+    "anciao_norte_4",
+    "anciao_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "anciao_oeste",
+   "frames": [
+    "anciao_oeste_0",
+    "anciao_oeste_1",
+    "anciao_oeste_2",
+    "anciao_oeste_3",
+    "anciao_oeste_4",
+    "anciao_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lojista_sul",
+   "frames": [
+    "lojista_sul_0",
+    "lojista_sul_1",
+    "lojista_sul_2",
+    "lojista_sul_3",
+    "lojista_sul_4",
+    "lojista_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lojista_leste",
+   "frames": [
+    "lojista_leste_0",
+    "lojista_leste_1",
+    "lojista_leste_2",
+    "lojista_leste_3",
+    "lojista_leste_4",
+    "lojista_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lojista_norte",
+   "frames": [
+    "lojista_norte_0",
+    "lojista_norte_1",
+    "lojista_norte_2",
+    "lojista_norte_3",
+    "lojista_norte_4",
+    "lojista_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lojista_oeste",
+   "frames": [
+    "lojista_oeste_0",
+    "lojista_oeste_1",
+    "lojista_oeste_2",
+    "lojista_oeste_3",
+    "lojista_oeste_4",
+    "lojista_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "carteiro_sul",
+   "frames": [
+    "carteiro_sul_0",
+    "carteiro_sul_1",
+    "carteiro_sul_2",
+    "carteiro_sul_3",
+    "carteiro_sul_4",
+    "carteiro_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "carteiro_leste",
+   "frames": [
+    "carteiro_leste_0",
+    "carteiro_leste_1",
+    "carteiro_leste_2",
+    "carteiro_leste_3",
+    "carteiro_leste_4",
+    "carteiro_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "carteiro_norte",
+   "frames": [
+    "carteiro_norte_0",
+    "carteiro_norte_1",
+    "carteiro_norte_2",
+    "carteiro_norte_3",
+    "carteiro_norte_4",
+    "carteiro_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "carteiro_oeste",
+   "frames": [
+    "carteiro_oeste_0",
+    "carteiro_oeste_1",
+    "carteiro_oeste_2",
+    "carteiro_oeste_3",
+    "carteiro_oeste_4",
+    "carteiro_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "menina_sul",
+   "frames": [
+    "menina_sul_0",
+    "menina_sul_1",
+    "menina_sul_2",
+    "menina_sul_3",
+    "menina_sul_4",
+    "menina_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "menina_leste",
+   "frames": [
+    "menina_leste_0",
+    "menina_leste_1",
+    "menina_leste_2",
+    "menina_leste_3",
+    "menina_leste_4",
+    "menina_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "menina_norte",
+   "frames": [
+    "menina_norte_0",
+    "menina_norte_1",
+    "menina_norte_2",
+    "menina_norte_3",
+    "menina_norte_4",
+    "menina_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "menina_oeste",
+   "frames": [
+    "menina_oeste_0",
+    "menina_oeste_1",
+    "menina_oeste_2",
+    "menina_oeste_3",
+    "menina_oeste_4",
+    "menina_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "pescador_sul",
+   "frames": [
+    "pescador_sul_0",
+    "pescador_sul_1",
+    "pescador_sul_2",
+    "pescador_sul_3",
+    "pescador_sul_4",
+    "pescador_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "pescador_leste",
+   "frames": [
+    "pescador_leste_0",
+    "pescador_leste_1",
+    "pescador_leste_2",
+    "pescador_leste_3",
+    "pescador_leste_4",
+    "pescador_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "pescador_norte",
+   "frames": [
+    "pescador_norte_0",
+    "pescador_norte_1",
+    "pescador_norte_2",
+    "pescador_norte_3",
+    "pescador_norte_4",
+    "pescador_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "pescador_oeste",
+   "frames": [
+    "pescador_oeste_0",
+    "pescador_oeste_1",
+    "pescador_oeste_2",
+    "pescador_oeste_3",
+    "pescador_oeste_4",
+    "pescador_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "tecela_sul",
+   "frames": [
+    "tecela_sul_0",
+    "tecela_sul_1",
+    "tecela_sul_2",
+    "tecela_sul_3",
+    "tecela_sul_4",
+    "tecela_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "tecela_leste",
+   "frames": [
+    "tecela_leste_0",
+    "tecela_leste_1",
+    "tecela_leste_2",
+    "tecela_leste_3",
+    "tecela_leste_4",
+    "tecela_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "tecela_norte",
+   "frames": [
+    "tecela_norte_0",
+    "tecela_norte_1",
+    "tecela_norte_2",
+    "tecela_norte_3",
+    "tecela_norte_4",
+    "tecela_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "tecela_oeste",
+   "frames": [
+    "tecela_oeste_0",
+    "tecela_oeste_1",
+    "tecela_oeste_2",
+    "tecela_oeste_3",
+    "tecela_oeste_4",
+    "tecela_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "guarda_sul",
+   "frames": [
+    "guarda_sul_0",
+    "guarda_sul_1",
+    "guarda_sul_2",
+    "guarda_sul_3",
+    "guarda_sul_4",
+    "guarda_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "guarda_leste",
+   "frames": [
+    "guarda_leste_0",
+    "guarda_leste_1",
+    "guarda_leste_2",
+    "guarda_leste_3",
+    "guarda_leste_4",
+    "guarda_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "guarda_norte",
+   "frames": [
+    "guarda_norte_0",
+    "guarda_norte_1",
+    "guarda_norte_2",
+    "guarda_norte_3",
+    "guarda_norte_4",
+    "guarda_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "guarda_oeste",
+   "frames": [
+    "guarda_oeste_0",
+    "guarda_oeste_1",
+    "guarda_oeste_2",
+    "guarda_oeste_3",
+    "guarda_oeste_4",
+    "guarda_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "monge_sul",
+   "frames": [
+    "monge_sul_0",
+    "monge_sul_1",
+    "monge_sul_2",
+    "monge_sul_3",
+    "monge_sul_4",
+    "monge_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "monge_leste",
+   "frames": [
+    "monge_leste_0",
+    "monge_leste_1",
+    "monge_leste_2",
+    "monge_leste_3",
+    "monge_leste_4",
+    "monge_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "monge_norte",
+   "frames": [
+    "monge_norte_0",
+    "monge_norte_1",
+    "monge_norte_2",
+    "monge_norte_3",
+    "monge_norte_4",
+    "monge_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "monge_oeste",
+   "frames": [
+    "monge_oeste_0",
+    "monge_oeste_1",
+    "monge_oeste_2",
+    "monge_oeste_3",
+    "monge_oeste_4",
+    "monge_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "ferreira_sul",
+   "frames": [
+    "ferreira_sul_0",
+    "ferreira_sul_1",
+    "ferreira_sul_2",
+    "ferreira_sul_3",
+    "ferreira_sul_4",
+    "ferreira_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "ferreira_leste",
+   "frames": [
+    "ferreira_leste_0",
+    "ferreira_leste_1",
+    "ferreira_leste_2",
+    "ferreira_leste_3",
+    "ferreira_leste_4",
+    "ferreira_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "ferreira_norte",
+   "frames": [
+    "ferreira_norte_0",
+    "ferreira_norte_1",
+    "ferreira_norte_2",
+    "ferreira_norte_3",
+    "ferreira_norte_4",
+    "ferreira_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "ferreira_oeste",
+   "frames": [
+    "ferreira_oeste_0",
+    "ferreira_oeste_1",
+    "ferreira_oeste_2",
+    "ferreira_oeste_3",
+    "ferreira_oeste_4",
+    "ferreira_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "poeta_sul",
+   "frames": [
+    "poeta_sul_0",
+    "poeta_sul_1",
+    "poeta_sul_2",
+    "poeta_sul_3",
+    "poeta_sul_4",
+    "poeta_sul_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "poeta_leste",
+   "frames": [
+    "poeta_leste_0",
+    "poeta_leste_1",
+    "poeta_leste_2",
+    "poeta_leste_3",
+    "poeta_leste_4",
+    "poeta_leste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "poeta_norte",
+   "frames": [
+    "poeta_norte_0",
+    "poeta_norte_1",
+    "poeta_norte_2",
+    "poeta_norte_3",
+    "poeta_norte_4",
+    "poeta_norte_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "poeta_oeste",
+   "frames": [
+    "poeta_oeste_0",
+    "poeta_oeste_1",
+    "poeta_oeste_2",
+    "poeta_oeste_3",
+    "poeta_oeste_4",
+    "poeta_oeste_5"
+   ],
+   "fps": 5,
+   "mode": "loop"
+  }
+ ]
+}

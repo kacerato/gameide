@@ -1,0 +1,157 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/natureza.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 32,
+  "cellH": 32,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "arbusto_0",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "amora_0",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "mirtilo_0",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "azaleia_0",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "cascalho_0",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "pedra_0",
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "rocha_0",
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "cobre_0",
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "ferro_0",
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "geodo_0",
+   "x": 128,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "toco_0",
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "tronco_0",
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "capim_0",
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "papoula_0",
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "dente_de_leao_0",
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "malva_0",
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "margarida_0",
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "hibisco_0",
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "cogumelos_0",
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "taboa_0",
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  }
+ ]
+}

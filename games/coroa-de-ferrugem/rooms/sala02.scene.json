@@ -1,0 +1,385 @@
+{
+ "format": "gameide-scene",
+ "version": 1,
+ "name": "sala02",
+ "width": 608,
+ "height": 192,
+ "background": "#1b1424ff",
+ "gravity": {
+  "x": 0,
+  "y": 900
+ },
+ "camera": {
+  "x": 160,
+  "y": 90,
+  "zoom": 1,
+  "rotation": 0,
+  "bounds": true
+ },
+ "layers": [
+  {
+   "id": "mapa",
+   "name": "Mapa",
+   "visible": true,
+   "locked": true,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "mapa",
+     "name": "tilemap",
+     "type": "tilemap",
+     "x": 0,
+     "y": 0,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0,
+     "originY": 0,
+     "width": 608,
+     "height": 192,
+     "opacity": 1,
+     "visible": true,
+     "tilemap": {
+      "asset": "rooms/sala02.tilemap.json"
+     },
+     "tags": [],
+     "props": {}
+    }
+   ]
+  },
+  {
+   "id": "entidades",
+   "name": "Entidades",
+   "visible": true,
+   "locked": false,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "o1",
+     "name": "moeda1",
+     "type": "sprite",
+     "x": 424,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o2",
+     "name": "moeda2",
+     "type": "sprite",
+     "x": 456,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o3",
+     "name": "moeda3",
+     "type": "sprite",
+     "x": 488,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o4",
+     "name": "moeda4",
+     "type": "sprite",
+     "x": 120,
+     "y": 110,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o5",
+     "name": "moeda5",
+     "type": "sprite",
+     "x": 152,
+     "y": 110,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o6",
+     "name": "moeda6",
+     "type": "sprite",
+     "x": 520,
+     "y": 142,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o7",
+     "name": "inicio",
+     "type": "rect",
+     "x": 40,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 1,
+     "width": 12,
+     "height": 18,
+     "opacity": 1,
+     "visible": true,
+     "color": "#4fa3ff80",
+     "tags": [],
+     "props": {
+      "tipo": "entrada"
+     }
+    },
+    {
+     "id": "o8",
+     "name": "barril",
+     "type": "sprite",
+     "x": 88,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.625,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/bomba.atlas.json",
+      "frame": "bomba_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "barril"
+     }
+    },
+    {
+     "id": "o9",
+     "name": "placa",
+     "type": "sprite",
+     "x": 136,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/objetos.atlas.json",
+      "frame": "objetos_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "placa",
+      "texto": "C PEGA A BOMBA. C DE NOVO ARREMESSA (CIMA: MAIS ALTO). EXPLOSÃO QUEBRA PEDRA RACHADA."
+     }
+    },
+    {
+     "id": "o10",
+     "name": "moeda7",
+     "type": "sprite",
+     "x": 280,
+     "y": 158,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o11",
+     "name": "bandeira1",
+     "type": "sprite",
+     "x": 440,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.25,
+     "originY": 0.96875,
+     "width": 16,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/bandeira.atlas.json",
+      "frame": "bandeira_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bandeira"
+     }
+    },
+    {
+     "id": "o12",
+     "name": "placa",
+     "type": "sprite",
+     "x": 536,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/objetos.atlas.json",
+      "frame": "objetos_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "placa",
+      "texto": "CAIXAS QUEBRAM NA MARTELADA. BOMBAS TAMBÉM PODEM SER REBATIDAS!"
+     }
+    },
+    {
+     "id": "o13",
+     "name": "passagem-sala03",
+     "type": "rect",
+     "x": 600,
+     "y": 136,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 48,
+     "opacity": 1,
+     "visible": true,
+     "color": "#f2b43a60",
+     "tags": [],
+     "props": {
+      "tipo": "passagem",
+      "destino": "sala03",
+      "alvo": "inicio"
+     }
+    }
+   ]
+  }
+ ]
+}

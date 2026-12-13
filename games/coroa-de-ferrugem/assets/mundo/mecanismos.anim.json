@@ -1,0 +1,127 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/mecanismos.atlas.json",
+ "clips": [
+  {
+   "name": "bomba",
+   "frames": [
+    "bomba_0",
+    "bomba_1",
+    "bomba_2",
+    "bomba_3",
+    "bomba_4",
+    "bomba_5",
+    "bomba_6",
+    "bomba_7"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "explosao",
+   "frames": [
+    "explosao_0",
+    "explosao_1",
+    "explosao_2",
+    "explosao_3",
+    "explosao_4",
+    "explosao_5",
+    "explosao_6",
+    "explosao_7"
+   ],
+   "fps": 14,
+   "mode": "once"
+  },
+  {
+   "name": "canhao",
+   "frames": [
+    "canhao_0",
+    "canhao_1",
+    "canhao_2",
+    "canhao_3",
+    "canhao_4",
+    "canhao_5",
+    "canhao_6",
+    "canhao_7"
+   ],
+   "fps": 10,
+   "mode": "once"
+  },
+  {
+   "name": "alavanca",
+   "frames": [
+    "alavanca_0",
+    "alavanca_1",
+    "alavanca_2",
+    "alavanca_3",
+    "alavanca_4",
+    "alavanca_5",
+    "alavanca_6",
+    "alavanca_7"
+   ],
+   "fps": 12,
+   "mode": "once"
+  },
+  {
+   "name": "chave",
+   "frames": [
+    "chave_0",
+    "chave_1",
+    "chave_2",
+    "chave_3",
+    "chave_4",
+    "chave_5",
+    "chave_6",
+    "chave_7"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "moeda",
+   "frames": [
+    "moeda_0",
+    "moeda_1",
+    "moeda_2",
+    "moeda_3",
+    "moeda_4",
+    "moeda_5",
+    "moeda_6",
+    "moeda_7"
+   ],
+   "fps": 9,
+   "mode": "loop"
+  },
+  {
+   "name": "coracao",
+   "frames": [
+    "coracao_0",
+    "coracao_1",
+    "coracao_2",
+    "coracao_3",
+    "coracao_4",
+    "coracao_5",
+    "coracao_6",
+    "coracao_7"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "checkpoint",
+   "frames": [
+    "checkpoint_0",
+    "checkpoint_1",
+    "checkpoint_2",
+    "checkpoint_3",
+    "checkpoint_4",
+    "checkpoint_5",
+    "checkpoint_6",
+    "checkpoint_7"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  }
+ ]
+}

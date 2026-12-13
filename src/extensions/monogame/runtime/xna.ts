@@ -434,6 +434,58 @@ function findProjectFile(rt: XnaRuntime, path: string): string | null {
   return null;
 }
 
+/** stream somente-leitura de um arquivo do projeto (TitleContainer.OpenStream) */
+export class CsStream {
+  static csName = 'Stream';
+  Position = 0;
+  constructor(public path: string, public bytes: Uint8Array) {}
+  get Length() { return this.bytes.length; }
+  get CanRead() { return true; }
+  Dispose() { /* nada */ }
+  Close() { /* nada */ }
+}
+
+class StreamReader {
+  static csName = 'StreamReader';
+  private text: string;
+  private pos = 0;
+  constructor(src: any) {
+    if (src instanceof CsStream) this.text = new TextDecoder().decode(src.bytes);
+    else if (typeof src === 'string') { const rt = activeRuntime; const k = rt ? findProjectFile(rt, src) : null; if (!k) throw ex('FileNotFoundException', `Could not find file '${src}'.`); this.text = new TextDecoder().decode(rt!.assets.files.get(k)); }
+    else throw ex('ArgumentNullException', 'stream');
+  }
+  ReadToEnd() { const r = this.text.slice(this.pos); this.pos = this.text.length; return r; }
+  ReadLine() { if (this.pos >= this.text.length) return null; let i = this.text.indexOf('\n', this.pos); if (i < 0) i = this.text.length; const l = this.text.slice(this.pos, i).replace(/\r$/, ''); this.pos = i + 1; return l; }
+  get EndOfStream() { return this.pos >= this.text.length; }
+  Dispose() { /* nada */ }
+  Close() { /* nada */ }
+}
+
+/** System.IO.File no preview: arquivos do jogo gravados no localStorage do navegador */
+const LS = 'gameide-monogame-file:';
+const lsGet = (p: string) => { try { return localStorage.getItem(LS + p); } catch { return null; } };
+const IOFile = {
+  Exists: (p: string) => lsGet(String(p)) !== null || (!!activeRuntime && !!findProjectFile(activeRuntime, String(p))),
+  ReadAllText: (p: string) => {
+    const v = lsGet(String(p));
+    if (v !== null) return v;
+    const k = activeRuntime ? findProjectFile(activeRuntime, String(p)) : null;
+    if (k) return new TextDecoder().decode(activeRuntime!.assets.files.get(k));
+    throw ex('FileNotFoundException', `Could not find file '${p}'.`);
+  },
+  WriteAllText: (p: string, text: string) => { try { localStorage.setItem(LS + String(p), String(text ?? '')); } catch (e) { throw ex('IOException', (e as Error).message); } },
+  Delete: (p: string) => { try { localStorage.removeItem(LS + String(p)); } catch { /* nada */ } },
+};
+const IODirectory = { CreateDirectory: (p: string) => ({ FullName: p }), Exists: () => true };
+const IOPath = {
+  DirectorySeparatorChar: '/',
+  Combine: (...a: string[]) => a.filter((x) => x != null && x !== '').join('/').replace(/\/+/g, '/'),
+  GetDirectoryName: (p: string) => String(p).replace(/[\\/][^\\/]*$/, ''),
+  GetFileName: (p: string) => String(p).split(/[\\/]/).pop() ?? '',
+  GetFileNameWithoutExtension: (p: string) => (String(p).split(/[\\/]/).pop() ?? '').replace(/\.[^.]*$/, ''),
+  GetExtension: (p: string) => /\.[^./\\]*$/.exec(String(p))?.[0] ?? '',
+};
+
 export class Texture2D {
   static csName = 'Texture2D';
   /** Texture2D.FromFile(GraphicsDevice, caminho): lê PNG/JPG sem o pipeline de conteúdo */
@@ -446,7 +498,16 @@ export class Texture2D {
     t.Name = path;
     return t;
   }
-  static FromStream() { throw ex('NotSupportedException', 'Texture2D.FromStream não é suportado no preview web; use Content.Load ou Texture2D.FromFile.'); }
+  /** Texture2D.FromStream(GraphicsDevice, TitleContainer.OpenStream("assets/x.png")): mesmo caminho no desktop, Android e web */
+  static FromStream(gd: any, stream: any) {
+    const rt: XnaRuntime | null = gd?.rt ?? activeRuntime;
+    const path = stream instanceof CsStream ? stream.path : null;
+    const bmp = path && rt ? rt.assets.images.get(path) : null;
+    if (!bmp) throw ex(path ? 'InvalidOperationException' : 'NotSupportedException', path ? `'${path}' não é uma imagem válida.` : 'Texture2D.FromStream no preview web aceita só streams de TitleContainer.OpenStream.');
+    const t = new Texture2D(bmp, bmp.width, bmp.height);
+    t.Name = path!;
+    return t;
+  }
   canvas: Source;
   /** textura inteiramente branca (fast path de tint com fillRect) */
   solidWhite = false;
@@ -871,6 +932,12 @@ export class SoundEffect {
     const k = rt ? findProjectFile(rt, path) : null;
     if (!rt || !k) throw ex('FileNotFoundException', `Could not find file '${path}'.`);
     return new SoundEffect(rt, rt.assets.files.get(k)!, path);
+  }
+  /** SoundEffect.FromStream(TitleContainer.OpenStream("x.wav")) */
+  static FromStream(stream: any) {
+    const rt = activeRuntime;
+    if (!rt || !(stream instanceof CsStream)) throw ex('NotSupportedException', 'SoundEffect.FromStream no preview web aceita só streams de TitleContainer.OpenStream.');
+    return new SoundEffect(rt, stream.bytes, stream.path);
   }
   static MasterVolume = 1;
   buffer: AudioBuffer | null = null;
@@ -1297,7 +1364,10 @@ export class XnaRuntime implements Host {
       Exception: ExceptionT('Exception'), InvalidOperationException: ExceptionT('InvalidOperationException'), ArgumentException: ExceptionT('ArgumentException'),
       ArgumentNullException: ExceptionT('ArgumentNullException'), ArgumentOutOfRangeException: ExceptionT('ArgumentOutOfRangeException'), NotImplementedException: ExceptionT('NotImplementedException'),
       NotSupportedException: ExceptionT('NotSupportedException'), IndexOutOfRangeException: ExceptionT('IndexOutOfRangeException'), NullReferenceException: ExceptionT('NullReferenceException'),
-      Environment: { get TickCount() { return Math.trunc(performance.now()); }, NewLine: '\n', Exit: () => rt.exit() },
+      Environment: { get TickCount() { return Math.trunc(performance.now()); }, NewLine: '\n', Exit: () => rt.exit(), GetFolderPath: () => 'appdata', GetEnvironmentVariable: () => null, SpecialFolder: enumOf(['ApplicationData', 'LocalApplicationData', 'Personal', 'MyDocuments', 'UserProfile'], 'SpecialFolder'), get OSVersion() { return { Platform: 'Web' }; } },
+      TitleContainer: { OpenStream: (p: string) => { const k = findProjectFile(rt, String(p)); if (!k) throw ex('FileNotFoundException', `Could not find file '${p}'.`); return new CsStream(k, rt.assets.files.get(k)!); } },
+      StreamReader, File: IOFile, Directory: IODirectory, Path: IOPath,
+      FileNotFoundException: ExceptionT('FileNotFoundException'), IOException: ExceptionT('IOException'), FormatException: ExceptionT('FormatException'),
       DateTime: { get Now() { const d = new Date(); return { Hour: d.getHours(), Minute: d.getMinutes(), Second: d.getSeconds(), Millisecond: d.getMilliseconds(), Year: d.getFullYear(), Month: d.getMonth() + 1, Day: d.getDate(), Ticks: d.getTime() * 10000, toString: () => d.toLocaleString() }; } },
       Stopwatch: class { static csName = 'Stopwatch'; private t0 = 0; private acc = 0; private running = false; static StartNew() { const s = new (g.Stopwatch)(); s.Start(); return s; } Start() { if (!this.running) { this.t0 = performance.now(); this.running = true; } } Stop() { if (this.running) { this.acc += performance.now() - this.t0; this.running = false; } } Reset() { this.acc = 0; this.running = false; } Restart() { this.Reset(); this.Start(); } get ElapsedMilliseconds() { return Math.trunc(this.acc + (this.running ? performance.now() - this.t0 : 0)); } get Elapsed() { return new TimeSpan(this.acc + (this.running ? performance.now() - this.t0 : 0)); } get IsRunning() { return this.running; } },
       Array: { Empty: () => [], Sort: (a: any[]) => a.sort((x, y) => (x < y ? -1 : x > y ? 1 : 0)), Reverse: (a: any[]) => a.reverse(), IndexOf: (a: any[], v: any) => a.findIndex((x) => eq(x, v)), Clear: (a: any[]) => a.fill(0), Copy: (s: any[], d: any[], n: number) => { for (let i = 0; i < n; i++) d[i] = s[i]; } },

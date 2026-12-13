@@ -1,0 +1,263 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/solo.atlas.json",
+ "clips": [
+  {
+   "name": "arado_seco_0",
+   "frames": [
+    "arado_seco_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_1",
+   "frames": [
+    "arado_seco_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_2",
+   "frames": [
+    "arado_seco_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_3",
+   "frames": [
+    "arado_seco_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_4",
+   "frames": [
+    "arado_seco_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_5",
+   "frames": [
+    "arado_seco_5"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_6",
+   "frames": [
+    "arado_seco_6"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_7",
+   "frames": [
+    "arado_seco_7"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_8",
+   "frames": [
+    "arado_seco_8"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_9",
+   "frames": [
+    "arado_seco_9"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_10",
+   "frames": [
+    "arado_seco_10"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_11",
+   "frames": [
+    "arado_seco_11"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_12",
+   "frames": [
+    "arado_seco_12"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_13",
+   "frames": [
+    "arado_seco_13"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_14",
+   "frames": [
+    "arado_seco_14"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_seco_15",
+   "frames": [
+    "arado_seco_15"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_0",
+   "frames": [
+    "arado_molhado_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_1",
+   "frames": [
+    "arado_molhado_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_2",
+   "frames": [
+    "arado_molhado_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_3",
+   "frames": [
+    "arado_molhado_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_4",
+   "frames": [
+    "arado_molhado_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_5",
+   "frames": [
+    "arado_molhado_5"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_6",
+   "frames": [
+    "arado_molhado_6"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_7",
+   "frames": [
+    "arado_molhado_7"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_8",
+   "frames": [
+    "arado_molhado_8"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_9",
+   "frames": [
+    "arado_molhado_9"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_10",
+   "frames": [
+    "arado_molhado_10"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_11",
+   "frames": [
+    "arado_molhado_11"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_12",
+   "frames": [
+    "arado_molhado_12"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_13",
+   "frames": [
+    "arado_molhado_13"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_14",
+   "frames": [
+    "arado_molhado_14"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "arado_molhado_15",
+   "frames": [
+    "arado_molhado_15"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

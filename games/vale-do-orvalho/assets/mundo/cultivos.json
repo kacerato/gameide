@@ -1,0 +1,1211 @@
+{
+ "image": "cultivos.png",
+ "frameWidth": 16,
+ "frameHeight": 32,
+ "columns": 8,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "nabo_semente",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_broto",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_muda",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_folhas",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_flor",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_madura",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_murcha",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "nabo_morta",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "nabo",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_semente",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_broto",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_muda",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_folhas",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_flor",
+   "frames": [
+    12
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_madura",
+   "frames": [
+    13
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_murcha",
+   "frames": [
+    14
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "cenoura_morta",
+   "frames": [
+    15
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "cenoura",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_semente",
+   "frames": [
+    16
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_broto",
+   "frames": [
+    17
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_muda",
+   "frames": [
+    18
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_folhas",
+   "frames": [
+    19
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_flor",
+   "frames": [
+    20
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_madura",
+   "frames": [
+    21
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_murcha",
+   "frames": [
+    22
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "batata_morta",
+   "frames": [
+    23
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "batata",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_semente",
+   "frames": [
+    24
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_broto",
+   "frames": [
+    25
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_muda",
+   "frames": [
+    26
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_folhas",
+   "frames": [
+    27
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_flor",
+   "frames": [
+    28
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_madura",
+   "frames": [
+    29
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_murcha",
+   "frames": [
+    30
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "morango_morta",
+   "frames": [
+    31
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "morango",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_semente",
+   "frames": [
+    32
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_broto",
+   "frames": [
+    33
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_muda",
+   "frames": [
+    34
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_folhas",
+   "frames": [
+    35
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_flor",
+   "frames": [
+    36
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_madura",
+   "frames": [
+    37
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_murcha",
+   "frames": [
+    38
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "tomate_morta",
+   "frames": [
+    39
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "tomate",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_semente",
+   "frames": [
+    40
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_broto",
+   "frames": [
+    41
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_muda",
+   "frames": [
+    42
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_folhas",
+   "frames": [
+    43
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_flor",
+   "frames": [
+    44
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_madura",
+   "frames": [
+    45
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_murcha",
+   "frames": [
+    46
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "milho_morta",
+   "frames": [
+    47
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "milho",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_semente",
+   "frames": [
+    48
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_broto",
+   "frames": [
+    49
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_muda",
+   "frames": [
+    50
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_folhas",
+   "frames": [
+    51
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_flor",
+   "frames": [
+    52
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_madura",
+   "frames": [
+    53
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_murcha",
+   "frames": [
+    54
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "abobora_morta",
+   "frames": [
+    55
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "abobora",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_semente",
+   "frames": [
+    56
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_broto",
+   "frames": [
+    57
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_muda",
+   "frames": [
+    58
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_folhas",
+   "frames": [
+    59
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_flor",
+   "frames": [
+    60
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_madura",
+   "frames": [
+    61
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_murcha",
+   "frames": [
+    62
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "girassol_morta",
+   "frames": [
+    63
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "girassol",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_semente",
+   "frames": [
+    64
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_broto",
+   "frames": [
+    65
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_muda",
+   "frames": [
+    66
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_folhas",
+   "frames": [
+    67
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_flor",
+   "frames": [
+    68
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_madura",
+   "frames": [
+    69
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_murcha",
+   "frames": [
+    70
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "melancia_morta",
+   "frames": [
+    71
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "melancia",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_semente",
+   "frames": [
+    72
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 0,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_broto",
+   "frames": [
+    73
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 1,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_muda",
+   "frames": [
+    74
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 2,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_folhas",
+   "frames": [
+    75
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 3,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_flor",
+   "frames": [
+    76
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 4,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_madura",
+   "frames": [
+    77
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 5,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_murcha",
+   "frames": [
+    78
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 6,
+   "anchor": [
+    8,
+    29
+   ]
+  },
+  {
+   "name": "uva_morta",
+   "frames": [
+    79
+   ],
+   "fps": 1,
+   "mode": "once",
+   "crop": "uva",
+   "stage": 7,
+   "anchor": [
+    8,
+    29
+   ]
+  }
+ ],
+ "states": [
+  "semente",
+  "broto",
+  "muda",
+  "folhas",
+  "flor",
+  "madura",
+  "murcha",
+  "morta"
+ ],
+ "crops": [
+  {
+   "id": "nabo",
+   "seed": "semente_nabo",
+   "harvest": "nabo",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "cenoura",
+   "seed": "semente_cenoura",
+   "harvest": "cenoura",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "batata",
+   "seed": "semente_batata",
+   "harvest": "batata",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "morango",
+   "seed": "semente_morango",
+   "harvest": "morango",
+   "regrowStage": 3,
+   "stake": false
+  },
+  {
+   "id": "tomate",
+   "seed": "semente_tomate",
+   "harvest": "tomate",
+   "regrowStage": 3,
+   "stake": true
+  },
+  {
+   "id": "milho",
+   "seed": "semente_milho",
+   "harvest": "milho",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "abobora",
+   "seed": "semente_abobora",
+   "harvest": "abobora",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "girassol",
+   "seed": "semente_girassol",
+   "harvest": "girassol",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "melancia",
+   "seed": "semente_melancia",
+   "harvest": "melancia",
+   "regrowStage": null,
+   "stake": false
+  },
+  {
+   "id": "uva",
+   "seed": "semente_uva",
+   "harvest": "uva",
+   "regrowStage": 3,
+   "stake": true
+  }
+ ]
+}

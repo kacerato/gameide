@@ -1,0 +1,127 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/tmp/inimigos.atlas.json",
+ "clips": [
+  {
+   "name": "amassado",
+   "frames": [
+    "amassado_0",
+    "amassado_1",
+    "amassado_2",
+    "amassado_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "amassado_atk",
+   "frames": [
+    "amassado_atk_0",
+    "amassado_atk_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "grou",
+   "frames": [
+    "grou_0",
+    "grou_1",
+    "grou_2",
+    "grou_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "grou_atk",
+   "frames": [
+    "grou_atk_0",
+    "grou_atk_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "tinteiro",
+   "frames": [
+    "tinteiro_0",
+    "tinteiro_1",
+    "tinteiro_2",
+    "tinteiro_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "tinteiro_atk",
+   "frames": [
+    "tinteiro_atk_0",
+    "tinteiro_atk_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "lanceiro",
+   "frames": [
+    "lanceiro_0",
+    "lanceiro_1",
+    "lanceiro_2",
+    "lanceiro_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "lanceiro_atk",
+   "frames": [
+    "lanceiro_atk_0",
+    "lanceiro_atk_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "tesoura",
+   "frames": [
+    "tesoura_0",
+    "tesoura_1",
+    "tesoura_2",
+    "tesoura_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "tesoura_atk",
+   "frames": [
+    "tesoura_atk_0",
+    "tesoura_atk_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "lanterna",
+   "frames": [
+    "lanterna_0",
+    "lanterna_1",
+    "lanterna_2",
+    "lanterna_3"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  },
+  {
+   "name": "lanterna_atk",
+   "frames": [
+    "lanterna_atk_0",
+    "lanterna_atk_1"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  }
+ ]
+}

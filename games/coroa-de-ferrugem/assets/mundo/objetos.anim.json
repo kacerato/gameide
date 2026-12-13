@@ -1,0 +1,31 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/objetos.atlas.json",
+ "clips": [
+  {
+   "name": "caixa",
+   "frames": [
+    "caixa_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta_trancada",
+   "frames": [
+    "porta_trancada_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "porta_aberta",
+   "frames": [
+    "porta_aberta_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

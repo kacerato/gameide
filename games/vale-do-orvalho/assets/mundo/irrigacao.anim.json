@@ -1,0 +1,19 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/irrigacao.atlas.json",
+ "clips": [
+  {
+   "name": "aspersor",
+   "frames": [
+    "aspersor_0",
+    "aspersor_1",
+    "aspersor_2",
+    "aspersor_3",
+    "aspersor_4"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  }
+ ]
+}

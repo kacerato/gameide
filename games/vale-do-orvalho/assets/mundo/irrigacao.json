@@ -1,0 +1,21 @@
+{
+ "image": "irrigacao.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 5,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "aspersor",
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "fps": 8,
+   "mode": "loop"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/mundo/vila.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 64,
+  "cellH": 64,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "cais_0",
+   "x": 0,
+   "y": 0,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "quadro_de_avisos_0",
+   "x": 64,
+   "y": 0,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "poco_0",
+   "x": 128,
+   "y": 0,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "fonte_0",
+   "x": 192,
+   "y": 0,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "fonte_1",
+   "x": 0,
+   "y": 64,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "fonte_2",
+   "x": 64,
+   "y": 64,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "fonte_3",
+   "x": 128,
+   "y": 64,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "fonte_4",
+   "x": 192,
+   "y": 64,
+   "w": 64,
+   "h": 64
+  }
+ ]
+}

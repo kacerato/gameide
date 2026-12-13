@@ -1,0 +1,513 @@
+{
+ "id": "vale-do-orvalho",
+ "license": "CC0-1.0",
+ "sampling": "nearest",
+ "outline": "#3F2631",
+ "tileset": "assets/tileset.json",
+ "entries": [
+  {
+   "key": "terrenos/grama",
+   "path": "assets/mundo/terrenos/grama",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/terra_batida",
+   "path": "assets/mundo/terrenos/terra_batida",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/arado_seco",
+   "path": "assets/mundo/terrenos/arado_seco",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/arado_molhado",
+   "path": "assets/mundo/terrenos/arado_molhado",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/caminho_de_pedra",
+   "path": "assets/mundo/terrenos/caminho_de_pedra",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/areia",
+   "path": "assets/mundo/terrenos/areia",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/agua_rasa",
+   "path": "assets/mundo/terrenos/agua_rasa",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 224,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/agua_funda",
+   "path": "assets/mundo/terrenos/agua_funda",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 224,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/penhasco",
+   "path": "assets/mundo/terrenos/penhasco",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/ponte_de_madeira",
+   "path": "assets/mundo/terrenos/ponte_de_madeira",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/paralelepipedo",
+   "path": "assets/mundo/terrenos/paralelepipedo",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/calcada",
+   "path": "assets/mundo/terrenos/calcada",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/canteiro",
+   "path": "assets/mundo/terrenos/canteiro",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/piso_de_madeira",
+   "path": "assets/mundo/terrenos/piso_de_madeira",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/piso_de_pedra",
+   "path": "assets/mundo/terrenos/piso_de_pedra",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/tapete",
+   "path": "assets/mundo/terrenos/tapete",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/parede_com_rodape",
+   "path": "assets/mundo/terrenos/parede_com_rodape",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/chao_de_caverna",
+   "path": "assets/mundo/terrenos/chao_de_caverna",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/parede_de_mina",
+   "path": "assets/mundo/terrenos/parede_de_mina",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/trilhos",
+   "path": "assets/mundo/terrenos/trilhos",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/cerca",
+   "path": "assets/mundo/terrenos/cerca",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "modulos",
+   "path": "assets/mundo/modulos",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 8,
+   "clips": 8
+  },
+  {
+   "key": "arvores",
+   "path": "assets/mundo/arvores",
+   "columns": 4,
+   "width": 48,
+   "height": 64,
+   "frames": 12,
+   "clips": 12
+  },
+  {
+   "key": "natureza",
+   "path": "assets/mundo/natureza",
+   "columns": 5,
+   "width": 32,
+   "height": 32,
+   "frames": 20,
+   "clips": 20
+  },
+  {
+   "key": "cultivos",
+   "path": "assets/mundo/cultivos",
+   "columns": 8,
+   "width": 16,
+   "height": 32,
+   "frames": 80,
+   "clips": 80
+  },
+  {
+   "key": "paredes",
+   "path": "assets/mundo/paredes",
+   "columns": 7,
+   "width": 96,
+   "height": 96,
+   "frames": 7,
+   "clips": 7
+  },
+  {
+   "key": "telhados",
+   "path": "assets/mundo/telhados",
+   "columns": 7,
+   "width": 96,
+   "height": 96,
+   "frames": 7,
+   "clips": 7
+  },
+  {
+   "key": "vila",
+   "path": "assets/mundo/vila",
+   "columns": 4,
+   "width": 64,
+   "height": 64,
+   "frames": 8,
+   "clips": 4
+  },
+  {
+   "key": "objetos",
+   "path": "assets/mundo/objetos",
+   "columns": 8,
+   "width": 32,
+   "height": 32,
+   "frames": 32,
+   "clips": 32
+  },
+  {
+   "key": "irrigacao",
+   "path": "assets/mundo/irrigacao",
+   "columns": 5,
+   "width": 32,
+   "height": 32,
+   "frames": 5,
+   "clips": 1
+  },
+  {
+   "key": "itens",
+   "path": "assets/mundo/itens",
+   "columns": 10,
+   "width": 16,
+   "height": 16,
+   "frames": 60,
+   "clips": 60
+  },
+  {
+   "key": "clima_pesca",
+   "path": "assets/mundo/clima_pesca",
+   "columns": 6,
+   "width": 16,
+   "height": 16,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "pesca/tensao",
+   "path": "assets/mundo/pesca/tensao",
+   "width": 24,
+   "height": 128
+  },
+  {
+   "key": "pesca/cursor",
+   "path": "assets/mundo/pesca/cursor",
+   "width": 24,
+   "height": 12
+  },
+  {
+   "key": "luzes",
+   "path": "assets/mundo/luzes",
+   "columns": 4,
+   "width": 48,
+   "height": 48,
+   "frames": 12,
+   "clips": 3
+  },
+  {
+   "key": "noite",
+   "path": "assets/mundo/noite",
+   "width": 16,
+   "height": 16
+  },
+  {
+   "key": "moradores/bento",
+   "path": "assets/mundo/moradores/bento",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/iara",
+   "path": "assets/mundo/moradores/iara",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/tome",
+   "path": "assets/mundo/moradores/tome",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/bia",
+   "path": "assets/mundo/moradores/bia",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/lume",
+   "path": "assets/mundo/moradores/lume",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/nilo",
+   "path": "assets/mundo/moradores/nilo",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "animais/galinha",
+   "path": "assets/mundo/animais/galinha",
+   "columns": 6,
+   "width": 32,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "animais/vaca",
+   "path": "assets/mundo/animais/vaca",
+   "columns": 6,
+   "width": 32,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "animais/gato",
+   "path": "assets/mundo/animais/gato",
+   "columns": 6,
+   "width": 32,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/gosma",
+   "path": "assets/mundo/inimigos/gosma",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/morcego",
+   "path": "assets/mundo/inimigos/morcego",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/pedra_viva",
+   "path": "assets/mundo/inimigos/pedra_viva",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/npc_bento",
+   "path": "assets/npc_bento",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/npc_iara",
+   "path": "assets/npc_iara",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/npc_tome",
+   "path": "assets/npc_tome",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/npc_bia",
+   "path": "assets/npc_bia",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/npc_lume",
+   "path": "assets/npc_lume",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/npc_nilo",
+   "path": "assets/npc_nilo",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "jogo/plantas",
+   "path": "assets/plantas",
+   "columns": 4,
+   "width": 16,
+   "height": 32,
+   "frames": 52,
+   "clips": 52
+  },
+  {
+   "key": "jogo/solo",
+   "path": "assets/solo",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 32,
+   "clips": 32
+  },
+  {
+   "key": "jogo/itens",
+   "path": "assets/itens",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 64,
+   "clips": 64
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "image": "luzes.png",
+ "frameWidth": 48,
+ "frameHeight": 48,
+ "columns": 4,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "janela",
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lanterna",
+   "frames": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "fps": 5,
+   "mode": "loop"
+  },
+  {
+   "name": "lareira",
+   "frames": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "fps": 5,
+   "mode": "loop"
+  }
+ ],
+ "blend": "add",
+ "opacity": 0.75
+}

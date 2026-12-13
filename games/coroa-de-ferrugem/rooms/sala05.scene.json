@@ -1,0 +1,391 @@
+{
+ "format": "gameide-scene",
+ "version": 1,
+ "name": "sala05",
+ "width": 672,
+ "height": 192,
+ "background": "#1b1424ff",
+ "gravity": {
+  "x": 0,
+  "y": 900
+ },
+ "camera": {
+  "x": 160,
+  "y": 90,
+  "zoom": 1,
+  "rotation": 0,
+  "bounds": true
+ },
+ "layers": [
+  {
+   "id": "mapa",
+   "name": "Mapa",
+   "visible": true,
+   "locked": true,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "mapa",
+     "name": "tilemap",
+     "type": "tilemap",
+     "x": 0,
+     "y": 0,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0,
+     "originY": 0,
+     "width": 672,
+     "height": 192,
+     "opacity": 1,
+     "visible": true,
+     "tilemap": {
+      "asset": "rooms/sala05.tilemap.json"
+     },
+     "tags": [],
+     "props": {}
+    }
+   ]
+  },
+  {
+   "id": "entidades",
+   "name": "Entidades",
+   "visible": true,
+   "locked": false,
+   "opacity": 1,
+   "parallaxX": 1,
+   "parallaxY": 1,
+   "objects": [
+    {
+     "id": "o1",
+     "name": "bombardeiro",
+     "type": "sprite",
+     "x": 504,
+     "y": 80,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco_bomba.atlas.json",
+      "frame": "porco_bomba_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bombardeiro",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o2",
+     "name": "moeda1",
+     "type": "sprite",
+     "x": 248,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o3",
+     "name": "moeda2",
+     "type": "sprite",
+     "x": 280,
+     "y": 94,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o4",
+     "name": "porco",
+     "type": "sprite",
+     "x": 376,
+     "y": 144,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco.atlas.json",
+      "frame": "porco_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porco",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o5",
+     "name": "moeda3",
+     "type": "sprite",
+     "x": 536,
+     "y": 142,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o6",
+     "name": "moeda4",
+     "type": "sprite",
+     "x": 568,
+     "y": 142,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/itens.atlas.json",
+      "frame": "itens_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "moeda"
+     }
+    },
+    {
+     "id": "o7",
+     "name": "esq",
+     "type": "rect",
+     "x": 24,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 1,
+     "width": 12,
+     "height": 18,
+     "opacity": 1,
+     "visible": true,
+     "color": "#4fa3ff80",
+     "tags": [],
+     "props": {
+      "tipo": "entrada"
+     }
+    },
+    {
+     "id": "o8",
+     "name": "placa",
+     "type": "sprite",
+     "x": 104,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9375,
+     "width": 16,
+     "height": 16,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/objetos.atlas.json",
+      "frame": "objetos_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "placa",
+      "texto": "O BOMBARDEIRO JOGA BOMBAS ACESAS. PEGUE UMA COM C E DEVOLVA NA PAREDE RACHADA!"
+     }
+    },
+    {
+     "id": "o9",
+     "name": "bandeira1",
+     "type": "sprite",
+     "x": 168,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.25,
+     "originY": 0.96875,
+     "width": 16,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/bandeira.atlas.json",
+      "frame": "bandeira_0",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "bandeira"
+     }
+    },
+    {
+     "id": "o10",
+     "name": "porco",
+     "type": "sprite",
+     "x": 248,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco.atlas.json",
+      "frame": "porco_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porco",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o11",
+     "name": "porco",
+     "type": "sprite",
+     "x": 536,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.46875,
+     "originY": 0.9375,
+     "width": 32,
+     "height": 32,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porco.atlas.json",
+      "frame": "porco_0",
+      "flipX": true
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porco",
+      "dir": -1
+     }
+    },
+    {
+     "id": "o12",
+     "name": "porta",
+     "type": "sprite",
+     "x": 616,
+     "y": 160,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.9791666666666666,
+     "width": 32,
+     "height": 48,
+     "opacity": 1,
+     "visible": true,
+     "sprite": {
+      "asset": "assets/tmp/porta.atlas.json",
+      "frame": "porta_2",
+      "flipX": false
+     },
+     "tags": [],
+     "props": {
+      "tipo": "porta",
+      "destino": "sala06",
+      "alvo": "inicio",
+      "porta": "trancada"
+     }
+    },
+    {
+     "id": "o13",
+     "name": "passagem-sala04",
+     "type": "rect",
+     "x": 8,
+     "y": 128,
+     "rotation": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "originX": 0.5,
+     "originY": 0.5,
+     "width": 16,
+     "height": 64,
+     "opacity": 1,
+     "visible": true,
+     "color": "#f2b43a60",
+     "tags": [],
+     "props": {
+      "tipo": "passagem",
+      "destino": "sala04",
+      "alvo": "topo"
+     }
+    }
+   ]
+  }
+ ]
+}

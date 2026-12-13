@@ -1,0 +1,70 @@
+# Roteiro de teste automático do MonoGame nativo:
+#   dotnet run -- --teste tools/roteiro-teste.txt --prints docs/nativo
+# formato: duração(s) comando args  (Acao: Esq Dir Cima Baixo Pulo Martelo Mao Pausa)
+0.6 print 00-titulo
+0.3 novo
+1.2 log sala01 carregada
+0.1 print 01-sala01
+1.2 seg Dir
+0.6 seg Dir,Pulo
+0.5 seg Dir
+0.1 log andar, pular e moedas
+0.1 print 02-sala01-pulo
+# --- bomba: pega no barril, solta na parede rachada e foge
+0.5 sala sala02 inicio
+0.2 pos 84 160 dir
+0.2 seg Mao
+0.1 log pegou a bomba
+0.1 pos 336 160 dir
+0.1 print 03-sala02-carregando
+0.1 seg Baixo,Mao
+0.8 seg Esq
+0.7 espera
+0.1 print 04-sala02-explosao
+1.0 log parede rachada (quebrados > 0)
+0.1 print 05-sala02-parede-aberta
+# --- canhão: martelo rebate a bala de volta
+0.3 sala sala03 inicio
+0.1 pos 330 160 dir
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.15 seg Martelo
+0.15 espera
+0.1 print 06-sala03-canhao
+0.1 log canhao (inimigos=0 se destruido)
+# --- demais salas
+0.5 sala sala04 baixo
+0.1 print 07-sala04
+0.5 sala sala05 esq
+0.1 print 08-sala05
+0.5 sala sala06 inicio
+1.0 seg Dir
+0.3 log bandeira (check=sala06/bandeira1)
+0.1 print 09-sala06-bandeira
+0.2 seg Pausa
+0.3 print 10-pausa
+0.2 seg Pausa
+0.3 pos 616 160 dir
+0.2 seg Cima
+0.5 log fim da ala (tela=Fim)
+0.1 print 11-fim-da-ala

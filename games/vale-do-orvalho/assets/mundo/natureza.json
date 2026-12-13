@@ -1,0 +1,329 @@
+{
+ "image": "natureza.png",
+ "frameWidth": 32,
+ "frameHeight": 32,
+ "columns": 5,
+ "firstFrame": 0,
+ "animations": [
+  {
+   "name": "arbusto",
+   "frames": [
+    0
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "amora",
+   "frames": [
+    1
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "mirtilo",
+   "frames": [
+    2
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "azaleia",
+   "frames": [
+    3
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "cascalho",
+   "frames": [
+    4
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "pedra",
+   "frames": [
+    5
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "rocha",
+   "frames": [
+    6
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "cobre",
+   "frames": [
+    7
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "ferro",
+   "frames": [
+    8
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "geodo",
+   "frames": [
+    9
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "toco",
+   "frames": [
+    10
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "tronco",
+   "frames": [
+    11
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": [
+    8,
+    24,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "capim",
+   "frames": [
+    12
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "papoula",
+   "frames": [
+    13
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "dente_de_leao",
+   "frames": [
+    14
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "malva",
+   "frames": [
+    15
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "margarida",
+   "frames": [
+    16
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "hibisco",
+   "frames": [
+    17
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "cogumelos",
+   "frames": [
+    18
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  },
+  {
+   "name": "taboa",
+   "frames": [
+    19
+   ],
+   "fps": 1,
+   "mode": "once",
+   "anchor": [
+    16,
+    30
+   ],
+   "collision": null
+  }
+ ]
+}

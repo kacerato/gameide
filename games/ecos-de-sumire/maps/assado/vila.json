@@ -1,0 +1,15 @@
+{
+ "versao": 1,
+ "hash": 1601307210,
+ "tileset": "assets/tmp/ilha-papel.png",
+ "camadas": {
+  "cor": {
+   "baixo": "maps/assado/vila_baixo_cor.png",
+   "acima": "maps/assado/vila_acima_cor.png"
+  },
+  "semcor": {
+   "baixo": "maps/assado/vila_baixo_semcor.png",
+   "acima": "maps/assado/vila_acima_semcor.png"
+  }
+ }
+}

@@ -1,0 +1,519 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/itens.atlas.json",
+ "clips": [
+  {
+   "name": "enxada",
+   "frames": [
+    "enxada"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "regador",
+   "frames": [
+    "regador"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "machado",
+   "frames": [
+    "machado"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "picareta",
+   "frames": [
+    "picareta"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "foice",
+   "frames": [
+    "foice"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "vara",
+   "frames": [
+    "vara"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "madeira",
+   "frames": [
+    "madeira"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pedra",
+   "frames": [
+    "pedra"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "fibra",
+   "frames": [
+    "fibra"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carvao",
+   "frames": [
+    "carvao"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "minerio_cobre",
+   "frames": [
+    "minerio_cobre"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "minerio_ferro",
+   "frames": [
+    "minerio_ferro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "barra_cobre",
+   "frames": [
+    "barra_cobre"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "barra_ferro",
+   "frames": [
+    "barra_ferro"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cristal",
+   "frames": [
+    "cristal"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "seiva",
+   "frames": [
+    "seiva"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "maca",
+   "frames": [
+    "maca"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "amora",
+   "frames": [
+    "amora"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cogumelo",
+   "frames": [
+    "cogumelo"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "concha",
+   "frames": [
+    "concha"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "coral",
+   "frames": [
+    "coral"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "flor_silvestre",
+   "frames": [
+    "flor_silvestre"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "torta_maca",
+   "frames": [
+    "torta_maca"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cha_ervas",
+   "frames": [
+    "cha_ervas"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pao_milho",
+   "frames": [
+    "pao_milho"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "geleia_morango",
+   "frames": [
+    "geleia_morango"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sopa_abobora",
+   "frames": [
+    "sopa_abobora"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bolo_cenoura",
+   "frames": [
+    "bolo_cenoura"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cerca",
+   "frames": [
+    "cerca"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "espantalho",
+   "frames": [
+    "espantalho"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "aspersor",
+   "frames": [
+    "aspersor"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bau",
+   "frames": [
+    "bau"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "adubo",
+   "frames": [
+    "adubo"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "adubo_bom",
+   "frames": [
+    "adubo_bom"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "caminho_pedra",
+   "frames": [
+    "caminho_pedra"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tocha",
+   "frames": [
+    "tocha"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo",
+   "frames": [
+    "nabo"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_nabo",
+   "frames": [
+    "semente_nabo"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura",
+   "frames": [
+    "cenoura"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_cenoura",
+   "frames": [
+    "semente_cenoura"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata",
+   "frames": [
+    "batata"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_batata",
+   "frames": [
+    "semente_batata"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango",
+   "frames": [
+    "morango"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_morango",
+   "frames": [
+    "semente_morango"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate",
+   "frames": [
+    "tomate"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_tomate",
+   "frames": [
+    "semente_tomate"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho",
+   "frames": [
+    "milho"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_milho",
+   "frames": [
+    "semente_milho"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora",
+   "frames": [
+    "abobora"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_abobora",
+   "frames": [
+    "semente_abobora"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol",
+   "frames": [
+    "girassol"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_girassol",
+   "frames": [
+    "semente_girassol"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia",
+   "frames": [
+    "melancia"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_melancia",
+   "frames": [
+    "semente_melancia"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva",
+   "frames": [
+    "uva"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "semente_uva",
+   "frames": [
+    "semente_uva"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sardinha",
+   "frames": [
+    "sardinha"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tilapia",
+   "frames": [
+    "tilapia"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "robalo",
+   "frames": [
+    "robalo"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "linguado",
+   "frames": [
+    "linguado"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carpa",
+   "frames": [
+    "carpa"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "bagre",
+   "frames": [
+    "bagre"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "peixe_lua",
+   "frames": [
+    "peixe_lua"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "enguia_cega",
+   "frames": [
+    "enguia_cega"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

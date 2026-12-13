@@ -1,0 +1,271 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/retratos.atlas.json",
+ "clips": [
+  {
+   "name": "sumi_neutro",
+   "frames": [
+    "sumi_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sumi_feliz",
+   "frames": [
+    "sumi_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "sumi_triste",
+   "frames": [
+    "sumi_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "orihime_neutro",
+   "frames": [
+    "orihime_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "orihime_feliz",
+   "frames": [
+    "orihime_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "orihime_triste",
+   "frames": [
+    "orihime_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kaito_neutro",
+   "frames": [
+    "kaito_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kaito_feliz",
+   "frames": [
+    "kaito_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kaito_triste",
+   "frames": [
+    "kaito_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ume_neutro",
+   "frames": [
+    "ume_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ume_feliz",
+   "frames": [
+    "ume_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ume_triste",
+   "frames": [
+    "ume_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ren_neutro",
+   "frames": [
+    "ren_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ren_feliz",
+   "frames": [
+    "ren_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ren_triste",
+   "frames": [
+    "ren_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nagi_neutro",
+   "frames": [
+    "nagi_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nagi_feliz",
+   "frames": [
+    "nagi_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nagi_triste",
+   "frames": [
+    "nagi_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "iro_neutro",
+   "frames": [
+    "iro_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "iro_feliz",
+   "frames": [
+    "iro_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "iro_triste",
+   "frames": [
+    "iro_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "momo_neutro",
+   "frames": [
+    "momo_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "momo_feliz",
+   "frames": [
+    "momo_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "momo_triste",
+   "frames": [
+    "momo_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "akari_neutro",
+   "frames": [
+    "akari_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "akari_feliz",
+   "frames": [
+    "akari_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "akari_triste",
+   "frames": [
+    "akari_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ao_neutro",
+   "frames": [
+    "ao_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ao_feliz",
+   "frames": [
+    "ao_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "ao_triste",
+   "frames": [
+    "ao_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kiyo_neutro",
+   "frames": [
+    "kiyo_neutro_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kiyo_feliz",
+   "frames": [
+    "kiyo_feliz_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "kiyo_triste",
+   "frames": [
+    "kiyo_triste_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

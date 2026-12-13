@@ -1,0 +1,22 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/bandeira.atlas.json",
+ "clips": [
+  {
+   "name": "bandeira",
+   "frames": [
+    "bandeira_0",
+    "bandeira_1",
+    "bandeira_2",
+    "bandeira_3",
+    "bandeira_4",
+    "bandeira_5",
+    "bandeira_6",
+    "bandeira_7"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  }
+ ]
+}

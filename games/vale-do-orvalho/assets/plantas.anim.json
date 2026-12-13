@@ -1,0 +1,423 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/plantas.atlas.json",
+ "clips": [
+  {
+   "name": "nabo_0",
+   "frames": [
+    "nabo_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_1",
+   "frames": [
+    "nabo_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_2",
+   "frames": [
+    "nabo_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_3",
+   "frames": [
+    "nabo_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "nabo_4",
+   "frames": [
+    "nabo_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_0",
+   "frames": [
+    "cenoura_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_1",
+   "frames": [
+    "cenoura_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_2",
+   "frames": [
+    "cenoura_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_3",
+   "frames": [
+    "cenoura_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "cenoura_4",
+   "frames": [
+    "cenoura_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_0",
+   "frames": [
+    "batata_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_1",
+   "frames": [
+    "batata_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_2",
+   "frames": [
+    "batata_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_3",
+   "frames": [
+    "batata_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "batata_4",
+   "frames": [
+    "batata_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_0",
+   "frames": [
+    "morango_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_1",
+   "frames": [
+    "morango_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_2",
+   "frames": [
+    "morango_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_3",
+   "frames": [
+    "morango_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morango_4",
+   "frames": [
+    "morango_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_0",
+   "frames": [
+    "tomate_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_1",
+   "frames": [
+    "tomate_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_2",
+   "frames": [
+    "tomate_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_3",
+   "frames": [
+    "tomate_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tomate_4",
+   "frames": [
+    "tomate_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_0",
+   "frames": [
+    "milho_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_1",
+   "frames": [
+    "milho_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_2",
+   "frames": [
+    "milho_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_3",
+   "frames": [
+    "milho_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "milho_4",
+   "frames": [
+    "milho_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_0",
+   "frames": [
+    "abobora_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_1",
+   "frames": [
+    "abobora_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_2",
+   "frames": [
+    "abobora_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_3",
+   "frames": [
+    "abobora_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "abobora_4",
+   "frames": [
+    "abobora_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_0",
+   "frames": [
+    "girassol_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_1",
+   "frames": [
+    "girassol_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_2",
+   "frames": [
+    "girassol_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_3",
+   "frames": [
+    "girassol_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "girassol_4",
+   "frames": [
+    "girassol_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_0",
+   "frames": [
+    "melancia_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_1",
+   "frames": [
+    "melancia_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_2",
+   "frames": [
+    "melancia_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_3",
+   "frames": [
+    "melancia_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "melancia_4",
+   "frames": [
+    "melancia_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_0",
+   "frames": [
+    "uva_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_1",
+   "frames": [
+    "uva_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_2",
+   "frames": [
+    "uva_2"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_3",
+   "frames": [
+    "uva_3"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "uva_4",
+   "frames": [
+    "uva_4"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "murcha",
+   "frames": [
+    "murcha"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "morta",
+   "frames": [
+    "morta"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

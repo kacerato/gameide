@@ -1,0 +1,59 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/tmp/corvo.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 24,
+  "cellH": 24,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "corvo_0",
+   "x": 0,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "corvo_1",
+   "x": 24,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "corvo_2",
+   "x": 48,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "corvo_3",
+   "x": 72,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "corvo_4",
+   "x": 96,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "corvo_5",
+   "x": 120,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  }
+ ]
+}

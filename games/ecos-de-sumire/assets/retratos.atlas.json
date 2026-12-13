@@ -1,0 +1,248 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/retratos.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 48,
+  "cellH": 48,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "sumire_neutro",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "sumire_feliz",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "sumire_triste",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "anciao_neutro",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "anciao_feliz",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "anciao_triste",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lojista_neutro",
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lojista_feliz",
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "lojista_triste",
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "carteiro_neutro",
+   "x": 0,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "carteiro_feliz",
+   "x": 48,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "carteiro_triste",
+   "x": 96,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "menina_neutro",
+   "x": 0,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "menina_feliz",
+   "x": 48,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "menina_triste",
+   "x": 96,
+   "y": 192,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pescador_neutro",
+   "x": 0,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pescador_feliz",
+   "x": 48,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "pescador_triste",
+   "x": 96,
+   "y": 240,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "tecela_neutro",
+   "x": 0,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "tecela_feliz",
+   "x": 48,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "tecela_triste",
+   "x": 96,
+   "y": 288,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guarda_neutro",
+   "x": 0,
+   "y": 336,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guarda_feliz",
+   "x": 48,
+   "y": 336,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "guarda_triste",
+   "x": 96,
+   "y": 336,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "monge_neutro",
+   "x": 0,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "monge_feliz",
+   "x": 48,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "monge_triste",
+   "x": 96,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ferreira_neutro",
+   "x": 0,
+   "y": 432,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ferreira_feliz",
+   "x": 48,
+   "y": 432,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "ferreira_triste",
+   "x": 96,
+   "y": 432,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "poeta_neutro",
+   "x": 0,
+   "y": 480,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "poeta_feliz",
+   "x": 48,
+   "y": 480,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "poeta_triste",
+   "x": 96,
+   "y": 480,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/mundo/arvores.atlas.json",
+ "clips": [
+  {
+   "name": "macieira_primavera",
+   "frames": [
+    "macieira_primavera_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "macieira_verao",
+   "frames": [
+    "macieira_verao_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "macieira_outono",
+   "frames": [
+    "macieira_outono_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "macieira_inverno",
+   "frames": [
+    "macieira_inverno_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pinheiro_primavera",
+   "frames": [
+    "pinheiro_primavera_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pinheiro_verao",
+   "frames": [
+    "pinheiro_verao_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pinheiro_outono",
+   "frames": [
+    "pinheiro_outono_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "pinheiro_inverno",
+   "frames": [
+    "pinheiro_inverno_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carvalho_primavera",
+   "frames": [
+    "carvalho_primavera_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carvalho_verao",
+   "frames": [
+    "carvalho_verao_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carvalho_outono",
+   "frames": [
+    "carvalho_outono_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "carvalho_inverno",
+   "frames": [
+    "carvalho_inverno_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  }
+ ]
+}

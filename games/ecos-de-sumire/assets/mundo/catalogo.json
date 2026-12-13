@@ -1,0 +1,435 @@
+{
+ "id": "ecos-de-sumire",
+ "license": "CC0-1.0",
+ "sampling": "nearest",
+ "outline": "#3F2631",
+ "tileset": "assets/tileset.json",
+ "entries": [
+  {
+   "key": "terrenos/papel_dourado",
+   "path": "assets/mundo/terrenos/papel_dourado",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/jardim_rubro",
+   "path": "assets/mundo/terrenos/jardim_rubro",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/canal_da_tinta",
+   "path": "assets/mundo/terrenos/canal_da_tinta",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 224,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/passarela_de_bambu",
+   "path": "assets/mundo/terrenos/passarela_de_bambu",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/musgo",
+   "path": "assets/mundo/terrenos/musgo",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/lago_de_jade",
+   "path": "assets/mundo/terrenos/lago_de_jade",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 224,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/tatame",
+   "path": "assets/mundo/terrenos/tatame",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/laca_do_templo",
+   "path": "assets/mundo/terrenos/laca_do_templo",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/muralha_do_templo",
+   "path": "assets/mundo/terrenos/muralha_do_templo",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "terrenos/caminho_do_santuario",
+   "path": "assets/mundo/terrenos/caminho_do_santuario",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 56,
+   "clips": 56
+  },
+  {
+   "key": "modulos",
+   "path": "assets/mundo/modulos",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 8,
+   "clips": 8
+  },
+  {
+   "key": "moradores/orihime",
+   "path": "assets/mundo/moradores/orihime",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/kaito",
+   "path": "assets/mundo/moradores/kaito",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/ume",
+   "path": "assets/mundo/moradores/ume",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/ren",
+   "path": "assets/mundo/moradores/ren",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/nagi",
+   "path": "assets/mundo/moradores/nagi",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/iro",
+   "path": "assets/mundo/moradores/iro",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/momo",
+   "path": "assets/mundo/moradores/momo",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/akari",
+   "path": "assets/mundo/moradores/akari",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/ao",
+   "path": "assets/mundo/moradores/ao",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "moradores/kiyo",
+   "path": "assets/mundo/moradores/kiyo",
+   "columns": 6,
+   "width": 16,
+   "height": 24,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "mensageira",
+   "path": "assets/mundo/mensageira",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 144,
+   "clips": 24
+  },
+  {
+   "key": "retratos",
+   "path": "assets/mundo/retratos",
+   "columns": 3,
+   "width": 48,
+   "height": 48,
+   "frames": 33,
+   "clips": 33
+  },
+  {
+   "key": "inimigos/tsuru",
+   "path": "assets/mundo/inimigos/tsuru",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/raposa",
+   "path": "assets/mundo/inimigos/raposa",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/lanterna",
+   "path": "assets/mundo/inimigos/lanterna",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/kappa",
+   "path": "assets/mundo/inimigos/kappa",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/leque",
+   "path": "assets/mundo/inimigos/leque",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/gota_de_tinta",
+   "path": "assets/mundo/inimigos/gota_de_tinta",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/tanuki",
+   "path": "assets/mundo/inimigos/tanuki",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/vespa",
+   "path": "assets/mundo/inimigos/vespa",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/mascara",
+   "path": "assets/mundo/inimigos/mascara",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/carpa",
+   "path": "assets/mundo/inimigos/carpa",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/bambu",
+   "path": "assets/mundo/inimigos/bambu",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "inimigos/aranha_de_papel",
+   "path": "assets/mundo/inimigos/aranha_de_papel",
+   "columns": 6,
+   "width": 32,
+   "height": 32,
+   "frames": 72,
+   "clips": 12
+  },
+  {
+   "key": "chefes/kitsune_das_dobras",
+   "path": "assets/mundo/chefes/kitsune_das_dobras",
+   "columns": 8,
+   "width": 80,
+   "height": 80,
+   "frames": 72,
+   "clips": 9
+  },
+  {
+   "key": "chefes/guardiao_de_jade",
+   "path": "assets/mundo/chefes/guardiao_de_jade",
+   "columns": 8,
+   "width": 80,
+   "height": 80,
+   "frames": 72,
+   "clips": 9
+  },
+  {
+   "key": "paisagem",
+   "path": "assets/mundo/paisagem",
+   "columns": 4,
+   "width": 48,
+   "height": 48,
+   "frames": 8,
+   "clips": 8
+  },
+  {
+   "key": "efeitos",
+   "path": "assets/mundo/efeitos",
+   "columns": 8,
+   "width": 32,
+   "height": 32,
+   "frames": 48,
+   "clips": 6
+  },
+  {
+   "key": "ui/icones",
+   "path": "assets/mundo/ui/icones",
+   "columns": 8,
+   "width": 16,
+   "height": 16,
+   "frames": 16,
+   "clips": 16
+  },
+  {
+   "key": "ui/slot",
+   "path": "assets/mundo/ui/slot",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "key": "ui/minimapa",
+   "path": "assets/mundo/ui/minimapa",
+   "width": 64,
+   "height": 56
+  },
+  {
+   "key": "ui/dialogo",
+   "path": "assets/mundo/ui/dialogo",
+   "width": 304,
+   "height": 64
+  },
+  {
+   "key": "ui/dialogo_exemplo",
+   "path": "assets/mundo/ui/dialogo_exemplo",
+   "width": 304,
+   "height": 64
+  },
+  {
+   "key": "ui/hud",
+   "path": "assets/mundo/ui/hud",
+   "width": 320,
+   "height": 58
+  },
+  {
+   "key": "jogo/sumire",
+   "path": "assets/sumire",
+   "columns": 6,
+   "width": 16,
+   "height": 16,
+   "frames": 168,
+   "clips": 28
+  },
+  {
+   "key": "jogo/npcs",
+   "path": "assets/npcs",
+   "columns": 6,
+   "width": 16,
+   "height": 16,
+   "frames": 240,
+   "clips": 40
+  },
+  {
+   "key": "jogo/retratos",
+   "path": "assets/retratos",
+   "columns": 3,
+   "width": 48,
+   "height": 48,
+   "frames": 33,
+   "clips": 33
+  },
+  {
+   "key": "jogo/ui",
+   "path": "assets/ui",
+   "columns": 13,
+   "width": 16,
+   "height": 16,
+   "frames": 13,
+   "clips": 13
+  }
+ ]
+}
