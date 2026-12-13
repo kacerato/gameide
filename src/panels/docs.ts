@@ -7,7 +7,7 @@ import { debounce, h } from '../ui/dom';
 
 /** Integrated documentation browser for the active framework (offline, from extension docs). */
 export const docsPanel: PanelContribution = {
-  id: 'docs', title: 'Docs', icon: '📖', location: 'more', order: 60,
+  id: 'docs', title: 'Docs', icon: 'book', location: 'more', order: 60,
   mount(el, ctx) {
     el.classList.add('docs-panel');
     const input = h('input', { class: 'input', placeholder: 'Buscar na API… (ex: graphics.draw)', autocapitalize: 'off', autocorrect: 'off' }) as HTMLInputElement;
@@ -35,7 +35,7 @@ export const docsPanel: PanelContribution = {
     const show = (d: ApiDoc) => {
       list.hidden = true; detail.hidden = false;
       detail.replaceChildren(
-        h('button', { class: 'btn small', onclick: () => render() }, '‹ Voltar'),
+        h('button', { class: 'btn small ghost', onclick: () => render() }, 'Voltar à lista'),
         renderDoc(d),
         h('div', { class: 'row gap' },
           d.example && h('button', { class: 'btn small', onclick: () => ctx.workbench.activeEditor()?.insert(d.example!) }, 'Inserir exemplo'),

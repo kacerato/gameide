@@ -2,12 +2,13 @@ import { VFS, vfs } from '../core/fs';
 import { project } from '../core/project';
 import { registry } from '../core/registry';
 import type { Notifier } from '../core/types';
-import { debounce, h, onLongPress } from './dom';
+import { debounce, h, icon, onLongPress } from './dom';
 import type { Shell } from './shell';
 
 const FILE_ICONS: [RegExp, string][] = [
-  [/\.lua$/, '🌙'], [/\.cs$/, '#'], [/\.(png|jpe?g|gif|bmp|webp)$/i, '🖼'], [/\.(wav|ogg|mp3|flac)$/i, '🔊'], [/\.(ttf|otf|fnt)$/i, '🔤'],
-  [/\.(glsl|frag|vert|fx|shader)$/i, '✨'], [/\.scene\.json$/, '▦'], [/\.json$/, '{}'], [/\.(tmx|tilemap\.json)$/, '▤'], [/\.md$/, '📝'],
+  [/\.lua$/, 'moon'], [/\.cs$/, 'hash'], [/\.(png|jpe?g|gif|bmp|webp)$/i, 'image'], [/\.(wav|ogg|mp3|flac)$/i, 'sound'], [/\.(ttf|otf|fnt)$/i, 'font'],
+  [/\.(glsl|frag|vert|fx|shader)$/i, 'prism'], [/\.scene\.json$/, 'scene'], [/\.(tmx|tilemap\.json)$/, 'tilemap'], [/\.particles\.json$/, 'particles'],
+  [/\.anim\.json$/, 'anim'], [/\.json$/, 'braces'],
 ];
 
 /** File explorer drawer: tree, create/rename/delete/move, import from device. */
@@ -22,13 +23,13 @@ export class Explorer {
     const fileInput = h('input', { type: 'file', multiple: true, hidden: true, onchange: (e: Event) => void this.importFiles((e.target as HTMLInputElement).files!) }) as HTMLInputElement;
     this.el.append(
       h('div', { class: 'explorer-head' },
-        h('b', null, 'Arquivos'),
-        h('button', { class: 'tb-btn', title: 'Novo arquivo', onclick: () => void this.newFile(this.targetDir()) }, '+📄'),
-        h('button', { class: 'tb-btn', title: 'Nova pasta', onclick: () => void this.newFolder(this.targetDir()) }, '+📁'),
-        h('button', { class: 'tb-btn', title: 'Importar do dispositivo', onclick: () => fileInput.click() }, '⤓'),
+        h('b', null, project.manifest?.name ?? 'Arquivos'),
+        h('button', { class: 'tb-btn', title: 'Novo arquivo', 'aria-label': 'Novo arquivo', onclick: () => void this.newFile(this.targetDir()) }, icon('file')),
+        h('button', { class: 'tb-btn', title: 'Nova pasta', 'aria-label': 'Nova pasta', onclick: () => void this.newFolder(this.targetDir()) }, icon('folder')),
+        h('button', { class: 'tb-btn', title: 'Importar do dispositivo', 'aria-label': 'Importar do dispositivo', onclick: () => fileInput.click() }, icon('download')),
         fileInput),
       this.tree,
-      h('div', { class: 'explorer-foot' }, h('button', { class: 'btn small', onclick: () => { this.shell.toggleDrawer(false); (window as any).gameide?.showProjects(); } }, '← Projetos')));
+      h('div', { class: 'explorer-foot' }, h('button', { class: 'btn small ghost', onclick: () => { this.shell.toggleDrawer(false); (window as any).gameide?.showProjects(); } }, icon('back'), 'Todos os projetos')));
   }
 
   private targetDir(): string {
@@ -45,8 +46,8 @@ export class Explorer {
         if (e.name === '.git') continue;
         const rel = VFS.relative(root, e.path);
         const row = h('div', { class: 'tree-row' + (this.selected === (e.dir ? rel + '/' : rel) ? ' sel' : ''), style: { paddingLeft: 10 + depth * 14 + 'px' } },
-          h('span', { class: 'tw' }, e.dir ? (this.open.has(rel) ? '▾' : '▸') : ''),
-          h('span', { class: 'fi' }, e.dir ? '📁' : FILE_ICONS.find(([re]) => re.test(e.name))?.[1] ?? '📄'),
+          h('span', { class: 'tw' }, e.dir ? icon(this.open.has(rel) ? 'down' : 'right') : ''),
+          icon(e.dir ? (this.open.has(rel) ? 'folderopen' : 'folder') : FILE_ICONS.find(([re]) => re.test(e.name))?.[1] ?? 'file', 'fi'),
           h('span', { class: 'fn' }, e.name));
         row.addEventListener('click', () => {
           this.selected = e.dir ? rel + '/' : rel;

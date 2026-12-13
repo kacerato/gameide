@@ -7,7 +7,12 @@ const KEY = 'gameide.externalExtensions';
 /** Activate an extension: register contributions and call activate(). */
 export async function activate(ext: Extension): Promise<void> {
   registry.addExtension(ext);
-  try { await ext.activate?.(createContext(ext.id)); } catch (e) { console.error(`activate ${ext.id} failed`, e); }
+  // one slow or broken extension must never block the IDE from starting
+  const timeout = new Promise<'timeout'>((r) => setTimeout(() => r('timeout'), 4000));
+  try {
+    const r = await Promise.race([Promise.resolve(ext.activate?.(createContext(ext.id))), timeout]);
+    if (r === 'timeout') console.warn(`activate ${ext.id} demorou mais de 4s; seguindo sem esperar`);
+  } catch (e) { console.error(`activate ${ext.id} failed`, e); }
 }
 
 /**

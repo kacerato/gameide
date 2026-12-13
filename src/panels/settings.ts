@@ -12,7 +12,7 @@ const LABELS: Record<string, string> = {
 
 /** Settings: IDE preferences + project manifest (resolution, orientation, package id). */
 export const settingsPanel: PanelContribution = {
-  id: 'settings', title: 'Configurações', icon: '⚙', location: 'more', order: 90,
+  id: 'settings', title: 'Configurações', icon: 'gear', location: 'more', order: 90,
   mount(el, ctx) {
     el.classList.add('settings-panel', 'scroll');
     const render = () => {

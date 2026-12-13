@@ -106,7 +106,7 @@ export async function discoverBuiltins(): Promise<Extension[]> {
   const load = async (mods: Record<string, () => Promise<{ default: Extension }>>) => {
     await Promise.all(Object.entries(mods).map(async ([path, imp]) => {
       try {
-        const m = await imp();
+        const m = await Promise.race([imp(), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout ao importar')), 8000))]);
         if (m?.default) out.push(m.default);
       } catch (e) {
         console.error(`Failed to load extension ${path}`, e);

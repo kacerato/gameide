@@ -57,7 +57,7 @@ export class Shell implements Workbench {
 
   private registerCorePanels() {
     const codePanel: PanelContribution = {
-      id: 'code', title: 'Código', icon: icon('code').textContent!, location: 'nav', order: 0,
+      id: 'code', title: 'Código', icon: 'code', location: 'nav', order: 0,
       mount: (el) => this.mountCodePanel(el),
       onShow: () => this.editor?.view.requestMeasure(),
     };
@@ -85,20 +85,20 @@ export class Shell implements Workbench {
   }
 
   private renderAccessory() {
-    const k = (label: string, fn: () => void, cls = '') => h('button', { class: 'akey ' + cls, onpointerdown: (e: Event) => { e.preventDefault(); fn(); } }, label);
+    const k = (label: string | HTMLElement, fn: () => void, cls = '') => h('button', { class: 'akey ' + cls, onpointerdown: (e: Event) => { e.preventDefault(); fn(); } }, label);
     const ins = (s: string) => () => this.editor.insert(s);
     this.accessory.replaceChildren(
       h('div', { class: 'akeys' },
-        k('⇥', () => this.editor.key('tab')), k('←', () => this.editor.key('left')), k('→', () => this.editor.key('right')),
+        k('tab', () => this.editor.key('tab'), 'wide'), k(icon('back'), () => this.editor.key('left')), k(icon('right'), () => this.editor.key('right')),
         ...['(', ')', '{', '}', '[', ']', '=', '.', ',', ':', '"', "'", '+', '-', '*', '/', '<', '>', '#', '_', '~', ';', '!', '&', '|'].map((c) => k(c, ins(c))),
       ),
       h('div', { class: 'akeys actions' },
-        k(icon('undo').textContent!, () => this.editor.key('undo')), k(icon('redo').textContent!, () => this.editor.key('redo')),
-        k('Aa', () => this.editor.key('complete'), 'wide'), k(icon('search').textContent!, () => this.editor.key('search')),
-        k('//', () => this.editor.key('comment')), k(icon('format').textContent!, () => void this.editor.format()),
-        k(icon('outline').textContent!, () => this.showOutline()), k(icon('def').textContent!, () => void this.goToDefinition()),
-        k(icon('rename').textContent!, () => void this.rename()), k('⚑', () => this.codeActions()),
-        k(icon('save').textContent!, () => void this.editor.save()),
+        k(icon('undo'), () => this.editor.key('undo')), k(icon('redo'), () => this.editor.key('redo')),
+        k('abc', () => this.editor.key('complete'), 'wide'), k(icon('search'), () => this.editor.key('search')),
+        k('//', () => this.editor.key('comment')), k(icon('format'), () => void this.editor.format()),
+        k(icon('outline'), () => this.showOutline()), k(icon('def'), () => void this.goToDefinition()),
+        k(icon('rename'), () => void this.rename()), k(icon('code'), () => this.codeActions()),
+        k(icon('save'), () => void this.editor.save()),
       ),
     );
     this.accessory.hidden = !settings.get('editor.accessoryBar');
@@ -107,10 +107,10 @@ export class Shell implements Workbench {
   private renderNav() {
     const panels = registry.panels.filter((p) => p.location === 'nav').sort((a, b) => (a.order ?? 50) - (b.order ?? 50)).slice(0, 5);
     this.nav.replaceChildren(
-      ...panels.map((p) => h('button', { class: 'nav-btn' + (this.current === p.id ? ' on' : ''), onclick: () => this.showPanel(p.id) },
-        h('span', { class: 'ico' }, p.icon), h('small', null, p.title))),
+      ...panels.map((p) => h('button', { class: 'nav-btn' + (this.current === p.id ? ' on' : ''), onclick: () => this.showPanel(p.id), 'aria-current': this.current === p.id ? 'page' : null },
+        icon(p.icon), h('small', null, p.title))),
       h('button', { class: 'nav-btn' + (panels.some((p) => p.id === this.current) ? '' : ' on'), onclick: () => this.showMore() },
-        h('span', { class: 'ico' }, icon('more').textContent!), h('small', null, 'Mais')),
+        icon('more'), h('small', null, 'Mais')),
     );
   }
 
@@ -118,8 +118,8 @@ export class Shell implements Workbench {
     const navIds = new Set(registry.panels.filter((p) => p.location === 'nav').sort((a, b) => (a.order ?? 50) - (b.order ?? 50)).slice(0, 5).map((p) => p.id));
     const items = registry.panels.filter((p) => !navIds.has(p.id)).sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
     this.sheet('Mais', (el, close) => {
-      el.append(h('div', { class: 'grid-menu' }, ...items.map((p) => h('button', { class: 'grid-item', onclick: () => { close(); this.showPanel(p.id); } }, h('span', { class: 'ico big' }, p.icon), h('span', null, p.title))),
-        h('button', { class: 'grid-item', onclick: () => { close(); this.commandPalette(); } }, h('span', { class: 'ico big' }, '⌘'), h('span', null, 'Comandos'))));
+      el.append(h('div', { class: 'grid-menu' }, ...items.map((p) => h('button', { class: 'grid-item', onclick: () => { close(); this.showPanel(p.id); } }, icon(p.icon, 'big'), h('span', null, p.title))),
+        h('button', { class: 'grid-item', onclick: () => { close(); this.commandPalette(); } }, icon('search', 'big'), h('span', null, 'Comandos'))));
     });
   }
 
@@ -153,7 +153,7 @@ export class Shell implements Workbench {
       h('button', { class: 'tb-btn', onclick: () => this.toggleDrawer(), title: 'Arquivos' }, icon('files')),
       h('div', { class: 'tb-title', onclick: () => events.emit('app:projects', {}) },
         h('b', null, m?.name ?? 'GameIDE'),
-        fw && h('span', { class: 'fw-badge', style: { background: fw.color ?? '#555' } }, fw.icon ?? '', ' ', fw.name)),
+        fw && h('span', { class: 'fw-badge', style: { background: fw.color ?? '#555' } }, fw.name)),
       h('button', { class: 'tb-btn', onclick: () => this.commandPalette(), title: 'Comandos' }, icon('search')),
       running
         ? h('button', { class: 'tb-btn run on', onclick: () => preview.stop(), title: 'Parar' }, icon('stop'))
@@ -225,7 +225,7 @@ export class Shell implements Workbench {
       const dirty = t.kind === 'text' && this.editor.isDirty(t.path);
       const el = h('div', { class: 'tab' + (t.path === this.activeTab ? ' on' : ''), onclick: () => this.openFile(t.path) },
         h('span', null, VFS.basename(t.path)), dirty && h('i', { class: 'dot' }),
-        h('button', { class: 'tab-x', onclick: (e: Event) => { e.stopPropagation(); this.closeFile(t.path); } }, '×'));
+        h('button', { class: 'tab-x', onclick: (e: Event) => { e.stopPropagation(); this.closeFile(t.path); }, 'aria-label': 'Fechar aba' }, icon('close')));
       onLongPress(el, () => this.tabMenu(t));
       return el;
     }));
@@ -355,7 +355,7 @@ export class Shell implements Workbench {
     const body = h('div', { class: 'sheet-body' });
     const back = h('div', { class: 'modal-back' });
     const close = () => back.remove();
-    const sheet = h('div', { class: 'modal sheet' }, h('div', { class: 'sheet-head' }, h('b', null, title), h('button', { class: 'tb-btn', onclick: close }, '✕')), body);
+    const sheet = h('div', { class: 'modal sheet' }, h('div', { class: 'sheet-head' }, h('b', null, title), h('button', { class: 'tb-btn', onclick: close, 'aria-label': 'Fechar' }, icon('close'))), body);
     back.append(sheet);
     back.addEventListener('pointerdown', (e) => { if (e.target === back) close(); });
     this.root.append(back);

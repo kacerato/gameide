@@ -14,7 +14,7 @@ import { fill, h, icon } from '../ui/dom';
  * transport (web iframe or native runtime).
  */
 export const previewPanel: PanelContribution = {
-  id: 'preview', title: 'Preview', icon: '▶', location: 'nav', order: 10,
+  id: 'preview', title: 'Jogo', icon: 'play', location: 'nav', order: 10,
   mount(el, ctx) {
     el.classList.add('preview-panel');
     const toolbar = h('div', { class: 'pv-toolbar' });
@@ -54,9 +54,9 @@ export const previewPanel: PanelContribution = {
         tb(icon('restart'), 'Reiniciar', () => void ctx.workbench.saveAll().then(() => preview.restart())),
         running && tb(icon('stop'), 'Parar', () => preview.stop()),
         tb(icon('reload'), caps?.hotReload ? 'Hot reload (ligado/desligado)' : 'Hot reload não suportado: reinicia ao salvar', () => { settings.set('preview.hotReload', !settings.get('preview.hotReload')); renderToolbar(); }, !!settings.get('preview.hotReload') && !!caps?.hotReload),
-        tb(h('span', { class: 'ico' }, '📱'), 'Resolução', () => void pickResolution()),
+        tb(icon('phone'), 'Resolução', () => void pickResolution()),
         tb(icon('rotate'), 'Girar orientação', () => { const r = preview.effectiveResolution(); preview.landscape = !(r.width > r.height); preview.setResolution(preview.resolution); fitDevice(); }),
-        tb(h('span', { class: 'ico' }, settings.get('preview.scaleMode') === 'pixel' ? '▦' : settings.get('preview.scaleMode') === 'native' ? '1:1' : '⤢'), 'Escala', () => {
+        tb(h('span', { class: 'tb-text' }, ({ fit: 'Ajustar', pixel: 'Pixel', native: '1:1' } as Record<string, string>)[settings.get<string>('preview.scaleMode')!] ?? 'Ajustar'), 'Escala', () => {
           const order = ['fit', 'pixel', 'native'];
           const next = order[(order.indexOf(settings.get<string>('preview.scaleMode')!) + 1) % 3];
           settings.set('preview.scaleMode', next); webOptions({ scaleMode: next }); ctx.notify.info({ fit: 'Ajustar', pixel: 'Pixel perfeito', native: '1:1' }[next]!); renderToolbar();
@@ -125,8 +125,8 @@ export const previewPanel: PanelContribution = {
       const external = preview.active?.presentation === 'external';
       placeholder.replaceChildren(h('div', null,
         external && (st === 'running' || st === 'paused') ? h('p', null, `Executando em: ${preview.active!.label}`) : null,
-        h('button', { class: 'btn primary big', onclick: () => void (window as any).gameide.shell.run() }, '▶ Executar'),
-        h('button', { class: 'btn', onclick: () => void (window as any).gameide.shell.run({ stopOnEntry: true }) }, '🐞 Depurar (parar no início)'),
+        h('button', { class: 'btn primary big', onclick: () => void (window as any).gameide.shell.run() }, icon('play'), 'Executar'),
+        h('button', { class: 'btn', onclick: () => void (window as any).gameide.shell.run({ stopOnEntry: true }) }, icon('bug'), 'Depurar desde o início'),
         st === 'error' ? h('p', { class: 'err' }, 'O jogo parou com erro. Veja o console.') : null));
       if (external && (st === 'running' || st === 'paused')) placeholder.hidden = false;
     };
@@ -136,7 +136,7 @@ export const previewPanel: PanelContribution = {
       debugBar.hidden = s.status !== 'paused';
       if (s.status !== 'paused') return;
       fill(debugBar, 
-        h('span', { class: 'pv-where', onclick: () => s.file && ctx.workbench.openFile(s.file, { line: s.line }) }, `⏸ ${s.reason ?? ''} ${s.file ?? ''}:${s.line ?? ''}`),
+        h('span', { class: 'pv-where', onclick: () => s.file && ctx.workbench.openFile(s.file, { line: s.line }) }, `Pausado em ${s.file ?? ''}:${s.line ?? ''}`),
         h('button', { class: 'tb-btn', title: 'Continuar', onclick: () => debug.continue() }, icon('cont')),
         h('button', { class: 'tb-btn', title: 'Passar por cima', onclick: () => debug.step('over') }, icon('step')),
         h('button', { class: 'tb-btn', title: 'Entrar', onclick: () => debug.step('into') }, icon('into')),
@@ -169,7 +169,7 @@ export const previewPanel: PanelContribution = {
       events.on('runtime:event', (ev: RuntimeEvent) => {
         if (ev.type === 'error') ctx.notify.error(ev.message.split('\n')[0], ev.file ? { label: 'Ir para', run: () => void ctx.workbench.openFile(ev.file!, { line: ev.line }) } : undefined);
         if (ev.type === 'hotReloaded' && !ev.ok && settings.get('preview.autoRestart')) void preview.restart();
-        if (ev.type === 'hotReloaded' && ev.ok) ctx.notify.info('⚡ Hot reload aplicado');
+        if (ev.type === 'hotReloaded' && ev.ok) ctx.notify.info('Hot reload aplicado');
       }),
     ];
     overlay.hidden = !settings.get('preview.showMetrics');

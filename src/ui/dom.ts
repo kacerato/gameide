@@ -1,3 +1,5 @@
+import { hasPixelIcon, pixelSvg } from './pixel-icons';
+
 /** Minimal DOM helpers (no framework, keeps the bundle small for mobile). */
 type Attrs = Record<string, any> & { class?: string; style?: string | Partial<CSSStyleDeclaration> };
 type Child = Node | string | number | null | undefined | false | Child[];
@@ -27,16 +29,26 @@ export function append(el: Node, children: Child[]): void {
 
 export function clear(el: HTMLElement): HTMLElement { el.replaceChildren(); return el; }
 
-export function icon(name: string): HTMLElement {
-  return h('span', { class: 'ico', 'aria-hidden': 'true' }, ICONS[name] ?? name);
+/**
+ * Icon element. `name` is a pixel icon id (see pixel-icons.ts) or one of the
+ * legacy aliases below; unknown names render as short text so third-party
+ * extensions never break.
+ */
+export function icon(name: string, cls = ''): HTMLElement {
+  const id = ALIASES[name] ?? name;
+  const el = document.createElement('span');
+  el.className = 'ico' + (cls ? ' ' + cls : '');
+  el.setAttribute('aria-hidden', 'true');
+  if (hasPixelIcon(id)) el.innerHTML = pixelSvg(id);
+  else el.textContent = name;
+  return el;
 }
 
-/** Text glyph icons (no icon font needed). */
-export const ICONS: Record<string, string> = {
-  code: '‹›', play: '▶', pause: '❚❚', stop: '■', restart: '↻', reload: '⚡', files: '☰', more: '⋯', back: '‹', close: '✕', plus: '+',
-  search: '⌕', settings: '⚙', bug: '🐞', scene: '▦', assets: '🎨', git: '⑂', build: '📦', docs: '📖', ext: '🧩', chart: '📈',
-  folder: '📁', file: '📄', save: '💾', format: '⇋', undo: '↶', redo: '↷', step: '⤼', into: '⤓', out: '⤒', cont: '⏵', full: '⛶', rotate: '⟲',
-  touch: '☝', pad: '🎮', info: 'ⓘ', outline: '≡', rename: '✎', def: '⇢', check: '✓', warn: '⚠', error: '⨯', down: '▾', right: '▸',
+/** old semantic names -> pixel icon ids */
+const ALIASES: Record<string, string> = {
+  files: 'menu', reload: 'bolt', settings: 'gear', assets: 'palette', git: 'branch', build: 'box', docs: 'book', ext: 'puzzle',
+  undo: 'undo', redo: 'redo', step: 'stepover', into: 'stepinto', out: 'stepout', cont: 'continue', full: 'fullscreen',
+  touch: 'hand', pad: 'gamepad', rename: 'pencil', def: 'target', save: 'save', debug: 'bug', profiler: 'chart',
 };
 
 export function debounce<T extends (...a: any[]) => void>(fn: T, ms: number): T {

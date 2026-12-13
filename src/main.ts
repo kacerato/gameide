@@ -1,3 +1,6 @@
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/jetbrains-mono/400.css';
 import './ui/styles.css';
 import { registerCoreCommands } from './core/commands';
 import { setNotifier } from './core/context';
@@ -56,7 +59,13 @@ async function main() {
     app.append(screen.el);
   };
   events.on('app:projects', () => void showProjects());
-  events.on('project:opened', ({ manifest }: any) => void warmDocs(manifest.framework));
+  events.on('project:opened', ({ manifest }: any) => {
+    void warmDocs(manifest.framework);
+    // the open project's framework colors the chrome (run button, active tab, focus)
+    const color = registry.frameworks.get(manifest.framework)?.color;
+    if (color) document.documentElement.style.setProperty('--fw', color); else document.documentElement.style.removeProperty('--fw');
+  });
+  events.on('project:closed', () => document.documentElement.style.removeProperty('--fw'));
   (window as any).gameide = { shell, registry, project, preview, showProjects };
 
   const last = localStorage.getItem('gameide.lastProject');
