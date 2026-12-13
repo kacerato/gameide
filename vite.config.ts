@@ -1,4 +1,5 @@
 import { previewRelay } from './scripts/preview-relay.ts';
+import { gamesBridge } from './scripts/games-bridge.ts';
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
@@ -11,7 +12,7 @@ const isolation = {
 
 export default defineConfig({
   base: './',
-  plugins: [previewRelay()],
+  plugins: [previewRelay(), gamesBridge()],
   resolve: { alias: { '@core': resolve(import.meta.dirname, 'src/core') } },
   server: { host: true, headers: isolation },
   preview: { headers: isolation },

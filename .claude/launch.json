@@ -105,6 +105,42 @@
         "--strictPort"
       ],
       "port": 5181
+    },
+    {
+      "name": "gameide-game-vale",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5183",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5183
+    },
+    {
+      "name": "gameide-game-ecos",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5184",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5184
+    },
+    {
+      "name": "gameide-game-coroa",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5185",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5185
     }
   ]
 }

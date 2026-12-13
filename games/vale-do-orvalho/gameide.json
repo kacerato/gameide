@@ -1,0 +1,15 @@
+{
+  "name": "Vale do Orvalho",
+  "framework": "love2d",
+  "version": "0.1.0",
+  "entry": "main.lua",
+  "resolution": {
+    "width": 480,
+    "height": 270
+  },
+  "orientation": "landscape",
+  "settings": {
+    "repoGame": "vale-do-orvalho"
+  },
+  "dependencies": {}
+}
