@@ -162,9 +162,9 @@ export function formatLua(text: string, tab: string): string {
 let luaCheck: ((code: string, name: string) => Promise<string | null>) | null = null;
 async function luaSyntax(code: string, name: string): Promise<string | null> {
   if (!luaCheck) {
-    const { LuaFactory } = await import('wasmoon');
-    const factory = new LuaFactory();
-    const engine = await factory.createEngine({ openStandardLibs: false });
+    const [{ LuaFactory }, { default: wasmUrl }] = await Promise.all([import('wasmoon'), import('wasmoon/dist/glue.wasm?url')]);
+    const factory = new LuaFactory(wasmUrl);
+    const engine = await factory.createEngine(); // base lib needed for load()
     luaCheck = async (src, chunk) => {
       engine.global.set('__src', src);
       engine.global.set('__name', '@' + chunk);

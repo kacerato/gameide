@@ -13,7 +13,9 @@ export default defineConfig({
   resolve: { alias: { '@core': resolve(__dirname, 'src/core') } },
   server: { host: true, headers: isolation },
   preview: { headers: isolation },
-  optimizeDeps: { exclude: ['wasmoon'] },
+  // wasmoon is UMD: let Vite pre-bundle it (CJS interop). Code passes the
+  // wasm URL explicitly via 'wasmoon/dist/glue.wasm?url'.
+  optimizeDeps: { include: ['wasmoon'] },
   build: {
     target: 'es2022',
     rollupOptions: {

@@ -69,7 +69,10 @@ async function main() {
   (window as any).gameide = { shell, registry, project, preview, showProjects };
 
   const last = localStorage.getItem('gameide.lastProject');
-  if (last) { try { await screen.open(last); return; } catch { /* fall through */ } }
+  if (last) {
+    try { await project.open(last); screen.el.remove(); app.append(workspace); shell.showPanel('code'); void shell.openFile(project.manifest!.entry); return; }
+    catch { localStorage.removeItem('gameide.lastProject'); /* projeto sumiu ou corrompeu: volta à lista */ }
+  }
   await showProjects();
 }
 
