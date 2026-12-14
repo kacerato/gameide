@@ -95,3 +95,10 @@
 .bld-pkg { margin-top: 12px; }
 .bld-pkg-summary { margin: 4px 0; }
 .bld-exclude { font: 12px/1.5 var(--mono); resize: vertical; min-height: 88px; }
+.bld-mode.fast { color: var(--run); }
+.bld-advanced { margin-top: 16px; }
+.bld-advanced > summary { cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--muted); padding: 8px 0; }
+.bld-advanced[open] > summary .icon { transform: rotate(90deg); }
+.bld-runners-row { margin-top: 8px; }
+.bld-runners { display: grid; gap: 6px; margin: 12px 0; }
+.bld-runner { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; background: var(--raised); }

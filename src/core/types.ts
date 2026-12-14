@@ -344,6 +344,43 @@ export interface BuildContext {
   signal: AbortSignal;
   /** remote build service configured in settings (null when not configured) */
   server: BuildServerClient | null;
+  /** motores pré-compilados (modo Rápido); fornecido pela ferramenta build */
+  runners?: RunnerService;
+}
+
+/** Pacote Android a partir de um runner: o serviço baixa/cacheia o runner, ajusta o manifesto e assina. */
+export interface RunnerAndroidJob {
+  /** id no catálogo (ex.: 'love-android-apk') */
+  runner: string;
+  /** caminho dentro do APK → conteúdo (ex.: 'assets/game.love') */
+  files: Record<string, Uint8Array>;
+  /** remove entradas do runner (caminhos relativos ao APK) */
+  remove?: (path: string) => boolean;
+  orientation?: string;
+  metaData?: Record<string, string>;
+}
+
+/** Pacote desktop a partir de um runner (zip ou tar.gz). */
+export interface RunnerDesktopJob {
+  runner: string;
+  output: 'zip' | 'tar.gz';
+  /** pasta raiz do pacote */
+  root: string;
+  map?: (path: string) => string | null;
+  edit?: Record<string, (data: Uint8Array) => Uint8Array | Promise<Uint8Array>>;
+  add?: { path: string; data: Uint8Array; mode?: number }[];
+  /** nome do arquivo sem extensão (padrão: nome-versão-plataforma) */
+  name?: string;
+}
+
+export interface RunnerService {
+  /** usa nome, ID do pacote, versão, versionCode, ícone e keystore das opções do build */
+  android(job: RunnerAndroidJob): Promise<BuildArtifact>;
+  desktop(job: RunnerDesktopJob): Promise<BuildArtifact>;
+  /** ícone escolhido nas opções (PNG/JPG) ou null */
+  icon(): Promise<Blob | null>;
+  /** .icns (macOS) a partir de uma imagem */
+  icns(image: Blob): Promise<Uint8Array>;
 }
 
 export interface BuildServerClient {
@@ -365,6 +402,8 @@ export interface BuildTarget {
   format: string; // apk, aab, love, zip, exe, html...
   /** where it can run: inside the app (wasm/js), local toolchain bridge, or remote server */
   mode: 'in-app' | 'server' | 'local-toolchain';
+  /** 'fast' = runner pronto (padrão no painel); 'advanced' = servidor/toolchain. Sem valor: deduzido do mode */
+  tier?: 'fast' | 'advanced';
   requirements?: string[];
   options?: BuildOption[];
   build(ctx: BuildContext): Promise<BuildArtifact[]>;

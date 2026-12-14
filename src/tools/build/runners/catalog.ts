@@ -1,0 +1,82 @@
+/**
+ * Catálogo dos runners publicados na Release `runners-v1` (kacerato/gameide).
+ * Um runner é o motor já compilado para uma plataforma, com um jogo de exemplo
+ * no lugar do jogo real. A IDE troca o jogo, o nome, o ícone, o pacote e a versão,
+ * e assina. Como gerar cada arquivo: scripts/runners/README.md. Desenho e licenças:
+ * docs/PRE_RUNTIMES.md.
+ */
+
+export const RUNNER_REPO = 'kacerato/gameide';
+export const RUNNER_TAG = 'runners-v1';
+
+export interface RunnerIcon { path: string; size: number }
+
+export interface RunnerInfo {
+  id: string;
+  file: string;
+  size: number;
+  sha256: string;
+  engine: 'love2d' | 'solar2d';
+  platform: 'android' | 'windows' | 'macos' | 'linux';
+  format: 'apk' | 'aab' | 'zip' | 'appimage';
+  engineVersion: string;
+  /** Android: ID do pacote do runner (trocado pelo do jogo) */
+  package?: string;
+  /** Android: PNGs do ícone do app dentro do pacote (substituídos pelo ícone do jogo) */
+  icons?: RunnerIcon[];
+  license: string;
+}
+
+const dens = (prefix: string, name: string, list: [string, number][]) => list.map(([d, size]) => ({ path: `${prefix}res/${d}/${name}`, size }));
+const LOVE_AAB_ICONS = dens('base/', 'love.png', [['drawable-mdpi-v4', 48], ['drawable-hdpi-v4', 72], ['drawable-xhdpi-v4', 96], ['drawable-xxhdpi-v4', 144], ['drawable-xxxhdpi-v4', 192]]);
+const S2D_DENS: [string, number][] = [['mipmap-ldpi-v4', 36], ['mipmap-mdpi-v4', 48], ['mipmap-hdpi-v4', 72], ['mipmap-xhdpi-v4', 96], ['mipmap-xxhdpi-v4', 144], ['mipmap-xxxhdpi-v4', 192]];
+
+const LOVE_LICENSE = 'LÖVE 11.5: zlib/libpng. Bibliotecas: LuaJIT (MIT), SDL2 (zlib), OpenAL Soft (LGPL 2.1, ligada dinamicamente), FreeType (FTL), libmodplug (domínio público), mpg123 (LGPL 2.1), Box2D (zlib).';
+const S2D_LICENSE = 'Solar2D: MIT. Bibliotecas: Lua 5.1 (MIT), OpenAL Soft (LGPL 2.1, ligada dinamicamente), mpg123 (LGPL 2.1), libpng/zlib.';
+
+export const RUNNERS: RunnerInfo[] = [
+  {
+    id: 'love-android-apk', file: 'love-11.5-android.apk', size: 7568493,
+    sha256: '6825a3038e2af44944aa1404ee0f9eac913a78d2072de963383342a2cb09a2c5',
+    engine: 'love2d', platform: 'android', format: 'apk', engineVersion: '11.5', package: 'org.gameide.runner.love',
+    // recursos com nomes encurtados pelo AGP (drawable/love)
+    icons: [{ path: 'res/D0.png', size: 48 }, { path: 'res/x3.png', size: 72 }, { path: 'res/d6.png', size: 96 }, { path: 'res/IP.png', size: 144 }, { path: 'res/Wf.png', size: 192 }],
+    license: LOVE_LICENSE,
+  },
+  {
+    id: 'love-android-aab', file: 'love-11.5-android.aab', size: 15540094,
+    sha256: 'd2cc352b402f55523c5b6588169ec317beb7dde0b8d2cc2dfcbb4669db3d37f4',
+    engine: 'love2d', platform: 'android', format: 'aab', engineVersion: '11.5', package: 'org.gameide.runner.love', icons: LOVE_AAB_ICONS,
+    license: LOVE_LICENSE,
+  },
+  {
+    id: 'love-windows', file: 'love-11.5-win64.zip', size: 4512260,
+    sha256: 'ba6e56be2685e53c817749c4a5007f51137136fe5a3ab64920508babc2e74369',
+    engine: 'love2d', platform: 'windows', format: 'zip', engineVersion: '11.5', license: LOVE_LICENSE,
+  },
+  {
+    id: 'love-macos', file: 'love-11.5-macos.zip', size: 10431117,
+    sha256: '6795bb3a1656af6a2fdfe741e150787b481886d3a280327a261a3fdded586913',
+    engine: 'love2d', platform: 'macos', format: 'zip', engineVersion: '11.5', license: LOVE_LICENSE,
+  },
+  {
+    id: 'love-linux', file: 'love-11.5-x86_64.AppImage', size: 5072064,
+    sha256: '65a673406431eff7167a15a032bf7a2e4ba50108e091eb7b176465831f9b5e00',
+    engine: 'love2d', platform: 'linux', format: 'appimage', engineVersion: '11.5', license: LOVE_LICENSE,
+  },
+  {
+    id: 'solar2d-android-apk', file: 'solar2d-2026.3739-android.apk', size: 12292269,
+    sha256: '5358b649bf665eccb66e81fb8da0e979bf266c01e2a8dee3f1a46d40d316fd25',
+    engine: 'solar2d', platform: 'android', format: 'apk', engineVersion: '2026.3739', package: 'org.gameide.runner.solar2d',
+    icons: dens('', 'ic_launcher.png', S2D_DENS), license: S2D_LICENSE,
+  },
+  {
+    id: 'solar2d-android-aab', file: 'solar2d-2026.3739-android.aab', size: 12254864,
+    sha256: 'cecea7c044171ed7b2f52592943240e1545a156f04a5a9e9ddbd2d7149574b4d',
+    engine: 'solar2d', platform: 'android', format: 'aab', engineVersion: '2026.3739', package: 'org.gameide.runner.solar2d',
+    icons: dens('base/', 'ic_launcher.png', S2D_DENS), license: S2D_LICENSE,
+  },
+];
+
+export const runnerUrl = (r: RunnerInfo) => `https://github.com/${RUNNER_REPO}/releases/download/${RUNNER_TAG}/${r.file}`;
+export const runnerById = (id: string) => RUNNERS.find((r) => r.id === id);

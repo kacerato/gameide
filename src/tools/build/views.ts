@@ -29,7 +29,7 @@ export function targetCard(t: BuildTarget, hasServer: boolean, open: () => void)
     h('button', {class:'bld-open', onclick:open},
       h('span', {class:'bld-plat'},icon(PLATFORM_ICON[t.platform] ?? 'box')),
       h('span', {class:'bld-tinfo'}, h('b',null,targetName(t)),
-        h('span',{class:'bld-tags'},h('code',null,'.' + t.format), h('span',{class:'bld-mode ' + t.mode},mode[t.mode])),
+        h('span',{class:'bld-tags'},h('code',null,'.' + t.format), h('span',{class:'bld-mode ' + (t.tier === 'fast' ? 'fast' : t.mode)},t.tier === 'fast' ? 'Rápido' : mode[t.mode])),
         h('small',{class:'bld-availability'},icon(ready ? 'check' : 'info'),status)),
       icon('right')),
     requirements(t));

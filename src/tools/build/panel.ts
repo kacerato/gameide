@@ -9,6 +9,8 @@ import { emptyState } from '../../ui/empty';
 import { explanation } from './diagnostics';
 import { openKeystore, serverTokenPrompt, unlockKey, type KeyReference } from './keystore';
 import { diagnoseLog, playReview, requirements, serverHint, targetCard, targetName } from './views';
+import { runnerService } from './runners';
+import { isFast, openRunners } from './runners-view';
 
 const MODE_LABEL: Record<BuildTarget['mode'], string> = { 'in-app': 'no app', server: 'no servidor', 'local-toolchain': 'com ferramenta local' };
 
@@ -277,8 +279,13 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
     fill(body, h('div', { class: 'pad' },
       h('div', {class:'row gap bld-list-head'}, h('h3',null,fwName), h('span',{class:'muted'},list.length + ' alvos'),
         h('span',{class:'spacer'}), h('button',{class:'btn ghost small',onclick:diagnoseLog},icon('explain-error'),'Explicar erro')),
-      h('div',{class:'bld-grid'}, ...list.map(t=>targetCard(t,hasServer,()=>showForm(t)))),
-      !hasServer && list.some(t=>t.mode==='server') && serverHint(configureServer),
+      h('div',{class:'bld-grid'}, ...list.filter(isFast).map(t=>targetCard(t,hasServer,()=>showForm(t)))),
+      h('div',{class:'row gap bld-runners-row'}, h('small',{class:'muted'},'Rápido: o motor já compilado (runner) é baixado uma vez e guardado; a IDE injeta o jogo e assina.'),
+        h('span',{class:'spacer'}), h('button',{class:'btn ghost small',onclick:()=>openRunners(ctx)},icon('download'),'Runners')),
+      list.some(t=>!isFast(t)) && h('details',{class:'bld-advanced'},
+        h('summary',null,icon('right'),'Avançado: servidor de build e ferramentas locais'),
+        h('div',{class:'bld-grid'}, ...list.filter(t=>!isFast(t)).map(t=>targetCard(t,hasServer,()=>showForm(t)))),
+        !hasServer && list.some(t=>t.mode==='server') && serverHint(configureServer)),
       !list.some((t) => t.platform !== 'any') && h('p', { class: 'muted' }, `O framework ${fwName} ainda não declarou alvos de build próprios.`)));
   };
 
@@ -339,7 +346,7 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
     fill(body, h('div', { class: 'pad' },
       h('div',{class:'row gap'},h('button', { class: 'tb-btn',title:'Voltar aos alvos', onclick: () => { selected = null; render(); } }, icon('back')),
         h('h3', { class: 'bld-h' }, icon(PLATFORM_ICON[t.platform] ?? 'box'), targetName(t))),
-      h('p', { class: 'muted' }, `Gera .${t.format} ${MODE_LABEL[t.mode]}.`), requirements(t),
+      h('p', { class: 'muted' }, isFast(t) && t.mode === 'in-app' && t.tier === 'fast' ? `Gera .${t.format} no app, com o motor pré-compilado (runner): sem servidor e sem toolchain.` : `Gera .${t.format} ${MODE_LABEL[t.mode]}.`), requirements(t),
       t.platform === 'android' && h('div',{class:'row gap bld-actions'},
         h('button',{class:'btn small',onclick:()=>showPlay(t)},icon('shield-check'),'Verificar Play Store'),
         own.some(o=>o.key==='keystore') && h('button',{class:'btn small',onclick:()=>void wizard(t)},icon('keystore'),'Keystore')),
@@ -480,6 +487,8 @@ export function mountBuildPanel(el: HTMLElement, ctx: ExtensionContext): Disposa
         return server.submit(job,progress);
       } },
     };
+    bctx.runners = runnerService(bctx, ctx.settings.get<string>('build.runnersMirror', '').trim());
+
     let artifacts: BuildArtifact[] = [];
     let status: BuildRecord['status'] = 'succeeded';
     let error: string | undefined;
