@@ -144,9 +144,9 @@ async function compileForRunner(ctx: BuildContext) {
   ctx.log(`game.dll: ${(out.dll.length / 1024).toFixed(0)} KB${out.gameType ? `, classe ${out.gameType}` : ''}`);
   const data: Record<string, Uint8Array> = {};
   for (const f of await ctx.project.listFiles()) if (!DATA_SKIP.test(f)) data[f] = await ctx.project.readBinary(f);
-  if ((await ctx.project.listFiles()).some((f) => /\.mgcb$/i.test(f))) {
-    ctx.log('Content.mgcb não é processado no modo Rápido: o jogo precisa carregar PNG/WAV com FromStream (TitleContainer). Conteúdo .xnb exige o modo Avançado.', 'warn');
-  }
+  // Content.mgcb: originais (PNG/WAV/OGG) e fontes convertidas; o RawContentManager do runner carrega sem .xnb
+  const { prepareContent } = await import('./content');
+  Object.assign(data, await prepareContent(ctx.project, (l, lv) => ctx.log(l, lv ?? 'log')));
   const json = new TextEncoder().encode(JSON.stringify({ assembly: 'game.dll', type: out.gameType }));
   return { dll: out.dll, json, data };
 }
@@ -158,7 +158,7 @@ const RUNNER_SIGN: BuildOption[] = [
   { key: 'keyPassword', label: 'Senha da chave', type: 'string', default: '' },
 ];
 const RUNNER_ABI: BuildOption = { key: 'abi', label: 'APK menor (só um tipo de processador)', type: 'select', options: ['universal', 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'], default: 'universal', help: 'universal = roda em qualquer celular, inclusive 32 bits. O AAB sempre leva todos.' };
-const RUNNER_REQ = ['Nenhum: compila o C# na IDE (Roslyn em WebAssembly, baixado uma vez) e usa o runner MonoGame 3.8.2 pronto', 'Conteúdo carregado com FromStream/TitleContainer (sem .xnb)'];
+const RUNNER_REQ = ['Nenhum: compila o C# na IDE (Roslyn em WebAssembly, baixado uma vez) e usa o runner MonoGame 3.8.2 pronto', 'Content.mgcb sem o MGCB: PNG/JPG, WAV, OGG/MP3 e .spritefont; efeitos .fx e modelos exigem o modo Avançado'];
 
 const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `monogame-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,

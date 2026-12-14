@@ -24,6 +24,9 @@ public static class Host
         t ??= asm.GetTypes().Where(x => typeof(Game).IsAssignableFrom(x) && !x.IsAbstract)
             .OrderBy(x => x.Name == "Game1" ? 0 : 1).FirstOrDefault();
         if (t == null) throw new InvalidOperationException("game.dll não tem nenhuma classe que herde de Microsoft.Xna.Framework.Game");
-        return (Game)Activator.CreateInstance(t);
+        var game = (Game)Activator.CreateInstance(t);
+        // conteúdo sem MGCB: carrega PNG/WAV/OGG e fontes geradas pela IDE quando não há .xnb
+        game.Content = new RawContentManager(game.Services, game.Content.RootDirectory);
+        return game;
     }
 }
