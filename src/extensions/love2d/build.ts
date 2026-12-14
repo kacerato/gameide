@@ -114,10 +114,16 @@ const desktopRunner: BuildTarget[] = [
     async build(ctx) {
       const love = await loveBytes(ctx, 0.02, 0.3);
       const base = safeName(ctx.project.manifest.name);
-      const art = await runners(ctx).desktop({
+      const r = runners(ctx);
+      const icon = await r.icon();
+      const art = await r.desktop({
         runner: 'love-windows', output: 'zip', root: base,
         map: (p) => /^(lovec\.exe|changes\.txt|readme\.txt|love\.ico|game\.ico)$/i.test(p) ? null : p === 'love.exe' ? `${base}.exe` : p,
-        edit: { [`${base}.exe`]: (exe) => { const out = new Uint8Array(exe.length + love.length); out.set(exe); out.set(love, exe.length); return out; } },
+        edit: { [`${base}.exe`]: async (raw) => {
+          const exe = icon ? await r.exeIcon(raw, icon) : raw;
+          if (icon) ctx.log('Ícone do jogo aplicado ao .exe');
+          const out = new Uint8Array(exe.length + love.length); out.set(exe); out.set(love, exe.length); return out;
+        } },
       });
       ctx.log(`${art.name}: ${base}.exe (love.exe + .love) com as DLLs do LÖVE. Descompacte e rode ${base}.exe.`);
       return [art];

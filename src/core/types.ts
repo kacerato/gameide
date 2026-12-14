@@ -381,6 +381,10 @@ export interface RunnerService {
   desktop(job: RunnerDesktopJob): Promise<BuildArtifact>;
   /** ícone escolhido nas opções (PNG/JPG) ou null */
   icon(): Promise<Blob | null>;
+  /** bytes de um runner do catálogo (baixado uma vez, conferido e guardado em cache) */
+  fetch(id: string): Promise<Uint8Array>;
+  /** troca o ícone de um .exe (recurso PE) pela imagem */
+  exeIcon(exe: Uint8Array, image: Blob): Promise<Uint8Array>;
   /** .icns (macOS) a partir de uma imagem */
   icns(image: Blob): Promise<Uint8Array>;
 }

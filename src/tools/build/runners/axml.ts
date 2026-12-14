@@ -177,7 +177,7 @@ export function patchBinaryManifest(input: Uint8Array, patch: ManifestPatch): Ui
         // só o rótulo do app e da activity principal (que têm rótulo); outras activities ficam como estão
         setString(a, patch.label);
       }
-      if (el.name === 'uses-sdk' && id === ATTR.minSdkVersion && patch.minSdk) setInt(a, patch.minSdk);
+      if (el.name === 'uses-sdk' && id === ATTR.minSdkVersion && patch.minSdk && patch.minSdk > a.data) setInt(a, patch.minSdk); // só sobe: o runner sabe o mínimo dele
       if (el.name === 'activity' && id === ATTR.screenOrientation && patch.orientation && patch.orientation in ORIENTATION) {
         setInt(a, ORIENTATION[patch.orientation]);
       }

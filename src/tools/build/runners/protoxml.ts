@@ -73,7 +73,7 @@ export function patchProtoManifest(input: Uint8Array, patch: ManifestPatch): Uin
     if (el === 'manifest' && id === ATTR.versionCode && patch.versionCode != null) return set(String(patch.versionCode), intItem(patch.versionCode));
     if (el === 'manifest' && id === ATTR.versionName && patch.versionName) return set(patch.versionName, strItem(patch.versionName));
     if ((el === 'application' || el === 'activity') && id === ATTR.label && patch.label) return set(patch.label, strItem(patch.label));
-    if (el === 'uses-sdk' && id === ATTR.minSdkVersion && patch.minSdk) return set(String(patch.minSdk), intItem(patch.minSdk));
+    if (el === 'uses-sdk' && id === ATTR.minSdkVersion && patch.minSdk && patch.minSdk > Number(str(get(a, 3)) || 0)) return set(String(patch.minSdk), intItem(patch.minSdk));
     if (el === 'activity' && id === ATTR.screenOrientation && patch.orientation && patch.orientation in ORIENTATION) return set(patch.orientation, intItem(ORIENTATION[patch.orientation]));
     if (el === 'meta-data' && id === ATTR.value && metaKey && patch.metaData && metaKey in patch.metaData) return set(patch.metaData[metaKey], strItem(patch.metaData[metaKey]));
     const value = str(get(a, 3));
