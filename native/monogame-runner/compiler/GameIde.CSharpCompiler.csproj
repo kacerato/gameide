@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!--
+    Compilador C# da GameIDE: Roslyn rodando em WebAssembly (runtime .NET 8 browser-wasm).
+    Recebe os .cs do projeto e devolve game.dll + diagnósticos. Compila contra os assemblies
+    de referência do net8.0 e o MonoGame.Framework, embutidos como recursos.
+    Publicado como runner (zip) e carregado sob demanda pela IDE; ver docs/PRE_RUNTIMES.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <WasmEnableWebcil>false</WasmEnableWebcil>
+    <CompressionEnabled>false</CompressionEnabled>
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+    <MonoGameVersion>3.8.2.1105</MonoGameVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416;IL2104</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+  </ItemGroup>
+  <!-- referências de compilação: BCL do net8.0 (ref pack) + MonoGame.Framework (DesktopGL) -->
+  <ItemGroup>
+    <RefAssembly Include="$(NetCoreTargetingPackRoot)\Microsoft.NETCore.App.Ref\$(BundledNETCoreAppPackageVersion)\ref\net8.0\*.dll" />
+    <RefAssembly Include="$(NuGetPackageRoot)monogame.framework.desktopgl\$(MonoGameVersion)\lib\net8.0\MonoGame.Framework.dll" />
+    <EmbeddedResource Include="@(RefAssembly)" LogicalName="ref/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

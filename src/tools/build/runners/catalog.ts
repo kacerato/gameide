@@ -16,8 +16,9 @@ export interface RunnerInfo {
   file: string;
   size: number;
   sha256: string;
-  engine: 'love2d' | 'solar2d';
-  platform: 'android' | 'windows' | 'macos' | 'linux';
+  engine: 'love2d' | 'solar2d' | 'monogame';
+  /** 'any' = ferramenta usada pela IDE (ex.: compilador C#), não um pacote de saída */
+  platform: 'android' | 'windows' | 'macos' | 'linux' | 'any';
   format: 'apk' | 'aab' | 'zip' | 'appimage';
   engineVersion: string;
   /** Android: ID do pacote do runner (trocado pelo do jogo) */
@@ -32,6 +33,7 @@ const LOVE_AAB_ICONS = dens('base/', 'love.png', [['drawable-mdpi-v4', 48], ['dr
 const S2D_DENS: [string, number][] = [['mipmap-ldpi-v4', 36], ['mipmap-mdpi-v4', 48], ['mipmap-hdpi-v4', 72], ['mipmap-xhdpi-v4', 96], ['mipmap-xxhdpi-v4', 144], ['mipmap-xxxhdpi-v4', 192]];
 
 const LOVE_LICENSE = 'LÖVE 11.5: zlib/libpng. Bibliotecas: LuaJIT (MIT), SDL2 (zlib), OpenAL Soft (LGPL 2.1, ligada dinamicamente), FreeType (FTL), libmodplug (domínio público), mpg123 (LGPL 2.1), Box2D (zlib).';
+const MG_LICENSE = 'MonoGame 3.8.2: Ms-PL. .NET 8 (runtime e BCL): MIT. SDL2 (zlib), OpenAL Soft (LGPL 2.1, biblioteca dinâmica separada) no desktop.';
 const S2D_LICENSE = 'Solar2D: MIT. Bibliotecas: Lua 5.1 (MIT), OpenAL Soft (LGPL 2.1, ligada dinamicamente), mpg123 (LGPL 2.1), libpng/zlib.';
 
 export const RUNNERS: RunnerInfo[] = [
@@ -76,6 +78,34 @@ export const RUNNERS: RunnerInfo[] = [
     sha256: 'cecea7c044171ed7b2f52592943240e1545a156f04a5a9e9ddbd2d7149574b4d',
     engine: 'solar2d', platform: 'android', format: 'aab', engineVersion: '2026.3739', package: 'org.gameide.runner.solar2d',
     icons: dens('base/', 'ic_launcher.png', S2D_DENS), license: S2D_LICENSE,
+  },
+  {
+    id: 'solar2d-windows', file: 'solar2d-2026.3739-win32.zip', size: 4245966,
+    sha256: 'b76f0cf293660e1bf0f24516119a3e92cc392b52c5adb7fe98138eeb3a1ba72d',
+    engine: 'solar2d', platform: 'windows', format: 'zip', engineVersion: '2026.3739', license: S2D_LICENSE,
+  },
+  {
+    id: 'monogame-compiler', file: 'monogame-compiler-8.0-roslyn-4.14.zip', size: 8842647,
+    sha256: 'f5de6cdf6565d8cad740f53712ad809c0a5ae8b97badca674e8fb8053a5a59a3',
+    engine: 'monogame', platform: 'any', format: 'zip', engineVersion: 'Roslyn 4.14 / .NET 8 wasm',
+    license: 'Roslyn (Microsoft.CodeAnalysis): MIT. Runtime .NET 8 browser-wasm: MIT. Assemblies de referência: MIT; MonoGame.Framework: Ms-PL.',
+  },
+  {
+    id: 'monogame-windows', file: 'monogame-3.8.2-windows-x64.zip', size: 34553958,
+    sha256: 'b139401cdb7dc7b40248d896a8fb5c303a2cefadde9cee6c6ac4e86599381d9d',
+    engine: 'monogame', platform: 'windows', format: 'zip', engineVersion: '3.8.2.1105', license: MG_LICENSE,
+  },
+  {
+    id: 'monogame-android-apk', file: 'monogame-3.8.2-android.apk', size: 36206646,
+    sha256: '485b133d5f270bb6e291b6b74af794acb0cb583efc2fde38a52faab970f6bc6d',
+    engine: 'monogame', platform: 'android', format: 'apk', engineVersion: '3.8.2.1105', package: 'org.gameide.runner.monogame',
+    icons: [{ path: 'res/drawable/icon.png', size: 192 }], license: MG_LICENSE,
+  },
+  {
+    id: 'monogame-android-aab', file: 'monogame-3.8.2-android.aab', size: 30715094,
+    sha256: 'f89cfce508fcca1f959af23f0cdb94a08bd19ef19c59134af41885676a5c2c6d',
+    engine: 'monogame', platform: 'android', format: 'aab', engineVersion: '3.8.2.1105', package: 'org.gameide.runner.monogame',
+    icons: [{ path: 'base/res/drawable/icon.png', size: 192 }], license: MG_LICENSE,
   },
 ];
 

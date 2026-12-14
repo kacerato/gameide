@@ -7,8 +7,8 @@ import { cachedIds, clearRunners, importRunner, RUNNERS, RUNNER_TAG, runnerUrl }
 /** alvos do modo Rápido: declarados como runner ou feitos inteiramente no app */
 export const isFast = (t: BuildTarget) => t.tier ? t.tier === 'fast' : t.mode === 'in-app';
 
-const PLATFORM: Record<string, string> = { android: 'Android', windows: 'Windows', macos: 'macOS', linux: 'Linux' };
-const ENGINE: Record<string, string> = { love2d: 'LÖVE', solar2d: 'Solar2D' };
+const PLATFORM: Record<string, string> = { android: 'Android', windows: 'Windows', macos: 'macOS', linux: 'Linux', any: 'compilador da IDE' };
+const ENGINE: Record<string, string> = { love2d: 'LÖVE', solar2d: 'Solar2D', monogame: 'MonoGame' };
 
 /** Folha "Runners": o que já está no cache, importar arquivo baixado à mão, limpar. */
 export function openRunners(ctx: ExtensionContext) {

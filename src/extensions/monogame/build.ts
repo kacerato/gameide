@@ -8,7 +8,7 @@
  * Sem nenhum dos dois, o build falha com a lista exata de comandos para rodar à mão.
  */
 import JSZip from 'jszip';
-import type { BuildArtifact, BuildContext, BuildOption, BuildTarget, ProjectContext } from '../../core/types';
+import type { BuildArtifact, BuildContext, BuildOption, BuildTarget, LogLevel, ProjectContext } from '../../core/types';
 
 /** contrato esperado da ponte nativa (implementado pela sessão Tauri/build) */
 export interface ToolchainBridge {
@@ -129,11 +129,75 @@ const androidOpts: BuildOption[] = [
   { key: 'keyAlias', label: 'Alias da chave', type: 'string', default: 'key' },
 ];
 
+
+/* ------------------------------------------------ modo Rápido (runner pronto) */
+
+/** arquivos de dados do jogo (o que o TitleContainer lê): tudo que não é código nem ferramenta */
+const DATA_SKIP = /^(Android|iOS|tools|builds?|bin|obj|docs|\.git|\.gameide|\.config|Content)\/|\.(cs|csproj|sln|mgcb|md|ps1|sh)$|^gameide\.json$|(^|\/)\.DS_Store$/i;
+
+async function compileForRunner(ctx: BuildContext) {
+  if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
+  const { compileProject } = await import('./compiler');
+  const out = await compileProject(ctx.project, ctx.runners, { log: (l, lv) => ctx.log(l, lv as LogLevel), progress: (f, l) => ctx.progress(f * 0.5, l) });
+  const errors = out.diagnostics.filter((d) => d.severity === 'error').length;
+  if (!out.ok || !out.dll) throw new Error(`A compilação falhou com ${errors} erro(s). Veja o painel Problemas.`);
+  ctx.log(`game.dll: ${(out.dll.length / 1024).toFixed(0)} KB${out.gameType ? `, classe ${out.gameType}` : ''}`);
+  const data: Record<string, Uint8Array> = {};
+  for (const f of await ctx.project.listFiles()) if (!DATA_SKIP.test(f)) data[f] = await ctx.project.readBinary(f);
+  if ((await ctx.project.listFiles()).some((f) => /\.mgcb$/i.test(f))) {
+    ctx.log('Content.mgcb não é processado no modo Rápido: o jogo precisa carregar PNG/WAV com FromStream (TitleContainer). Conteúdo .xnb exige o modo Avançado.', 'warn');
+  }
+  const json = new TextEncoder().encode(JSON.stringify({ assembly: 'game.dll', type: out.gameType }));
+  return { dll: out.dll, json, data };
+}
+
+const RUNNER_SIGN: BuildOption[] = [
+  { key: 'keystore', label: 'Keystore (.jks/.p12)', type: 'file', help: 'Sem keystore o pacote sai assinado com a chave de depuração desta instalação' },
+  { key: 'keyAlias', label: 'Alias da chave', type: 'string', default: 'key' },
+  { key: 'keystorePassword', label: 'Senha do keystore', type: 'string', default: '' },
+  { key: 'keyPassword', label: 'Senha da chave', type: 'string', default: '' },
+];
+const RUNNER_ABI: BuildOption = { key: 'abi', label: 'APK menor (só um tipo de processador)', type: 'select', options: ['universal', 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'], default: 'universal', help: 'universal = roda em qualquer celular, inclusive 32 bits. O AAB sempre leva todos.' };
+const RUNNER_REQ = ['Nenhum: compila o C# na IDE (Roslyn em WebAssembly, baixado uma vez) e usa o runner MonoGame 3.8.2 pronto', 'Conteúdo carregado com FromStream/TitleContainer (sem .xnb)'];
+
+const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
+  id: `monogame-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
+  label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)', requirements: RUNNER_REQ,
+  options: format === 'apk' ? [RUNNER_ABI, ...RUNNER_SIGN] : RUNNER_SIGN,
+  async build(ctx) {
+    const { dll, json, data } = await compileForRunner(ctx);
+    const files: Record<string, Uint8Array> = { 'assets/game.dll': dll, 'assets/game.json': json };
+    for (const [p, d] of Object.entries(data)) files['assets/' + p] = d;
+    ctx.log(`${Object.keys(data).length} arquivos de dados em assets/`);
+    const art = await ctx.runners!.android({ runner: `monogame-android-${format}`, files });
+    ctx.log(`${art.name}: ${(art.data.size / 1048576).toFixed(1)} MB, assinado${format === 'apk' ? ' (v1+v2)' : ' (JAR)'}`);
+    return [art];
+  },
+});
+
+const runnerWindows: BuildTarget = {
+  id: 'monogame-runner-windows', tier: 'fast', mode: 'in-app', platform: 'windows', format: 'zip', label: 'Windows x64 (.exe)', requirements: RUNNER_REQ,
+  async build(ctx) {
+    const { dll, json, data } = await compileForRunner(ctx);
+    const base = (ctx.project.manifest.name || 'Jogo').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Jogo';
+    const icon = await ctx.runners!.icon();
+    const art = await ctx.runners!.desktop({
+      runner: 'monogame-windows', output: 'zip', root: base,
+      map: (p) => p === 'GameIdeRunner.exe' ? `${base}.exe` : p,
+      edit: icon ? { [`${base}.exe`]: (exe) => ctx.runners!.exeIcon(exe, icon) } : undefined,
+      add: [{ path: 'game.dll', data: dll }, { path: 'game.json', data: json }, ...Object.entries(data).map(([path, d]) => ({ path, data: d }))],
+    });
+    ctx.log(`${art.name}: ${base}.exe (.NET 8 self-contained + MonoGame DesktopGL). Descompacte e rode ${base}.exe.`);
+    return [art];
+  },
+};
+
 export const buildTargets: BuildTarget[] = [
-  makeTarget({ id: 'desktopgl-windows', label: 'Windows (DesktopGL)', platform: 'windows', format: 'exe', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/win-x64/**'] }),
-  makeTarget({ id: 'desktopgl-linux', label: 'Linux (DesktopGL)', platform: 'linux', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/linux-x64/**'] }),
-  makeTarget({ id: 'desktopgl-macos', label: 'macOS (DesktopGL)', platform: 'macos', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'macArch', label: 'Arquitetura', type: 'select', options: ['osx-arm64', 'osx-x64'], default: 'osx-arm64' }], globs: ['out/osx-*/**'] }),
-  makeTarget({ id: 'android-apk', label: 'Android APK', platform: 'android', format: 'apk', mode: 'local-toolchain', requirements: ['.NET SDK 8', 'workload android', 'Android SDK', 'JDK 17'], options: androidOpts, globs: ['out/android/*-Signed.apk', 'out/android/*.apk'] }),
-  makeTarget({ id: 'android-aab', label: 'Android AAB (Play Store)', platform: 'android', format: 'aab', mode: 'server', requirements: ['.NET SDK 8', 'workload android', 'Android SDK', 'JDK 17', 'keystore'], options: androidOpts, globs: ['out/android/*-Signed.aab', 'out/android/*.aab'] }),
-  makeTarget({ id: 'ios-ipa', label: 'iOS (IPA)', platform: 'ios', format: 'ipa', mode: 'server', requirements: ['macOS + Xcode', '.NET SDK 8', 'workload ios', 'certificado Apple'], options: [...common, { key: 'codesignKey', label: 'Certificado', type: 'string', default: 'Apple Distribution' }, { key: 'provisioningProfile', label: 'Provisioning profile', type: 'string' }], globs: ['out/ios/*.ipa'] }),
+  runnerAndroid('apk'), runnerAndroid('aab'), runnerWindows,
+  makeTarget({ id: 'desktopgl-windows', tier: 'advanced', label: 'Windows (DesktopGL)', platform: 'windows', format: 'exe', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/win-x64/**'] }),
+  makeTarget({ id: 'desktopgl-linux', tier: 'advanced', label: 'Linux (DesktopGL)', platform: 'linux', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/linux-x64/**'] }),
+  makeTarget({ id: 'desktopgl-macos', tier: 'advanced', label: 'macOS (DesktopGL)', platform: 'macos', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'macArch', label: 'Arquitetura', type: 'select', options: ['osx-arm64', 'osx-x64'], default: 'osx-arm64' }], globs: ['out/osx-*/**'] }),
+  makeTarget({ id: 'android-apk', tier: 'advanced', label: 'Android APK', platform: 'android', format: 'apk', mode: 'local-toolchain', requirements: ['.NET SDK 8', 'workload android', 'Android SDK', 'JDK 17'], options: androidOpts, globs: ['out/android/*-Signed.apk', 'out/android/*.apk'] }),
+  makeTarget({ id: 'android-aab', tier: 'advanced', label: 'Android AAB (Play Store)', platform: 'android', format: 'aab', mode: 'server', requirements: ['.NET SDK 8', 'workload android', 'Android SDK', 'JDK 17', 'keystore'], options: androidOpts, globs: ['out/android/*-Signed.aab', 'out/android/*.aab'] }),
+  makeTarget({ id: 'ios-ipa', tier: 'advanced', label: 'iOS (IPA)', platform: 'ios', format: 'ipa', mode: 'server', requirements: ['macOS + Xcode', '.NET SDK 8', 'workload ios', 'certificado Apple'], options: [...common, { key: 'codesignKey', label: 'Certificado', type: 'string', default: 'Apple Distribution' }, { key: 'provisioningProfile', label: 'Provisioning profile', type: 'string' }], globs: ['out/ios/*.ipa'] }),
 ];

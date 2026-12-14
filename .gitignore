@@ -26,3 +26,7 @@ media/*/lab/
 media/*/entrega/**/*.mp4
 media/*/entrega/**/*.zip
 luac.out
+
+# runners MonoGame: saídas de build
+native/monogame-runner/**/bin/
+native/monogame-runner/**/obj/

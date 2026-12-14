@@ -90,6 +90,7 @@ const ext: FrameworkExtension = {
     { prefix: 'mgcamera', label: 'Câmera 2D (Matrix)', body: 'var camera = Matrix.CreateTranslation(-${1:_cameraPos}.X, -${1}.Y, 0) * Matrix.CreateScale(${2:1f}) * Matrix.CreateTranslation(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 2f, 0);\n_spriteBatch.Begin(transformMatrix: camera);', description: 'Begin com matriz de câmera centralizada' },
   ],
   activate(ctx) {
+    void import('./compiler').then((m) => m.setCompilerEvents(ctx.events));
     const subs = [
       ctx.registerCommand({
         id: 'monogame.addToMgcb',
