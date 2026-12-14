@@ -200,6 +200,42 @@ const runnerSignOpts: BuildOption[] = [
   { key: 'keyPassword', label: 'Senha da chave', type: 'string', default: '' },
 ];
 
+/** scripts → resource.car; o resto → arquivos soltos. Desktop leva também o build.settings no .car */
+async function splitProject(ctx: BuildContext, desktop: boolean) {
+  const files = await projectFiles(ctx.project);
+  await validate(ctx, files);
+  const lua: { name: string; data: Uint8Array }[] = [];
+  const other: Record<string, Uint8Array> = {};
+  for (const [path, data] of files) {
+    if (path === 'build.settings') { if (desktop) lua.push({ name: 'build.settings', data }); continue; }
+    if (/\.lua$/i.test(path)) lua.push({ name: carName(path), data });
+    else other[path] = data;
+  }
+  const last = (n: string) => n === 'main.lu' ? 1 : n === 'config.lu' ? 2 : 0;
+  lua.sort((a, b) => last(a.name) - last(b.name) || a.name.localeCompare(b.name));
+  return { files, car: makeCar(lua), scripts: lua.length, other };
+}
+
+const runnerWindows: BuildTarget = {
+  id: 'solar2d-runner-windows', tier: 'fast', mode: 'in-app', platform: 'windows', format: 'zip', label: 'Windows (.exe)',
+  requirements: ['Nenhum: usa o runner Win32 do Solar2D 2026.3739 pronto (baixado uma vez)'],
+  async build(ctx) {
+    if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
+    ctx.progress(0.02, 'Lendo o projeto');
+    const { car, scripts, other } = await splitProject(ctx, true);
+    const base = (ctx.project.manifest.name || 'Jogo').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Jogo';
+    const icon = await ctx.runners.icon();
+    const art = await ctx.runners.desktop({
+      runner: 'solar2d-windows', output: 'zip', root: base,
+      map: (p) => p === 'GameIdeRunner.exe' ? `${base}.exe` : p,
+      edit: icon ? { [`${base}.exe`]: (exe) => ctx.runners!.exeIcon(exe, icon) } : undefined,
+      add: [{ path: 'Resources/resource.car', data: car }, ...Object.entries(other).map(([p, data]) => ({ path: 'Resources/' + p, data }))],
+    });
+    ctx.log(`${art.name}: ${base}.exe, ${scripts} scripts no resource.car. Descompacte e rode ${base}.exe.`);
+    return [art];
+  },
+};
+
 const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `solar2d-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
   label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
@@ -237,7 +273,7 @@ const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
 });
 
 export const buildTargets: BuildTarget[] = [
-  runnerAndroid('apk'), runnerAndroid('aab'),
+  runnerAndroid('apk'), runnerAndroid('aab'), runnerWindows,
   {
     id: 'solar2d-android-apk', tier: 'advanced', label: 'Android APK (CoronaBuilder)', platform: 'android', format: 'apk', mode: 'server',
     requirements: requirements(['Keystore para publicar (debug.keystore só para testes)']), options: androidOpts,
