@@ -101,13 +101,25 @@ export const registry = new Registry();
 const frameworkModules = import.meta.glob<{ default: FrameworkExtension }>('../extensions/*/index.ts');
 const toolModules = import.meta.glob<{ default: ToolExtension }>('../tools/*/index.ts');
 
+let lateHandler: ((ext: Extension) => void) | null = null;
+/** called for extensions whose module finished loading after startup */
+export function onLateExtension(fn: (ext: Extension) => void) { lateHandler = fn; }
+
 export async function discoverBuiltins(): Promise<Extension[]> {
   const out: Extension[] = [];
   const load = async (mods: Record<string, () => Promise<{ default: Extension }>>) => {
     await Promise.all(Object.entries(mods).map(async ([path, imp]) => {
+      // A slow import (cold dev server, slow phone) must not block startup NOR be
+      // dropped: after 10 s the IDE starts without it and it is activated as soon
+      // as it arrives (see onLateExtension).
+      const pending = imp();
+      const SLOW = Symbol('slow');
       try {
-        const m = await Promise.race([imp(), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout ao importar')), 8000))]);
-        if (m?.default) out.push(m.default);
+        const m = await Promise.race([pending, new Promise<typeof SLOW>((r) => setTimeout(() => r(SLOW), 10000))]);
+        if (m === SLOW) {
+          console.warn(`Extensão ${path} lenta para carregar; será ativada quando terminar`);
+          pending.then((late) => { if (late?.default) lateHandler?.(late.default); }, (e) => console.error(`Failed to load extension ${path}`, e));
+        } else if (m?.default) out.push(m.default);
       } catch (e) {
         console.error(`Failed to load extension ${path}`, e);
       }

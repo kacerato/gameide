@@ -1,5 +1,5 @@
 import { createContext } from './context';
-import { registry, discoverBuiltins } from './registry';
+import { registry, discoverBuiltins, onLateExtension } from './registry';
 import type { Extension } from './types';
 
 const KEY = 'gameide.externalExtensions';
@@ -34,6 +34,7 @@ export async function loadExternalExtension(url: string, persist = true): Promis
 }
 
 export async function loadAllExtensions(): Promise<void> {
+  onLateExtension((ext) => { if (!registry.frameworks.has(ext.id) && !registry.tools.has(ext.id)) void activate(ext); });
   const builtins = await discoverBuiltins();
   // frameworks first so tools can see them on activate
   builtins.sort((a, b) => (a.kind === b.kind ? a.id.localeCompare(b.id) : a.kind === 'framework' ? -1 : 1));

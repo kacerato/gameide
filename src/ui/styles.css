@@ -198,3 +198,15 @@ label.radio small { display: block; color: var(--muted); }
 .pv-stage.pv-pseudo-full { position: fixed; inset: 0; z-index: 500; background: #000; }
 .pv-exit-full { position: absolute; top: calc(8px + var(--safe-top)); right: 8px; z-index: 2; display: none; background: rgba(10, 12, 18, .72); color: #fff; }
 .pv-stage.pv-pseudo-full .pv-exit-full, .pv-stage:fullscreen .pv-exit-full { display: inline-flex; }
+
+/*
+ * App, não site: a interface não é selecionável nem abre o menu de copiar.
+ * Só o que faz sentido copiar continua selecionável: editor de código,
+ * campos de texto, mensagens do console/logs, diff e texto da documentação.
+ * Para liberar outro trecho, use a classe .selectable.
+ */
+html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable="true"], .cm-content, .cm-content *,
+.dbg-log-msg, .dbg-logs .repl, .log, .pv-console, .gd-t, .doc-tip p, .doc-tip pre, .doc-tip .doc-sig, .docs-detail,
+.selectable, .selectable * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, svg, canvas { -webkit-user-drag: none; user-drag: none; }
