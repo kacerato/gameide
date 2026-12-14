@@ -23,6 +23,8 @@ export interface AndroidJob {
   versionCode: number;
   orientation?: string;
   minSdk?: number;
+  /** só APK: mantém apenas esta ABI em lib/ (vazio = universal, todas as do runner) */
+  abi?: string;
   metaData?: Record<string, string>;
   icon?: Blob | null;
   key: SigningKey;
@@ -54,6 +56,12 @@ export async function packAndroid(job: AndroidJob, io: RunnerIO): Promise<BuildA
   let entries = stripSignature(readZip(raw));
   const add = new Map(Object.entries(job.files).map(([p, d]) => [prefix + p, d]));
   entries = entries.filter((e) => !add.has(e.name) && !(job.remove?.(aab ? e.name.replace(/^base\//, '') : e.name)));
+  const abis = [...new Set(entries.map((e) => /^(?:base\/)?lib\/([^/]+)\//.exec(e.name)?.[1]).filter(Boolean))] as string[];
+  if (job.abi && !aab) {
+    if (!abis.includes(job.abi)) throw new Error(`O runner não tem bibliotecas para ${job.abi}. Disponíveis: ${abis.join(', ')}`);
+    entries = entries.filter((e) => !/^lib\/[^/]+\//.test(e.name) || e.name.startsWith(`lib/${job.abi}/`));
+    io.log(`APK menor: só ${job.abi} (o runner traz ${abis.join(', ')})`);
+  } else io.log(`Processadores (ABIs): ${abis.join(', ')}${aab ? '' : ' (APK universal)'}`);
 
   // manifesto
   const patch: ManifestPatch = {

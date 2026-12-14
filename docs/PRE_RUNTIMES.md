@@ -29,6 +29,22 @@ lugar do jogo real. Para exportar, a IDE:
 | Solar2D | Windows/macOS/Linux/HTML5 | | sem runner (ver limites) |
 | MonoGame | todas | | sem runner (ver a seção MonoGame) |
 
+## Processadores (ABIs)
+
+O APK é **universal** por padrão: leva as bibliotecas nativas de todas as ABIs do runner e
+roda em celulares de 64 e de 32 bits. A opção **APK menor (só um tipo de processador)** do alvo
+APK remove as outras pastas `lib/<abi>/` antes de assinar. O AAB sempre leva todas, e a Play
+Store entrega a cada aparelho só a sua.
+
+| Runner | ABIs |
+|---|---|
+| LÖVE 11.5 (`love-11.5-android-r2`) | arm64-v8a, armeabi-v7a, x86, x86_64 |
+| Solar2D 2026.3739 | arm64-v8a, armeabi-v7a, x86, x86_64 |
+
+O love-android publica só ARM no release; o runner `-r2` liga x86 e x86_64 no `abiFilters`
+(o LuaJIT dele já traz essas ABIs). Os arquivos sem `-r2` na Release são a primeira versão,
+só ARM, mantidos para builds antigos da IDE.
+
 ## Desenho
 
 Código em `src/tools/build/runners/`:
@@ -84,7 +100,7 @@ identificado pelo SHA-256. Cada versão do runner tem sua própria chave no cach
 
 ## LÖVE
 
-- **Android**: love-android 11.5, sabor `embedNoRecord`, compilado com `assets/game.love`
+- **Android**: love-android 11.5 (4 ABIs), sabor `embedNoRecord`, compilado com `assets/game.love`
   de exemplo e pacote `org.gameide.runner.love`. O love-android lê `assets/game.love` direto do
   APK (o arquivo vai sem compressão). Recursos com nomes encurtados pelo AGP; o catálogo
   guarda onde fica o ícone (`drawable/love`).

@@ -5,7 +5,7 @@ Desenho, limites e licenças: `docs/PRE_RUNTIMES.md`. Nada daqui gera arquivos d
 
 | Arquivo da Release | Como gerar |
 |---|---|
-| `love-11.5-android.apk`, `love-11.5-android.aab` | `love-android.ps1` (checkout do love-android 11.5, JDK 17, Android SDK) |
+| `love-11.5-android-r2.apk`, `love-11.5-android-r2.aab` (universal: 4 ABIs) | `love-android.ps1` (checkout do love-android 11.5, JDK 17, Android SDK) |
 | `solar2d-2026.3739-android.apk`, `.aab` | `solar2d-android.ps1` (Solar2D instalado, JDK 17, Android SDK) |
 | `love-11.5-win64.zip`, `love-11.5-macos.zip`, `love-11.5-x86_64.AppImage` | cópia dos arquivos oficiais: `gh release download 11.5 -R love2d/love -p <arquivo>` |
 

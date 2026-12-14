@@ -52,7 +52,7 @@ export function runnerService(ctx: Omit<BuildContext, 'runners'>, mirror: string
       const versionCode = Math.max(1, Math.floor(Number(o.versionCode) || 1));
       const minSdk = Math.max(18, Math.floor(Number(o.minSdkVersion) || 21));
       return packAndroid({
-        ...job, orientation: job.orientation || (m.orientation === 'portrait' ? 'sensorPortrait' : 'sensorLandscape'), appName: m.name || 'Jogo', packageId, minSdk, versionName: version(), versionCode, icon: await icon(), key: await key(),
+        ...job, abi: job.abi ?? (String(o.abi ?? '').startsWith('universal') ? undefined : String(o.abi || '') || undefined), orientation: job.orientation || (m.orientation === 'portrait' ? 'sensorPortrait' : 'sensorLandscape'), appName: m.name || 'Jogo', packageId, minSdk, versionName: version(), versionCode, icon: await icon(), key: await key(),
         output: `${fileBase(m.name)}-${version()}`,
       }, io);
     },

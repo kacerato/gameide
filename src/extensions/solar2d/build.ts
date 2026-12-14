@@ -22,7 +22,7 @@ interface ToolchainBridge {
 }
 const bridge = (): ToolchainBridge | null => (globalThis as any).__GAMEIDE_TOOLCHAIN__ ?? null;
 
-const EXCLUDE = [/^gameide\.json$/, /\.scene\.json$/, /^\.git\//, /^\.gameide\//, /^out\//, /(^|\/)\.DS_Store$/];
+const EXCLUDE = [/^gameide\.json$/, /^builds?\//, /\.scene\.json$/, /^\.git\//, /^\.gameide\//, /^out\//, /(^|\/)\.DS_Store$/];
 
 const common: BuildOption[] = [
   { key: 'appName', label: 'Nome do app', type: 'string', help: 'Padrão: nome do projeto' },
@@ -191,6 +191,8 @@ export function settingsOrientation(src: string): string | undefined {
   return /portrait/i.test(def) ? 'sensorPortrait' : 'sensorLandscape';
 }
 
+const ABI_OPTION: BuildOption = { key: 'abi', label: 'APK menor (só um tipo de processador)', type: 'select', options: ['universal', 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'], default: 'universal', help: 'universal = roda em qualquer celular, inclusive 32 bits. arm64-v8a: celulares 64 bits; armeabi-v7a: celulares 32 bits. O AAB sempre leva todos.' };
+
 const runnerSignOpts: BuildOption[] = [
   { key: 'keystore', label: 'Keystore (.jks/.p12)', type: 'file', help: 'Sem keystore o pacote sai assinado com a chave de depuração desta instalação' },
   { key: 'keyAlias', label: 'Alias da chave', type: 'string', default: 'key' },
@@ -202,7 +204,7 @@ const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `solar2d-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
   label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
   requirements: ['Nenhum: usa o runner Solar2D 2026.3739 pronto (baixado uma vez)', 'Plugins do build.settings não entram (use o modo Avançado)'],
-  options: runnerSignOpts,
+  options: format === 'apk' ? [ABI_OPTION, ...runnerSignOpts] : runnerSignOpts,
   async build(ctx) {
     if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
     ctx.progress(0.02, 'Lendo o projeto');

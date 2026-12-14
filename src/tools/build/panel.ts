@@ -612,6 +612,7 @@ function choiceLabel(value:string) {
   const labels:Record<string,string> = {
     landscape:'Paisagem', portrait:'Retrato', sensor:'Seguir o aparelho',
     Release:'Lançamento', Debug:'Depuração', compat:'Compatibilidade', release:'Lançamento',
+    universal:'Universal (todos os processadores)', 'arm64-v8a':'ARM 64 bits (arm64-v8a)', 'armeabi-v7a':'ARM 32 bits (armeabi-v7a)', x86_64:'Intel 64 bits (x86_64)', x86:'Intel 32 bits (x86)',
   };
   return labels[value] ?? value;
 }

@@ -79,6 +79,7 @@ const SIGN_OPTIONS: BuildTarget['options'] = [
   { key: 'keystorePassword', label: 'Senha do keystore', type: 'string', default: '' },
   { key: 'keyPassword', label: 'Senha da chave', type: 'string', default: '' },
 ];
+const ABI_OPTION = { key: 'abi', label: 'APK menor (só um tipo de processador)', type: 'select' as const, options: ['universal', 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'], default: 'universal', help: 'universal = roda em qualquer celular, inclusive 32 bits. arm64-v8a: celulares 64 bits; armeabi-v7a: celulares 32 bits. O AAB sempre leva todos.' };
 const ORIENT_OPTION = { key: 'orientation', label: 'Orientação', type: 'select' as const, options: ['auto', 'landscape', 'portrait', 'sensor'], default: 'auto', help: 'auto = a orientação do projeto (gameide.json)' };
 
 function runners(ctx: BuildContext) {
@@ -95,7 +96,7 @@ const androidRunner = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `love-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
   label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
   requirements: ['Nenhum: usa o runner love-android 11.5 pronto (baixado uma vez)', format === 'aab' ? 'Keystore de upload para a Play Store' : 'Ícone opcional (PNG quadrado)'],
-  options: [ORIENT_OPTION, { key: 'compress', label: 'Comprimir o .love', type: 'boolean', default: true }, ...SIGN_OPTIONS!],
+  options: [ORIENT_OPTION, ...(format === 'apk' ? [ABI_OPTION] : []), { key: 'compress', label: 'Comprimir o .love', type: 'boolean', default: true }, ...SIGN_OPTIONS!],
   async build(ctx) {
     const love = await loveBytes(ctx, 0.02, 0.25);
     const art = await runners(ctx).android({

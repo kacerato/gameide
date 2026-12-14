@@ -358,6 +358,8 @@ export interface RunnerAndroidJob {
   remove?: (path: string) => boolean;
   orientation?: string;
   metaData?: Record<string, string>;
+  /** só APK: mantém apenas lib/<abi>/ (ex.: 'armeabi-v7a'); vazio = universal */
+  abi?: string;
 }
 
 /** Pacote desktop a partir de um runner (zip ou tar.gz). */

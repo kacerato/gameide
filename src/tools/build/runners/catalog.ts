@@ -36,16 +36,17 @@ const S2D_LICENSE = 'Solar2D: MIT. Bibliotecas: Lua 5.1 (MIT), OpenAL Soft (LGPL
 
 export const RUNNERS: RunnerInfo[] = [
   {
-    id: 'love-android-apk', file: 'love-11.5-android.apk', size: 7568493,
-    sha256: '6825a3038e2af44944aa1404ee0f9eac913a78d2072de963383342a2cb09a2c5',
+    // r2: universal (arm64-v8a, armeabi-v7a, x86, x86_64)
+    id: 'love-android-apk', file: 'love-11.5-android-r2.apk', size: 15716657,
+    sha256: '4f97fe895798f9dc324021cf7ba2967ed2cf8c9edc44fd8a5433df2240c57649',
     engine: 'love2d', platform: 'android', format: 'apk', engineVersion: '11.5', package: 'org.gameide.runner.love',
     // recursos com nomes encurtados pelo AGP (drawable/love)
     icons: [{ path: 'res/D0.png', size: 48 }, { path: 'res/x3.png', size: 72 }, { path: 'res/d6.png', size: 96 }, { path: 'res/IP.png', size: 144 }, { path: 'res/Wf.png', size: 192 }],
     license: LOVE_LICENSE,
   },
   {
-    id: 'love-android-aab', file: 'love-11.5-android.aab', size: 15540094,
-    sha256: 'd2cc352b402f55523c5b6588169ec317beb7dde0b8d2cc2dfcbb4669db3d37f4',
+    id: 'love-android-aab', file: 'love-11.5-android-r2.aab', size: 32629086,
+    sha256: '2f5c851f9d1f60d1ba93e1a71183d43d255c918ca1feb733fa72e4d01276c073',
     engine: 'love2d', platform: 'android', format: 'aab', engineVersion: '11.5', package: 'org.gameide.runner.love', icons: LOVE_AAB_ICONS,
     license: LOVE_LICENSE,
   },
