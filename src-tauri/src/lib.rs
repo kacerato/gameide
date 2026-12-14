@@ -9,6 +9,7 @@
 
 mod android;
 mod archive;
+mod http;
 mod locate;
 mod lua_tools;
 mod process;
@@ -39,6 +40,7 @@ pub fn run() {
             lua_tools::lua_lint,
             locate::engine_locate,
             locate::host_info,
+            http::http_download,
         ])
         .build(tauri::generate_context!())
         .expect("erro ao iniciar o GameIDE")

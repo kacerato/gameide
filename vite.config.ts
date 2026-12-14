@@ -1,5 +1,6 @@
 import { previewRelay } from './scripts/preview-relay.ts';
 import { gamesBridge } from './scripts/games-bridge.ts';
+import { runnerProxy } from './scripts/runner-proxy.ts';
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
@@ -12,7 +13,7 @@ const isolation = {
 
 export default defineConfig({
   base: './',
-  plugins: [previewRelay(), gamesBridge()],
+  plugins: [previewRelay(), gamesBridge(), runnerProxy()],
   resolve: { alias: { '@core': resolve(import.meta.dirname, 'src/core') } },
   server: { host: true, headers: isolation, watch: { ignored: ['**/media/**', '**/games/*/builds/**', '**/games/_builds-android/**', '**/src-tauri/target/**'] } },
   preview: { headers: isolation },
