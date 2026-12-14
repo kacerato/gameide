@@ -1,0 +1,262 @@
+{
+  "format": "gameide-tilemap",
+  "version": 1,
+  "width": 11,
+  "height": 7,
+  "tileWidth": 16,
+  "tileHeight": 16,
+  "background": "#0f1e44",
+  "tilesets": [
+    {
+      "name": "Arquipélago",
+      "id": "arquipelago",
+      "image": "assets/img/terreno.png",
+      "imageWidth": 256,
+      "imageHeight": 48,
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "margin": 0,
+      "spacing": 0,
+      "firstGid": 1,
+      "columns": 16,
+      "tileCount": 48,
+      "terrainRules": {
+        "terra": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "terrainNames": {
+        "terra": "Ilha"
+      },
+      "terrainProperties": {
+        "terra": {
+          "terreno": "terra"
+        }
+      },
+      "tileProperties": {
+        "16": {
+          "terreno": "mar"
+        },
+        "17": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "18": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "19": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "20": {
+          "terreno": "recife"
+        },
+        "21": {
+          "terreno": "recife"
+        },
+        "22": {
+          "encaixe": true
+        },
+        "23": {
+          "decoracao": "tufo"
+        },
+        "24": {
+          "decoracao": "flores"
+        },
+        "25": {
+          "decoracao": "conchas"
+        },
+        "26": {
+          "decoracao": "coqueiro"
+        }
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Terreno",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        17, 17, 17, 17, 7, 15, 13, 17, 17, 17, 17,
+        17, 17, 17, 17, 4, 12, 12, 13, 17, 17, 17,
+        17, 7, 13, 17, 17, 17, 17, 4, 15, 15, 13,
+        3, 16, 12, 9, 17, 17, 17, 17, 8, 16, 10,
+        17, 2, 17, 17, 17, 17, 17, 17, 4, 10, 17,
+        17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+        17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rochas e recifes",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Encaixes",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0,
+        0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 23, 0, 23, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Decoração",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 24, 0, 0, 0, 0, 0, 25, 24, 0, 24,
+        26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Peças",
+      "type": "object",
+      "visible": true,
+      "opacity": 1,
+      "color": "#ffcf6e",
+      "objects": [
+        {
+          "id": 1,
+          "name": "cristal",
+          "type": "cristal",
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#cristal",
+            "cor": "b"
+          }
+        },
+        {
+          "id": 2,
+          "name": "farol",
+          "type": "farol",
+          "x": 16,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#farol",
+            "dir": "E"
+          }
+        },
+        {
+          "id": 3,
+          "name": "divisor",
+          "type": "divisor",
+          "x": 80,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#divisor",
+            "orientacao": "/"
+          }
+        },
+        {
+          "id": 4,
+          "name": "cristal",
+          "type": "cristal",
+          "x": 144,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#cristal",
+            "cor": "r"
+          }
+        },
+        {
+          "id": 5,
+          "name": "filtro",
+          "type": "filtro",
+          "x": 16,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#filtro_moldura",
+            "cor": "r",
+            "move": true
+          }
+        },
+        {
+          "id": 6,
+          "name": "filtro",
+          "type": "filtro",
+          "x": 48,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#filtro_moldura",
+            "cor": "b",
+            "move": true
+          }
+        }
+      ]
+    }
+  ],
+  "nextLayerId": 6,
+  "nextObjectId": 7,
+  "properties": {
+    "nome": "Duas Cores",
+    "par": 2,
+    "dica": "Leve cada vitral para a argola do caminho do cristal da mesma cor.",
+    "ilha": 2
+  },
+  "autotile": {
+    "edgeConnects": true
+  }
+}

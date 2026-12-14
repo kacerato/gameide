@@ -1,0 +1,238 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/torres.atlas.json",
+ "clips": [
+  {
+   "name": "arqueiro_parado1",
+   "frames": [
+    "torres_0",
+    "torres_0",
+    "torres_1",
+    "torres_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "arqueiro_ataque1",
+   "frames": [
+    "torres_2"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "arqueiro_parado2",
+   "frames": [
+    "torres_3",
+    "torres_3",
+    "torres_4",
+    "torres_4"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "arqueiro_ataque2",
+   "frames": [
+    "torres_5"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "arqueiro_parado3",
+   "frames": [
+    "torres_6",
+    "torres_6",
+    "torres_7",
+    "torres_7"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "arqueiro_ataque3",
+   "frames": [
+    "torres_8"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "catapulta_parado1",
+   "frames": [
+    "torres_9",
+    "torres_9",
+    "torres_10",
+    "torres_10"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "catapulta_ataque1",
+   "frames": [
+    "torres_11"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "catapulta_parado2",
+   "frames": [
+    "torres_12",
+    "torres_12",
+    "torres_13",
+    "torres_13"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "catapulta_ataque2",
+   "frames": [
+    "torres_14"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "catapulta_parado3",
+   "frames": [
+    "torres_15",
+    "torres_15",
+    "torres_16",
+    "torres_16"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "catapulta_ataque3",
+   "frames": [
+    "torres_17"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "sino_parado1",
+   "frames": [
+    "torres_18",
+    "torres_18",
+    "torres_19",
+    "torres_19"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "sino_ataque1",
+   "frames": [
+    "torres_20"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "sino_parado2",
+   "frames": [
+    "torres_21",
+    "torres_21",
+    "torres_22",
+    "torres_22"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "sino_ataque2",
+   "frames": [
+    "torres_23"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "sino_parado3",
+   "frames": [
+    "torres_24",
+    "torres_24",
+    "torres_25",
+    "torres_25"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "sino_ataque3",
+   "frames": [
+    "torres_26"
+   ],
+   "fps": 16,
+   "mode": "once"
+  },
+  {
+   "name": "moinho_parado1",
+   "frames": [
+    "torres_27",
+    "torres_28",
+    "torres_29"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "moinho_ataque1",
+   "frames": [
+    "torres_27",
+    "torres_28",
+    "torres_29"
+   ],
+   "fps": 16,
+   "mode": "loop"
+  },
+  {
+   "name": "moinho_parado2",
+   "frames": [
+    "torres_30",
+    "torres_31",
+    "torres_32"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "moinho_ataque2",
+   "frames": [
+    "torres_30",
+    "torres_31",
+    "torres_32"
+   ],
+   "fps": 16,
+   "mode": "loop"
+  },
+  {
+   "name": "moinho_parado3",
+   "frames": [
+    "torres_33",
+    "torres_34",
+    "torres_35"
+   ],
+   "fps": 6,
+   "mode": "loop"
+  },
+  {
+   "name": "moinho_ataque3",
+   "frames": [
+    "torres_33",
+    "torres_34",
+    "torres_35"
+   ],
+   "fps": 16,
+   "mode": "loop"
+  }
+ ]
+}

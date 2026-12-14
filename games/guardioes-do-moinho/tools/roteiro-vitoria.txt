@@ -1,0 +1,52 @@
+# vitória com 3 estrelas: defesa da primavera montada à mão, torres no nível 3
+0.2 jogar primavera
+0.1 farinha 9000
+0.05 construir 1 10 5
+0.05 melhorar 10 5
+0.05 melhorar 10 5
+0.05 construir 1 11 6
+0.05 melhorar 11 6
+0.05 melhorar 11 6
+0.05 construir 1 12 10
+0.05 melhorar 12 10
+0.05 melhorar 12 10
+0.05 construir 1 16 10
+0.05 melhorar 16 10
+0.05 melhorar 16 10
+0.05 construir 1 8 8
+0.05 melhorar 8 8
+0.05 melhorar 8 8
+0.05 construir 0 7 4
+0.05 melhorar 7 4
+0.05 melhorar 7 4
+0.05 construir 0 8 5
+0.05 melhorar 8 5
+0.05 melhorar 8 5
+0.05 construir 0 15 5
+0.05 melhorar 15 5
+0.05 melhorar 15 5
+0.05 construir 0 13 11
+0.05 melhorar 13 11
+0.05 melhorar 13 11
+0.05 construir 0 19 8
+0.05 melhorar 19 8
+0.05 melhorar 19 8
+0.05 construir 2 11 5
+0.05 melhorar 11 5
+0.05 melhorar 11 5
+0.05 construir 2 15 10
+0.05 melhorar 15 10
+0.05 melhorar 15 10
+0.05 construir 3 17 10
+0.05 melhorar 17 10
+0.05 melhorar 17 10
+0.05 construir 3 16 5
+0.05 melhorar 16 5
+0.05 melhorar 16 5
+0.2 vel 2
+0.2 irpara 10
+300 esperafim
+1.0 espera
+0.1 print 09-vitoria
+0.2 log fim
+0.1 fim

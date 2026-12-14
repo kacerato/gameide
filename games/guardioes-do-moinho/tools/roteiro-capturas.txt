@@ -1,0 +1,57 @@
+# Capturas de docs/ no MonoGame nativo (1920x1080):
+#   dotnet run -- --janela 1920x1080 --teste tools/roteiro-capturas.txt --prints docs
+# Cada linha: "espera comando" (o comando roda e depois espera). Atalhos de teste (farinha, irpara, auto)
+# só levam rápido a cada momento; o jogo é o mesmo.
+2.5 espera
+0.1 print 01-titulo
+0.3 mapas
+1.5 espera
+0.1 print 02-campos
+# primavera: defesa montada à mão e menu de construir aberto num dos lotes pintados no editor de tilemap
+0.2 jogar primavera
+0.1 farinha 900
+0.1 construir 0 7 4
+0.1 construir 1 10 5
+0.1 construir 0 11 5
+0.1 construir 2 12 10
+0.1 construir 3 15 5
+0.1 construir 0 8 4
+0.1 melhorar 10 5
+0.1 melhorar 7 4
+0.8 celula 16 10
+0.1 print 03-primavera-construir
+0.3 celula 16 10
+11 irpara 5
+0.1 print 04-primavera-onda
+0.6 selecionar 10 5
+0.1 print 05-primavera-torre
+0.2 selecionar 10 5
+# outono: piloto automático monta a defesa e chega o chefe
+0.2 jogar outono
+0.1 farinha 1400
+2.0 auto
+0.1 auto
+0.2 vel 2
+4.3 irpara 10
+0.1 print 06-outono-chefe
+9 espera
+0.1 print 07-outono-batalha
+# inverno: neve, voadores e blindados
+0.2 jogar inverno
+0.1 farinha 1500
+2.0 auto
+0.1 auto
+12 irpara 6
+0.1 print 08-inverno-neve
+# vitória de verdade na primavera (onda final com o chefe)
+0.2 jogar primavera
+0.1 farinha 2600
+3.0 auto
+0.1 auto
+0.2 vel 2
+0.2 irpara 10
+300 esperafim
+1.0 espera
+0.1 print 09-vitoria
+0.2 log fim
+0.1 fim

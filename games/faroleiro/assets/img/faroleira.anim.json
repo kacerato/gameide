@@ -1,0 +1,27 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/img/faroleira.atlas.json",
+ "clips": [
+  {
+   "name": "parada",
+   "frames": [
+    "parada_0",
+    "parada_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "anda",
+   "frames": [
+    "anda_0",
+    "parada_0",
+    "anda_1",
+    "parada_0"
+   ],
+   "fps": 8,
+   "mode": "loop"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.gameide.guardioesdomoinho</ApplicationId>
+    <ApplicationTitle>Guardiões do Moinho</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <RootNamespace>GuardioesDoMoinho</RootNamespace>
+    <AssemblyName>GuardioesDoMoinho</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../**/*.cs" Exclude="../Program.cs;../Android/**;../bin/**;../obj/**;../tools/**;../builds/**" />
+    <MonoGameContentReference Include="../Content/Content.mgcb" />
+    <!-- arte, mapas, ondas e sons vão para os Assets do APK com o mesmo caminho (TitleContainer.OpenStream) -->
+    <AndroidAsset Include="../assets/**" Exclude="../assets/**/*.atlas.json;../assets/**/*.anim.json;../assets/**/*.sfx.json" Link="assets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../maps/**" Link="maps/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../data/**" Link="data/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Android" Version="3.8.2.1105" />
+    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.2.1105" />
+  </ItemGroup>
+</Project>

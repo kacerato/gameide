@@ -1,0 +1,24 @@
+{
+ "_sobre": "Espantalhos-torres. custo[n] = preço para construir (n=0) ou melhorar para o nível n+1. Venda devolve 70% do investido.",
+ "ordem": ["arqueiro", "catapulta", "sino", "moinho"],
+ "arqueiro": {
+  "nome": "Arqueiro de Palha", "desc": "Dardos rápidos. Acerta voadores.",
+  "custo": [50, 60, 100], "alcance": [56, 62, 70], "dano": [7, 11, 18], "cadencia": [0.7, 0.58, 0.46],
+  "voadores": true, "projetil": "dardo", "velProjetil": 230
+ },
+ "catapulta": {
+  "nome": "Catapulta de Abóbora", "desc": "Abóboras explodem em área. Não alcança voadores.",
+  "custo": [80, 90, 140], "alcance": [62, 68, 76], "dano": [16, 26, 40], "cadencia": [2.0, 1.8, 1.55],
+  "raio": [18, 21, 25], "voadores": false, "projetil": "abobora", "velProjetil": 1.1
+ },
+ "sino": {
+  "nome": "Sino Atordoante", "desc": "Badala e atordoa tudo por perto.",
+  "custo": [70, 80, 120], "alcance": [34, 38, 44], "dano": [3, 5, 8], "cadencia": [3.0, 2.7, 2.4],
+  "atordoa": [0.7, 1.0, 1.3], "voadores": true
+ },
+ "moinho": {
+  "nome": "Moinho Soprador", "desc": "Rajadas empurram de volta e deixam lentos.",
+  "custo": [90, 100, 150], "alcance": [46, 50, 56], "dano": [2, 3, 5], "cadencia": [2.4, 2.15, 1.9],
+  "empurra": [16, 22, 30], "lentidao": [0.4, 0.45, 0.5], "voadores": true, "projetil": "lufada", "velProjetil": 150
+ }
+}

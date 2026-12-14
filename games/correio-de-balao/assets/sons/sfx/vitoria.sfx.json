@@ -1,0 +1,25 @@
+{
+ "format": "gameide-sfx",
+ "version": 1,
+ "params": {
+  "wave": "square",
+  "freq": 392,
+  "slide": 0,
+  "deltaSlide": 0,
+  "minFreq": 20,
+  "attack": 0,
+  "sustain": 0.5,
+  "decay": 0.5,
+  "punch": 0,
+  "duty": 0.45,
+  "dutySweep": 0,
+  "vibratoDepth": 0.03,
+  "vibratoSpeed": 6,
+  "arpMult": 1.26,
+  "arpTime": 0.14,
+  "lowpass": 1,
+  "highpass": 0,
+  "crush": 1,
+  "volume": 0.32
+ }
+}

@@ -1,0 +1,287 @@
+{
+  "format": "gameide-tilemap",
+  "version": 1,
+  "width": 11,
+  "height": 7,
+  "tileWidth": 16,
+  "tileHeight": 16,
+  "background": "#0f1e44",
+  "tilesets": [
+    {
+      "name": "Arquipélago",
+      "id": "arquipelago",
+      "image": "assets/img/terreno.png",
+      "imageWidth": 256,
+      "imageHeight": 48,
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "margin": 0,
+      "spacing": 0,
+      "firstGid": 1,
+      "columns": 16,
+      "tileCount": 48,
+      "terrainRules": {
+        "terra": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "terrainNames": {
+        "terra": "Ilha"
+      },
+      "terrainProperties": {
+        "terra": {
+          "terreno": "terra"
+        }
+      },
+      "tileProperties": {
+        "16": {
+          "terreno": "mar"
+        },
+        "17": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "18": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "19": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "20": {
+          "terreno": "recife"
+        },
+        "21": {
+          "terreno": "recife"
+        },
+        "22": {
+          "encaixe": true
+        },
+        "23": {
+          "decoracao": "tufo"
+        },
+        "24": {
+          "decoracao": "flores"
+        },
+        "25": {
+          "decoracao": "conchas"
+        },
+        "26": {
+          "decoracao": "coqueiro"
+        }
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Terreno",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        7, 13, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+        8, 16, 13, 17, 17, 17, 17, 17, 17, 17, 17,
+        4, 16, 14, 17, 17, 17, 17, 17, 17, 17, 17,
+        17, 4, 16, 13, 17, 17, 17, 17, 17, 17, 17,
+        17, 17, 8, 16, 15, 15, 15, 15, 15, 13, 17,
+        17, 7, 16, 16, 16, 16, 16, 16, 16, 16, 13,
+        17, 4, 12, 12, 12, 12, 12, 12, 12, 12, 10
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rochas e recifes",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Encaixes",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Decoração",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 24, 0, 24, 0, 0, 0, 0, 0,
+        0, 24, 0, 24, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 24, 24, 0, 24
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Peças",
+      "type": "object",
+      "visible": true,
+      "opacity": 1,
+      "color": "#ffcf6e",
+      "objects": [
+        {
+          "id": 1,
+          "name": "farol",
+          "type": "farol",
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#farol",
+            "dir": "E"
+          }
+        },
+        {
+          "id": 2,
+          "name": "espelho",
+          "type": "espelho",
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#espelho",
+            "orientacao": "\\",
+            "mare": "baixa"
+          }
+        },
+        {
+          "id": 3,
+          "name": "espelho",
+          "type": "espelho",
+          "x": 144,
+          "y": 16,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#espelho",
+            "orientacao": "/",
+            "gira": true
+          }
+        },
+        {
+          "id": 4,
+          "name": "espelho",
+          "type": "espelho",
+          "x": 32,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#espelho",
+            "orientacao": "\\",
+            "gira": true
+          }
+        },
+        {
+          "id": 5,
+          "name": "lanterna",
+          "type": "lanterna",
+          "x": 64,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#lanterna_apagada"
+          }
+        },
+        {
+          "id": 6,
+          "name": "lanterna",
+          "type": "lanterna",
+          "x": 144,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#lanterna_apagada"
+          }
+        },
+        {
+          "id": 7,
+          "name": "farol",
+          "type": "farol",
+          "x": 32,
+          "y": 96,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#farol",
+            "dir": "N"
+          }
+        },
+        {
+          "id": 8,
+          "name": "sino",
+          "type": "sino",
+          "x": 96,
+          "y": 96,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#sino_0"
+          }
+        }
+      ]
+    }
+  ],
+  "nextLayerId": 6,
+  "nextObjectId": 9,
+  "properties": {
+    "nome": "Maré Baixa",
+    "par": 3,
+    "dica": "O espelho de pedra só aparece na maré baixa. Na alta, a luz passa por cima.",
+    "ilha": 3,
+    "ensina": "mare-baixa"
+  },
+  "autotile": {
+    "edgeConnects": true
+  }
+}

@@ -1,0 +1,276 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/ui.png",
+ "mode": "manual",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 1,
+ "pot": false,
+ "frames": [
+  {
+   "name": "painel",
+   "x": 0,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "painel_escuro",
+   "x": 25,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao",
+   "x": 50,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_aperto",
+   "x": 75,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_ouro",
+   "x": 100,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_ouro_aperto",
+   "x": 125,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_verde",
+   "x": 150,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_off",
+   "x": 175,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_vermelho",
+   "x": 200,
+   "y": 0,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "ic_vida",
+   "x": 225,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_farinha",
+   "x": 238,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_onda",
+   "x": 0,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_pausa",
+   "x": 13,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_play",
+   "x": 26,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_rapido",
+   "x": 39,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_som",
+   "x": 52,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_mudo",
+   "x": 65,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_musica",
+   "x": 78,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_cadeado",
+   "x": 91,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_vender",
+   "x": 104,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_melhorar",
+   "x": 117,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_fechar",
+   "x": 130,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_reiniciar",
+   "x": 143,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_mapa",
+   "x": 156,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_alvo",
+   "x": 169,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_dano",
+   "x": 182,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_relogio",
+   "x": 195,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_voltar",
+   "x": 208,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_coracao",
+   "x": 221,
+   "y": 25,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "estrela",
+   "x": 234,
+   "y": 25,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "estrela_vazia",
+   "x": 0,
+   "y": 42,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "sombra",
+   "x": 17,
+   "y": 42,
+   "w": 16,
+   "h": 6
+  },
+  {
+   "name": "sombra_g",
+   "x": 34,
+   "y": 42,
+   "w": 32,
+   "h": 10
+  },
+  {
+   "name": "disco",
+   "x": 67,
+   "y": 42,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "anel",
+   "x": 132,
+   "y": 42,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "selecao",
+   "x": 197,
+   "y": 42,
+   "w": 18,
+   "h": 18
+  },
+  {
+   "name": "seta",
+   "x": 216,
+   "y": 42,
+   "w": 8,
+   "h": 8
+  }
+ ]
+}

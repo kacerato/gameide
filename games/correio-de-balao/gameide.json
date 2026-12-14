@@ -1,0 +1,27 @@
+{
+  "name": "Correio de Balão",
+  "framework": "solar2d",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "resolution": {
+    "width": 480,
+    "height": 270
+  },
+  "orientation": "landscape",
+  "settings": {
+    "repoGame": "correio-de-balao"
+  },
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "builds/**",
+      ".git/**",
+      "docs/**",
+      "tools/**",
+      "*.md",
+      "!ASSETS_LICENSES.md",
+      "fx/*.particles.json",
+      "assets/sons/sfx/**"
+    ]
+  }
+}

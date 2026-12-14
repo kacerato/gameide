@@ -1,0 +1,108 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/efeitos-p.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "efeitos-p_0",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_1",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_2",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_3",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_4",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_5",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_6",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_7",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_8",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_10",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_11",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_12",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "efeitos-p_13",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

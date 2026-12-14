@@ -1,0 +1,12 @@
+{
+ "_sobre": "Pragas mecânicas. vel em px/s, armadura subtrai de cada golpe (mínimo 1), dano = vidas que o celeiro perde.",
+ "besouro": { "nome": "Besouro de Lata", "vida": 24, "vel": 23, "farinha": 6, "dano": 1 },
+ "grilo": { "nome": "Grilo-Mola", "vida": 15, "vel": 44, "farinha": 6, "dano": 1, "desc": "Rápido" },
+ "tatu": { "nome": "Tatu de Ferro", "vida": 55, "vel": 17, "farinha": 14, "dano": 2, "armadura": 4, "desc": "Blindado" },
+ "libelula": { "nome": "Libélula-Hélice", "vida": 17, "vel": 27, "farinha": 8, "dano": 1, "voa": true, "desc": "Voa por cima do caminho" },
+ "lagarta": { "nome": "Lagarta de Engrenagens", "vida": 42, "vel": 19, "farinha": 10, "dano": 2, "divide": 2, "filho": "filhote", "desc": "Divide ao cair" },
+ "filhote": { "nome": "Engrenagem Solta", "vida": 12, "vel": 32, "farinha": 3, "dano": 1 },
+ "gorgulho": { "nome": "Gorgulho a Vapor", "vida": 900, "vel": 11, "farinha": 60, "dano": 10, "armadura": 2, "chefe": true },
+ "colheitadeira": { "nome": "Colheitadeira Sem Dono", "vida": 900, "vel": 12, "farinha": 80, "dano": 10, "armadura": 3, "chefe": true },
+ "arado": { "nome": "Arado de Gelo", "vida": 1500, "vel": 10, "farinha": 100, "dano": 10, "armadura": 4, "chefe": true, "congela": true }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "assets/fx/fumaca.png",
+  "pixelTexture": false,
+  "maxParticles": 48,
+  "emissionRate": 36,
+  "emitterLifetime": -1,
+  "lifetime": [
+    0.6,
+    1.1
+  ],
+  "speed": [
+    18,
+    34
+  ],
+  "direction": 160,
+  "spread": 30,
+  "gravity": {
+    "x": -10,
+    "y": -18
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    0.35,
+    0.8,
+    1.1
+  ],
+  "sizeVariation": 0.2,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#fff3e0c8",
+    "#d8c8d070",
+    "#b0a0b800"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 3,
+    "dy": 1
+  }
+}

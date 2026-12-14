@@ -1,0 +1,45 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/img/faroleira.png",
+ "mode": "slice",
+ "grid": {
+  "cellW": 16,
+  "cellH": 24,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "parada_0",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 24
+  },
+  {
+   "name": "parada_1",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 24
+  },
+  {
+   "name": "anda_0",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 24
+  },
+  {
+   "name": "anda_1",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 24
+  }
+ ]
+}

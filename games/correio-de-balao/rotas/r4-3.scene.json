@@ -1,0 +1,2763 @@
+{
+  "format": "gameide-scene",
+  "version": 1,
+  "name": "r4-3",
+  "generateCode": false,
+  "width": 4740,
+  "height": 270,
+  "background": "#1f2648ff",
+  "gravity": {
+    "x": 0,
+    "y": 300
+  },
+  "camera": {
+    "x": 240,
+    "y": 135,
+    "zoom": 1,
+    "rotation": 0,
+    "bounds": true
+  },
+  "layers": [
+    {
+      "id": "lc",
+      "name": "Cenário",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "objects": [
+        {
+          "id": "o1",
+          "name": "Vila de partida",
+          "type": "sprite",
+          "x": 90,
+          "y": 238,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vila"
+          ],
+          "props": {
+            "tipo": "vila",
+            "papel": "partida"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "vila_0"
+          },
+          "width": 150,
+          "height": 96
+        },
+        {
+          "id": "o2",
+          "name": "Vila de chegada",
+          "type": "sprite",
+          "x": 4650,
+          "y": 238,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vila"
+          ],
+          "props": {
+            "tipo": "vila",
+            "papel": "chegada"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "vila_1"
+          },
+          "width": 150,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "id": "lv",
+      "name": "Ventos",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "objects": [
+        {
+          "id": "o25",
+          "name": "Vento contra",
+          "type": "rect",
+          "x": 1009,
+          "y": 111,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vento"
+          ],
+          "props": {
+            "tipo": "vento",
+            "vx": -40,
+            "vy": 0
+          },
+          "width": 297,
+          "height": 51,
+          "color": "#ffd0c044"
+        },
+        {
+          "id": "o26",
+          "name": "Vento a favor",
+          "type": "rect",
+          "x": 2091,
+          "y": 76,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vento"
+          ],
+          "props": {
+            "tipo": "vento",
+            "vx": 61,
+            "vy": 0
+          },
+          "width": 266,
+          "height": 76,
+          "color": "#bfe8ff44"
+        },
+        {
+          "id": "o27",
+          "name": "Corrente quente",
+          "type": "rect",
+          "x": 3838,
+          "y": 165,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vento"
+          ],
+          "props": {
+            "tipo": "vento",
+            "vx": 0,
+            "vy": -65
+          },
+          "width": 512,
+          "height": 70,
+          "color": "#ffe39044"
+        },
+        {
+          "id": "o28",
+          "name": "Vento a favor",
+          "type": "rect",
+          "x": 1869,
+          "y": 169,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vento"
+          ],
+          "props": {
+            "tipo": "vento",
+            "vx": 78,
+            "vy": 0
+          },
+          "width": 419,
+          "height": 57,
+          "color": "#bfe8ff44"
+        },
+        {
+          "id": "o29",
+          "name": "Vento a favor",
+          "type": "rect",
+          "x": 2401,
+          "y": 165,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vento"
+          ],
+          "props": {
+            "tipo": "vento",
+            "vx": 63,
+            "vy": 0
+          },
+          "width": 499,
+          "height": 78,
+          "color": "#bfe8ff44"
+        },
+        {
+          "id": "o2a",
+          "name": "Vento contra",
+          "type": "rect",
+          "x": 1825,
+          "y": 147,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "vento"
+          ],
+          "props": {
+            "tipo": "vento",
+            "vx": -42,
+            "vy": 0
+          },
+          "width": 481,
+          "height": 89,
+          "color": "#ffd0c044"
+        }
+      ]
+    },
+    {
+      "id": "lr",
+      "name": "Rota",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "objects": [
+        {
+          "id": "o2u",
+          "name": "Rota",
+          "type": "empty",
+          "x": 40,
+          "y": 20,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [],
+          "props": {
+            "tipo": "rota",
+            "nome": "Olho do Temporal",
+            "regiao": "tempestade",
+            "numero": 3,
+            "objetivo": 4,
+            "caixas": 6
+          }
+        },
+        {
+          "id": "o3",
+          "name": "Ilha 1",
+          "type": "sprite",
+          "x": 851,
+          "y": 170,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "ilha"
+          ],
+          "props": {
+            "tipo": "ilha"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "ilha"
+          },
+          "width": 70,
+          "height": 34
+        },
+        {
+          "id": "o4",
+          "name": "Caixa 1",
+          "type": "sprite",
+          "x": 857,
+          "y": 163,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "caixa"
+          ],
+          "props": {
+            "tipo": "caixa"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "caixa_0"
+          },
+          "width": 18,
+          "height": 26
+        },
+        {
+          "id": "o5",
+          "name": "Ilha 2",
+          "type": "sprite",
+          "x": 1466,
+          "y": 173,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "ilha"
+          ],
+          "props": {
+            "tipo": "ilha"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "ilha"
+          },
+          "width": 70,
+          "height": 34
+        },
+        {
+          "id": "o6",
+          "name": "Caixa 2",
+          "type": "sprite",
+          "x": 1472,
+          "y": 166,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "caixa"
+          ],
+          "props": {
+            "tipo": "caixa"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "caixa_0"
+          },
+          "width": 18,
+          "height": 26
+        },
+        {
+          "id": "o7",
+          "name": "Ilha 3",
+          "type": "sprite",
+          "x": 2068,
+          "y": 217,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "ilha"
+          ],
+          "props": {
+            "tipo": "ilha"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "ilha"
+          },
+          "width": 70,
+          "height": 34
+        },
+        {
+          "id": "o8",
+          "name": "Caixa 3",
+          "type": "sprite",
+          "x": 2074,
+          "y": 210,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "caixa"
+          ],
+          "props": {
+            "tipo": "caixa"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "caixa_0"
+          },
+          "width": 18,
+          "height": 26
+        },
+        {
+          "id": "o9",
+          "name": "Ilha 4",
+          "type": "sprite",
+          "x": 2764,
+          "y": 218,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "ilha"
+          ],
+          "props": {
+            "tipo": "ilha"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "ilha"
+          },
+          "width": 70,
+          "height": 34
+        },
+        {
+          "id": "oa",
+          "name": "Caixa 4",
+          "type": "sprite",
+          "x": 2770,
+          "y": 211,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "caixa"
+          ],
+          "props": {
+            "tipo": "caixa"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "caixa_0"
+          },
+          "width": 18,
+          "height": 26
+        },
+        {
+          "id": "ob",
+          "name": "Ilha 5",
+          "type": "sprite",
+          "x": 3345,
+          "y": 185,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "ilha"
+          ],
+          "props": {
+            "tipo": "ilha"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "ilha"
+          },
+          "width": 70,
+          "height": 34
+        },
+        {
+          "id": "oc",
+          "name": "Caixa 5",
+          "type": "sprite",
+          "x": 3351,
+          "y": 178,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "caixa"
+          ],
+          "props": {
+            "tipo": "caixa"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "caixa_0"
+          },
+          "width": 18,
+          "height": 26
+        },
+        {
+          "id": "od",
+          "name": "Ilha 6",
+          "type": "sprite",
+          "x": 3980,
+          "y": 193,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "ilha"
+          ],
+          "props": {
+            "tipo": "ilha"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "ilha"
+          },
+          "width": 70,
+          "height": 34
+        },
+        {
+          "id": "oe",
+          "name": "Caixa 6",
+          "type": "sprite",
+          "x": 3986,
+          "y": 186,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 1,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "caixa"
+          ],
+          "props": {
+            "tipo": "caixa"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "caixa_0"
+          },
+          "width": 18,
+          "height": 26
+        },
+        {
+          "id": "of",
+          "name": "Carta 1",
+          "type": "sprite",
+          "x": 533,
+          "y": 84,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "og",
+          "name": "Carta 2",
+          "type": "sprite",
+          "x": 567,
+          "y": 96,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "oh",
+          "name": "Carta 3",
+          "type": "sprite",
+          "x": 1170,
+          "y": 97,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "oi",
+          "name": "Carta 4",
+          "type": "sprite",
+          "x": 1789,
+          "y": 95,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "oj",
+          "name": "Carta 5",
+          "type": "sprite",
+          "x": 2450,
+          "y": 106,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "ok",
+          "name": "Carta 6",
+          "type": "sprite",
+          "x": 2484,
+          "y": 118,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "ol",
+          "name": "Carta 7",
+          "type": "sprite",
+          "x": 3031,
+          "y": 93,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "om",
+          "name": "Carta 8",
+          "type": "sprite",
+          "x": 3713,
+          "y": 129,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "on",
+          "name": "Carta 9",
+          "type": "sprite",
+          "x": 3747,
+          "y": 140,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "carta"
+          ],
+          "props": {
+            "tipo": "carta"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "carta_0"
+          },
+          "width": 14,
+          "height": 11
+        },
+        {
+          "id": "oo",
+          "name": "Selo 1.1",
+          "type": "sprite",
+          "x": 450,
+          "y": 185,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "op",
+          "name": "Selo 1.2",
+          "type": "sprite",
+          "x": 470,
+          "y": 202,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "oq",
+          "name": "Selo 1.3",
+          "type": "sprite",
+          "x": 490,
+          "y": 208,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "or",
+          "name": "Selo 1.4",
+          "type": "sprite",
+          "x": 510,
+          "y": 201,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "os",
+          "name": "Selo 1.5",
+          "type": "sprite",
+          "x": 530,
+          "y": 184,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "ot",
+          "name": "Selo 2.1",
+          "type": "sprite",
+          "x": 858,
+          "y": 87,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "ou",
+          "name": "Selo 2.2",
+          "type": "sprite",
+          "x": 878,
+          "y": 95,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "ov",
+          "name": "Selo 2.3",
+          "type": "sprite",
+          "x": 898,
+          "y": 99,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "ow",
+          "name": "Selo 2.4",
+          "type": "sprite",
+          "x": 918,
+          "y": 95,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "ox",
+          "name": "Selo 2.5",
+          "type": "sprite",
+          "x": 938,
+          "y": 86,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "oy",
+          "name": "Selo 3.1",
+          "type": "sprite",
+          "x": 1263,
+          "y": 120,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "oz",
+          "name": "Selo 3.2",
+          "type": "sprite",
+          "x": 1283,
+          "y": 143,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o10",
+          "name": "Selo 3.3",
+          "type": "sprite",
+          "x": 1303,
+          "y": 151,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o11",
+          "name": "Selo 3.4",
+          "type": "sprite",
+          "x": 1323,
+          "y": 141,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o12",
+          "name": "Selo 3.5",
+          "type": "sprite",
+          "x": 1343,
+          "y": 118,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o13",
+          "name": "Selo 4.1",
+          "type": "sprite",
+          "x": 1594,
+          "y": 161,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o14",
+          "name": "Selo 4.2",
+          "type": "sprite",
+          "x": 1614,
+          "y": 169,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o15",
+          "name": "Selo 4.3",
+          "type": "sprite",
+          "x": 1634,
+          "y": 172,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o16",
+          "name": "Selo 4.4",
+          "type": "sprite",
+          "x": 1654,
+          "y": 168,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o17",
+          "name": "Selo 4.5",
+          "type": "sprite",
+          "x": 1674,
+          "y": 160,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o18",
+          "name": "Selo 5.1",
+          "type": "sprite",
+          "x": 2053,
+          "y": 165,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o19",
+          "name": "Selo 5.2",
+          "type": "sprite",
+          "x": 2073,
+          "y": 175,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1a",
+          "name": "Selo 5.3",
+          "type": "sprite",
+          "x": 2093,
+          "y": 180,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1b",
+          "name": "Selo 5.4",
+          "type": "sprite",
+          "x": 2113,
+          "y": 175,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1c",
+          "name": "Selo 5.5",
+          "type": "sprite",
+          "x": 2133,
+          "y": 164,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1d",
+          "name": "Selo 6.1",
+          "type": "sprite",
+          "x": 2467,
+          "y": 107,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1e",
+          "name": "Selo 6.2",
+          "type": "sprite",
+          "x": 2487,
+          "y": 117,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1f",
+          "name": "Selo 6.3",
+          "type": "sprite",
+          "x": 2507,
+          "y": 121,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1g",
+          "name": "Selo 6.4",
+          "type": "sprite",
+          "x": 2527,
+          "y": 117,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1h",
+          "name": "Selo 6.5",
+          "type": "sprite",
+          "x": 2547,
+          "y": 106,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1i",
+          "name": "Selo 7.1",
+          "type": "sprite",
+          "x": 2829,
+          "y": 115,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1j",
+          "name": "Selo 7.2",
+          "type": "sprite",
+          "x": 2849,
+          "y": 126,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1k",
+          "name": "Selo 7.3",
+          "type": "sprite",
+          "x": 2869,
+          "y": 131,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1l",
+          "name": "Selo 7.4",
+          "type": "sprite",
+          "x": 2889,
+          "y": 126,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1m",
+          "name": "Selo 7.5",
+          "type": "sprite",
+          "x": 2909,
+          "y": 114,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1n",
+          "name": "Selo 8.1",
+          "type": "sprite",
+          "x": 3214,
+          "y": 97,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1o",
+          "name": "Selo 8.2",
+          "type": "sprite",
+          "x": 3234,
+          "y": 109,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1p",
+          "name": "Selo 8.3",
+          "type": "sprite",
+          "x": 3254,
+          "y": 113,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1q",
+          "name": "Selo 8.4",
+          "type": "sprite",
+          "x": 3274,
+          "y": 108,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1r",
+          "name": "Selo 8.5",
+          "type": "sprite",
+          "x": 3294,
+          "y": 96,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1s",
+          "name": "Selo 9.1",
+          "type": "sprite",
+          "x": 3646,
+          "y": 87,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1t",
+          "name": "Selo 9.2",
+          "type": "sprite",
+          "x": 3666,
+          "y": 105,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1u",
+          "name": "Selo 9.3",
+          "type": "sprite",
+          "x": 3686,
+          "y": 112,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1v",
+          "name": "Selo 9.4",
+          "type": "sprite",
+          "x": 3706,
+          "y": 103,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1w",
+          "name": "Selo 9.5",
+          "type": "sprite",
+          "x": 3726,
+          "y": 85,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1x",
+          "name": "Selo 10.1",
+          "type": "sprite",
+          "x": 4079,
+          "y": 77,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1y",
+          "name": "Selo 10.2",
+          "type": "sprite",
+          "x": 4099,
+          "y": 90,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o1z",
+          "name": "Selo 10.3",
+          "type": "sprite",
+          "x": 4119,
+          "y": 95,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o20",
+          "name": "Selo 10.4",
+          "type": "sprite",
+          "x": 4139,
+          "y": 89,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o21",
+          "name": "Selo 10.5",
+          "type": "sprite",
+          "x": 4159,
+          "y": 76,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "selo"
+          ],
+          "props": {
+            "tipo": "selo"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "selo_0"
+          },
+          "width": 13,
+          "height": 15
+        },
+        {
+          "id": "o22",
+          "name": "Combustível 1",
+          "type": "sprite",
+          "x": 1408,
+          "y": 87,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "combustivel"
+          ],
+          "props": {
+            "tipo": "combustivel"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "combustivel"
+          },
+          "width": 12,
+          "height": 15
+        },
+        {
+          "id": "o23",
+          "name": "Combustível 2",
+          "type": "sprite",
+          "x": 2588,
+          "y": 76,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "combustivel"
+          ],
+          "props": {
+            "tipo": "combustivel"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "combustivel"
+          },
+          "width": 12,
+          "height": 15
+        },
+        {
+          "id": "o24",
+          "name": "Combustível 3",
+          "type": "sprite",
+          "x": 3768,
+          "y": 74,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "combustivel"
+          ],
+          "props": {
+            "tipo": "combustivel"
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "combustivel"
+          },
+          "width": 12,
+          "height": 15
+        },
+        {
+          "id": "o2b",
+          "name": "Pássaro 1",
+          "type": "sprite",
+          "x": 732,
+          "y": 159,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 60,
+            "amp": 10
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2c",
+          "name": "Pássaro 2",
+          "type": "sprite",
+          "x": 949,
+          "y": 79,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 48,
+            "amp": 20
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2d",
+          "name": "Pássaro 3",
+          "type": "sprite",
+          "x": 1275,
+          "y": 138,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 30,
+            "amp": 24
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2e",
+          "name": "Pássaro 4",
+          "type": "sprite",
+          "x": 1433,
+          "y": 76,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 77,
+            "amp": 18
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2f",
+          "name": "Pássaro 5",
+          "type": "sprite",
+          "x": 1711,
+          "y": 128,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 65,
+            "amp": 19
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2g",
+          "name": "Pássaro 6",
+          "type": "sprite",
+          "x": 1997,
+          "y": 101,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 71,
+            "amp": 26
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2h",
+          "name": "Pássaro 7",
+          "type": "sprite",
+          "x": 2301,
+          "y": 68,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 44,
+            "amp": 22
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2i",
+          "name": "Pássaro 8",
+          "type": "sprite",
+          "x": 2506,
+          "y": 97,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 56,
+            "amp": 26
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2j",
+          "name": "Pássaro 9",
+          "type": "sprite",
+          "x": 2772,
+          "y": 161,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 38,
+            "amp": 20
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2k",
+          "name": "Pássaro 10",
+          "type": "sprite",
+          "x": 3020,
+          "y": 136,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 72,
+            "amp": 17
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2l",
+          "name": "Pássaro 11",
+          "type": "sprite",
+          "x": 3214,
+          "y": 175,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 70,
+            "amp": 11
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2m",
+          "name": "Pássaro 12",
+          "type": "sprite",
+          "x": 3477,
+          "y": 151,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 58,
+            "amp": 2
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2n",
+          "name": "Pássaro 13",
+          "type": "sprite",
+          "x": 3643,
+          "y": 113,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 53,
+            "amp": 6
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2o",
+          "name": "Pássaro 14",
+          "type": "sprite",
+          "x": 3988,
+          "y": 63,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 60,
+            "amp": 5
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2p",
+          "name": "Pássaro 15",
+          "type": "sprite",
+          "x": 4170,
+          "y": 116,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "passaro"
+          ],
+          "props": {
+            "tipo": "passaro",
+            "especie": "corvo",
+            "vel": 37,
+            "amp": 19
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "corvo_0"
+          },
+          "width": 18,
+          "height": 14
+        },
+        {
+          "id": "o2q",
+          "name": "Tempestade 1",
+          "type": "sprite",
+          "x": 1304,
+          "y": 47,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "tempestade"
+          ],
+          "props": {
+            "tipo": "tempestade",
+            "periodo": 2.9,
+            "atraso": 1.6
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "tempestade_0"
+          },
+          "width": 72,
+          "height": 42
+        },
+        {
+          "id": "o2r",
+          "name": "Tempestade 2",
+          "type": "sprite",
+          "x": 2131,
+          "y": 42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "tempestade"
+          ],
+          "props": {
+            "tipo": "tempestade",
+            "periodo": 4.1,
+            "atraso": 1.9
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "tempestade_0"
+          },
+          "width": 72,
+          "height": 42
+        },
+        {
+          "id": "o2s",
+          "name": "Tempestade 3",
+          "type": "sprite",
+          "x": 2949,
+          "y": 51,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "tempestade"
+          ],
+          "props": {
+            "tipo": "tempestade",
+            "periodo": 3,
+            "atraso": 0.5
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "tempestade_0"
+          },
+          "width": 72,
+          "height": 42
+        },
+        {
+          "id": "o2t",
+          "name": "Tempestade 4",
+          "type": "sprite",
+          "x": 3795,
+          "y": 44,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "originX": 0.5,
+          "originY": 0.5,
+          "opacity": 1,
+          "visible": true,
+          "tags": [
+            "tempestade"
+          ],
+          "props": {
+            "tipo": "tempestade",
+            "periodo": 3,
+            "atraso": 1.5
+          },
+          "sprite": {
+            "asset": "assets/objetos.atlas.json",
+            "frame": "tempestade_0"
+          },
+          "width": 72,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "ld",
+      "name": "Dicas",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "parallaxX": 1,
+      "parallaxY": 1,
+      "objects": []
+    }
+  ]
+}

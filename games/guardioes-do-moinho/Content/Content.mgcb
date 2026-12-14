@@ -1,0 +1,17 @@
+
+#----------------------------- Global Properties ----------------------------#
+
+/outputDir:bin/$(Platform)
+/intermediateDir:obj/$(Platform)
+/platform:DesktopGL
+/config:
+/profile:Reach
+/compress:False
+
+#-------------------------------- References --------------------------------#
+
+
+#---------------------------------- Content ---------------------------------#
+# As imagens, mapas e sons do jogo NÃO passam pelo pipeline: ficam em assets/ e rooms/
+# e são lidos em tempo de execução (TitleContainer + Texture2D.FromStream), para a arte
+# final substituir a temporária sem recompilar o conteúdo.

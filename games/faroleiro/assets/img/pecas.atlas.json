@@ -1,0 +1,158 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/img/pecas.png",
+ "mode": "pack",
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "base_jangada",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "base_pedra",
+   "x": 16,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "base_ferro",
+   "x": 32,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "espelho",
+   "x": 48,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "divisor",
+   "x": 64,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "prisma",
+   "x": 80,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "filtro_vidro",
+   "x": 96,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "filtro_moldura",
+   "x": 112,
+   "y": 0,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_apagada",
+   "x": 0,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_acesa_0",
+   "x": 16,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "lanterna_acesa_1",
+   "x": 32,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cristal",
+   "x": 48,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "cristal_aceso",
+   "x": 64,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "encaixe",
+   "x": 80,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recife_seco",
+   "x": 96,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "recife_submerso",
+   "x": 112,
+   "y": 16,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "farol",
+   "x": 0,
+   "y": 32,
+   "w": 16,
+   "h": 22
+  },
+  {
+   "name": "farol_apagado",
+   "x": 16,
+   "y": 32,
+   "w": 16,
+   "h": 22
+  },
+  {
+   "name": "sino_0",
+   "x": 32,
+   "y": 32,
+   "w": 16,
+   "h": 18
+  },
+  {
+   "name": "sino_1",
+   "x": 48,
+   "y": 32,
+   "w": 16,
+   "h": 18
+  },
+  {
+   "name": "sino_2",
+   "x": 64,
+   "y": 32,
+   "w": 16,
+   "h": 18
+  }
+ ]
+}

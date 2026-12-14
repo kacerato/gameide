@@ -1,0 +1,81 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/balao.atlas.json",
+ "clips": [
+  {
+   "name": "coral",
+   "frames": [
+    "coral_0",
+    "coral_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "ceu",
+   "frames": [
+    "ceu_0",
+    "ceu_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "girassol",
+   "frames": [
+    "girassol_0",
+    "girassol_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "ameixa",
+   "frames": [
+    "ameixa_0",
+    "ameixa_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "retalhos",
+   "frames": [
+    "retalhos_0",
+    "retalhos_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "noite",
+   "frames": [
+    "noite_0",
+    "noite_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "postal",
+   "frames": [
+    "postal_0",
+    "postal_1"
+   ],
+   "fps": 2,
+   "mode": "loop"
+  },
+  {
+   "name": "chama",
+   "frames": [
+    "chama_0",
+    "chama_1",
+    "chama_2",
+    "chama_1"
+   ],
+   "fps": 14,
+   "mode": "loop"
+  }
+ ]
+}

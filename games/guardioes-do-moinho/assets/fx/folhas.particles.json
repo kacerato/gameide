@@ -1,0 +1,57 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "pixelTexture": true,
+  "texture": "assets/fx/folha.png",
+  "maxParticles": 200,
+  "emissionRate": 5,
+  "emitterLifetime": -1,
+  "lifetime": [
+    5,
+    8
+  ],
+  "speed": [
+    14,
+    30
+  ],
+  "direction": 120,
+  "spread": 30,
+  "gravity": {
+    "x": 10,
+    "y": 10
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1,
+    1,
+    0.9
+  ],
+  "sizeVariation": 0.2,
+  "rotation": [
+    0,
+    360
+  ],
+  "spin": [
+    -180,
+    180
+  ],
+  "colors": [
+    "#f0903aff",
+    "#d8602aff",
+    "#c8502a00"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 260,
+    "dy": 4
+  }
+}

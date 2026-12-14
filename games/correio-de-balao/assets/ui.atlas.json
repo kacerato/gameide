@@ -1,0 +1,178 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/ui.png",
+ "mode": "manual",
+ "grid": {
+  "cellW": 16,
+  "cellH": 16,
+  "margin": 0,
+  "spacing": 0
+ },
+ "sources": [],
+ "padding": 1,
+ "pot": false,
+ "frames": [
+  {
+   "name": "remendo",
+   "x": 1,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "remendo_vazio",
+   "x": 16,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "chama",
+   "x": 31,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "selo",
+   "x": 46,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "carta",
+   "x": 61,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "estrela",
+   "x": 76,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "estrela_vazia",
+   "x": 91,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "cadeado",
+   "x": 106,
+   "y": 1,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "pausa",
+   "x": 1,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "play",
+   "x": 16,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "voltar",
+   "x": 31,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "som",
+   "x": 46,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "mudo",
+   "x": 61,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "vibra",
+   "x": 76,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "trofeu",
+   "x": 91,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "sacola",
+   "x": 106,
+   "y": 15,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "infinito",
+   "x": 1,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "mapa",
+   "x": 16,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "engrenagem",
+   "x": 31,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "certo",
+   "x": 46,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "fechar",
+   "x": 61,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "vento",
+   "x": 76,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  },
+  {
+   "name": "balao",
+   "x": 91,
+   "y": 29,
+   "w": 14,
+   "h": 13
+  }
+ ]
+}

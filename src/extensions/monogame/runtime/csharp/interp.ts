@@ -206,7 +206,26 @@ export class Interpreter {
   constructor(public host: Host) {}
 
   /* ----------------------------------------------------------- loading */
+  /** junta as partes de um `partial class` espalhadas em vários arquivos (mesmo namespace e nome) */
+  private mergePartials(types: TypeDecl[]): TypeDecl[] {
+    const seen = new Map<string, number>();
+    const out: TypeDecl[] = [];
+    for (const t of types) {
+      const k = (t.namespace ?? '') + '.' + t.name;
+      const i = seen.get(k);
+      const a = i === undefined ? null : out[i];
+      if (!a || a.kind !== t.kind || t.kind === 'enum') { seen.set(k, out.length); out.push(t); continue; }
+      out[i!] = {
+        ...a, base: a.base ?? t.base, bases: [...a.bases, ...t.bases.filter((b) => !a.bases.includes(b))],
+        fields: [...a.fields, ...t.fields], props: [...a.props, ...t.props], methods: [...a.methods, ...t.methods],
+        ctors: [...a.ctors, ...t.ctors], nested: [...a.nested, ...t.nested], indexers: [...a.indexers, ...t.indexers],
+      };
+    }
+    return out;
+  }
+
   load(types: TypeDecl[]) {
+    types = this.mergePartials(types);
     const all: { d: TypeDecl; outer: RtClass | null }[] = [];
     const walk = (d: TypeDecl, outer: RtClass | null) => {
       const prev = this.classes.get(d.name);

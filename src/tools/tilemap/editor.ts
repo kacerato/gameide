@@ -620,11 +620,28 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
     }
   }
 
+  /** boolean flags the game defined itself (e.g. caminho, construivel), found in any property bag of the map */
+  function customFlags(): { key: string; label: string }[] {
+    const std = new Set<string>(TILE_FLAGS.map((f) => f.key));
+    const keys = new Set<string>();
+    for (const t of map.tilesets)
+      for (const bag of [t.properties ?? {}, ...Object.values(t.terrainProperties ?? {}), ...Object.values(t.tileProperties ?? {})])
+        for (const [k, v] of Object.entries(bag)) if (typeof v === 'boolean' && !std.has(k)) keys.add(k);
+    return [...keys].sort().map((k) => ({ key: k, label: k.charAt(0).toUpperCase() + k.slice(1).replace(/ivel$/, 'ível').replace(/avel$/, 'ável') }));
+  }
+
   /** toggles a boolean flag and syncs the collision layer with the change */
   function flagChips(get: (create?: boolean) => Record<string, PropValue>, label: string): HTMLElement {
     const props = get(false);
+    const addFlag = h('button', { class: 'ak-chip', title: 'Nova propriedade booleana do jogo (ex.: construivel)', onclick: async () => {
+      const k = (await ctx.notify.prompt('Nome da propriedade', ''))?.trim();
+      if (!k) return;
+      snapshot();
+      get(true)[k] = true;
+      changed(); renderSide();
+    } }, '+ Propriedade');
     return h('div', { class: 'tm-flags', role: 'group', 'aria-label': label },
-      ...TILE_FLAGS.map((f) => h('button', { class: 'ak-chip' + (props[f.key] === true ? ' on' : ''), 'aria-pressed': String(props[f.key] === true), onclick: () => {
+      ...[...TILE_FLAGS, ...customFlags()].map((f) => h('button', { class: 'ak-chip' + (props[f.key] === true ? ' on' : ''), 'aria-pressed': String(props[f.key] === true), onclick: () => {
         snapshot();
         const before = solidSnapshot() ?? (collisionLayer() ? new Uint8Array(map.width * map.height).map((_v, k) => (solidCell(map, k) ? 1 : 0)) : null);
         const p = get(true);
@@ -633,7 +650,7 @@ export function openTilemapEditor(el: HTMLElement, file: string, ctx: ExtensionC
         const n = syncCollision(before);
         changed(); renderSide();
         if (f.key === 'solid' && n) ctx.notify.info(`Colisão atualizada em ${n} células`);
-      } }, f.label)));
+      } }, f.label)), addFlag);
   }
 
   function terrainPane() {

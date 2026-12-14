@@ -1,0 +1,27 @@
+{
+  "name": "Faroleiro",
+  "framework": "love2d",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "orientation": "landscape",
+  "settings": {
+    "repoGame": "faroleiro"
+  },
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "builds/**",
+      ".git/**",
+      "docs/**",
+      "tools/**",
+      "*.md",
+      "!ASSETS_LICENSES.md",
+      "src/dev/**",
+      "*.sfx.json"
+    ]
+  }
+}

@@ -1,0 +1,726 @@
+{
+ "_sobre": "Gerado por tools/gerar-ondas.mjs. spawn -1 = alterna entre todos os spawns do mapa. vida = multiplicador de vida dos inimigos.",
+ "primavera": {
+  "farinha": 220,
+  "vidas": 20,
+  "ondas": [
+   {
+    "vida": 1,
+    "bonus": 30,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 8,
+      "intervalo": 1.2,
+      "atraso": 0,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.1,
+    "bonus": 36,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 1,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 4,
+      "intervalo": 0.8,
+      "atraso": 7,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.2,
+    "bonus": 42,
+    "grupos": [
+     {
+      "tipo": "grilo",
+      "qtd": 10,
+      "intervalo": 0.65,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 6,
+      "intervalo": 1.1,
+      "atraso": 4,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.3,
+    "bonus": 48,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 12,
+      "intervalo": 0.8,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 4,
+      "intervalo": 1.3,
+      "atraso": 6,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.4,
+    "bonus": 54,
+    "grupos": [
+     {
+      "tipo": "tatu",
+      "qtd": 3,
+      "intervalo": 2.2,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 0.75,
+      "atraso": 3,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.5,
+    "bonus": 60,
+    "grupos": [
+     {
+      "tipo": "libelula",
+      "qtd": 8,
+      "intervalo": 0.9,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 10,
+      "intervalo": 0.55,
+      "atraso": 5,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.6,
+    "bonus": 66,
+    "grupos": [
+     {
+      "tipo": "lagarta",
+      "qtd": 4,
+      "intervalo": 2.2,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 12,
+      "intervalo": 0.65,
+      "atraso": 3,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.7,
+    "bonus": 72,
+    "grupos": [
+     {
+      "tipo": "tatu",
+      "qtd": 6,
+      "intervalo": 1.6,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 12,
+      "intervalo": 0.5,
+      "atraso": 6,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 6,
+      "intervalo": 1,
+      "atraso": 10,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.8,
+    "bonus": 78,
+    "grupos": [
+     {
+      "tipo": "lagarta",
+      "qtd": 6,
+      "intervalo": 1.7,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 5,
+      "intervalo": 1.9,
+      "atraso": 4,
+      "spawn": -1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 14,
+      "intervalo": 0.5,
+      "atraso": 7,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.9,
+    "bonus": 84,
+    "grupos": [
+     {
+      "tipo": "gorgulho",
+      "qtd": 1,
+      "intervalo": 1,
+      "atraso": 2,
+      "spawn": -1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 0.9,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 10,
+      "intervalo": 0.55,
+      "atraso": 12,
+      "spawn": -1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 4,
+      "intervalo": 2,
+      "atraso": 18,
+      "spawn": -1
+     }
+    ]
+   }
+  ]
+ },
+ "outono": {
+  "farinha": 280,
+  "vidas": 20,
+  "ondas": [
+   {
+    "vida": 1,
+    "bonus": 30,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 8,
+      "intervalo": 1.3,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 4,
+      "intervalo": 1,
+      "atraso": 8,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.1,
+    "bonus": 36,
+    "grupos": [
+     {
+      "tipo": "grilo",
+      "qtd": 10,
+      "intervalo": 0.7,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 6,
+      "intervalo": 1.1,
+      "atraso": 4,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.2,
+    "bonus": 42,
+    "grupos": [
+     {
+      "tipo": "libelula",
+      "qtd": 4,
+      "intervalo": 1.3,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 0.8,
+      "atraso": 3,
+      "spawn": 0
+     }
+    ]
+   },
+   {
+    "vida": 1.3,
+    "bonus": 48,
+    "grupos": [
+     {
+      "tipo": "tatu",
+      "qtd": 3,
+      "intervalo": 2.2,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "lagarta",
+      "qtd": 3,
+      "intervalo": 2.4,
+      "atraso": 4,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.4,
+    "bonus": 54,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 14,
+      "intervalo": 0.6,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 8,
+      "intervalo": 0.5,
+      "atraso": 6,
+      "spawn": 1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 4,
+      "intervalo": 1.2,
+      "atraso": 9,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.5,
+    "bonus": 60,
+    "grupos": [
+     {
+      "tipo": "lagarta",
+      "qtd": 5,
+      "intervalo": 1.8,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 4,
+      "intervalo": 2,
+      "atraso": 3,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.6,
+    "bonus": 66,
+    "grupos": [
+     {
+      "tipo": "grilo",
+      "qtd": 16,
+      "intervalo": 0.45,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 7,
+      "intervalo": 1,
+      "atraso": 5,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.7,
+    "bonus": 72,
+    "grupos": [
+     {
+      "tipo": "tatu",
+      "qtd": 6,
+      "intervalo": 1.5,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "lagarta",
+      "qtd": 5,
+      "intervalo": 1.7,
+      "atraso": 4,
+      "spawn": 1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 0.6,
+      "atraso": 8,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.8,
+    "bonus": 78,
+    "grupos": [
+     {
+      "tipo": "libelula",
+      "qtd": 10,
+      "intervalo": 0.9,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 7,
+      "intervalo": 1.4,
+      "atraso": 3,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 14,
+      "intervalo": 0.45,
+      "atraso": 10,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.9,
+    "bonus": 84,
+    "grupos": [
+     {
+      "tipo": "colheitadeira",
+      "qtd": 1,
+      "intervalo": 1,
+      "atraso": 3,
+      "spawn": 0
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 14,
+      "intervalo": 0.65,
+      "atraso": 0,
+      "spawn": 1
+     },
+     {
+      "tipo": "lagarta",
+      "qtd": 5,
+      "intervalo": 1.6,
+      "atraso": 8,
+      "spawn": -1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 5,
+      "intervalo": 1.6,
+      "atraso": 16,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 5,
+      "intervalo": 1.1,
+      "atraso": 22,
+      "spawn": -1
+     }
+    ]
+   }
+  ]
+ },
+ "inverno": {
+  "farinha": 300,
+  "vidas": 20,
+  "ondas": [
+   {
+    "vida": 1.35,
+    "bonus": 30,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 1,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 8,
+      "intervalo": 1.2,
+      "atraso": 3,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.48,
+    "bonus": 36,
+    "grupos": [
+     {
+      "tipo": "grilo",
+      "qtd": 12,
+      "intervalo": 0.6,
+      "atraso": 0,
+      "spawn": 1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 6,
+      "intervalo": 1.2,
+      "atraso": 4,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.61,
+    "bonus": 42,
+    "grupos": [
+     {
+      "tipo": "tatu",
+      "qtd": 5,
+      "intervalo": 1.8,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 10,
+      "intervalo": 0.55,
+      "atraso": 3,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 1.74,
+    "bonus": 48,
+    "grupos": [
+     {
+      "tipo": "lagarta",
+      "qtd": 6,
+      "intervalo": 1.6,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 8,
+      "intervalo": 0.9,
+      "atraso": 5,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 1.87,
+    "bonus": 54,
+    "grupos": [
+     {
+      "tipo": "besouro",
+      "qtd": 18,
+      "intervalo": 0.5,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 6,
+      "intervalo": 1.5,
+      "atraso": 6,
+      "spawn": 1
+     }
+    ]
+   },
+   {
+    "vida": 2,
+    "bonus": 60,
+    "grupos": [
+     {
+      "tipo": "libelula",
+      "qtd": 14,
+      "intervalo": 0.7,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 16,
+      "intervalo": 0.45,
+      "atraso": 4,
+      "spawn": 0
+     }
+    ]
+   },
+   {
+    "vida": 2.13,
+    "bonus": 66,
+    "grupos": [
+     {
+      "tipo": "lagarta",
+      "qtd": 8,
+      "intervalo": 1.3,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 8,
+      "intervalo": 1.3,
+      "atraso": 2,
+      "spawn": 1
+     },
+     {
+      "tipo": "besouro",
+      "qtd": 10,
+      "intervalo": 0.6,
+      "atraso": 9,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 2.26,
+    "bonus": 72,
+    "grupos": [
+     {
+      "tipo": "grilo",
+      "qtd": 20,
+      "intervalo": 0.35,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 12,
+      "intervalo": 0.7,
+      "atraso": 6,
+      "spawn": -1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 6,
+      "intervalo": 1.4,
+      "atraso": 10,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 2.39,
+    "bonus": 78,
+    "grupos": [
+     {
+      "tipo": "tatu",
+      "qtd": 12,
+      "intervalo": 1.1,
+      "atraso": 0,
+      "spawn": -1
+     },
+     {
+      "tipo": "lagarta",
+      "qtd": 10,
+      "intervalo": 1.2,
+      "atraso": 4,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 12,
+      "intervalo": 0.7,
+      "atraso": 12,
+      "spawn": -1
+     }
+    ]
+   },
+   {
+    "vida": 2.52,
+    "bonus": 84,
+    "grupos": [
+     {
+      "tipo": "arado",
+      "qtd": 1,
+      "intervalo": 1,
+      "atraso": 3,
+      "spawn": 1
+     },
+     {
+      "tipo": "tatu",
+      "qtd": 10,
+      "intervalo": 1.2,
+      "atraso": 0,
+      "spawn": 0
+     },
+     {
+      "tipo": "grilo",
+      "qtd": 18,
+      "intervalo": 0.4,
+      "atraso": 8,
+      "spawn": -1
+     },
+     {
+      "tipo": "lagarta",
+      "qtd": 8,
+      "intervalo": 1.3,
+      "atraso": 14,
+      "spawn": -1
+     },
+     {
+      "tipo": "libelula",
+      "qtd": 14,
+      "intervalo": 0.7,
+      "atraso": 20,
+      "spawn": -1
+     }
+    ]
+   }
+  ]
+ }
+}

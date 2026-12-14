@@ -1,0 +1,56 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "assets/img/part_gota.png",
+  "pixelTexture": true,
+  "maxParticles": 30,
+  "emissionRate": 0,
+  "emitterLifetime": -1,
+  "lifetime": [
+    0.3,
+    0.6
+  ],
+  "speed": [
+    25,
+    55
+  ],
+  "direction": -90,
+  "spread": 140,
+  "gravity": {
+    "x": 0,
+    "y": 220
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1,
+    0.8
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#d8f6ffff",
+    "#86c8eacc",
+    "#3f7fb400"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 5,
+    "dy": 2
+  }
+}

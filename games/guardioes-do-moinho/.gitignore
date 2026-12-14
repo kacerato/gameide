@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+builds/
+Android/bin/
+Android/obj/

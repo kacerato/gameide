@@ -1,0 +1,158 @@
+{
+ "format": "gameide-atlas",
+ "version": 1,
+ "image": "assets/img/ui.png",
+ "mode": "pack",
+ "sources": [],
+ "padding": 0,
+ "pot": false,
+ "frames": [
+  {
+   "name": "ic_desfazer",
+   "x": 0,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_reiniciar",
+   "x": 12,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_dica",
+   "x": 24,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_pausa",
+   "x": 36,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_voltar",
+   "x": 48,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_jogar",
+   "x": 60,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_estrela",
+   "x": 72,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_estrela_cheia",
+   "x": 84,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_cadeado",
+   "x": 96,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_som",
+   "x": 108,
+   "y": 0,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_musica",
+   "x": 0,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_mare",
+   "x": 12,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_fechar",
+   "x": 24,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_menu",
+   "x": 36,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_tela",
+   "x": 48,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_mao",
+   "x": 60,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "ic_seta",
+   "x": 72,
+   "y": 12,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "name": "painel",
+   "x": 84,
+   "y": 12,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao",
+   "x": 0,
+   "y": 36,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_press",
+   "x": 24,
+   "y": 36,
+   "w": 24,
+   "h": 24
+  },
+  {
+   "name": "botao_off",
+   "x": 48,
+   "y": 36,
+   "w": 24,
+   "h": 24
+  }
+ ]
+}

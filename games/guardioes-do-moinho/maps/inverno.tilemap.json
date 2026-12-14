@@ -1,0 +1,567 @@
+{
+ "format": "gameide-tilemap",
+ "version": 1,
+ "width": 26,
+ "height": 14,
+ "tileWidth": 16,
+ "tileHeight": 16,
+ "background": "#d39a30",
+ "properties": {
+  "nome": "Geada do Inverno",
+  "estacao": "inverno"
+ },
+ "tilesets": [
+  {
+   "name": "inverno",
+   "image": "assets/tiles-inverno.png",
+   "imageWidth": 128,
+   "imageHeight": 64,
+   "tileWidth": 16,
+   "tileHeight": 16,
+   "margin": 0,
+   "spacing": 0,
+   "columns": 8,
+   "tileCount": 32,
+   "firstGid": 1,
+   "tileProperties": {
+    "0": {
+     "caminho": true
+    },
+    "1": {
+     "caminho": true
+    },
+    "2": {
+     "caminho": true
+    },
+    "3": {
+     "caminho": true
+    },
+    "4": {
+     "caminho": true
+    },
+    "5": {
+     "caminho": true
+    },
+    "6": {
+     "caminho": true
+    },
+    "7": {
+     "caminho": true
+    },
+    "8": {
+     "caminho": true
+    },
+    "9": {
+     "caminho": true
+    },
+    "10": {
+     "caminho": true
+    },
+    "11": {
+     "caminho": true
+    },
+    "12": {
+     "caminho": true
+    },
+    "13": {
+     "caminho": true
+    },
+    "14": {
+     "caminho": true
+    },
+    "15": {
+     "caminho": true
+    },
+    "16": {
+     "construivel": true
+    },
+    "17": {
+     "construivel": true
+    },
+    "18": {
+     "construivel": true
+    },
+    "19": {
+     "construivel": true
+    },
+    "20": {
+     "bloqueado": true
+    },
+    "21": {
+     "bloqueado": true
+    },
+    "22": {
+     "bloqueado": true
+    },
+    "23": {
+     "bloqueado": true
+    },
+    "24": {
+     "bloqueado": true
+    },
+    "25": {
+     "bloqueado": true
+    },
+    "26": {
+     "bloqueado": true
+    },
+    "27": {
+     "bloqueado": true
+    },
+    "28": {
+     "bloqueado": true
+    },
+    "29": {
+     "bloqueado": true
+    },
+    "30": {
+     "bloqueado": true
+    },
+    "31": {
+     "bloqueado": true
+    }
+   }
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "Chão",
+   "type": "tile",
+   "visible": true,
+   "opacity": 1,
+   "collision": false,
+   "data": [
+   22,21,27,22,21,22,21,21,21,21,24,21,28,23,21,22,21,24,22,25,25,25,25,25,25,25,
+   21,23,24,22,23,21,22,21,21,24,23,23,24,21,21,21,23,24,23,25,25,25,25,25,25,25,
+   11,11,11,11,11,11,13,22,22,23,7,11,11,11,11,11,13,22,21,25,25,25,25,25,25,25,
+   24,21,24,24,22,24,6,18,20,22,6,18,17,22,24,24,6,22,23,25,20,17,25,25,25,25,
+   24,21,24,17,19,23,6,18,20,24,6,20,17,24,19,22,6,20,21,21,23,23,23,24,24,24,
+   25,25,21,17,20,22,6,23,22,21,6,24,22,24,20,24,6,17,21,23,23,25,25,25,25,23,
+   25,25,22,24,21,21,4,11,11,11,12,11,11,13,21,23,6,23,23,22,23,25,25,25,25,21,
+   21,24,22,24,22,21,24,22,22,22,22,21,21,6,22,32,6,23,24,21,22,25,25,25,25,23,
+   23,24,24,20,18,23,22,23,22,23,19,17,21,6,22,22,4,11,11,15,11,11,11,9,22,21,
+   22,28,22,22,21,27,23,21,7,11,11,11,11,14,24,21,21,19,21,6,21,22,25,25,25,25,
+   24,24,24,24,24,24,24,23,6,18,17,22,22,6,24,22,23,18,22,6,21,19,17,25,29,29,
+   11,11,11,11,11,11,11,11,10,24,23,22,21,4,11,11,11,11,11,10,22,22,25,25,25,25,
+   21,22,21,21,24,22,24,24,22,23,24,24,23,22,23,18,20,24,22,24,23,23,31,31,31,25,
+   25,25,25,25,30,25,25,24,24,25,25,27,25,22,24,23,24,23,22,21,23,22,25,25,25,25
+  ]
+  },
+  {
+   "id": 2,
+   "name": "Rotas",
+   "type": "object",
+   "visible": true,
+   "opacity": 1,
+   "color": "#ff5040",
+   "objects": [
+    {
+     "id": 1,
+     "name": "spawn1",
+     "type": "spawn",
+     "x": 8,
+     "y": 40,
+     "width": 16,
+     "height": 16,
+     "properties": {
+      "rotas": "A,C"
+     }
+    },
+    {
+     "id": 2,
+     "name": "spawn2",
+     "type": "spawn",
+     "x": 8,
+     "y": 184,
+     "width": 16,
+     "height": 16,
+     "properties": {
+      "rotas": "B"
+     }
+    },
+    {
+     "id": 3,
+     "name": "A1",
+     "type": "ponto",
+     "x": 104,
+     "y": 40,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 1
+     }
+    },
+    {
+     "id": 4,
+     "name": "A2",
+     "type": "ponto",
+     "x": 104,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 2
+     }
+    },
+    {
+     "id": 5,
+     "name": "A3",
+     "type": "ponto",
+     "x": 168,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 3
+     }
+    },
+    {
+     "id": 6,
+     "name": "A4",
+     "type": "ponto",
+     "x": 168,
+     "y": 40,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 4
+     }
+    },
+    {
+     "id": 7,
+     "name": "A5",
+     "type": "ponto",
+     "x": 264,
+     "y": 40,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 5
+     }
+    },
+    {
+     "id": 8,
+     "name": "A6",
+     "type": "ponto",
+     "x": 264,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 6
+     }
+    },
+    {
+     "id": 9,
+     "name": "Afim",
+     "type": "ponto",
+     "x": 376,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "A",
+      "ordem": 7
+     }
+    },
+    {
+     "id": 10,
+     "name": "C1",
+     "type": "ponto",
+     "x": 104,
+     "y": 40,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 1
+     }
+    },
+    {
+     "id": 11,
+     "name": "C2",
+     "type": "ponto",
+     "x": 104,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 2
+     }
+    },
+    {
+     "id": 12,
+     "name": "C3",
+     "type": "ponto",
+     "x": 216,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 3
+     }
+    },
+    {
+     "id": 13,
+     "name": "C4",
+     "type": "ponto",
+     "x": 216,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 4
+     }
+    },
+    {
+     "id": 14,
+     "name": "C5",
+     "type": "ponto",
+     "x": 312,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 5
+     }
+    },
+    {
+     "id": 15,
+     "name": "C6",
+     "type": "ponto",
+     "x": 312,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 6
+     }
+    },
+    {
+     "id": 16,
+     "name": "Cfim",
+     "type": "ponto",
+     "x": 376,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "C",
+      "ordem": 7
+     }
+    },
+    {
+     "id": 17,
+     "name": "B1",
+     "type": "ponto",
+     "x": 136,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 1
+     }
+    },
+    {
+     "id": 18,
+     "name": "B2",
+     "type": "ponto",
+     "x": 136,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 2
+     }
+    },
+    {
+     "id": 19,
+     "name": "B3",
+     "type": "ponto",
+     "x": 216,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 3
+     }
+    },
+    {
+     "id": 20,
+     "name": "B4",
+     "type": "ponto",
+     "x": 216,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 4
+     }
+    },
+    {
+     "id": 21,
+     "name": "B5",
+     "type": "ponto",
+     "x": 312,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 5
+     }
+    },
+    {
+     "id": 22,
+     "name": "B6",
+     "type": "ponto",
+     "x": 312,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 6
+     }
+    },
+    {
+     "id": 23,
+     "name": "Bfim",
+     "type": "ponto",
+     "x": 376,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "rota": "B",
+      "ordem": 7
+     }
+    },
+    {
+     "id": 24,
+     "name": "celeiro",
+     "type": "celeiro",
+     "x": 368,
+     "y": 128,
+     "width": 56,
+     "height": 48,
+     "properties": {
+      "sprite": "decor#celeiro_neve"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Decoração",
+   "type": "object",
+   "visible": true,
+   "opacity": 1,
+   "color": "#5ef2be",
+   "objects": [
+    {
+     "id": 25,
+     "name": "moinho_neve",
+     "type": "decor",
+     "x": 392,
+     "y": 46,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#moinho_neve"
+     }
+    },
+    {
+     "id": 26,
+     "name": "casa_neve",
+     "type": "decor",
+     "x": 328,
+     "y": 38,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#casa_neve"
+     }
+    },
+    {
+     "id": 27,
+     "name": "arvore_inverno",
+     "type": "decor",
+     "x": 18,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#arvore_inverno"
+     }
+    },
+    {
+     "id": 28,
+     "name": "arvore_inverno",
+     "type": "decor",
+     "x": 120,
+     "y": 30,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#arvore_inverno"
+     }
+    },
+    {
+     "id": 29,
+     "name": "fardo_neve",
+     "type": "decor",
+     "x": 300,
+     "y": 108,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#fardo_neve"
+     }
+    },
+    {
+     "id": 30,
+     "name": "arvore_inverno",
+     "type": "decor",
+     "x": 384,
+     "y": 220,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#arvore_inverno"
+     }
+    },
+    {
+     "id": 31,
+     "name": "casa_neve",
+     "type": "decor",
+     "x": 40,
+     "y": 222,
+     "width": 0,
+     "height": 0,
+     "properties": {
+      "sprite": "decor#casa_neve"
+     }
+    }
+   ]
+  }
+ ],
+ "nextLayerId": 4,
+ "nextObjectId": 32
+}

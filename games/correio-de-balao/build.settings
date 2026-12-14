@@ -1,0 +1,16 @@
+settings = {
+	orientation = {
+		default = "landscapeRight",
+		supported = { "landscapeLeft", "landscapeRight" },
+	},
+	android = {
+		versionCode = "1",
+		usesPermissions = { "android.permission.VIBRATE" },
+	},
+	iphone = {
+		plist = { UIStatusBarHidden = true },
+	},
+	excludeFiles = {
+		all = { "tools/*", "docs/*", "*.md", "fx/*.particles.json", "assets/sons/sfx/*", "builds/*" },
+	},
+}

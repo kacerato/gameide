@@ -1,0 +1,253 @@
+{
+  "format": "gameide-tilemap",
+  "version": 1,
+  "width": 12,
+  "height": 8,
+  "tileWidth": 16,
+  "tileHeight": 16,
+  "background": "#0f1e44",
+  "tilesets": [
+    {
+      "name": "Arquipélago",
+      "id": "arquipelago",
+      "image": "assets/img/terreno.png",
+      "imageWidth": 256,
+      "imageHeight": 48,
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "margin": 0,
+      "spacing": 0,
+      "firstGid": 1,
+      "columns": 16,
+      "tileCount": 48,
+      "terrainRules": {
+        "terra": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "terrainNames": {
+        "terra": "Ilha"
+      },
+      "terrainProperties": {
+        "terra": {
+          "terreno": "terra"
+        }
+      },
+      "tileProperties": {
+        "16": {
+          "terreno": "mar"
+        },
+        "17": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "18": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "19": {
+          "terreno": "rocha",
+          "solid": true
+        },
+        "20": {
+          "terreno": "recife"
+        },
+        "21": {
+          "terreno": "recife"
+        },
+        "22": {
+          "encaixe": true
+        },
+        "23": {
+          "decoracao": "tufo"
+        },
+        "24": {
+          "decoracao": "flores"
+        },
+        "25": {
+          "decoracao": "conchas"
+        },
+        "26": {
+          "decoracao": "coqueiro"
+        }
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Terreno",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        17, 17, 17, 17, 17, 17, 7, 11, 13, 17, 17, 17,
+        17, 17, 17, 17, 17, 17, 6, 17, 8, 15, 13, 17,
+        17, 17, 17, 17, 7, 15, 16, 15, 16, 16, 14, 17,
+        17, 17, 17, 17, 8, 16, 16, 12, 12, 16, 16, 13,
+        17, 17, 17, 17, 4, 12, 10, 17, 17, 4, 16, 10,
+        17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 2, 17,
+        17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+        17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rochas e recifes",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Encaixes",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Decoração",
+      "type": "tile",
+      "visible": true,
+      "opacity": 1,
+      "collision": false,
+      "data": [
+        0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 24, 0, 0, 24, 24, 0, 0,
+        0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 24,
+        0, 0, 0, 0, 0, 24, 24, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Peças",
+      "type": "object",
+      "visible": true,
+      "opacity": 1,
+      "color": "#ffcf6e",
+      "objects": [
+        {
+          "id": 1,
+          "name": "lanterna",
+          "type": "lanterna",
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#lanterna_apagada"
+          }
+        },
+        {
+          "id": 2,
+          "name": "farol",
+          "type": "farol",
+          "x": 80,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#farol",
+            "dir": "N",
+            "gira": true
+          }
+        },
+        {
+          "id": 3,
+          "name": "divisor",
+          "type": "divisor",
+          "x": 112,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#divisor",
+            "orientacao": "\\",
+            "gira": true
+          }
+        },
+        {
+          "id": 4,
+          "name": "lanterna",
+          "type": "lanterna",
+          "x": 160,
+          "y": 48,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#lanterna_apagada"
+          }
+        },
+        {
+          "id": 5,
+          "name": "espelho",
+          "type": "espelho",
+          "x": 16,
+          "y": 96,
+          "width": 16,
+          "height": 16,
+          "properties": {
+            "sprite": "assets/img/pecas.atlas.json#espelho",
+            "orientacao": "/",
+            "gira": true
+          }
+        }
+      ]
+    }
+  ],
+  "nextLayerId": 6,
+  "nextObjectId": 6,
+  "properties": {
+    "nome": "Esperar a Maré",
+    "par": 3,
+    "dica": "O recife precisa da maré alta, que só chega no terceiro movimento. Algum espelho pode girar sem atrapalhar?",
+    "ilha": 3,
+    "ciclo": 3
+  },
+  "autotile": {
+    "edgeConnects": true
+  }
+}

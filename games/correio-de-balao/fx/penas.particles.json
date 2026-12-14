@@ -1,0 +1,55 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "pixelTexture": false,
+  "maxParticles": 12,
+  "emissionRate": 160,
+  "emitterLifetime": 0.08,
+  "lifetime": [
+    0.6,
+    1
+  ],
+  "speed": [
+    30,
+    80
+  ],
+  "direction": -90,
+  "spread": 360,
+  "gravity": {
+    "x": 0,
+    "y": 70
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1.1,
+    0.8
+  ],
+  "sizeVariation": 0.2,
+  "rotation": [
+    0,
+    360
+  ],
+  "spin": [
+    -180,
+    180
+  ],
+  "colors": [
+    "#fffcf5ff",
+    "#c9cfe000"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 4,
+    "dy": 3
+  },
+  "texture": "assets/fx/pena.png"
+}

@@ -1,0 +1,98 @@
+{
+ "format": "gameide-anim",
+ "version": 1,
+ "atlas": "assets/objetos.atlas.json",
+ "clips": [
+  {
+   "name": "carta",
+   "frames": [
+    "carta_0",
+    "carta_1"
+   ],
+   "fps": 3,
+   "mode": "loop"
+  },
+  {
+   "name": "selo",
+   "frames": [
+    "selo_0",
+    "selo_1"
+   ],
+   "fps": 4,
+   "mode": "loop"
+  },
+  {
+   "name": "caixa",
+   "frames": [
+    "caixa_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "caixa_entregue",
+   "frames": [
+    "caixa_1"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "gaivota",
+   "frames": [
+    "gaivota_0",
+    "gaivota_1",
+    "gaivota_2",
+    "gaivota_3"
+   ],
+   "fps": 10,
+   "mode": "loop"
+  },
+  {
+   "name": "corvo",
+   "frames": [
+    "corvo_0",
+    "corvo_1",
+    "corvo_2",
+    "corvo_3"
+   ],
+   "fps": 12,
+   "mode": "loop"
+  },
+  {
+   "name": "tempestade",
+   "frames": [
+    "tempestade_0"
+   ],
+   "fps": 1,
+   "mode": "once"
+  },
+  {
+   "name": "tempestade_carga",
+   "frames": [
+    "tempestade_0",
+    "tempestade_1"
+   ],
+   "fps": 14,
+   "mode": "loop"
+  },
+  {
+   "name": "raio",
+   "frames": [
+    "raio_0",
+    "raio_1"
+   ],
+   "fps": 20,
+   "mode": "loop"
+  },
+  {
+   "name": "estrela",
+   "frames": [
+    "estrela_0",
+    "estrela_1"
+   ],
+   "fps": 2,
+   "mode": "pingpong"
+  }
+ ]
+}

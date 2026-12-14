@@ -1,0 +1,57 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "pixelTexture": true,
+  "texture": "assets/fx/petala.png",
+  "maxParticles": 200,
+  "emissionRate": 5,
+  "emitterLifetime": -1,
+  "lifetime": [
+    5,
+    8
+  ],
+  "speed": [
+    10,
+    24
+  ],
+  "direction": 110,
+  "spread": 30,
+  "gravity": {
+    "x": 6,
+    "y": 8
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1,
+    1,
+    0.8
+  ],
+  "sizeVariation": 0.2,
+  "rotation": [
+    0,
+    360
+  ],
+  "spin": [
+    -120,
+    120
+  ],
+  "colors": [
+    "#ffc4d8ff",
+    "#ffb0c8ee",
+    "#ffd8e400"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 260,
+    "dy": 4
+  }
+}

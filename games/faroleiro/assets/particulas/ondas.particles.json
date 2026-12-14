@@ -1,0 +1,57 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "assets/img/part_anel.png",
+  "pixelTexture": true,
+  "maxParticles": 12,
+  "emissionRate": 0,
+  "emitterLifetime": -1,
+  "lifetime": [
+    0.8,
+    1.2
+  ],
+  "speed": [
+    0,
+    0
+  ],
+  "direction": -90,
+  "spread": 360,
+  "gravity": {
+    "x": 0,
+    "y": 0
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    0.4,
+    1.6,
+    2.4
+  ],
+  "sizeVariation": 0,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    0,
+    0
+  ],
+  "colors": [
+    "#d8f6ff00",
+    "#d8f6ffaa",
+    "#86c8ea00"
+  ],
+  "blend": "add",
+  "area": {
+    "distribution": "none",
+    "dx": 0,
+    "dy": 0
+  }
+}

@@ -1,0 +1,1153 @@
+{
+ "_sobre": "Gerado por tools/gerar-arte.mjs. Nome lógico -> imagem/quadros. Não editar à mão.",
+ "torre_arqueiro": {
+  "image": "torres.png",
+  "w": 24,
+  "h": 32,
+  "ox": 12,
+  "oy": 29,
+  "anims": {
+   "parado1": {
+    "frames": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "fps": 2
+   },
+   "ataque1": {
+    "frames": [
+     2
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "parado2": {
+    "frames": [
+     3,
+     3,
+     4,
+     4
+    ],
+    "fps": 2
+   },
+   "ataque2": {
+    "frames": [
+     5
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "parado3": {
+    "frames": [
+     6,
+     6,
+     7,
+     7
+    ],
+    "fps": 2
+   },
+   "ataque3": {
+    "frames": [
+     8
+    ],
+    "fps": 16,
+    "loop": false
+   }
+  }
+ },
+ "torre_catapulta": {
+  "image": "torres.png",
+  "w": 24,
+  "h": 32,
+  "ox": 12,
+  "oy": 29,
+  "anims": {
+   "parado1": {
+    "frames": [
+     9,
+     9,
+     10,
+     10
+    ],
+    "fps": 2
+   },
+   "ataque1": {
+    "frames": [
+     11
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "parado2": {
+    "frames": [
+     12,
+     12,
+     13,
+     13
+    ],
+    "fps": 2
+   },
+   "ataque2": {
+    "frames": [
+     14
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "parado3": {
+    "frames": [
+     15,
+     15,
+     16,
+     16
+    ],
+    "fps": 2
+   },
+   "ataque3": {
+    "frames": [
+     17
+    ],
+    "fps": 16,
+    "loop": false
+   }
+  }
+ },
+ "torre_sino": {
+  "image": "torres.png",
+  "w": 24,
+  "h": 32,
+  "ox": 12,
+  "oy": 29,
+  "anims": {
+   "parado1": {
+    "frames": [
+     18,
+     18,
+     19,
+     19
+    ],
+    "fps": 2
+   },
+   "ataque1": {
+    "frames": [
+     20
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "parado2": {
+    "frames": [
+     21,
+     21,
+     22,
+     22
+    ],
+    "fps": 2
+   },
+   "ataque2": {
+    "frames": [
+     23
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "parado3": {
+    "frames": [
+     24,
+     24,
+     25,
+     25
+    ],
+    "fps": 2
+   },
+   "ataque3": {
+    "frames": [
+     26
+    ],
+    "fps": 16,
+    "loop": false
+   }
+  }
+ },
+ "torre_moinho": {
+  "image": "torres.png",
+  "w": 24,
+  "h": 32,
+  "ox": 12,
+  "oy": 29,
+  "anims": {
+   "parado1": {
+    "frames": [
+     27,
+     28,
+     29
+    ],
+    "fps": 6
+   },
+   "ataque1": {
+    "frames": [
+     27,
+     28,
+     29
+    ],
+    "fps": 16,
+    "loop": true
+   },
+   "parado2": {
+    "frames": [
+     30,
+     31,
+     32
+    ],
+    "fps": 6
+   },
+   "ataque2": {
+    "frames": [
+     30,
+     31,
+     32
+    ],
+    "fps": 16,
+    "loop": true
+   },
+   "parado3": {
+    "frames": [
+     33,
+     34,
+     35
+    ],
+    "fps": 6
+   },
+   "ataque3": {
+    "frames": [
+     33,
+     34,
+     35
+    ],
+    "fps": 16,
+    "loop": true
+   }
+  }
+ },
+ "inimigo_besouro": {
+  "image": "inimigos.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 14,
+  "anims": {
+   "anda": {
+    "frames": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fps": 8
+   },
+   "branco": {
+    "frames": [
+     4
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "inimigo_grilo": {
+  "image": "inimigos.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 14,
+  "anims": {
+   "anda": {
+    "frames": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "fps": 12
+   },
+   "branco": {
+    "frames": [
+     9
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "inimigo_tatu": {
+  "image": "inimigos.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 14,
+  "anims": {
+   "anda": {
+    "frames": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 8
+   },
+   "branco": {
+    "frames": [
+     14
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "inimigo_libelula": {
+  "image": "inimigos.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 14,
+  "anims": {
+   "anda": {
+    "frames": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "fps": 8
+   },
+   "branco": {
+    "frames": [
+     19
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "inimigo_lagarta": {
+  "image": "inimigos.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 14,
+  "anims": {
+   "anda": {
+    "frames": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "fps": 8
+   },
+   "branco": {
+    "frames": [
+     24
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "inimigo_filhote": {
+  "image": "inimigos.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 14,
+  "anims": {
+   "anda": {
+    "frames": [
+     25,
+     26,
+     27,
+     28
+    ],
+    "fps": 8
+   },
+   "branco": {
+    "frames": [
+     29
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "chefe_gorgulho": {
+  "image": "chefes.png",
+  "w": 32,
+  "h": 32,
+  "ox": 16,
+  "oy": 29,
+  "anims": {
+   "anda": {
+    "frames": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fps": 6
+   },
+   "branco": {
+    "frames": [
+     4
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "chefe_colheitadeira": {
+  "image": "chefes.png",
+  "w": 32,
+  "h": 32,
+  "ox": 16,
+  "oy": 29,
+  "anims": {
+   "anda": {
+    "frames": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "fps": 6
+   },
+   "branco": {
+    "frames": [
+     9
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "chefe_arado": {
+  "image": "chefes.png",
+  "w": 32,
+  "h": 32,
+  "ox": 16,
+  "oy": 29,
+  "anims": {
+   "anda": {
+    "frames": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 6
+   },
+   "branco": {
+    "frames": [
+     14
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "dardo": {
+  "image": "projeteis.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 8,
+  "anims": {
+   "voa": {
+    "frames": [
+     0
+    ],
+    "fps": 1
+   }
+  }
+ },
+ "abobora": {
+  "image": "projeteis.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 9,
+  "anims": {
+   "voa": {
+    "frames": [
+     1,
+     2
+    ],
+    "fps": 10
+   }
+  }
+ },
+ "lufada": {
+  "image": "projeteis.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 8,
+  "anims": {
+   "voa": {
+    "frames": [
+     3,
+     4,
+     5
+    ],
+    "fps": 12
+   }
+  }
+ },
+ "tonto": {
+  "image": "projeteis.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 8,
+  "anims": {
+   "gira": {
+    "frames": [
+     6,
+     7,
+     8
+    ],
+    "fps": 10
+   }
+  }
+ },
+ "splat": {
+  "image": "efeitos.png",
+  "w": 32,
+  "h": 32,
+  "ox": 16,
+  "oy": 16,
+  "anims": {
+   "boom": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fps": 18,
+    "loop": false
+   }
+  }
+ },
+ "poeira": {
+  "image": "efeitos-p.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 10,
+  "anims": {
+   "puf": {
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fps": 14,
+    "loop": false
+   }
+  }
+ },
+ "estalo": {
+  "image": "efeitos-p.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 8,
+  "anims": {
+   "pa": {
+    "frames": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "fps": 20,
+    "loop": false
+   }
+  }
+ },
+ "fumaca": {
+  "image": "efeitos-p.png",
+  "w": 16,
+  "h": 16,
+  "ox": 8,
+  "oy": 8,
+  "anims": {
+   "sobe": {
+    "frames": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "fps": 6,
+    "loop": false
+   }
+  }
+ },
+ "decor": {
+  "image": "decor.png",
+  "regions": {
+   "moinho": [
+    0,
+    0,
+    40,
+    64
+   ],
+   "moinho_neve": [
+    41,
+    0,
+    40,
+    64
+   ],
+   "celeiro": [
+    82,
+    0,
+    56,
+    48
+   ],
+   "celeiro_neve": [
+    139,
+    0,
+    56,
+    48
+   ],
+   "casa": [
+    196,
+    0,
+    32,
+    32
+   ],
+   "casa_neve": [
+    229,
+    0,
+    32,
+    32
+   ],
+   "arvore_primavera": [
+    262,
+    0,
+    24,
+    32
+   ],
+   "arvore_outono": [
+    287,
+    0,
+    24,
+    32
+   ],
+   "arvore_inverno": [
+    312,
+    0,
+    24,
+    32
+   ],
+   "fardo": [
+    337,
+    0,
+    16,
+    12
+   ],
+   "fardo_neve": [
+    354,
+    0,
+    16,
+    12
+   ],
+   "poco": [
+    371,
+    0,
+    16,
+    20
+   ],
+   "aboboras": [
+    388,
+    0,
+    16,
+    12
+   ],
+   "placa": [
+    405,
+    0,
+    16,
+    16
+   ],
+   "espantalho": [
+    422,
+    0,
+    16,
+    24
+   ],
+   "pas_0": [
+    439,
+    0,
+    64,
+    64
+   ],
+   "pas_1": [
+    0,
+    65,
+    64,
+    64
+   ],
+   "pas_2": [
+    65,
+    65,
+    64,
+    64
+   ],
+   "pas_3": [
+    130,
+    65,
+    64,
+    64
+   ],
+   "pas_4": [
+    195,
+    65,
+    64,
+    64
+   ],
+   "pas_5": [
+    260,
+    65,
+    64,
+    64
+   ],
+   "pas_6": [
+    325,
+    65,
+    64,
+    64
+   ],
+   "pas_7": [
+    390,
+    65,
+    64,
+    64
+   ],
+   "pasneve_0": [
+    0,
+    130,
+    64,
+    64
+   ],
+   "pasneve_1": [
+    65,
+    130,
+    64,
+    64
+   ],
+   "pasneve_2": [
+    130,
+    130,
+    64,
+    64
+   ],
+   "pasneve_3": [
+    195,
+    130,
+    64,
+    64
+   ],
+   "pasneve_4": [
+    260,
+    130,
+    64,
+    64
+   ],
+   "pasneve_5": [
+    325,
+    130,
+    64,
+    64
+   ],
+   "pasneve_6": [
+    390,
+    130,
+    64,
+    64
+   ],
+   "pasneve_7": [
+    0,
+    195,
+    64,
+    64
+   ]
+  }
+ },
+ "ui": {
+  "image": "ui.png",
+  "regions": {
+   "painel": [
+    0,
+    0,
+    24,
+    24
+   ],
+   "painel_escuro": [
+    25,
+    0,
+    24,
+    24
+   ],
+   "botao": [
+    50,
+    0,
+    24,
+    24
+   ],
+   "botao_aperto": [
+    75,
+    0,
+    24,
+    24
+   ],
+   "botao_ouro": [
+    100,
+    0,
+    24,
+    24
+   ],
+   "botao_ouro_aperto": [
+    125,
+    0,
+    24,
+    24
+   ],
+   "botao_verde": [
+    150,
+    0,
+    24,
+    24
+   ],
+   "botao_off": [
+    175,
+    0,
+    24,
+    24
+   ],
+   "botao_vermelho": [
+    200,
+    0,
+    24,
+    24
+   ],
+   "ic_vida": [
+    225,
+    0,
+    12,
+    12
+   ],
+   "ic_farinha": [
+    238,
+    0,
+    12,
+    12
+   ],
+   "ic_onda": [
+    0,
+    25,
+    12,
+    12
+   ],
+   "ic_pausa": [
+    13,
+    25,
+    12,
+    12
+   ],
+   "ic_play": [
+    26,
+    25,
+    12,
+    12
+   ],
+   "ic_rapido": [
+    39,
+    25,
+    12,
+    12
+   ],
+   "ic_som": [
+    52,
+    25,
+    12,
+    12
+   ],
+   "ic_mudo": [
+    65,
+    25,
+    12,
+    12
+   ],
+   "ic_musica": [
+    78,
+    25,
+    12,
+    12
+   ],
+   "ic_cadeado": [
+    91,
+    25,
+    12,
+    12
+   ],
+   "ic_vender": [
+    104,
+    25,
+    12,
+    12
+   ],
+   "ic_melhorar": [
+    117,
+    25,
+    12,
+    12
+   ],
+   "ic_fechar": [
+    130,
+    25,
+    12,
+    12
+   ],
+   "ic_reiniciar": [
+    143,
+    25,
+    12,
+    12
+   ],
+   "ic_mapa": [
+    156,
+    25,
+    12,
+    12
+   ],
+   "ic_alvo": [
+    169,
+    25,
+    12,
+    12
+   ],
+   "ic_dano": [
+    182,
+    25,
+    12,
+    12
+   ],
+   "ic_relogio": [
+    195,
+    25,
+    12,
+    12
+   ],
+   "ic_voltar": [
+    208,
+    25,
+    12,
+    12
+   ],
+   "ic_coracao": [
+    221,
+    25,
+    12,
+    12
+   ],
+   "estrela": [
+    234,
+    25,
+    16,
+    16
+   ],
+   "estrela_vazia": [
+    0,
+    42,
+    16,
+    16
+   ],
+   "sombra": [
+    17,
+    42,
+    16,
+    6
+   ],
+   "sombra_g": [
+    34,
+    42,
+    32,
+    10
+   ],
+   "disco": [
+    67,
+    42,
+    64,
+    64
+   ],
+   "anel": [
+    132,
+    42,
+    64,
+    64
+   ],
+   "selecao": [
+    197,
+    42,
+    18,
+    18
+   ],
+   "seta": [
+    216,
+    42,
+    8,
+    8
+   ]
+  },
+  "nine": {
+   "painel": 8,
+   "painel_escuro": 8,
+   "botao": 7,
+   "botao_aperto": 7,
+   "botao_ouro": 7,
+   "botao_ouro_aperto": 7,
+   "botao_verde": 7,
+   "botao_off": 7,
+   "botao_vermelho": 7
+  }
+ },
+ "fonte": {
+  "image": "fonte.png",
+  "w": 6,
+  "h": 11,
+  "chars": " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.,:;!?-+/()%'\"×=<>·#ÁÀÂÃÉÊÍÓÔÕÚÇ",
+  "widths": [
+   4,
+   6,
+   4,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   4,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   2,
+   3,
+   2,
+   3,
+   2,
+   6,
+   4,
+   4,
+   4,
+   3,
+   3,
+   6,
+   2,
+   4,
+   4,
+   5,
+   4,
+   4,
+   2,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   4,
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "topo": 2,
+  "contorno": "fonte-contorno.png"
+ },
+ "tiles_primavera": {
+  "image": "tiles-primavera.png",
+  "w": 16,
+  "h": 16,
+  "ox": 0,
+  "oy": 0
+ },
+ "tiles_outono": {
+  "image": "tiles-outono.png",
+  "w": 16,
+  "h": 16,
+  "ox": 0,
+  "oy": 0
+ },
+ "tiles_inverno": {
+  "image": "tiles-inverno.png",
+  "w": 16,
+  "h": 16,
+  "ox": 0,
+  "oy": 0
+ },
+ "ceu_primavera": {
+  "image": "ceu-primavera.png",
+  "w": 640,
+  "h": 160,
+  "ox": 0,
+  "oy": 0,
+  "topo": "#8fd0f8"
+ },
+ "ceu_outono": {
+  "image": "ceu-outono.png",
+  "w": 640,
+  "h": 160,
+  "ox": 0,
+  "oy": 0,
+  "topo": "#f2a860"
+ },
+ "ceu_inverno": {
+  "image": "ceu-inverno.png",
+  "w": 640,
+  "h": 160,
+  "ox": 0,
+  "oy": 0,
+  "topo": "#a8bcd4"
+ },
+ "logo": {
+  "image": "logo.png",
+  "w": 300,
+  "h": 92,
+  "ox": 150,
+  "oy": 0
+ }
+}

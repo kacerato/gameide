@@ -1,0 +1,56 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "assets/fx/palha.png",
+  "pixelTexture": true,
+  "maxParticles": 200,
+  "emissionRate": 30,
+  "emitterLifetime": 0.1,
+  "lifetime": [
+    0.35,
+    0.7
+  ],
+  "speed": [
+    30,
+    115
+  ],
+  "direction": -90,
+  "spread": 150,
+  "gravity": {
+    "x": 0,
+    "y": 160
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    1,
+    0.8
+  ],
+  "sizeVariation": 0.2,
+  "rotation": [
+    0,
+    360
+  ],
+  "spin": [
+    -400,
+    400
+  ],
+  "colors": [
+    "#ffe8a8ff",
+    "#e8b860ff",
+    "#d8a04800"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "none",
+    "dx": 0,
+    "dy": 0
+  }
+}

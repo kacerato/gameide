@@ -1,0 +1,57 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "texture": "assets/img/part_faisca.png",
+  "pixelTexture": true,
+  "maxParticles": 80,
+  "emissionRate": 0,
+  "emitterLifetime": -1,
+  "lifetime": [
+    0.35,
+    0.9
+  ],
+  "speed": [
+    25,
+    70
+  ],
+  "direction": -90,
+  "spread": 360,
+  "gravity": {
+    "x": 0,
+    "y": 40
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 2.5,
+  "sizes": [
+    1,
+    0.8,
+    0.3
+  ],
+  "sizeVariation": 0.4,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    -180,
+    180
+  ],
+  "colors": [
+    "#fff6dcff",
+    "#ffcf6eff",
+    "#ec8f3a00"
+  ],
+  "blend": "add",
+  "area": {
+    "distribution": "ellipse",
+    "dx": 3,
+    "dy": 3
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "gameide-particles",
+  "version": 1,
+  "pixelTexture": true,
+  "texture": "assets/fx/floco.png",
+  "maxParticles": 200,
+  "emissionRate": 11,
+  "emitterLifetime": -1,
+  "lifetime": [
+    6,
+    10
+  ],
+  "speed": [
+    12,
+    22
+  ],
+  "direction": 100,
+  "spread": 20,
+  "gravity": {
+    "x": 3,
+    "y": 4
+  },
+  "radialAcceleration": [
+    0,
+    0
+  ],
+  "tangentialAcceleration": [
+    0,
+    0
+  ],
+  "linearDamping": 0,
+  "sizes": [
+    0.6,
+    0.8,
+    0.5
+  ],
+  "sizeVariation": 0.4,
+  "rotation": [
+    0,
+    0
+  ],
+  "spin": [
+    -60,
+    60
+  ],
+  "colors": [
+    "#ffffffee",
+    "#f2f8ffee",
+    "#ffffff00"
+  ],
+  "blend": "alpha",
+  "area": {
+    "distribution": "uniform",
+    "dx": 260,
+    "dy": 4
+  }
+}

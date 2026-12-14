@@ -141,6 +141,54 @@
         "--bypass-lock"
       ],
       "port": 5185
+    },
+    {
+      "name": "gameide-game-faroleiro",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5191",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "gameide-game-correio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5192",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5192
+    },
+    {
+      "name": "gameide-game-moinho",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5193",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5193
+    },
+    {
+      "name": "gameide-video-producao",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--port",
+        "5194",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "port": 5194
     }
   ]
 }

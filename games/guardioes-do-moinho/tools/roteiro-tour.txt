@@ -1,0 +1,29 @@
+# Tour visual: título, mapas, construção, ondas, chefe e fim (prints em docs/nativo)
+1.5 print titulo
+0.5 mapas
+1.0 print mapas
+0.2 jogar primavera
+1.0 print inicio
+0.2 celula 7 4
+0.6 print menu-construir
+0.2 construir 0 7 4
+0.2 construir 1 10 5
+0.2 construir 0 7 8
+0.2 farinha 600
+0.4 painel 2 12 10
+0.2 construir 3 15 5
+0.5 selecionar 10 5
+0.4 print menu-torre
+0.2 selecionar 10 5
+0.2 onda
+6 print onda1
+0.2 auto
+0.2 vel 2
+25 print meio
+0.2 farinha 2000
+60 log meio
+0.2 print tarde
+120 esperafim
+1.0 print fim
+0.2 log fim
+0.1 fim
