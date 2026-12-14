@@ -131,7 +131,23 @@ fn prune(base: &Path, dir: &Path, seen: &HashSet<PathBuf>, keep: &HashSet<&str>)
 fn raw_body(request: &tauri::ipc::Request<'_>) -> Result<Vec<u8>, String> {
     match request.body() {
         tauri::ipc::InvokeBody::Raw(b) => Ok(b.clone()),
-        _ => Err("esperado corpo binário".into()),
+        // Android/iOS IPC may deliver a Uint8Array as JSON: [1,2,3] or {"0":1,"1":2,...}
+        tauri::ipc::InvokeBody::Json(v) => json_bytes(v).ok_or_else(|| "esperado corpo binário".into()),
+    }
+}
+
+fn json_bytes(v: &serde_json::Value) -> Option<Vec<u8>> {
+    let byte = |x: &serde_json::Value| x.as_u64().filter(|n| *n <= 255).map(|n| n as u8);
+    match v {
+        serde_json::Value::Array(a) => a.iter().map(byte).collect(),
+        serde_json::Value::Object(o) => {
+            let mut out = vec![0u8; o.len()];
+            for (k, x) in o {
+                *out.get_mut(k.parse::<usize>().ok()?)? = byte(x)?;
+            }
+            Some(out)
+        }
+        _ => None,
     }
 }
 
@@ -249,6 +265,14 @@ mod tests {
         assert!(safe_join(base, "ok/main.lua").is_ok());
         #[cfg(windows)]
         assert!(safe_join(base, "C:\\Windows\\evil.dll").is_err());
+    }
+
+    #[test]
+    fn json_bodies_from_mobile_ipc() {
+        assert_eq!(json_bytes(&serde_json::json!([1, 2, 255])), Some(vec![1, 2, 255]));
+        assert_eq!(json_bytes(&serde_json::json!({"1": 7, "0": 3})), Some(vec![3, 7]));
+        assert_eq!(json_bytes(&serde_json::json!([256])), None);
+        assert_eq!(json_bytes(&serde_json::json!({"5": 1})), None);
     }
 
     #[test]

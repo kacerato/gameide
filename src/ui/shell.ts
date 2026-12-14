@@ -114,7 +114,9 @@ export class Shell implements Workbench {
         k('tab','Tabulação',key('tab'),'Tab'),k('arrow-left','Mover à esquerda',key('left')),k('arrow-right','Mover à direita',key('right')),
         ...['(', ')', '{', '}', '[', ']', '=', '.', ',', ':', '"', "'", '+', '-', '*', '/', '<', '>', '#', '_', '~', ';', '!', '&', '|'].map(c=>k('',c,()=>this.editor.insert(c),c))),
       h('div',{class:'akeys actions'},
-        k('undo','Desfazer',key('undo')),k('redo','Refazer',key('redo')),k('autocomplete','Autocompletar',key('complete')),
+        k('undo','Desfazer',key('undo')),k('redo','Refazer',key('redo')),
+        k('copy','Copiar (sem seleção copia a linha)',()=>void this.editor.clipboard('copy')),k('cut','Recortar',()=>void this.editor.clipboard('cut')),
+        k('paste','Colar',()=>void this.editor.clipboard('paste')),k('selectall','Selecionar tudo',()=>void this.editor.clipboard('all')),k('autocomplete','Autocompletar',key('complete')),
         k('search','Buscar e substituir',key('search')),k('comment','Comentar',key('comment')),k('format','Formatar',()=>void this.editor.format()),
         k('outline','Estrutura do arquivo',()=>this.showOutline()),k('target','Ir para a definição',()=>void this.goToDefinition()),
         k('pencil','Renomear',()=>void this.rename()),k('refactor','Refatorar',()=>void this.codeActions()),k('save','Salvar',()=>void this.editor.save())));

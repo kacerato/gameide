@@ -22,6 +22,9 @@ const EXTRA_GLOBALS: Record<string, string[]> = {
   corona: ['display', 'native', 'Runtime', 'system', 'timer', 'transition', 'audio', 'media', 'physics', 'network', 'graphics', 'easing'],
 };
 
+/** selene rules that are only style noise for game code (one-line `if … then … end` is idiomatic) */
+const DEFAULT_RULES: Record<string, string> = { multiple_statements: 'allow' };
+
 export function registerLuaServices(ctx: ExtensionContext): Disposable {
   const done = new Map<string, Disposable>();
   const globalsCache = new Map<string, Promise<string[]>>();
@@ -55,7 +58,7 @@ export function registerLuaServices(ctx: ExtensionContext): Disposable {
     },
     async diagnose(file, text): Promise<Diagnostic[]> {
       if (!ctx.settings.get('native.lint.enabled', true) || file.endsWith('__gameide_debug.lua')) return [];
-      const lints = ctx.settings.get<Record<string, string>>('native.lint.rules', {}) ?? {};
+      const lints = { ...DEFAULT_RULES, ...(ctx.settings.get<Record<string, string>>('native.lint.rules', {}) ?? {}) };
       const items = await native.luaLint(text, { std: stdFor(fw), globals: await globalsFor(fw), lints });
       // syntax errors are already reported by the core Lua service
       return items.filter((d) => d.code !== 'syntax').map((d) => ({

@@ -425,6 +425,28 @@ export class CodeEditor {
     this.view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length }, userEvent:'input.type' });
     this.view.focus();
   }
+  /** copiar/recortar/colar pela barra de atalhos: no Android o menu nativo de texto não aparece no editor */
+  private clipText = '';
+  async clipboard(op: 'copy' | 'cut' | 'paste' | 'all') {
+    const v = this.view;
+    if (op === 'all') { v.dispatch({ selection: { anchor: 0, head: v.state.doc.length } }); v.focus(); return; }
+    if (op === 'paste') {
+      let t = this.clipText;
+      try { t = (await navigator.clipboard.readText()) || t; } catch { /* sem permissão: usa a última cópia feita aqui */ }
+      if (t) v.dispatch(v.state.replaceSelection(t), { scrollIntoView: true, userEvent: 'input.paste' });
+      v.focus(); return;
+    }
+    const sel = v.state.selection.ranges.filter(r => !r.empty);
+    // sem seleção copia a linha inteira, como nos editores de desktop
+    const ranges = sel.length ? sel.map(r => ({ from: r.from, to: r.to }))
+      : [(() => { const l = v.state.doc.lineAt(v.state.selection.main.head); return { from: l.from, to: Math.min(l.to + 1, v.state.doc.length) }; })()];
+    const text = ranges.map(r => v.state.sliceDoc(r.from, r.to)).join('\n');
+    this.clipText = text;
+    try { await navigator.clipboard.writeText(text); } catch { /* fica só na área interna */ }
+    if (op === 'cut') v.dispatch({ changes: ranges, userEvent: 'delete.cut' });
+    v.focus();
+  }
+
   key(name: 'undo' | 'redo' | 'search' | 'complete' | 'left' | 'right' | 'tab' | 'comment') {
     const v = this.view;
     const pos = v.state.selection.main.head;

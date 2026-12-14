@@ -9,6 +9,8 @@
  *  - "Motores nativos" panel and commands (sync workspace, keystore, APK signing)
  */
 import type { Disposable, ToolExtension } from '../../core/types';
+import { handleAndroidBack } from './android-back';
+import { handleAndroidDownloads } from './android-share';
 import { isNative, native } from './bridge';
 import { registerBuildTargets } from './builds';
 import { registerCommands } from './commands';
@@ -44,7 +46,10 @@ const extension: ToolExtension = {
     (globalThis as any).__GAMEIDE_TOOLCHAIN__ = toolchain;
     const warned = new Set<EngineKind>();
     const transports =[LOVE_ADAPTER, SOLAR2D_ADAPTER, MONOGAME_ADAPTER].map((a) => new NativeTransport(a));
-    const subs: Disposable[] = [
+    const subs: Disposable[] = [];
+    // Android only: back button (desktop has no back-button event)
+    void host().then((h) => { if (h.os === 'android') subs.push(handleAndroidBack(), handleAndroidDownloads((m) => ctx.notify.error(m))); });
+    subs.push(
       ...transports.map((t) => ctx.preview.registerTransport(t)),
       registerLuaServices(ctx),
       registerBuildTargets(ctx),
@@ -58,7 +63,7 @@ const extension: ToolExtension = {
         ctx.notify.info(`${ENGINES[kind].name} não encontrado: o preview usa o runtime web. ${await installHint(kind)}`,
           { label: 'Motores nativos', run: () => ctx.workbench.showPanel('native-engines') });
       })()),
-    ];
+    );
     return {
       dispose() {
         for (const t of transports) t.dispose();

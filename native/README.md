@@ -95,6 +95,14 @@ Ajustes feitos no projeto gerado (`src-tauri/gen/android`):
   com edge-to-edge (obrigatório no Android 15) o `adjustResize` sozinho não encolhe o WebView.
 - Tema escuro com fundo `#141822` (sem flash branco); ícones adaptativos da marca de `src-tauri/icons/android`.
 
+Integração Android em `src/tools/native/` + `MainActivity` (ponte JS `GameIDEAndroid`):
+- **Voltar**: evento oficial `back-button` do Tauri → `gameide:back` (cancelável; a gaveta fecha) → histórico do
+  WebView → `moveToBack()` (segundo plano em vez de destruir o app). Painéis do core podem escutar `gameide:back`.
+- **Downloads** (`<a download href="blob:…">`, ignorado pelo WebView): o arquivo vai para o cache do app e é
+  entregue à folha de compartilhamento (`shareFile`, restrita ao cache via `FileProvider`).
+- **IPC binária**: no Android o `Uint8Array` chega como JSON; `workspace_sync` aceita os dois formatos.
+- Teste no aparelho: `docs/android-ide/RELATORIO.md`.
+
 No Android a extensão `native` fica ativa (StyLua/selene funcionam), mas nenhum motor é encontrado: os transportes
 nativos não aparecem e o preview usa o runtime web.
 
