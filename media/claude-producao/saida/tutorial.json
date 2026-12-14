@@ -1,0 +1,437 @@
+{
+ "name": "tutorial",
+ "duration": 550.2666666666668,
+ "loudnorm": {
+  "input_i": "-22.24",
+  "input_tp": "-7.59",
+  "input_lra": "1.90",
+  "input_thresh": "-32.25",
+  "output_i": "-14.12",
+  "output_tp": "-1.50",
+  "output_lra": "1.90",
+  "output_thresh": "-24.13",
+  "normalization_type": "dynamic",
+  "target_offset": "0.12"
+ },
+ "chapters": [
+  {
+   "t": 0,
+   "title": "Abertura"
+  },
+  {
+   "t": 36.06666666666666,
+   "title": "1. Criando o projeto"
+  },
+  {
+   "t": 80.8,
+   "title": "2. Desenhando os sprites"
+  },
+  {
+   "t": 156.53333333333333,
+   "title": "3. Escrevendo o código"
+  },
+  {
+   "t": 226.36666666666667,
+   "title": "4. Jogando e ajustando"
+  },
+  {
+   "t": 310.73333333333335,
+   "title": "5. Partículas"
+  },
+  {
+   "t": 376.8,
+   "title": "6. Som"
+  },
+  {
+   "t": 411.70000000000005,
+   "title": "7. Fonte do placar"
+  },
+  {
+   "t": 442.1333333333334,
+   "title": "8. Depurando"
+  },
+  {
+   "t": 488.80000000000007,
+   "title": "9. Gerando o APK"
+  },
+  {
+   "t": 532.4333333333334,
+   "title": "Encerramento"
+  }
+ ],
+ "segments": [
+  {
+   "i": 0,
+   "kind": "logo",
+   "start": 0,
+   "dur": 3.2
+  },
+  {
+   "i": 1,
+   "kind": "phone",
+   "cap": "tut-som",
+   "start": 3.2,
+   "dur": 13.466666666666667,
+   "speed": 1,
+   "narr": "t-abre"
+  },
+  {
+   "i": 2,
+   "kind": "phone",
+   "cap": "tut-particulas",
+   "start": 16.67,
+   "dur": 19.4,
+   "speed": 1,
+   "narr": "t-ideia"
+  },
+  {
+   "i": 3,
+   "kind": "card",
+   "start": 36.07,
+   "dur": 3.033333333333333,
+   "narr": "t-cap1"
+  },
+  {
+   "i": 4,
+   "kind": "phone",
+   "cap": "tut-novo",
+   "start": 39.1,
+   "dur": 11.166666666666666,
+   "speed": 1,
+   "narr": "t-novo-1"
+  },
+  {
+   "i": 5,
+   "kind": "phone",
+   "cap": "tut-novo",
+   "start": 50.27,
+   "dur": 14.066666666666666,
+   "speed": 1,
+   "narr": "t-novo-2"
+  },
+  {
+   "i": 6,
+   "kind": "phone",
+   "cap": "tut-novo",
+   "start": 64.33,
+   "dur": 16.466666666666665,
+   "speed": 1,
+   "narr": "t-novo-3"
+  },
+  {
+   "i": 7,
+   "kind": "card",
+   "start": 80.8,
+   "dur": 2.6,
+   "narr": "t-cap2"
+  },
+  {
+   "i": 8,
+   "kind": "phone",
+   "cap": "tut-pixel",
+   "start": 83.4,
+   "dur": 12.533333333333333,
+   "speed": 1,
+   "narr": "t-pixel-1"
+  },
+  {
+   "i": 9,
+   "kind": "phone",
+   "cap": "tut-pixel",
+   "start": 95.93,
+   "dur": 18.966666666666665,
+   "speed": 2.2,
+   "narr": "t-pixel-2"
+  },
+  {
+   "i": 10,
+   "kind": "phone",
+   "cap": "tut-pixel",
+   "start": 114.9,
+   "dur": 13.133333333333333,
+   "speed": 1,
+   "narr": "t-pixel-3"
+  },
+  {
+   "i": 11,
+   "kind": "phone",
+   "cap": "tut-pixel",
+   "start": 128.03,
+   "dur": 20.833333333333332,
+   "speed": 2.2,
+   "narr": "t-pixel-4"
+  },
+  {
+   "i": 12,
+   "kind": "phone",
+   "cap": "tut-pixel",
+   "start": 148.87,
+   "dur": 7.666666666666667,
+   "speed": 1,
+   "narr": "t-pixel-5"
+  },
+  {
+   "i": 13,
+   "kind": "card",
+   "start": 156.53,
+   "dur": 2.6,
+   "narr": "t-cap3"
+  },
+  {
+   "i": 14,
+   "kind": "phone",
+   "cap": "tut-codigo",
+   "start": 159.13,
+   "dur": 6.566666666666666,
+   "speed": 1,
+   "narr": "t-cod-1"
+  },
+  {
+   "i": 15,
+   "kind": "phone",
+   "cap": "tut-codigo",
+   "start": 165.7,
+   "dur": 17.5,
+   "speed": 1,
+   "narr": "t-cod-2"
+  },
+  {
+   "i": 16,
+   "kind": "phone",
+   "cap": "tut-codigo",
+   "start": 183.2,
+   "dur": 31.333333333333332,
+   "speed": 1,
+   "narr": "t-cod-3"
+  },
+  {
+   "i": 17,
+   "kind": "phone",
+   "cap": "tut-codigo",
+   "start": 214.53,
+   "dur": 11.833333333333334,
+   "speed": 1,
+   "narr": "t-cod-4"
+  },
+  {
+   "i": 18,
+   "kind": "card",
+   "start": 226.37,
+   "dur": 2.6,
+   "narr": "t-cap4"
+  },
+  {
+   "i": 19,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 228.97,
+   "dur": 10.533333333333333,
+   "speed": 1,
+   "narr": "t-jogo-1"
+  },
+  {
+   "i": 20,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 239.5,
+   "dur": 28.7,
+   "speed": 1.7607886362109975,
+   "narr": "t-jogo-2"
+  },
+  {
+   "i": 21,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 268.2,
+   "dur": 8.2,
+   "speed": 1.951947982084841,
+   "narr": "t-jogo-3"
+  },
+  {
+   "i": 22,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 276.4,
+   "dur": 13.8,
+   "speed": 1,
+   "narr": "t-jogo-4"
+  },
+  {
+   "i": 23,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 290.2,
+   "dur": 20.533333333333335,
+   "speed": 1,
+   "narr": "t-jogo-5"
+  },
+  {
+   "i": 24,
+   "kind": "card",
+   "start": 310.73,
+   "dur": 2.8333333333333335,
+   "narr": "t-cap5"
+  },
+  {
+   "i": 25,
+   "kind": "phone",
+   "cap": "tut-particulas",
+   "start": 313.57,
+   "dur": 14.533333333333333,
+   "speed": 1,
+   "narr": "t-part-1"
+  },
+  {
+   "i": 26,
+   "kind": "phone",
+   "cap": "tut-particulas",
+   "start": 328.1,
+   "dur": 17.033333333333335,
+   "speed": 1,
+   "narr": "t-part-2"
+  },
+  {
+   "i": 27,
+   "kind": "phone",
+   "cap": "tut-particulas",
+   "start": 345.13,
+   "dur": 18.266666666666666,
+   "speed": 1.4503229400145579,
+   "narr": "t-part-3"
+  },
+  {
+   "i": 28,
+   "kind": "phone",
+   "cap": "tut-particulas",
+   "start": 363.4,
+   "dur": 13.4,
+   "speed": 1,
+   "narr": "t-part-4"
+  },
+  {
+   "i": 29,
+   "kind": "card",
+   "start": 376.8,
+   "dur": 2.6,
+   "narr": "t-cap6"
+  },
+  {
+   "i": 30,
+   "kind": "phone",
+   "cap": "tut-som",
+   "start": 379.4,
+   "dur": 24.133333333333333,
+   "speed": 1,
+   "narr": "t-som-1"
+  },
+  {
+   "i": 31,
+   "kind": "phone",
+   "cap": "tut-som",
+   "start": 403.53,
+   "dur": 8.166666666666666,
+   "speed": 2.210084874263978,
+   "narr": "t-som-2"
+  },
+  {
+   "i": 32,
+   "kind": "card",
+   "start": 411.7,
+   "dur": 2.8,
+   "narr": "t-cap7"
+  },
+  {
+   "i": 33,
+   "kind": "phone",
+   "cap": "tut-fonte",
+   "start": 414.5,
+   "dur": 10.966666666666667,
+   "speed": 1.5874836484999426,
+   "narr": "t-fonte-1"
+  },
+  {
+   "i": 34,
+   "kind": "phone",
+   "cap": "tut-fonte",
+   "start": 425.47,
+   "dur": 16.666666666666668,
+   "speed": 1.6,
+   "narr": "t-fonte-2"
+  },
+  {
+   "i": 35,
+   "kind": "card",
+   "start": 442.13,
+   "dur": 3.1666666666666665,
+   "narr": "t-cap8"
+  },
+  {
+   "i": 36,
+   "kind": "phone",
+   "cap": "tut-depurar",
+   "start": 445.3,
+   "dur": 12.2,
+   "speed": 1,
+   "narr": "t-dep-1"
+  },
+  {
+   "i": 37,
+   "kind": "phone",
+   "cap": "tut-depurar",
+   "start": 457.5,
+   "dur": 16.866666666666667,
+   "speed": 1,
+   "narr": "t-dep-2"
+  },
+  {
+   "i": 38,
+   "kind": "phone",
+   "cap": "tut-depurar",
+   "start": 474.37,
+   "dur": 14.433333333333334,
+   "speed": 1,
+   "narr": "t-dep-3"
+  },
+  {
+   "i": 39,
+   "kind": "card",
+   "start": 488.8,
+   "dur": 2.6,
+   "narr": "t-cap9"
+  },
+  {
+   "i": 40,
+   "kind": "phone",
+   "cap": "tut-build",
+   "start": 491.4,
+   "dur": 13.733333333333333,
+   "speed": 1,
+   "narr": "t-build-1"
+  },
+  {
+   "i": 41,
+   "kind": "phone",
+   "cap": "tut-build",
+   "start": 505.13,
+   "dur": 12.633333333333333,
+   "speed": 1.4964662634997996,
+   "narr": "t-build-2"
+  },
+  {
+   "i": 42,
+   "kind": "phone",
+   "cap": "tut-build",
+   "start": 517.77,
+   "dur": 14.666666666666666,
+   "speed": 3.548455070359143,
+   "narr": "t-build-3"
+  },
+  {
+   "i": 43,
+   "kind": "cta",
+   "start": 532.43,
+   "dur": 17.833333333333332,
+   "narr": "t-fim"
+  }
+ ]
+}

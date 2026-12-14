@@ -1,0 +1,44 @@
+1
+00:00:01,649 --> 00:00:04,352
+E se o seu celular fosse
+um estúdio de jogos?
+
+2
+00:00:08,516 --> 00:00:12,782
+Escreva o código com autocompletar
+e documentação na ponta do dedo.
+
+3
+00:00:16,781 --> 00:00:21,480
+Desenhe os sprites, pinte as fases,
+crie partículas e efeitos sonoros.
+
+4
+00:00:29,183 --> 00:00:31,703
+Rode o jogo na hora, com recarga ao vivo,
+
+5
+00:00:31,743 --> 00:00:34,519
+e encontre os bugs com
+um depurador de verdade.
+
+6
+00:00:37,448 --> 00:00:40,506
+LÖVE, Solar2D e MonoGame.
+
+7
+00:00:40,546 --> 00:00:42,917
+Três motores, uma IDE.
+
+8
+00:01:10,515 --> 00:01:14,048
+E quando ficar pronto,
+gere o APK e compartilhe.
+
+9
+00:01:17,116 --> 00:01:17,765
+GameIDE.
+
+10
+00:01:17,805 --> 00:01:20,096
+Faça jogos onde você estiver.

@@ -1,0 +1,32 @@
+1
+00:00:00,249 --> 00:00:02,988
+Dá para fazer um jogo
+inteiro só no celular?
+
+2
+00:00:04,281 --> 00:00:07,129
+Código com autocompletar
+e documentação.
+
+3
+00:00:10,483 --> 00:00:13,259
+Pixel art,
+tilemap e partículas.
+
+4
+00:00:22,882 --> 00:00:25,802
+O jogo roda na hora,
+com recarga ao vivo.
+
+5
+00:00:45,615 --> 00:00:48,716
+LÖVE, Solar2D e MonoGame.
+
+6
+00:00:49,949 --> 00:00:50,571
+GameIDE.
+
+7
+00:00:50,611 --> 00:00:53,085
+Siga para ver o
+tutorial completo!

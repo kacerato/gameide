@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const url = process.argv[2] || 'http://localhost:5194/';
+const out = process.argv[3] || '../build/probe.png';
+const b = await chromium.launch({ channel: 'msedge', headless: true });
+const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pt-BR' });
+const p = await ctx.newPage();
+p.on('console', m => { if (m.type()==='error'||m.type()==='warning') console.log('[console]', m.type(), m.text().slice(0,200)); });
+p.on('pageerror', e => console.log('[pageerror]', e.message));
+await p.goto(url); await p.waitForTimeout(4000);
+await p.screenshot({ path: out });
+const txt = await p.evaluate(() => [...document.querySelectorAll('button,[role=button],a,[role=tab]')].map(e => (e.getAttribute('aria-label')||e.textContent||'').trim().slice(0,40)).filter(Boolean).join(' | '));
+console.log(txt);
+await b.close();

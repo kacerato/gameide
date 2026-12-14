@@ -1,0 +1,10 @@
+import path from 'node:path'; import fs from 'node:fs';
+import { plan, voiceLines, synthVoices, WORK, ROOT } from './edit.mjs';
+const [mod, nome, md, exp] = process.argv.slice(2);
+const m = await import('./videos/' + mod + '.mjs');
+let edl = m[exp || 'edl'];
+edl = edl.filter((s) => !s.cap || fs.existsSync(path.join(ROOT, 'capturas', s.cap, 'capture.json')));
+const v = synthVoices(voiceLines(path.join(ROOT, 'roteiros', md)), path.join(WORK, 'voz', nome));
+const p = plan(edl, v);
+for (const s of p) console.log(s.start.toFixed(1).padStart(6), s.dur.toFixed(1).padStart(5), (s.speed ?? 1).toFixed(2), s.kind, s.cap ?? '', s.narr ?? '', s.title ?? '');
+console.log('TOTAL', (p.at(-1).start + p.at(-1).dur).toFixed(1));

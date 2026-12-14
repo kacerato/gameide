@@ -1,0 +1,117 @@
+{
+ "name": "shorts",
+ "duration": 57.86666666666667,
+ "loudnorm": {
+  "input_i": "-18.60",
+  "input_tp": "-5.85",
+  "input_lra": "3.30",
+  "input_thresh": "-28.66",
+  "output_i": "-13.89",
+  "output_tp": "-1.50",
+  "output_lra": "3.00",
+  "output_thresh": "-23.92",
+  "normalization_type": "dynamic",
+  "target_offset": "-0.11"
+ },
+ "chapters": [],
+ "segments": [
+  {
+   "i": 0,
+   "kind": "logo",
+   "start": 0,
+   "dur": 4.133333333333334,
+   "narr": "s-1"
+  },
+  {
+   "i": 1,
+   "kind": "phone",
+   "cap": "ap-editor",
+   "start": 4.13,
+   "dur": 6.2,
+   "speed": 1.2,
+   "narr": "s-2"
+  },
+  {
+   "i": 2,
+   "kind": "phone",
+   "cap": "tut-pixel",
+   "start": 10.33,
+   "dur": 4.133333333333334,
+   "speed": 3,
+   "narr": "s-3"
+  },
+  {
+   "i": 3,
+   "kind": "phone",
+   "cap": "ap-tilemap",
+   "start": 14.47,
+   "dur": 4.133333333333334,
+   "speed": 1
+  },
+  {
+   "i": 4,
+   "kind": "phone",
+   "cap": "ap-particulas",
+   "start": 18.6,
+   "dur": 4.133333333333334,
+   "speed": 1
+  },
+  {
+   "i": 5,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 22.73,
+   "dur": 6.2,
+   "speed": 1,
+   "narr": "s-4"
+  },
+  {
+   "i": 6,
+   "kind": "phone",
+   "cap": "tut-jogar",
+   "start": 28.93,
+   "dur": 4.133333333333334,
+   "speed": 1
+  },
+  {
+   "i": 7,
+   "kind": "land",
+   "cap": "jogo-vale",
+   "start": 33.07,
+   "dur": 4.133333333333334,
+   "speed": 1
+  },
+  {
+   "i": 8,
+   "kind": "land",
+   "cap": "jogo-ecos",
+   "start": 37.2,
+   "dur": 4.133333333333334,
+   "speed": 1
+  },
+  {
+   "i": 9,
+   "kind": "land",
+   "cap": "jogo-coroa",
+   "start": 41.33,
+   "dur": 4.133333333333334,
+   "speed": 1
+  },
+  {
+   "i": 10,
+   "kind": "phone",
+   "cap": "ap-motores",
+   "start": 45.47,
+   "dur": 4.133333333333334,
+   "speed": 1,
+   "narr": "s-5"
+  },
+  {
+   "i": 11,
+   "kind": "cta",
+   "start": 49.6,
+   "dur": 8.266666666666667,
+   "narr": "s-6"
+  }
+ ]
+}

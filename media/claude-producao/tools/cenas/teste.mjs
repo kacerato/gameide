@@ -1,0 +1,18 @@
+import { start } from '../cap.mjs';
+const s = await start('teste');
+await s.goto();
+await s.p.getByText('Pular').click().catch(()=>{});
+await s.wait(500);
+await s.rec();
+await s.pause();
+await s.tap(s.p.getByRole('button', { name: 'Novo projeto' }));
+await s.tap(s.b('Jogos 2D em Lua'));
+await s.tap(s.b('main.lua e conf.lua'));
+await s.tap('input:visible >> nth=0', {after:[200,300]});
+await s.p.keyboard.press('Control+A');
+await s.type('Brotinho');
+await s.pause();
+await s.tap(s.p.getByRole('button', { name: 'Criar' }));
+await s.wait(1500);
+const m = await s.stop();
+console.log(m.frames.length, 'quadros', m.frames.at(-1).t.toFixed(1), 's');

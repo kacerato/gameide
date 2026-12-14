@@ -14,3 +14,9 @@ games/*/obj/
 
 # pacotes Android gerados localmente
 games/_builds-android/
+
+# vídeos gerados (grandes demais para o git)
+media/claude-producao/build/
+media/claude-producao/capturas/
+media/claude-producao/saida/*.mp4
+media/claude-producao/tools/pydeps/

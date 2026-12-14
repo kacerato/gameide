@@ -1,0 +1,585 @@
+{
+ "name": "apresentacao",
+ "duration": 759.8999999999997,
+ "loudnorm": {
+  "input_i": "-22.31",
+  "input_tp": "-7.83",
+  "input_lra": "2.00",
+  "input_thresh": "-32.32",
+  "output_i": "-14.11",
+  "output_tp": "-1.50",
+  "output_lra": "1.80",
+  "output_thresh": "-24.12",
+  "normalization_type": "dynamic",
+  "target_offset": "0.11"
+ },
+ "chapters": [
+  {
+   "t": 0,
+   "title": "Abertura"
+  },
+  {
+   "t": 33,
+   "title": "Início e projetos"
+  },
+  {
+   "t": 60.33333333333333,
+   "title": "Editor de código"
+  },
+  {
+   "t": 121.1,
+   "title": "Arquivos"
+  },
+  {
+   "t": 136.83333333333334,
+   "title": "Preview do jogo"
+  },
+  {
+   "t": 189.0666666666667,
+   "title": "Editor de cena"
+  },
+  {
+   "t": 217.73333333333335,
+   "title": "Pixel art"
+  },
+  {
+   "t": 250.40000000000003,
+   "title": "Atlas e animação"
+  },
+  {
+   "t": 292.2666666666667,
+   "title": "Tilemap"
+  },
+  {
+   "t": 319.23333333333335,
+   "title": "Partículas"
+  },
+  {
+   "t": 355.8,
+   "title": "Fontes"
+  },
+  {
+   "t": 381.5333333333333,
+   "title": "Áudio"
+  },
+  {
+   "t": 415.2666666666666,
+   "title": "Shaders"
+  },
+  {
+   "t": 448.33333333333326,
+   "title": "Depurador"
+  },
+  {
+   "t": 465.7999999999999,
+   "title": "Profiler e Problemas"
+  },
+  {
+   "t": 482.89999999999986,
+   "title": "Git"
+  },
+  {
+   "t": 514.1333333333332,
+   "title": "Comunidade e extensões"
+  },
+  {
+   "t": 538.0999999999999,
+   "title": "Build"
+  },
+  {
+   "t": 555.7666666666665,
+   "title": "Motores nativos"
+  },
+  {
+   "t": 570.9333333333332,
+   "title": "Do seu jeito"
+  },
+  {
+   "t": 596.8666666666664,
+   "title": "Três motores"
+  },
+  {
+   "t": 626.0999999999998,
+   "title": "Jogos feitos com a GameIDE"
+  },
+  {
+   "t": 746.5666666666664,
+   "title": "Encerramento"
+  }
+ ],
+ "segments": [
+  {
+   "i": 0,
+   "kind": "logo",
+   "start": 0,
+   "dur": 3.4
+  },
+  {
+   "i": 1,
+   "kind": "phone",
+   "cap": "ap-preview",
+   "start": 3.4,
+   "dur": 10.633333333333333,
+   "speed": 1,
+   "narr": "a-abre"
+  },
+  {
+   "i": 2,
+   "kind": "phone",
+   "cap": "ap-inicio",
+   "start": 14.03,
+   "dur": 18.966666666666665,
+   "speed": 1,
+   "narr": "a-intro"
+  },
+  {
+   "i": 3,
+   "kind": "card",
+   "start": 33,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 4,
+   "kind": "phone",
+   "cap": "ap-inicio",
+   "start": 35.4,
+   "dur": 12.166666666666666,
+   "speed": 1,
+   "narr": "a-inicio"
+  },
+  {
+   "i": 5,
+   "kind": "phone",
+   "cap": "ap-inicio",
+   "start": 47.57,
+   "dur": 12.766666666666667,
+   "speed": 1,
+   "narr": "a-novo"
+  },
+  {
+   "i": 6,
+   "kind": "card",
+   "start": 60.33,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 7,
+   "kind": "phone",
+   "cap": "ap-editor",
+   "start": 62.73,
+   "dur": 12.133333333333333,
+   "speed": 1,
+   "narr": "a-editor-1"
+  },
+  {
+   "i": 8,
+   "kind": "phone",
+   "cap": "ap-editor",
+   "start": 74.87,
+   "dur": 10.266666666666667,
+   "speed": 1,
+   "narr": "a-editor-2"
+  },
+  {
+   "i": 9,
+   "kind": "phone",
+   "cap": "ap-editor",
+   "start": 85.13,
+   "dur": 7.166666666666667,
+   "speed": 1,
+   "narr": "a-editor-3"
+  },
+  {
+   "i": 10,
+   "kind": "phone",
+   "cap": "ap-editor",
+   "start": 92.3,
+   "dur": 15.766666666666667,
+   "speed": 1,
+   "narr": "a-editor-4"
+  },
+  {
+   "i": 11,
+   "kind": "phone",
+   "cap": "ap-editor",
+   "start": 108.07,
+   "dur": 13.033333333333333,
+   "speed": 1,
+   "narr": "a-editor-5"
+  },
+  {
+   "i": 12,
+   "kind": "card",
+   "start": 121.1,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 13,
+   "kind": "phone",
+   "cap": "ap-explorador",
+   "start": 123.5,
+   "dur": 13.333333333333334,
+   "speed": 1,
+   "narr": "a-explorador"
+  },
+  {
+   "i": 14,
+   "kind": "card",
+   "start": 136.83,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 15,
+   "kind": "phone",
+   "cap": "ap-preview",
+   "start": 139.23,
+   "dur": 7.933333333333334,
+   "speed": 1,
+   "narr": "a-preview-1"
+  },
+  {
+   "i": 16,
+   "kind": "phone",
+   "cap": "ap-preview",
+   "start": 147.17,
+   "dur": 17.066666666666666,
+   "speed": 1,
+   "narr": "a-preview-2"
+  },
+  {
+   "i": 17,
+   "kind": "phone",
+   "cap": "ap-preview",
+   "start": 164.23,
+   "dur": 24.833333333333332,
+   "speed": 1,
+   "narr": "a-preview-3"
+  },
+  {
+   "i": 18,
+   "kind": "card",
+   "start": 189.07,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 19,
+   "kind": "phone",
+   "cap": "ap-cena",
+   "start": 191.47,
+   "dur": 26.266666666666666,
+   "speed": 1,
+   "narr": "a-cena"
+  },
+  {
+   "i": 20,
+   "kind": "card",
+   "start": 217.73,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 21,
+   "kind": "phone",
+   "cap": "ap-pixel",
+   "start": 220.13,
+   "dur": 30.266666666666666,
+   "speed": 1,
+   "narr": "a-pixel"
+  },
+  {
+   "i": 22,
+   "kind": "card",
+   "start": 250.4,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 23,
+   "kind": "phone",
+   "cap": "ap-atlas",
+   "start": 252.8,
+   "dur": 39.46666666666667,
+   "speed": 1,
+   "narr": "a-atlas"
+  },
+  {
+   "i": 24,
+   "kind": "card",
+   "start": 292.27,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 25,
+   "kind": "phone",
+   "cap": "ap-tilemap",
+   "start": 294.67,
+   "dur": 24.566666666666666,
+   "speed": 1,
+   "narr": "a-tilemap"
+  },
+  {
+   "i": 26,
+   "kind": "card",
+   "start": 319.23,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 27,
+   "kind": "phone",
+   "cap": "ap-particulas",
+   "start": 321.63,
+   "dur": 34.166666666666664,
+   "speed": 1,
+   "narr": "a-particulas"
+  },
+  {
+   "i": 28,
+   "kind": "card",
+   "start": 355.8,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 29,
+   "kind": "phone",
+   "cap": "ap-fontes",
+   "start": 358.2,
+   "dur": 23.333333333333332,
+   "speed": 1,
+   "narr": "a-fontes"
+  },
+  {
+   "i": 30,
+   "kind": "card",
+   "start": 381.53,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 31,
+   "kind": "phone",
+   "cap": "ap-audio",
+   "start": 383.93,
+   "dur": 31.333333333333332,
+   "speed": 1,
+   "narr": "a-audio"
+  },
+  {
+   "i": 32,
+   "kind": "card",
+   "start": 415.27,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 33,
+   "kind": "phone",
+   "cap": "ap-shaders",
+   "start": 417.67,
+   "dur": 30.666666666666668,
+   "speed": 1,
+   "narr": "a-shaders"
+  },
+  {
+   "i": 34,
+   "kind": "card",
+   "start": 448.33,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 35,
+   "kind": "phone",
+   "cap": "ap-depurador",
+   "start": 450.73,
+   "dur": 15.066666666666666,
+   "speed": 1.5,
+   "narr": "a-depurador"
+  },
+  {
+   "i": 36,
+   "kind": "card",
+   "start": 465.8,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 37,
+   "kind": "phone",
+   "cap": "ap-profiler",
+   "start": 468.2,
+   "dur": 14.7,
+   "speed": 2,
+   "narr": "a-profiler"
+  },
+  {
+   "i": 38,
+   "kind": "card",
+   "start": 482.9,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 39,
+   "kind": "phone",
+   "cap": "ap-git",
+   "start": 485.3,
+   "dur": 28.833333333333332,
+   "speed": 1,
+   "narr": "a-git"
+  },
+  {
+   "i": 40,
+   "kind": "card",
+   "start": 514.13,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 41,
+   "kind": "phone",
+   "cap": "ap-comunidade",
+   "start": 516.53,
+   "dur": 21.566666666666666,
+   "speed": 1,
+   "narr": "a-comunidade"
+  },
+  {
+   "i": 42,
+   "kind": "card",
+   "start": 538.1,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 43,
+   "kind": "phone",
+   "cap": "ap-build",
+   "start": 540.5,
+   "dur": 15.266666666666667,
+   "speed": 1,
+   "narr": "a-build"
+  },
+  {
+   "i": 44,
+   "kind": "card",
+   "start": 555.77,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 45,
+   "kind": "still",
+   "start": 558.17,
+   "dur": 12.766666666666667,
+   "narr": "a-nativo"
+  },
+  {
+   "i": 46,
+   "kind": "card",
+   "start": 570.93,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 47,
+   "kind": "phone",
+   "cap": "ap-temas",
+   "start": 573.33,
+   "dur": 23.533333333333335,
+   "speed": 1,
+   "narr": "a-temas"
+  },
+  {
+   "i": 48,
+   "kind": "card",
+   "start": 596.87,
+   "dur": 2.4,
+   "narr": null
+  },
+  {
+   "i": 49,
+   "kind": "phone",
+   "cap": "ap-motores",
+   "start": 599.27,
+   "dur": 26.833333333333332,
+   "speed": 1,
+   "narr": "a-motores"
+  },
+  {
+   "i": 50,
+   "kind": "card",
+   "start": 626.1,
+   "dur": 4.7,
+   "narr": "a-jogos"
+  },
+  {
+   "i": 51,
+   "kind": "land",
+   "cap": "jogo-vale",
+   "start": 630.8,
+   "dur": 32.46666666666667,
+   "speed": 1,
+   "narr": "a-jogo-vale"
+  },
+  {
+   "i": 52,
+   "kind": "land",
+   "cap": "jogo-ecos",
+   "start": 663.27,
+   "dur": 18.3,
+   "speed": 1,
+   "narr": "a-jogo-ecos"
+  },
+  {
+   "i": 53,
+   "kind": "land",
+   "cap": "jogo-coroa",
+   "start": 681.57,
+   "dur": 9.3,
+   "speed": 1,
+   "narr": "a-jogo-coroa"
+  },
+  {
+   "i": 54,
+   "kind": "land",
+   "cap": "jogo-faroleiro",
+   "start": 690.87,
+   "dur": 18.433333333333334,
+   "speed": 1,
+   "narr": "a-jogo-faroleiro"
+  },
+  {
+   "i": 55,
+   "kind": "land",
+   "cap": "jogo-correio",
+   "start": 709.3,
+   "dur": 18.5,
+   "speed": 1,
+   "narr": "a-jogo-correio"
+  },
+  {
+   "i": 56,
+   "kind": "land",
+   "cap": "jogo-moinho",
+   "start": 727.8,
+   "dur": 18.766666666666666,
+   "speed": 1,
+   "narr": "a-jogo-moinho"
+  },
+  {
+   "i": 57,
+   "kind": "cta",
+   "start": 746.57,
+   "dur": 13.333333333333334,
+   "narr": "a-fim"
+  }
+ ]
+}

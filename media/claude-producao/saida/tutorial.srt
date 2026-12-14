@@ -1,0 +1,783 @@
+1
+00:00:03,599 --> 00:00:07,989
+Hoje a gente vai criar um jogo inteiro,
+do zero, sem sair do celular.
+
+2
+00:00:08,029 --> 00:00:09,292
+Nada de computador:
+
+3
+00:00:09,332 --> 00:00:11,803
+só a GameIDE e um pouco de imaginação.
+
+4
+00:00:11,867 --> 00:00:16,254
+E no final, o jogo vira um aplicativo
+de verdade, pronto para instalar.
+
+5
+00:00:17,066 --> 00:00:19,488
+O jogo se chama Chuva de Estrelas.
+
+6
+00:00:19,553 --> 00:00:24,491
+O Broto, nosso robozinho, fica lá
+embaixo, e as estrelas caem do céu.
+
+7
+00:00:24,531 --> 00:00:26,495
+Você arrasta o dedo para levar o Broto até
+
+8
+00:00:26,535 --> 00:00:29,085
+elas, e cada estrela pega vale um ponto.
+
+9
+00:00:29,125 --> 00:00:31,834
+É simples, mas tem tudo
+o que um jogo precisa:
+
+10
+00:00:31,874 --> 00:00:35,646
+arte, código, efeitos, som e um placar.
+
+11
+00:00:36,465 --> 00:00:37,489
+Primeiro passo:
+
+12
+00:00:37,529 --> 00:00:38,772
+criar o projeto.
+
+13
+00:00:39,499 --> 00:00:41,443
+Na primeira vez que você abre o app,
+
+14
+00:00:41,483 --> 00:00:44,091
+a GameIDE pergunta qual
+motor você quer usar.
+
+15
+00:00:44,131 --> 00:00:47,236
+Eu vou de LÖVE, que é leve,
+usa a linguagem Lua
+
+16
+00:00:47,276 --> 00:00:49,931
+e recarrega o jogo ao
+vivo enquanto você edita.
+
+17
+00:00:50,666 --> 00:00:52,861
+Em seguida ela mostra rapidinho onde ficam
+
+18
+00:00:52,901 --> 00:00:55,181
+as coisas e já me leva para os modelos.
+
+19
+00:00:55,281 --> 00:00:57,357
+Existem modelos prontos de plataforma,
+
+20
+00:00:57,397 --> 00:01:00,241
+de física e até de shader,
+mas hoje eu quero começar
+
+21
+00:01:00,281 --> 00:01:02,445
+do zero, então escolho o projeto vazio,
+
+22
+00:01:02,485 --> 00:01:04,019
+que traz só o essencial.
+
+23
+00:01:04,731 --> 00:01:05,659
+Dou um nome:
+
+24
+00:01:05,699 --> 00:01:07,154
+Chuva de Estrelas.
+
+25
+00:01:07,194 --> 00:01:11,199
+Como é um jogo para jogar com o celular
+em pé, mudo a orientação para retrato
+
+26
+00:01:11,239 --> 00:01:15,040
+e coloco a resolução em trezentos e
+sessenta por seiscentos e quarenta.
+
+27
+00:01:15,080 --> 00:01:16,874
+Toco em Criar, e pronto:
+
+28
+00:01:16,914 --> 00:01:20,452
+o editor abre com o arquivo
+principal do jogo, o main.lua.
+
+29
+00:01:21,198 --> 00:01:22,928
+Agora, a arte.
+
+30
+00:01:23,798 --> 00:01:27,319
+Antes do código, eu gosto
+de desenhar os personagens.
+
+31
+00:01:27,359 --> 00:01:32,485
+Na aba Assets, toco em Novo e escolho
+pixel art de dezesseis por dezesseis.
+
+32
+00:01:32,525 --> 00:01:35,601
+Dou o nome de broto,
+dentro da pasta assets.
+
+33
+00:01:36,332 --> 00:01:39,048
+Escolho o verde-água na
+paleta e vou pintando linha por
+
+34
+00:01:39,088 --> 00:01:42,510
+linha, arrastando o dedo,
+como num caderno quadriculado.
+
+35
+00:01:42,550 --> 00:01:45,775
+Depois vem o visor escuro do rosto,
+as folhinhas âmbar no alto
+
+36
+00:01:45,815 --> 00:01:49,238
+da cabeça e um verde mais
+escuro para as sombras dos pés.
+
+37
+00:01:49,432 --> 00:01:50,781
+Errou um pixel?
+
+38
+00:01:50,826 --> 00:01:53,434
+É só desfazer, ou passar a borracha.
+
+39
+00:01:55,299 --> 00:01:56,898
+Ficou a cara dele!
+
+40
+00:01:56,938 --> 00:02:00,641
+Agora, em Mais ações, exporto como PNG.
+
+41
+00:02:00,681 --> 00:02:03,529
+O arquivo ponto pixel guarda
+as camadas e os quadros para eu
+
+42
+00:02:03,569 --> 00:02:07,630
+continuar editando; o PNG é a
+imagem que o jogo vai carregar.
+
+43
+00:02:08,432 --> 00:02:09,886
+Agora a estrela.
+
+44
+00:02:09,926 --> 00:02:10,942
+Mesmo caminho:
+
+45
+00:02:10,982 --> 00:02:14,201
+um novo pixel art de
+dezesseis por dezesseis.
+
+46
+00:02:14,241 --> 00:02:17,463
+Pinto o miolo em amarelo,
+faço o contorno em laranja e coloco
+
+47
+00:02:17,503 --> 00:02:20,558
+um brilho clarinho no centro,
+que dá aquele ar de cintilar.
+
+48
+00:02:29,266 --> 00:02:30,650
+Exporto também.
+
+49
+00:02:30,690 --> 00:02:35,070
+Os dois desenhos já estão na pasta assets,
+prontos para entrar no código.
+
+50
+00:02:36,931 --> 00:02:38,229
+Hora do código.
+
+51
+00:02:39,532 --> 00:02:41,955
+Volto para o main.lua e apago o exemplo.
+
+52
+00:02:41,995 --> 00:02:45,372
+Vamos escrever do nosso
+jeito, linha por linha.
+
+53
+00:02:46,110 --> 00:02:48,059
+Começo declarando as variáveis:
+
+54
+00:02:48,099 --> 00:02:52,407
+as duas imagens e a posição do Broto,
+no meio da tela e perto do chão.
+
+55
+00:02:52,447 --> 00:02:56,275
+Repare que, enquanto eu digito,
+o autocompletar já sugere as funções
+
+56
+00:02:56,315 --> 00:03:00,120
+do LÖVE com o nome certinho,
+os parâmetros e uma explicação curta.
+
+57
+00:03:00,160 --> 00:03:02,865
+Um toque, e a sugestão entra no código.
+
+58
+00:03:03,598 --> 00:03:06,648
+Um jogo em LÖVE gira em
+torno de três funções.
+
+59
+00:03:06,688 --> 00:03:09,444
+O love.load roda uma vez, no começo:
+
+60
+00:03:09,484 --> 00:03:12,970
+é onde eu carrego os dois PNGs,
+com o filtro nearest para
+
+61
+00:03:13,010 --> 00:03:15,914
+o pixel art continuar
+nítido quando for ampliado.
+
+62
+00:03:15,954 --> 00:03:18,584
+O love.update roda a cada quadro:
+
+63
+00:03:18,624 --> 00:03:22,653
+se o dedo estiver na tela,
+o Broto desliza suavemente até ele.
+
+64
+00:03:22,693 --> 00:03:25,301
+Esse dt é o tempo desde o último quadro,
+
+65
+00:03:25,341 --> 00:03:28,302
+e é ele que deixa o movimento
+igual em qualquer celular.
+
+66
+00:03:28,342 --> 00:03:30,259
+E o love.draw desenha tudo:
+
+67
+00:03:30,299 --> 00:03:34,139
+limpo a tela com um azul de noite e
+desenho o Broto quatro vezes maior.
+
+68
+00:03:34,932 --> 00:03:37,291
+E se eu esquecer o que uma função faz?
+
+69
+00:03:37,331 --> 00:03:39,651
+É só segurar o dedo em cima dela.
+
+70
+00:03:39,691 --> 00:03:42,600
+A documentação aparece
+ali mesmo, em português,
+
+71
+00:03:42,640 --> 00:03:46,085
+com a assinatura completa e
+a descrição de cada parâmetro.
+
+72
+00:03:46,765 --> 00:03:47,786
+Vamos jogar!
+
+73
+00:03:49,377 --> 00:03:50,820
+Toco em Executar.
+
+74
+00:03:50,860 --> 00:03:53,075
+O jogo roda aqui dentro da própria IDE,
+
+75
+00:03:53,115 --> 00:03:55,774
+e o Broto já segue o meu
+dedo de um lado para o outro.
+
+76
+00:03:55,832 --> 00:03:56,931
+Funciona!
+
+77
+00:03:56,971 --> 00:03:59,160
+Paro o jogo e volto para o código.
+
+78
+00:03:59,899 --> 00:04:01,529
+Agora as estrelas.
+
+79
+00:04:01,569 --> 00:04:04,318
+Crio uma lista vazia
+para guardar as estrelas,
+
+80
+00:04:04,358 --> 00:04:06,495
+um contador de pontos e um relógio.
+
+81
+00:04:06,535 --> 00:04:09,423
+No update, o relógio soma o tempo e,
+
+82
+00:04:09,463 --> 00:04:12,393
+a cada sete décimos de segundo,
+nasce uma estrela numa
+
+83
+00:04:12,433 --> 00:04:16,393
+posição aleatória no alto da tela,
+com a sua própria velocidade.
+
+84
+00:04:16,433 --> 00:04:18,609
+Depois eu percorro a
+lista de trás para frente,
+
+85
+00:04:18,649 --> 00:04:21,036
+que é o jeito seguro
+de remover itens dela:
+
+86
+00:04:21,076 --> 00:04:23,813
+cada estrela desce um pouco;
+se encostar no Broto,
+
+87
+00:04:23,853 --> 00:04:27,903
+sai da lista e vale um ponto;
+e se passar do chão, também sai.
+
+88
+00:04:28,600 --> 00:04:31,601
+No love.load crio uma
+fonte maior para o placar,
+
+89
+00:04:31,641 --> 00:04:35,026
+e no draw desenho cada estrela da
+lista e o texto com os pontos no
+
+90
+00:04:35,066 --> 00:04:36,039
+canto da tela.
+
+91
+00:04:36,798 --> 00:04:38,806
+Executo de novo, e olha só:
+
+92
+00:04:38,846 --> 00:04:42,852
+as estrelas caindo, e o placar
+subindo a cada uma que o Broto pega.
+
+93
+00:04:42,892 --> 00:04:44,082
+Já é um jogo!
+
+94
+00:04:50,599 --> 00:04:52,713
+E aqui está o meu truque favorito.
+
+95
+00:04:52,753 --> 00:04:57,295
+Com o jogo rodando, troco o intervalo
+de sete décimos para três décimos.
+
+96
+00:04:57,335 --> 00:04:59,144
+Não precisei reiniciar nada:
+
+97
+00:04:59,184 --> 00:05:01,232
+a recarga ao vivo aplicou a mudança na
+
+98
+00:05:01,272 --> 00:05:03,777
+hora, e o jogo continua de onde estava.
+
+99
+00:05:03,817 --> 00:05:07,064
+Agora sim, é uma chuva
+de estrelas de verdade!
+
+100
+00:05:11,132 --> 00:05:13,222
+Um brilho para cada estrela.
+
+101
+00:05:13,977 --> 00:05:16,762
+Quero que cada estrela pega solte faíscas.
+
+102
+00:05:16,802 --> 00:05:19,714
+Na aba Assets,
+crio um efeito de partículas,
+
+103
+00:05:19,754 --> 00:05:23,196
+que eu chamo de brilho,
+e começo pela predefinição Faíscas.
+
+104
+00:05:28,499 --> 00:05:30,050
+Aqui dá para ajustar tudo:
+
+105
+00:05:30,090 --> 00:05:32,283
+as cores ao longo da vida da partícula,
+
+106
+00:05:32,323 --> 00:05:37,086
+o tamanho, a velocidade e a gravidade,
+sempre vendo o resultado ao vivo.
+
+107
+00:05:37,126 --> 00:05:39,374
+Como as faíscas só devem
+aparecer quando o Broto
+
+108
+00:05:39,414 --> 00:05:42,187
+pega uma estrela,
+eu zero a taxa de emissão.
+
+109
+00:05:42,227 --> 00:05:44,760
+Assim o efeito fica
+esperando a gente pedir.
+
+110
+00:05:45,532 --> 00:05:48,156
+Exporto para LÖVE,
+e a GameIDE gera um módulo
+
+111
+00:05:48,196 --> 00:05:50,860
+Lua prontinho com todas
+essas configurações.
+
+112
+00:05:50,900 --> 00:05:52,737
+No código são quatro linhas:
+
+113
+00:05:52,777 --> 00:05:55,471
+carrego o módulo; quando
+o Broto pega uma estrela,
+
+114
+00:05:55,511 --> 00:05:58,480
+movo o emissor até ela e
+solto vinte e quatro faíscas;
+
+115
+00:05:58,520 --> 00:06:01,793
+no update, atualizo as
+partículas; e no draw,
+
+116
+00:06:01,833 --> 00:06:03,080
+desenho o efeito.
+
+117
+00:06:03,798 --> 00:06:04,650
+Testando:
+
+118
+00:06:04,690 --> 00:06:07,820
+agora cada estrela
+explode num brilho dourado.
+
+119
+00:06:07,860 --> 00:06:10,048
+Ficou muito mais gostoso de pegar!
+
+120
+00:06:17,199 --> 00:06:18,905
+E um som de recompensa.
+
+121
+00:06:19,810 --> 00:06:20,940
+Falta som!
+
+122
+00:06:20,980 --> 00:06:24,482
+Crio um efeito sonoro novo e
+experimento as predefinições:
+
+123
+00:06:24,522 --> 00:06:25,984
+pulo, moeda.
+
+124
+00:06:26,024 --> 00:06:27,860
+A moeda é quase o que eu quero.
+
+125
+00:06:27,900 --> 00:06:30,376
+Subo o tom, encurto o decaimento e toco
+
+126
+00:06:30,416 --> 00:06:32,815
+de novo, até ficar com cara de estrela.
+
+127
+00:06:43,932 --> 00:06:47,414
+Exporto em WAV,
+e no código são só duas linhas:
+
+128
+00:06:47,454 --> 00:06:51,347
+carregar o som no love.load e tocar
+quando o Broto pegar uma estrela.
+
+129
+00:06:52,099 --> 00:06:54,177
+Uma fonte com cara de jogo.
+
+130
+00:06:54,899 --> 00:06:57,077
+O placar está com a fonte padrão.
+
+131
+00:06:57,117 --> 00:06:59,255
+Vamos dar personalidade a ele.
+
+132
+00:06:59,295 --> 00:07:02,395
+Importo uma fonte do aparelho,
+e a GameIDE já mostra uma
+
+133
+00:07:02,435 --> 00:07:05,091
+prévia em vários tamanhos
+com o texto que eu quiser.
+
+134
+00:07:05,866 --> 00:07:08,261
+Embaixo fica o gerador de fonte bitmap:
+
+135
+00:07:08,301 --> 00:07:10,949
+escolho o tamanho e as cores,
+e ele cria um arquivo
+
+136
+00:07:10,989 --> 00:07:13,718
+ponto fnt com a imagem dos caracteres.
+
+137
+00:07:13,758 --> 00:07:16,982
+Isso deixa o texto bem
+nítido e rápido de desenhar.
+
+138
+00:07:17,022 --> 00:07:20,529
+No código, troco a fonte do
+placar pelo arquivo gerado.
+
+139
+00:07:22,532 --> 00:07:24,923
+Encontrando problemas com o depurador.
+
+140
+00:07:25,698 --> 00:07:28,814
+Será que os pontos estão
+sendo contados direitinho?
+
+141
+00:07:28,896 --> 00:07:30,839
+Em vez de encher o código de prints,
+
+142
+00:07:30,879 --> 00:07:33,767
+toco na margem, ao lado
+da linha que soma o ponto.
+
+143
+00:07:33,823 --> 00:07:34,456
+Pronto:
+
+144
+00:07:34,496 --> 00:07:37,188
+um breakpoint, aquele marcador na margem.
+
+145
+00:07:37,899 --> 00:07:40,443
+Executo o jogo e,
+quando o Broto pega a próxima
+
+146
+00:07:40,483 --> 00:07:43,659
+estrela, tudo pausa
+exatamente naquela linha.
+
+147
+00:07:43,699 --> 00:07:45,924
+Na aba Depurar aparecem
+a pilha de chamadas
+
+148
+00:07:45,964 --> 00:07:47,778
+e as variáveis daquele instante:
+
+149
+00:07:47,818 --> 00:07:51,745
+a estrela que foi pega,
+a posição do Broto e o valor de pontos.
+
+150
+00:07:51,785 --> 00:07:54,039
+Dá até para avançar linha por linha.
+
+151
+00:07:54,766 --> 00:07:56,206
+Está tudo certo.
+
+152
+00:07:56,246 --> 00:07:58,776
+Toco na margem de novo
+para remover o breakpoint,
+
+153
+00:07:58,816 --> 00:08:02,553
+toco em continuar, e o jogo
+segue exatamente de onde parou.
+
+154
+00:08:09,199 --> 00:08:10,809
+Do celular para o mundo.
+
+155
+00:08:11,799 --> 00:08:13,226
+O jogo está pronto.
+
+156
+00:08:13,266 --> 00:08:15,182
+Em Mais, abro o Build.
+
+157
+00:08:15,222 --> 00:08:16,902
+Cada motor tem os seus alvos:
+
+158
+00:08:16,942 --> 00:08:19,615
+o arquivo ponto love,
+que roda em qualquer LÖVE,
+
+159
+00:08:19,655 --> 00:08:22,840
+a versão web, o APK e o
+pacote para a Play Store,
+
+160
+00:08:22,880 --> 00:08:24,766
+e até executáveis para computador.
+
+161
+00:08:25,532 --> 00:08:28,172
+O APK é montado por um servidor de build.
+
+162
+00:08:28,212 --> 00:08:32,491
+Aqui eu uso um que está rodando no
+meu computador, com o love-android.
+
+163
+00:08:32,531 --> 00:08:37,358
+Escolho o alvo Android APK, deixo a
+orientação em retrato e toco em gerar.
+
+164
+00:08:38,166 --> 00:08:42,729
+A GameIDE confere o projeto, envia,
+e acompanha o log em tempo real:
+
+165
+00:08:42,769 --> 00:08:45,635
+compilação, empacotamento e assinatura.
+
+166
+00:08:45,675 --> 00:08:49,256
+Alguns instantes depois,
+o APK está pronto para baixar,
+
+167
+00:08:49,296 --> 00:08:52,047
+instalar e compartilhar
+com quem você quiser.
+
+168
+00:08:52,832 --> 00:08:53,742
+E foi isso:
+
+169
+00:08:53,782 --> 00:08:57,092
+um jogo completo,
+com arte própria, partículas,
+
+170
+00:08:57,132 --> 00:09:01,969
+som, fonte personalizada e depuração,
+feito do começo ao fim no celular.
+
+171
+00:09:02,009 --> 00:09:03,271
+Agora é a sua vez:
+
+172
+00:09:03,311 --> 00:09:06,013
+abra a GameIDE, crie a sua
+própria chuva de qualquer
+
+173
+00:09:06,053 --> 00:09:08,600
+coisa e me conta nos
+comentários o que saiu.
+
+174
+00:09:08,640 --> 00:09:09,898
+Até a próxima!
