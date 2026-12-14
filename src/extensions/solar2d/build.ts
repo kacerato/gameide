@@ -12,6 +12,7 @@
  */
 import JSZip from 'jszip';
 import type { BuildArtifact, BuildContext, BuildOption, BuildTarget, ProjectContext } from '../../core/types';
+import { carName, makeCar } from './car';
 
 interface ToolchainBridge {
   has(tool: string): Promise<boolean>;
@@ -179,34 +180,89 @@ async function runBuild(ctx: BuildContext, target: { id: string; platform: strin
 
 const requirements = (extra: string[]) => ['Servidor de build OU Solar2D (CoronaBuilder) instalado no desktop', ...extra];
 
+
+/* ------------------------------------------------ modo Rápido (runner pronto) */
+
+/** orientação Android a partir do build.settings (settings.orientation.default/supported) */
+export function settingsOrientation(src: string): string | undefined {
+  const block = /orientation\s*=\s*\{([\s\S]*?)\}\s*,?\s*(?:\w+\s*=|\})/.exec(src)?.[1] ?? '';
+  const def = /default\s*=\s*["'](\w+)["']/.exec(block)?.[1];
+  if (!def) return undefined;
+  return /portrait/i.test(def) ? 'sensorPortrait' : 'sensorLandscape';
+}
+
+const runnerSignOpts: BuildOption[] = [
+  { key: 'keystore', label: 'Keystore (.jks/.p12)', type: 'file', help: 'Sem keystore o pacote sai assinado com a chave de depuração desta instalação' },
+  { key: 'keyAlias', label: 'Alias da chave', type: 'string', default: 'key' },
+  { key: 'keystorePassword', label: 'Senha do keystore', type: 'string', default: '' },
+  { key: 'keyPassword', label: 'Senha da chave', type: 'string', default: '' },
+];
+
+const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
+  id: `solar2d-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
+  label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
+  requirements: ['Nenhum: usa o runner Solar2D 2026.3739 pronto (baixado uma vez)', 'Plugins do build.settings não entram (use o modo Avançado)'],
+  options: runnerSignOpts,
+  async build(ctx) {
+    if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
+    ctx.progress(0.02, 'Lendo o projeto');
+    const files = await projectFiles(ctx.project);
+    await validate(ctx, files);
+    const lua: { name: string; data: Uint8Array }[] = [];
+    const assets: Record<string, Uint8Array> = {};
+    for (const [path, data] of files) {
+      if (path === 'build.settings') continue;
+      if (/\.lua$/i.test(path)) lua.push({ name: carName(path), data });
+      else assets['assets/' + path] = data;
+    }
+    // como o CoronaBuilder: main.lu e config.lu por último
+    const last = (n: string) => n === 'main.lu' ? 1 : n === 'config.lu' ? 2 : 0;
+    lua.sort((a, b) => last(a.name) - last(b.name) || a.name.localeCompare(b.name));
+    assets['assets/resource.car'] = makeCar(lua);
+    ctx.log(`resource.car: ${lua.length} scripts Lua; ${Object.keys(assets).length - 1} arquivos em assets/`);
+    const settings = files.get('build.settings');
+    const src = settings ? new TextDecoder().decode(settings) : '';
+    if (/plugins\s*=\s*\{\s*\[/.test(src)) ctx.log('build.settings declara plugins: o runner não os inclui. Use o alvo Android do modo Avançado se o jogo precisar deles.', 'warn');
+    const orientation = settingsOrientation(src);
+    const art = await ctx.runners.android({
+      runner: `solar2d-android-${format}`, files: assets, orientation,
+      remove: (p) => p.startsWith('assets/') && p !== 'assets/resource.car' ? true : false,
+      metaData: orientation ? { requestedDefaultOrientation: orientation } : undefined,
+    });
+    ctx.log(`${art.name}: ${(art.data.size / 1048576).toFixed(1)} MB, assinado${format === 'apk' ? ' (v1+v2)' : ' (JAR)'}`);
+    return [art];
+  },
+});
+
 export const buildTargets: BuildTarget[] = [
+  runnerAndroid('apk'), runnerAndroid('aab'),
   {
-    id: 'solar2d-android-apk', label: 'Android APK', platform: 'android', format: 'apk', mode: 'server',
+    id: 'solar2d-android-apk', tier: 'advanced', label: 'Android APK (CoronaBuilder)', platform: 'android', format: 'apk', mode: 'server',
     requirements: requirements(['Keystore para publicar (debug.keystore só para testes)']), options: androidOpts,
     build: (ctx) => runBuild(ctx, { id: 'solar2d-android-apk', platform: 'android', label: 'APK Android', outGlobs: ['**/*.apk'], mime: 'application/vnd.android.package-archive' }, { format: 'apk' }),
   },
   {
-    id: 'solar2d-android-aab', label: 'Android App Bundle (Play Store)', platform: 'android', format: 'aab', mode: 'server',
+    id: 'solar2d-android-aab', tier: 'advanced', label: 'Android AAB (CoronaBuilder)', platform: 'android', format: 'aab', mode: 'server',
     requirements: requirements(['Keystore de upload da Play Store']), options: androidOpts,
     build: (ctx) => runBuild(ctx, { id: 'solar2d-android-aab', platform: 'android', label: 'AAB Android', outGlobs: ['**/*.aab'], mime: 'application/octet-stream' }, { format: 'aab' }),
   },
   {
-    id: 'solar2d-ios', label: 'iOS (IPA)', platform: 'ios', format: 'ipa', mode: 'server',
+    id: 'solar2d-ios', tier: 'advanced', label: 'iOS (IPA)', platform: 'ios', format: 'ipa', mode: 'server',
     requirements: requirements(['macOS com Xcode', 'Conta Apple Developer, certificado e provisioning profile']), options: iosOpts,
     build: (ctx) => runBuild(ctx, { id: 'solar2d-ios', platform: 'ios', label: 'app iOS', outGlobs: ['**/*.ipa', '**/*.app/**'], mime: 'application/octet-stream' }),
   },
   {
-    id: 'solar2d-windows', label: 'Windows (Win32)', platform: 'windows', format: 'zip', mode: 'local-toolchain',
+    id: 'solar2d-windows', tier: 'advanced', label: 'Windows (Win32)', platform: 'windows', format: 'zip', mode: 'local-toolchain',
     requirements: ['Windows com Solar2D instalado (ou servidor de build Windows)'], options: desktopOpts,
     build: (ctx) => runBuild(ctx, { id: 'solar2d-windows', platform: 'win32', label: 'app Windows', outGlobs: ['**/*'], mime: 'application/octet-stream' }),
   },
   {
-    id: 'solar2d-macos', label: 'macOS (.app)', platform: 'macos', format: 'zip', mode: 'local-toolchain',
+    id: 'solar2d-macos', tier: 'advanced', label: 'macOS (.app)', platform: 'macos', format: 'zip', mode: 'local-toolchain',
     requirements: ['macOS com Solar2D instalado (ou servidor de build macOS)'], options: desktopOpts,
     build: (ctx) => runBuild(ctx, { id: 'solar2d-macos', platform: 'osx', label: 'app macOS', outGlobs: ['**/*'], mime: 'application/octet-stream' }),
   },
   {
-    id: 'solar2d-html5', label: 'HTML5 (web)', platform: 'web', format: 'zip', mode: 'local-toolchain',
+    id: 'solar2d-html5', tier: 'advanced', label: 'HTML5 (web)', platform: 'web', format: 'zip', mode: 'local-toolchain',
     requirements: ['Solar2D instalado (build HTML5 do CoronaBuilder) ou servidor de build'], options: webOpts,
     build: (ctx) => runBuild(ctx, { id: 'solar2d-html5', platform: 'html5', label: 'pacote HTML5', outGlobs: ['**/*'], mime: 'application/zip' }),
   },
