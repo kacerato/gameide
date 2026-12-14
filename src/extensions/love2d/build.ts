@@ -96,11 +96,20 @@ const androidRunner = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `love-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
   label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
   requirements: ['Nenhum: usa o runner love-android 11.5 pronto (baixado uma vez)', format === 'aab' ? 'Keystore de upload para a Play Store' : 'Ícone opcional (PNG quadrado)'],
-  options: [ORIENT_OPTION, ...(format === 'apk' ? [ABI_OPTION] : []), { key: 'compress', label: 'Comprimir o .love', type: 'boolean', default: true }, ...SIGN_OPTIONS!],
+  options: [ORIENT_OPTION, ...(format === 'apk' ? [ABI_OPTION] : []), { key: 'exclude', label: 'Excluir (globs separados por vírgula)', type: 'string', default: '' }, ...SIGN_OPTIONS!],
   async build(ctx) {
-    const love = await loveBytes(ctx, 0.02, 0.25);
+    // O love-android 11.5 (sabor embed) só lê assets/game.love quando o jogo chega por intent;
+    // no lançamento normal ele monta a pasta assets/ do APK. Então o jogo vai solto em assets/.
+    ctx.progress(0.02, 'Lendo o projeto');
+    const extra = String(ctx.options.exclude ?? '').split(',').map((x) => x.trim()).filter(Boolean).map(globToRe);
+    const list = await loveFiles(ctx.project, extra);
+    if (!list.includes('main.lua')) throw new Error('main.lua precisa estar na raiz do projeto');
+    const files: Record<string, Uint8Array> = {};
+    for (const f of list) files['assets/' + f] = await ctx.project.readBinary(f);
+    ctx.log(`${list.length} arquivos do jogo em assets/`);
     const art = await runners(ctx).android({
-      runner: `love-android-${format}`, files: { 'assets/game.love': love }, orientation: ORIENT[String(ctx.options.orientation ?? 'auto')],
+      runner: `love-android-${format}`, files, orientation: ORIENT[String(ctx.options.orientation ?? 'auto')],
+      remove: (p) => p === 'assets/game.love',
     });
     ctx.log(`${art.name}: ${(art.data.size / 1048576).toFixed(1)} MB${format === 'apk' ? ', assinado (v1+v2)' : ', assinado (JAR)'}`);
     return [art];
