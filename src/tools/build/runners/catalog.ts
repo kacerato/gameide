@@ -108,6 +108,17 @@ export const RUNNERS: RunnerInfo[] = [
     engine: 'monogame', platform: 'windows', format: 'zip', engineVersion: '3.8.2.1105', license: MG_LICENSE,
   },
   {
+    id: 'monogame-linux', file: 'monogame-3.8.2-linux-x64.zip', size: 34113443,
+    sha256: '5ef3790d0c75dbe5e00925e003308aa79c00522d4d2d07f7ebc21dc870235803',
+    engine: 'monogame', platform: 'linux', format: 'zip', engineVersion: '3.8.2.1105', license: MG_LICENSE,
+  },
+  {
+    // x64: roda nativo nos Macs Intel e pelo Rosetta 2 nos Apple Silicon (o apphost arm64 gerado fora do Mac não vem assinado)
+    id: 'monogame-macos', file: 'monogame-3.8.2-macos-x64.zip', size: 34744284,
+    sha256: 'dc58afb0b5d29b077160d51d8269119038ab49a114134b815a7c098f6d72638d',
+    engine: 'monogame', platform: 'macos', format: 'zip', engineVersion: '3.8.2.1105', license: MG_LICENSE,
+  },
+  {
     id: 'monogame-android-apk', file: 'monogame-3.8.2-android-r2.apk', size: 36206646,
     sha256: '883fe7b7298870a1390b008853d6c11485948a9bbf5012e091e6e722f619358f',
     engine: 'monogame', platform: 'android', format: 'apk', engineVersion: '3.8.2.1105', package: 'org.gameide.runner.monogame',

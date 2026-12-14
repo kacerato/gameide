@@ -175,6 +175,47 @@ const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
   },
 });
 
+const baseOf = (ctx: BuildContext) => (ctx.project.manifest.name || 'Jogo').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Jogo';
+
+const runnerLinux: BuildTarget = {
+  id: 'monogame-runner-linux', tier: 'fast', mode: 'in-app', platform: 'linux', format: 'tar.gz', label: 'Linux x64', requirements: RUNNER_REQ,
+  async build(ctx) {
+    const { dll, json, data } = await compileForRunner(ctx);
+    const base = baseOf(ctx);
+    const art = await ctx.runners!.desktop({
+      runner: 'monogame-linux', output: 'tar.gz', root: base,
+      map: (p) => p === 'GameIdeRunner' ? base : p,
+      add: [{ path: 'game.dll', data: dll }, { path: 'game.json', data: json }, ...Object.entries(data).map(([path, d]) => ({ path, data: d }))],
+    });
+    ctx.log(`${art.name}: extraia com "tar xzf" e rode ./${base}/${base}`);
+    return [art];
+  },
+};
+
+const runnerMac: BuildTarget = {
+  id: 'monogame-runner-macos', tier: 'fast', mode: 'in-app', platform: 'macos', format: 'zip', label: 'macOS (.app, Intel e Apple Silicon via Rosetta)', requirements: [...RUNNER_REQ, 'Sem assinatura Apple: no Mac, Ctrl+clique > Abrir'],
+  async build(ctx) {
+    const { dll, json, data } = await compileForRunner(ctx);
+    const m = ctx.project.manifest;
+    const name = m.name || 'Jogo';
+    const id = String(ctx.options.packageId || m.packageId || `com.gameide.${baseOf(ctx).toLowerCase().replace(/[^a-z0-9]/g, '')}`);
+    const icon = await ctx.runners!.icon();
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const plist = (raw: Uint8Array) => {
+      let x = new TextDecoder().decode(raw);
+      const set = (k: string, v: string) => { x = x.replace(new RegExp(`(<key>${k}</key>\\s*<string>)[^<]*(</string>)`), `$1${esc(v)}$2`); };
+      set('CFBundleIdentifier', id); set('CFBundleName', name); set('CFBundleShortVersionString', String(ctx.options.version || m.version || '1.0.0'));
+      return new TextEncoder().encode(x);
+    };
+    // o TitleContainer do DesktopGL no macOS lê de Contents/Resources; o game.dll fica ao lado do executável
+    const add = [{ path: 'Contents/MacOS/game.dll', data: dll }, { path: 'Contents/MacOS/game.json', data: json }, ...Object.entries(data).map(([p, d]) => ({ path: 'Contents/Resources/' + p, data: d }))];
+    if (icon) add.push({ path: 'Contents/Resources/Icon.icns', data: await ctx.runners!.icns(icon) });
+    const art = await ctx.runners!.desktop({ runner: 'monogame-macos', output: 'zip', root: `${name}.app`, edit: { 'Contents/Info.plist': plist }, add });
+    ctx.log(`${art.name}: ${name}.app (sem assinatura Apple; no Mac: Ctrl+clique > Abrir, ou xattr -cr)`);
+    return [art];
+  },
+};
+
 const runnerWindows: BuildTarget = {
   id: 'monogame-runner-windows', tier: 'fast', mode: 'in-app', platform: 'windows', format: 'zip', label: 'Windows x64 (.exe)', requirements: RUNNER_REQ,
   async build(ctx) {
@@ -193,7 +234,7 @@ const runnerWindows: BuildTarget = {
 };
 
 export const buildTargets: BuildTarget[] = [
-  runnerAndroid('apk'), runnerAndroid('aab'), runnerWindows,
+  runnerAndroid('apk'), runnerAndroid('aab'), runnerWindows, runnerLinux, runnerMac,
   makeTarget({ id: 'desktopgl-windows', tier: 'advanced', label: 'Windows (DesktopGL)', platform: 'windows', format: 'exe', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/win-x64/**'] }),
   makeTarget({ id: 'desktopgl-linux', tier: 'advanced', label: 'Linux (DesktopGL)', platform: 'linux', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'singleFile', label: 'Arquivo único', type: 'boolean', default: true }], globs: ['out/linux-x64/**'] }),
   makeTarget({ id: 'desktopgl-macos', tier: 'advanced', label: 'macOS (DesktopGL)', platform: 'macos', format: 'zip', mode: 'local-toolchain', requirements: ['.NET SDK 8'], options: [...common, { key: 'macArch', label: 'Arquitetura', type: 'select', options: ['osx-arm64', 'osx-x64'], default: 'osx-arm64' }], globs: ['out/osx-*/**'] }),
