@@ -75,6 +75,29 @@ Executáveis: `npx tauri build` gera MSI/NSIS em `src-tauri/target/release/bundl
 Para distribuir o LÖVE junto do app, copie a pasta do LÖVE para `src-tauri/engines/love/` e adicione
 `"resources": { "engines/": "engines/" }` em `tauri.conf.json` (licença zlib permite).
 
+## APK/AAB da própria IDE (Android)
+
+Validado em 13/12/2026 (toolchain em `docs/ANDROID_BUILD.md`):
+```bash
+export RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-gnu   # sem MSVC: build scripts do host via GNU
+export ANDROID_HOME='C:\Android\Sdk' NDK_HOME='C:\Android\Sdk\ndk\27.3.13750724' JAVA_HOME='<JDK 17>'
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+npx tauri android init --ci            # só na primeira vez (gera src-tauri/gen/android)
+export GAMEIDE_KEYSTORE=<.jks> GAMEIDE_KEY_ALIAS=<alias> GAMEIDE_KEYSTORE_PASSWORD=<senha>   # assinatura release
+npx tauri android build --apk --aab --ci
+```
+Ajustes feitos no projeto gerado (`src-tauri/gen/android`):
+- `compileSdk = 36` (o módulo `tauri-android` exige) e `targetSdk = 35`.
+- `signingConfigs.release` lido de variáveis de ambiente (APK sai assinado v2; AAB assinado).
+- `buildSrc/.../BuildTask.kt` chama `npx tauri` (o `package.json` não tem script `tauri`).
+- Manifesto: retrato, `adjustResize`, sem launcher de TV; só a permissão `INTERNET`.
+- `MainActivity`: tela cheia imersiva e insets (barras, recorte e **teclado**) aplicados como padding do conteúdo:
+  com edge-to-edge (obrigatório no Android 15) o `adjustResize` sozinho não encolhe o WebView.
+- Tema escuro com fundo `#141822` (sem flash branco); ícones adaptativos da marca de `src-tauri/icons/android`.
+
+No Android a extensão `native` fica ativa (StyLua/selene funcionam), mas nenhum motor é encontrado: os transportes
+nativos não aparecem e o preview usa o runtime web.
+
 ## Mobile: embutir os motores (plano)
 
 Tauri 2 compila a UI para Android (Kotlin + WebView) e iOS (Swift + WKWebView). Comandos Rust funcionam lá também,

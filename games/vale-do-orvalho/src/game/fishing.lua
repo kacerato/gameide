@@ -164,7 +164,6 @@ function F.start(World, UI)
       else
         love.graphics.setColor(0.91, 0.27, 0.22) love.graphics.circle('fill', sx, sy + bob, 2) love.graphics.setColor(1, 1, 1)
       end
-      if self.fase == 'fisgou' then Text.shadow('!', sx - 1, sy - 22, Text.C.ouro) end
     end
     if self.fase == 'mini' then
       local x, y, w = math.floor(Screen.w / 2 - 100), Screen.h - Screen.safe.b - 72, 200
@@ -184,8 +183,12 @@ function F.start(World, UI)
       love.graphics.setColor(0.6, 0.85, 0.97) love.graphics.rectangle('fill', bx, y + 26, bw * self.progresso, 3)
       love.graphics.setColor(1, 1, 1, 1)
       Text.printr(Input.touchMode and 'Segure para puxar' or 'Segure Espaço para puxar', x + w - 6, y + 4, Text.C.tinta)
-    elseif self.fase == 'esperar' then
-      Text.shadow('Esperando...', math.floor(Screen.w / 2 - Text.width('Esperando...') / 2), 104, Text.C.creme, 0.8)
+    elseif self.fase == 'esperar' or self.fase == 'fisgou' then
+      local mordeu = self.fase == 'fisgou'
+      local aviso = mordeu and (Input.touchMode and 'Toque para fisgar!' or 'Fisgue agora!') or 'Esperando...'
+      local w, y = Text.width(aviso) + 18, Screen.safe.t + 46
+      Panel.draw(mordeu and 'ativo' or 'papel', math.floor((Screen.w - w) / 2), y, w, 22)
+      Text.printc(aviso, math.floor(Screen.w / 2), y + 6, Text.C.tinta)
     end
   end
   UI.push(L)

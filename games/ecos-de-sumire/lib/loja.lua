@@ -13,10 +13,10 @@ function M.abrir(pai, id)
 	local loja = Lojas[id]
 	local W, H = UI.W, UI.H
 	local g = display.newGroup(); pai:insert(g)
-	local veu = display.newRect(g, W / 2, H / 2, display.actualContentWidth, display.actualContentHeight)
+	local veu = display.newRect(g, W / 2, H / 2, require("lib.tela").tamanho())
 	veu:setFillColor(0, 0, 0, 0.45); veu.isHitTestable = true
 	veu:addEventListener("touch", function() return true end)
-	local px, py, pw, ph = 40, 22, W - 80, H - 44
+	local px, py, pw, ph = 40, 16, W - 80, H - 32
 	UI.painel(g, px, py, pw, ph)
 	UI.texto(g, loja.nome, px + 10, py + 8, 12, UI.cores.ouro)
 	local moedas = UI.texto(g, "", px + pw - 10, py + 9, 10, UI.cores.papel, { ax = 1 })
@@ -38,7 +38,7 @@ function M.abrir(pai, id)
 	end
 	local function construir(sel)
 		if lista then display.remove(lista) end
-		lista = UI.lista(g, px + 6, py + 26, 200, opcoes(), { altura = 19, inicial = sel, voltar = function() fechar() end,
+		lista = UI.lista(g, px + 6, py + 26, 200, opcoes(), { paginar = 5, saida = {254, 204, 108}, inicial = sel, voltar = function() fechar() end,
 			aoMudar = function(_, op)
 				if op.id then local it = Itens[op.id]; nomeSel.text = it.nome; desc.text = it.desc .. "\n\nNa mochila: " .. E.qtd(op.id)
 				else nomeSel.text = ""; desc.text = "Volte sempre!" end

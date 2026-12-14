@@ -829,7 +829,7 @@ Menus.envio = function()
     local env = State.current.envio
     local n = 0
     for _, e in ipairs(env) do n = n + e.qtd end
-    Text.print('Na caixa: ' .. n .. ' item(ns)', 156, 98)
+    Text.print('Na caixa: ' .. n .. (n == 1 and ' item' or ' itens'), 156, 98)
     Text.print('Valor: ' .. U.money(Economy.shipTotal()), 156, 110, Text.C.verde)
     for k = 1, math.min(7, #env) do icon(env[#env - k + 1].id, 154 + (k - 1) * 18, 120) end
     if #env > 0 and Gui.button('desf', 226, 140, 76, 22, 'Desfazer') then Economy.unship() end

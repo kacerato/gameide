@@ -7,7 +7,15 @@ local M = {}
 M.manifesto = Manifesto
 local cache = {}
 
-local function existe(caminho) return system.pathForFile(caminho, system.ResourceDirectory) ~= nil end
+local function existe(caminho)
+	local path = system.pathForFile(caminho, system.ResourceDirectory)
+	if not path then return false end
+	if not caminho:match("%.json$") then return true end
+	local f = io.open(path, "r")
+	if not f then return false end
+	f:close()
+	return true
+end
 M.existe = existe
 
 local function lerJson(caminho)
@@ -35,6 +43,20 @@ function M.tileset(nome)
 	local t = Manifesto.tilesets[nome]
 	assert(t, "tileset '" .. tostring(nome) .. "' não está em assets/manifest.lua")
 	return M.primeiro(t.cor), M.primeiro(t.semCor)
+end
+
+-- No APK, pathForFile pode devolver um caminho para uma imagem ausente.
+-- A folha criada pelo motor é a confirmação de que a variante está disponível.
+function M.folhaTileset(nome, semCor, opcoes)
+	local t = assert(Manifesto.tilesets[nome], "tileset desconhecido: " .. nome)
+	local fontes = semCor and t.semCor or t.cor
+	for _, caminho in ipairs(fontes) do
+		if existe(caminho) then
+			local folha = graphics.newImageSheet(caminho, opcoes)
+			if folha then return folha end
+		end
+	end
+	error("Nenhuma imagem válida para " .. nome .. " em " .. table.concat(fontes, ", "))
 end
 
 function M.get(logico)

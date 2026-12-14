@@ -34,11 +34,11 @@ function M.vibrar() if M.v.vibrar then system.vibrate() end end
 function M.tela(pai, aoSair)
 	local g = display.newGroup(); pai:insert(g)
 	local W, H = UI.W, UI.H
-	local veu = display.newRect(g, W / 2, H / 2, display.actualContentWidth, display.actualContentHeight)
+	local veu = display.newRect(g, W / 2, H / 2, require("lib.tela").tamanho())
 	veu:setFillColor(0.05, 0.04, 0.08, 0.7); veu.isHitTestable = true
 	veu:addEventListener("touch", function() return true end)
-	UI.painel(g, 70, 30, W - 140, H - 60)
-	UI.texto(g, "Opções", 82, 38, 13, UI.cores.ouro)
+	UI.painel(g, 60, 10, W - 120, H - 20)
+	UI.texto(g, "Opções", 76, 16, 13, UI.cores.ouro)
 	local lista, acao
 	local function pct(v) return math.floor(v * 100 + 0.5) .. "%" end
 	local function construir(sel)
@@ -47,9 +47,9 @@ function M.tela(pai, aoSair)
 			return function() M.v[k] = math.max(min, math.min(max, M.v[k] + d)); M.aplicar(); Som.tocar("menu"); construir(lista.selecionado()) end
 		end
 		local ops = {
-			{ rotulo = "Música   < " .. pct(M.v.musica) .. " >", k = "musica" },
-			{ rotulo = "Efeitos   < " .. pct(M.v.efeitos) .. " >", k = "efeitos" },
-			{ rotulo = "Botões de toque   < " .. pct(M.v.toque) .. " >", k = "toque" },
+			{ rotulo = "Música   " .. pct(M.v.musica), k = "musica" },
+			{ rotulo = "Efeitos   " .. pct(M.v.efeitos), k = "efeitos" },
+			{ rotulo = "Botões de toque   " .. pct(M.v.toque), k = "toque" },
 			{ rotulo = "Mostrar botões de toque: " .. (M.v.toqueVisivel and "sim" or "não"), alternar = "toqueVisivel" },
 			{ rotulo = "Vibrar ao levar dano: " .. (M.v.vibrar and "sim" or "não"), alternar = "vibrar" },
 			{ rotulo = "Voltar", sair = true },
@@ -59,7 +59,7 @@ function M.tela(pai, aoSair)
 			elseif op.alternar then op.acao = function() M.v[op.alternar] = not M.v[op.alternar]; M.aplicar(); Som.tocar("menu"); construir(lista.selecionado()) end
 			else op.acao = function() M.salvar(); Input.desempilharMenu(acao); g:removeSelf(); if aoSair then aoSair() end end end
 		end
-		lista = UI.lista(g, 80, 60, W - 160, ops, { altura = 22, inicial = sel, voltar = function() ops[#ops].acao() end })
+		lista = UI.lista(g, 72, 34, W - 144, ops, { altura = 34, inicial = sel, voltar = function() ops[#ops].acao() end })
 		lista.ops = ops
 	end
 	acao = function(a)
@@ -70,7 +70,7 @@ function M.tela(pai, aoSair)
 	end
 	Input.empilharMenu(acao)
 	construir(1)
-	UI.texto(g, "Esquerda/direita ajustam. Toque na linha para aumentar.", 82, H - 48, 8, UI.cores.apagado, { fonte = UI.fonteN })
+	UI.texto(g, "Use − e + para ajustar o volume e a opacidade.", 76, H - 29, 9, UI.cores.apagado, { fonte = UI.fonteN })
 	return g
 end
 
@@ -88,7 +88,7 @@ Obrigado por jogar!]]
 function M.creditos(pai, aoSair)
 	local g = display.newGroup(); pai:insert(g)
 	local W, H = UI.W, UI.H
-	local veu = display.newRect(g, W / 2, H / 2, display.actualContentWidth, display.actualContentHeight)
+	local veu = display.newRect(g, W / 2, H / 2, require("lib.tela").tamanho())
 	veu:setFillColor(0.05, 0.04, 0.08, 0.85); veu.isHitTestable = true
 	local acao
 	local function sair() Input.desempilharMenu(acao); g:removeSelf(); if aoSair then aoSair() end end

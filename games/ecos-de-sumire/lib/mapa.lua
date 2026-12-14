@@ -79,17 +79,14 @@ function Mapa:caixaSolida(x, y, hw, hh, ignorarFenda)
 	return false
 end
 
-local function folha(img, ts)
-	return graphics.newImageSheet(img, { width = ts.tileWidth, height = ts.tileHeight, numFrames = ts.tileCount })
-end
-
 local function acima(camada) return camada.above == true or (camada.name or ""):lower():match("^acima") ~= nil end
 
 --- constrói os blocos de tiles (variante "cor" ou "semcor"), cada um num snapshot
 function Mapa:construirVariante(grupos, variante)
 	local ts = self.ts
-	local cor, semCor = Atlas.tileset(ts.name or "ilha-papel")
-	local sh = folha(variante == "semcor" and semCor or cor, ts)
+	local sh = Atlas.folhaTileset(ts.name or "ilha-papel", variante == "semcor", {
+		width = ts.tileWidth, height = ts.tileHeight, numFrames = ts.tileCount
+	})
 	local blocos = {}
 	local nbx, nby = math.ceil(self.w / BLOCO), math.ceil(self.h / BLOCO)
 	local tam = BLOCO * self.tw

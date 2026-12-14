@@ -20,7 +20,8 @@ end
 function scene:create(event)
 	local view = self.view
 	local W, H = UI.W, UI.H
-	local fundo = display.newRect(view, W / 2, H / 2, display.actualContentWidth, display.actualContentHeight)
+	local aw, ah = require("lib.tela").tamanho()
+	local fundo = display.newRect(view, W / 2, H / 2, aw, ah)
 	fundo:setFillColor(0.96, 0.91, 0.81)
 	local arqTitulo = Atlas.arquivo("titulo")
 	local pastaTitulo = arqTitulo:match("^(.*/)") or "assets/"
@@ -35,7 +36,14 @@ function scene:create(event)
 			if img then
 				img.anchorX, img.anchorY = 0, 0
 				img.x, img.y = l.x, l.y
+				if l.image == "fundo.png" then
+					local k = math.max(aw / t.width, ah / t.height) / esc
+					img.xScale, img.yScale = k, k
+					img.x, img.y = (1 - k) * t.width / 2, (1 - k) * t.height / 2
+				end
 				if l.action == "iniciar" then
+					img.y = math.min(img.y, 148)
+					img.yScale = math.max(1, 34 / (img.height * esc))
 					scene.botao = img
 					img:addEventListener("touch", function(e) if e.phase == "ended" then iniciar(E.existe()) end return true end)
 				end
@@ -47,13 +55,12 @@ function scene:create(event)
 	else
 		UI.texto(view, "Ecos de Sumirê", W / 2, 60, 24, UI.cores.tinta, { ax = 0.5 })
 	end
-	UI.texto(view, "fatia vertical 0.2 · arte temporária", display.screenOriginX + 6, display.screenOriginY + display.actualContentHeight - 12, 7, UI.cores.tinta)
 end
 
 function scene:show(event)
 	if event.phase == "will" then
 		Input.limpar()
-		if lista then display.remove(lista) lista = nil end
+		if lista then display.remove(lista.grupo) lista = nil end
 		local ops = {}
 		local temSave = E.existe()
 		local view = self.view
@@ -70,8 +77,10 @@ function scene:show(event)
 		ops[#ops + 1] = { rotulo = "Opções", acao = function() Input.desempilharMenu(acao); require("lib.opcoes").tela(view, reabrir) end }
 		ops[#ops + 1] = { rotulo = "Créditos", acao = function() Input.desempilharMenu(acao); require("lib.opcoes").creditos(view, reabrir) end }
 		local g = display.newGroup(); self.view:insert(g)
-		local bg = UI.painel(g, UI.W - 118, 124, 104, #ops * 20 + 10)
-		lista = UI.lista(g, UI.W - 114, 129, 96, ops, { altura = 20 })
+		local _, _, right = require("lib.tela").area()
+		local x, y = math.min(right - 128, UI.W + 20), 212 - #ops * 34
+		UI.painel(g, x, y, 122, #ops * 34 + 12)
+		lista = UI.lista(g, x + 6, y + 6, 110, ops)
 		lista.grupo = g
 		acao = function(a) lista.acao(a) end
 		Input.empilharMenu(acao)

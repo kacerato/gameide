@@ -22,7 +22,8 @@ local function laco(ev)
 		-- câmera e animações de UI continuam durante diálogos
 		Mundo.camera(dt)
 	end
-	UI.atualizarHUD()
+	Mundo.gHud.isVisible = not Input.emMenu()
+	if Mundo.gHud.isVisible then UI.atualizarHUD() end
 	Input.fimQuadro()
 end
 

@@ -4,7 +4,7 @@
 local Atlas = require("lib.atlas")
 
 local M = {}
-local W, H = display.contentWidth, display.contentHeight
+local Tela = require("lib.tela")
 
 local teclas = {}         -- tecla -> true
 local seg = {}            -- botão -> contagem de fontes segurando
@@ -17,10 +17,10 @@ local MAPA = {
 	w = "cima", up = "cima", s = "baixo", down = "baixo", a = "esq", left = "esq", d = "dir", right = "dir",
 	j = "golpe", z = "golpe", space = "golpe", enter = "golpe",
 	k = "esquiva", x = "esquiva", leftShift = "esquiva", rightShift = "esquiva",
-	l = "item", c = "item", q = "trocar", tab = "trocar", escape = "pausa", p = "pausa",
+	l = "item", c = "item", q = "trocar", tab = "trocar", escape = "pausa", back = "pausa", p = "pausa",
 }
 local MENU = { w = "cima", up = "cima", s = "baixo", down = "baixo", a = "esq", left = "esq", d = "dir", right = "dir",
-	enter = "ok", space = "ok", j = "ok", z = "ok", escape = "voltar", x = "voltar", k = "voltar", p = "voltar", backspace = "voltar", deleteBack = "voltar", q = "esq", e = "dir" }
+	enter = "ok", space = "ok", j = "ok", z = "ok", escape = "voltar", back = "voltar", x = "voltar", k = "voltar", p = "voltar", backspace = "voltar", deleteBack = "voltar", q = "esq", e = "dir" }
 
 local function apertar(b) seg[b] = (seg[b] or 0) + 1; bordas[b] = true end
 local function soltar(b) seg[b] = math.max(0, (seg[b] or 0) - 1) end
@@ -79,8 +79,8 @@ function M.criarToque(pai)
 	local g = display.newGroup()
 	pai:insert(g)
 	M.grupo = g
-	local ox, oy = display.screenOriginX, display.screenOriginY
-	local aw, ah = display.actualContentWidth, display.actualContentHeight
+	local ox, oy, rx, ry = Tela.area()
+	local aw, ah = rx - ox, ry - oy
 	-- zona do joystick: metade esquerda inferior
 	local zona = display.newRect(g, ox, oy + ah * 0.35, aw * 0.42, ah * 0.65)
 	zona.anchorX, zona.anchorY = 0, 0
@@ -92,10 +92,11 @@ function M.criarToque(pai)
 	base.alpha, pino.alpha = 0.55, 0.8
 	local R = 22
 	zona:addEventListener("touch", function(e)
-		if #menus > 0 then return false end
+		if #menus > 0 and e.phase ~= "ended" and e.phase ~= "cancelled" then return false end
 		if e.phase == "began" then
 			display.getCurrentStage():setFocus(zona, e.id)
-			base.x, base.y = e.x, e.y
+			base.x = math.max(ox + 25, math.min(ox + aw * 0.42 - 25, e.x))
+			base.y = math.min(ry - 25, e.y)
 			joy.ativo = true
 		end
 		if joy.ativo and (e.phase == "began" or e.phase == "moved") then
@@ -114,15 +115,17 @@ function M.criarToque(pai)
 		return true
 	end)
 	-- botões
-	local rx, ry = ox + aw, oy + ah
 	local function botao(frame, x, y, b, escala)
 		local o = Atlas.imagem(g, "controles", frame)
 		o.x, o.y = x, y
 		o.xScale, o.yScale = escala or 1, escala or 1
 		o.alpha = 0.85
-		o:addEventListener("touch", function(e)
+		local alvo = display.newRect(g, x, y, 44, 44)
+		alvo.isVisible, alvo.isHitTestable = false, true
+		o.alvo = alvo
+		alvo:addEventListener("touch", function(e)
 			if e.phase == "began" then
-				display.getCurrentStage():setFocus(o, e.id)
+				display.getCurrentStage():setFocus(alvo, e.id)
 				if #menus > 0 then menus[#menus]("ok") else apertar(b) end
 				o.alpha = 1; o.xScale, o.yScale = (escala or 1) * 0.92, (escala or 1) * 0.92
 			elseif e.phase == "ended" or e.phase == "cancelled" then
@@ -139,8 +142,8 @@ function M.criarToque(pai)
 	M.btnFalar.x, M.btnFalar.y = M.btnGolpe.x, M.btnGolpe.y
 	M.btnFalar.xScale, M.btnFalar.yScale = 1.1, 1.1
 	M.btnFalar.isVisible = false
-	M.btnEsquiva = botao("esquiva", rx - 92, ry - 28, "esquiva", 0.85)
-	M.btnItem = botao("item", rx - 30, ry - 100, "item", 0.75)
+	M.btnEsquiva = botao("esquiva", rx - 98, ry - 34, "esquiva", 0.85)
+	M.btnItem = botao("item", rx - 34, ry - 102, "item", 0.75)
 	return g
 end
 

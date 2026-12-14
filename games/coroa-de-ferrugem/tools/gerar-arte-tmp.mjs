@@ -450,16 +450,35 @@ sheet('servo', 32, 32, [(f) => servant(f), (f) => servant(f, { bob: 1 }), (f) =>
   // botões 32x32 (linha 1, y=16): esquerda, direita, cima, baixo, pulo, martelo, mão, pausa
   const btn = (i, icon) => {
     const x = i * 32, y = 16;
-    img.oval(x + 16, y + 16, 14, 14, '#1b142490'); img.oval(x + 16, y + 16, 12, 12, '#3e345090');
-    for (let a = 0; a < 64; a++) { const t = (a / 64) * Math.PI * 2; img.set(x + 16 + Math.cos(t) * 14, y + 16 + Math.sin(t) * 14, '#f2e7d8c0'); }
+    const contorno = i >= 4 && i < 7 ? P.gold2 : '#f2e7d8';
+    img.oval(x + 16, y + 16, 15, 15, P.ink);
+    img.oval(x + 16, y + 16, 14, 14, contorno);
+    img.oval(x + 16, y + 16, 13, 13, P.ink2);
+    img.oval(x + 16, y + 16, 12, 12, i === 4 ? P.red1 : P.stone1);
+    img.hline(x + 12, y + 5, 9, i === 4 ? P.red2 : P.stone3);
     icon(x + 16, y + 16);
   };
   const W = '#f2e7d8';
   const tri = (cx, cy, dx, dy) => { for (let k = 0; k < 6; k++) { const s = 6 - k; for (let j = -s; j <= s; j++) img.set(cx + dx * (k - 3) + (dy ? j : 0), cy + dy * (k - 3) + (dx ? j : 0), W); } };
   btn(0, (x, y) => tri(x, y, -1, 0)); btn(1, (x, y) => tri(x, y, 1, 0)); btn(2, (x, y) => tri(x, y, 0, -1)); btn(3, (x, y) => tri(x, y, 0, 1));
   btn(4, (x, y) => { tri(x, y - 2, 0, -1); img.rect(x - 5, y + 5, 11, 2, W); });
-  btn(5, (x, y) => { img.line(x - 5, y + 6, x + 2, y - 1, P.wood3); img.rect(x, y - 6, 7, 5, P.iron3); img.rect(x, y - 6, 7, 1, W); });
-  btn(6, (x, y) => { img.oval(x, y + 2, 5, 5, P.iron1); img.set(x - 2, y, W); img.line(x + 1, y - 3, x + 4, y - 7, P.wood3); img.set(x + 5, y - 8, P.fire3); });
+  btn(5, (x, y) => {
+    for (let k = 0; k < 9; k++) img.rect(x - 7 + k, y + 5 - k, 3, 3, P.gold2);
+    img.rect(x - 2, y - 7, 10, 8, P.iron2);
+    img.rect(x - 2, y - 7, 10, 6, P.iron3);
+    img.hline(x - 2, y - 7, 10, W);
+    img.rect(x + 5, y - 6, 2, 5, P.white);
+  });
+  btn(6, (x, y) => {
+    img.oval(x - 1, y + 2, 6, 6, W);
+    img.oval(x - 1, y + 2, 5, 5, P.iron0);
+    img.rect(x - 4, y, 2, 2, P.white);
+    img.rect(x - 2, y - 5, 4, 2, P.gold2);
+    img.line(x, y - 6, x + 4, y - 7, P.gold3);
+    img.hline(x + 3, y - 7, 5, P.fire2);
+    img.vline(x + 5, y - 9, 5, P.fire3);
+    img.set(x + 5, y - 7, P.white);
+  });
   btn(7, (x, y) => { img.rect(x - 5, y - 6, 4, 12, W); img.rect(x + 2, y - 6, 4, 12, W); });
   img.save(join(OUT, 'ui.png'));
   sheets.ui = { image: 'ui', w: 32, h: 32, ox: 0, oy: 0, anims: {}, regions: { coracao: [0, 0, 10, 9], coracao_vazio: [10, 0, 10, 9], moeda: [19, 0, 9, 9], chave: [28, 0, 10, 9], bomba: [39, 0, 9, 10], joia: [49, 0, 9, 9], btn_esq: [0, 16, 32, 32], btn_dir: [32, 16, 32, 32], btn_cima: [64, 16, 32, 32], btn_baixo: [96, 16, 32, 32], btn_pulo: [128, 16, 32, 32], btn_martelo: [160, 16, 32, 32], btn_mao: [192, 16, 32, 32], btn_pausa: [224, 16, 32, 32] } };

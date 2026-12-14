@@ -9,7 +9,7 @@ public class Balao
 {
     public Entidade Dono;
     public string Texto;
-    public float Vida;
+    public float Vida, Decorrido;
 }
 
 /// <summary>explosão visível (o dano é aplicado na hora em Mundo.Explodir)</summary>
@@ -166,10 +166,11 @@ public class Mundo
     {
         float olhar = Rei.Dir * 20f;
         var a = new Vector2(Rei.X + olhar - TelaW / 2f, Rei.Y - 24 - TelaH / 2f);
-        if (Sala.LarguraPx <= TelaW) a.X = (Sala.LarguraPx - TelaW) / 2f;
-        else a.X = MathHelper.Clamp(a.X, 0, Sala.LarguraPx - TelaW);
-        if (Sala.AlturaPx <= TelaH) a.Y = (Sala.AlturaPx - TelaH) / 2f;
-        else a.Y = MathHelper.Clamp(a.Y, 0, Sala.AlturaPx - TelaH);
+        var tela = Layout.Tela;
+        if (Sala.LarguraPx <= tela.Width) a.X = (Sala.LarguraPx - TelaW) / 2f;
+        else a.X = MathHelper.Clamp(a.X, -tela.Left, Sala.LarguraPx - tela.Right);
+        if (Sala.AlturaPx <= tela.Height) a.Y = (Sala.AlturaPx - TelaH) / 2f;
+        else a.Y = MathHelper.Clamp(a.Y, -tela.Top, Sala.AlturaPx - tela.Bottom);
         return a;
     }
 
@@ -227,6 +228,7 @@ public class Mundo
         {
             var b = Baloes[i];
             b.Vida -= dt;
+            b.Decorrido += dt;
             if (b.Vida <= 0 || b.Dono.Removido || (b.Dono.Morto && b.Dono != Rei)) Baloes.RemoveAt(i);
         }
 
@@ -426,6 +428,8 @@ public class Mundo
         for (int i = Baloes.Count - 1; i >= 0; i--) if (Baloes[i].Dono == dono) Baloes.RemoveAt(i);
         var b = new Balao();
         b.Dono = dono; b.Texto = texto; b.Vida = tempo;
+        int linhas = Texto.Linhas(Hud.Quebrar(texto, Layout.Segura.Width - 28));
+        if (linhas > 3) b.Vida = Math.Max(tempo, 2.8f * ((linhas + 2) / 3));
         Baloes.Add(b);
     }
 
@@ -440,11 +444,23 @@ public class Mundo
     {
         var tex = Arte.Tex(nome);
         float ox = -((cam.X * fx) % tex.Width);
-        for (int k = -1; k < 2; k++) sb.Draw(tex, new Vector2((float)Math.Round(ox + k * tex.Width), (float)Math.Round(-cam.Y * fy)), Color.White);
+        var tela = Layout.Tela;
+        int y = (int)Math.Round(-cam.Y * fy);
+        int x = (int)Math.Round(ox + Math.Floor((tela.Left - ox) / tex.Width) * tex.Width);
+        for (; x < tela.Right; x += tex.Width)
+        {
+            if (nome == "parallax-1")
+            {
+                if (y > tela.Top) sb.Draw(tex, new Rectangle(x,tela.Top,tex.Width,y-tela.Top), new Rectangle(0,0,tex.Width,1), Color.White);
+                int fim = y + tex.Height;
+                if (fim < tela.Bottom) sb.Draw(tex, new Rectangle(x,fim,tex.Width,tela.Bottom-fim), new Rectangle(0,tex.Height-1,tex.Width,1), Color.White);
+            }
+            sb.Draw(tex, new Vector2(x,y), Color.White);
+        }
     }
 
     /// <summary>desenha o mundo; base = matriz da tela (escala + tarja)</summary>
-    public void Desenhar(SpriteBatch sb, Matrix baseM)
+    public void Desenhar(SpriteBatch sb, Matrix baseM, bool mostrarFalas = true)
     {
         Sala.Preparar(sb);
         var shake = Fx.Deslocamento();
@@ -469,7 +485,8 @@ public class Mundo
         foreach (var e in Entidades) if (e is Bomba || e is Bala || e is Onda || e is Pedra) e.Desenhar(sb);
         foreach (var e in Entidades) if (e is Explosao) e.Desenhar(sb);
         Fx.Desenhar(sb);
-        foreach (var b in Baloes) Hud.DesenharBalao(sb, b, cam);
+        if (mostrarFalas)
+            foreach (var b in Baloes) Hud.DesenharBalao(sb, b, cam);
         sb.End();
     }
 }

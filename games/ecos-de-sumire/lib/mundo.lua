@@ -2,6 +2,7 @@
 -- câmera com limites, efeitos e troca de mapa. Usado pela cena cenas/mundo.lua.
 local Atlas = require("lib.atlas")
 local Mapa = require("lib.mapa")
+local Tela = require("lib.tela")
 local E = require("lib.estado")
 local UI = require("lib.ui")
 
@@ -160,7 +161,7 @@ function M.camera(dt)
 	local j = M.jogador
 	if not j then return end
 	local mapa = M.mapa
-	local vw, vh = display.actualContentWidth, display.actualContentHeight
+	local vw, vh = Tela.tamanho()
 	local alvoX, alvoY = j.x - vw / 2, j.y - 8 - vh / 2
 	if M.focoCamera then alvoX, alvoY = M.focoCamera.x - vw / 2, M.focoCamera.y - vh / 2
 	elseif M.chefe and M.chefe.ativo and not M.chefe.morto then
@@ -181,8 +182,8 @@ function M.camera(dt)
 		tx, ty = (math.random() - 0.5) * M.tremor * 2, (math.random() - 0.5) * M.tremor * 2
 		M.tremor = math.max(0, M.tremor - dt * 20)
 	end
-	M.raiz.x = math.floor(display.screenOriginX - cx + tx + 0.5)
-	M.raiz.y = math.floor(display.screenOriginY - cy + ty + 0.5)
+	M.raiz.x = math.floor((W - vw) / 2 - cx + tx + 0.5)
+	M.raiz.y = math.floor((H - vh) / 2 - cy + ty + 0.5)
 	mapa:cullar(cx, cy, vw, vh)
 end
 

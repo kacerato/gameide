@@ -6,6 +6,7 @@ namespace CoroaDeFerrugem;
 /// <summary>fonte pixel 5x7 (maiúsculas com acentos) desenhada a partir de fonte.png</summary>
 public static class Texto
 {
+    internal static System.Action<string, Rectangle> Auditar;
     static Folha f;
     static string chars;
     static int[] larguras;
@@ -64,6 +65,7 @@ public static class Texto
             if (alinhar == 1) lx = x - w / 2;
             else if (alinhar == 2) lx = x - w;
             lx = (float)System.Math.Round(lx);
+            Auditar?.Invoke(linha, new Rectangle((int)lx, (int)ly - 3 * escala, w, (Altura + 4) * escala));
             for (int i = 0; i < linha.Length; i++)
             {
                 int k = Indice(linha, i);

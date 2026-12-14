@@ -12,7 +12,7 @@ import type { Disposable, ToolExtension } from '../../core/types';
 import { isNative, native } from './bridge';
 import { registerBuildTargets } from './builds';
 import { registerCommands } from './commands';
-import { ENGINES, installHint, locate, type EngineKind } from './engines';
+import { ENGINES, host, installHint, locate, type EngineKind } from './engines';
 import { registerLuaServices } from './lua-services';
 import { enginesPanel } from './panel';
 import { toolchain } from './toolchain';
@@ -53,7 +53,7 @@ const extension: ToolExtension = {
       // once per session and engine: say why the native runtime is missing
       ctx.events.on('project:opened', ({ manifest }: { manifest: { framework: string } }) => void (async () => {
         const kind = (Object.keys(ENGINES) as EngineKind[]).find((k) => k !== 'corona-builder' && ENGINES[k].frameworks.includes(manifest.framework));
-        if (!kind || warned.has(kind) || (await locate(kind, true))) return;
+        if (!kind || warned.has(kind) || (await host()).mobile || (await locate(kind, true))) return;
         warned.add(kind);
         ctx.notify.info(`${ENGINES[kind].name} não encontrado: o preview usa o runtime web. ${await installHint(kind)}`,
           { label: 'Motores nativos', run: () => ctx.workbench.showPanel('native-engines') });

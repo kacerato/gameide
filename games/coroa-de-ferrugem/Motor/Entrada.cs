@@ -18,7 +18,7 @@ public class BotaoToque
     public float Raio = 17f;
     public bool Ativo;
 
-    public BotaoToque(Acao a, string regiao, float x, float y) { Acao = a; Regiao = regiao; Centro = new Vector2(x, y); }
+    public BotaoToque(Acao a, string regiao, float x = 0, float y = 0) { Acao = a; Regiao = regiao; Centro = new Vector2(x, y); }
 }
 
 /// <summary>teclado + gamepad + botões de toque, mapeados em ações</summary>
@@ -40,16 +40,15 @@ public static class Entrada
     public static void Iniciar()
     {
         Botoes.Clear();
-        Botoes.Add(new BotaoToque(Acao.Esq, "btn_esq", 22, 158));
-        Botoes.Add(new BotaoToque(Acao.Dir, "btn_dir", 60, 158));
-        Botoes.Add(new BotaoToque(Acao.Cima, "btn_cima", 41, 124));
-        Botoes.Add(new BotaoToque(Acao.Baixo, "btn_baixo", 98, 160));
-        Botoes.Add(new BotaoToque(Acao.Pulo, "btn_pulo", 298, 156));
-        Botoes.Add(new BotaoToque(Acao.Martelo, "btn_martelo", 262, 162));
-        Botoes.Add(new BotaoToque(Acao.Mao, "btn_mao", 284, 120));
-        var p = new BotaoToque(Acao.Pausa, "btn_pausa", 304, 16);
-        p.Raio = 13f;
-        Botoes.Add(p);
+        Botoes.Add(new BotaoToque(Acao.Esq, "btn_esq"));
+        Botoes.Add(new BotaoToque(Acao.Dir, "btn_dir"));
+        Botoes.Add(new BotaoToque(Acao.Cima, "btn_cima"));
+        Botoes.Add(new BotaoToque(Acao.Baixo, "btn_baixo"));
+        Botoes.Add(new BotaoToque(Acao.Pulo, "btn_pulo"));
+        Botoes.Add(new BotaoToque(Acao.Martelo, "btn_martelo"));
+        Botoes.Add(new BotaoToque(Acao.Mao, "btn_mao"));
+        Botoes.Add(new BotaoToque(Acao.Pausa, "btn_pausa") { Raio = 14 });
+        Posicionar(Layout.Segura);
         try
         {
             if (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) UsouToque = true;
@@ -59,7 +58,20 @@ public static class Entrada
 
     public static Vector2 ParaLogico(Vector2 tela) { return (tela - Desloc) / Escala; }
 
-    public static void Atualizar()
+    public static void Posicionar(Rectangle area)
+    {
+        int x = area.Left, r = area.Right, y = area.Bottom - 19;
+        Botoes[(int)Acao.Esq].Centro = new Vector2(x + 19, y);
+        Botoes[(int)Acao.Dir].Centro = new Vector2(x + 57, y);
+        Botoes[(int)Acao.Cima].Centro = new Vector2(x + 38, y - 37);
+        Botoes[(int)Acao.Baixo].Centro = new Vector2(x + 95, y);
+        Botoes[(int)Acao.Pulo].Centro = new Vector2(r - 20, y);
+        Botoes[(int)Acao.Martelo].Centro = new Vector2(r - 59, y);
+        Botoes[(int)Acao.Mao].Centro = new Vector2(r - 38, y - 37);
+        Botoes[(int)Acao.Pausa].Centro = new Vector2(r - 18, area.Top + 17);
+    }
+
+    public static void Atualizar(bool jogar = true)
     {
         for (int i = 0; i < agora.Length; i++) { antes[i] = agora[i]; agora[i] = false; }
         Toques.Clear();
@@ -97,12 +109,13 @@ public static class Entrada
             UsouToque = true;
             var p = ParaLogico(t.Position);
             if (t.State == TouchLocationState.Pressed) Toques.Add(p);
+            if (!jogar) continue;
             BotaoToque melhor = null;
             float md = 9999f;
             foreach (var b in Botoes)
             {
                 float d = Vector2.Distance(p, b.Centro);
-                if (d < b.Raio + 6f && d < md) { md = d; melhor = b; }
+                if (d <= b.Raio && d < md) { md = d; melhor = b; }
             }
             if (melhor != null) { melhor.Ativo = true; agora[(int)melhor.Acao] = true; }
         }
@@ -133,7 +146,7 @@ public static class Entrada
         return false;
     }
 
-    public static void DesenharBotoes(SpriteBatch sb)
+    public static void DesenharBotoes(SpriteBatch sb, Vector2? posicaoRei = null)
     {
         if (!UsouToque) return;
         var f = Arte.F("ui");
@@ -142,7 +155,9 @@ public static class Entrada
             Rectangle r;
             if (!f.Regioes.TryGetValue(b.Regiao, out r)) continue;
             float s = b.Raio / 16f;
-            var cor = b.Ativo ? Color.White : new Color(255, 255, 255, 170);
+            // Preserve a silhueta do rei quando ele chega ao limite da câmera.
+            bool perto = posicaoRei.HasValue && Vector2.DistanceSquared(posicaoRei.Value, b.Centro) < 30 * 30;
+            var cor = Color.White * (perto ? (b.Ativo ? 0.8f : 0.52f) : (b.Ativo ? 1f : 0.86f));
             sb.Draw(f.Tex, b.Centro, r, cor, 0f, new Vector2(16, 16), b.Ativo ? s * 0.92f : s, SpriteEffects.None, 0f);
         }
     }

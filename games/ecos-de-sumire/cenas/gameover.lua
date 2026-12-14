@@ -12,12 +12,12 @@ local lista, acao
 function scene:create(event)
 	local view = self.view
 	local W, H = UI.W, UI.H
-	local f = display.newRect(view, W / 2, H / 2, display.actualContentWidth, display.actualContentHeight)
+	local f = display.newRect(view, W / 2, H / 2, require("lib.tela").tamanho())
 	f:setFillColor(0.1, 0.07, 0.12)
-	UI.texto(view, "A tinta secou...", W / 2, 70, 20, UI.cores.carmim, { ax = 0.5 })
-	UI.texto(view, "Sumirê precisa de um descanso.", W / 2, 100, 10, UI.cores.papel, { ax = 0.5, fonte = UI.fonteN })
+	UI.texto(view, "A tinta secou...", W / 2, 40, 20, UI.cores.carmim, { ax = 0.5 })
+	UI.texto(view, "Sumirê precisa de um descanso.", W / 2, 73, 10, UI.cores.papel, { ax = 0.5, fonte = UI.fonteN })
 	local s = Atlas.imagem(view, "mensageira", "dano_sul_0")
-	s.x, s.y = W / 2, 145
+	s.x, s.y = W / 2, 122
 	s.xScale, s.yScale = 3, 3
 	s.alpha = 0.85
 end
@@ -39,8 +39,8 @@ function scene:show(event)
 				composer.gotoScene("cenas.titulo", { effect = "fade", time = 400 })
 			end },
 		}
-		UI.painel(g, UI.W / 2 - 70, 176, 140, 50)
-		lista = UI.lista(g, UI.W / 2 - 66, 181, 132, ops, { altura = 20 })
+		UI.painel(g, UI.W / 2 - 80, 158, 160, 80)
+		lista = UI.lista(g, UI.W / 2 - 74, 164, 148, ops)
 		scene.g = g
 		acao = function(a) lista.acao(a) end
 		Input.empilharMenu(acao)
