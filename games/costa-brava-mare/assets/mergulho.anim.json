@@ -1,0 +1,22 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/mergulho.atlas.json",
+  "clips": [
+    {
+      "name": "iara",
+      "frames": [
+        "iara_0",
+        "iara_1",
+        "iara_2",
+        "iara_3",
+        "iara_4",
+        "iara_5",
+        "iara_6",
+        "iara_7"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    }
+  ]
+}

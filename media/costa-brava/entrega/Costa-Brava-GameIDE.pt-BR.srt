@@ -1,0 +1,606 @@
+1
+00:00:00,467 --> 00:00:02,563
+Olha a Iara dando
+uma volta de carro.
+
+2
+00:00:03,200 --> 00:00:05,430
+Agora, olha onde eu
+fui parar com ela.
+
+3
+00:00:06,333 --> 00:00:08,797
+E o Davi? Tá lá em cima,
+pilotando um drone.
+
+4
+00:00:09,433 --> 00:00:12,730
+Eu peguei a ideia de dois
+protagonistas num mundo aberto,
+
+5
+00:00:12,733 --> 00:00:15,197
+tipo GTA, e trouxe
+pra uma cidade de praia.
+
+6
+00:00:15,867 --> 00:00:18,463
+Só que eu fiz três jogos.
+Cada um com um jeito
+
+7
+00:00:18,467 --> 00:00:20,630
+bem diferente
+de explorar Porto Coral.
+
+8
+00:00:21,300 --> 00:00:23,330
+Bora ver como isso
+saiu do papel?
+
+9
+00:00:24,267 --> 00:00:27,663
+Abri a GameIDE, escolhi LÖVE
+e comecei com o projeto vazio.
+
+10
+00:00:28,300 --> 00:00:29,930
+Vou chamar de Asfalto Quente.
+
+11
+00:00:29,933 --> 00:00:32,897
+Coloquei a tela em pé pra jogar
+com o celular na mão.
+
+12
+00:00:33,567 --> 00:00:35,830
+Aqui eu crio a pasta
+das artes e puxo
+
+13
+00:00:35,833 --> 00:00:38,163
+só duas imagens.
+A cidade e os carros.
+
+14
+00:00:38,800 --> 00:00:42,130
+Olha essa garagem. Eu vou ficar
+com o primeiro, o laranjinha.
+
+15
+00:00:42,800 --> 00:00:45,097
+No main.lua,
+eu colo a primeira parte.
+
+16
+00:00:45,100 --> 00:00:47,697
+Se eu segurar o dedo
+na tela, o carro anda.
+
+17
+00:00:48,333 --> 00:00:50,130
+O truque é deixar
+o carro no meio
+
+18
+00:00:50,133 --> 00:00:51,697
+e puxar a rua pro outro lado.
+
+19
+00:00:53,233 --> 00:00:55,930
+Bora testar. Saiu do cinema,
+passou da esquina...
+
+20
+00:00:55,933 --> 00:00:57,297
+e estacionou no coqueiro.
+
+21
+00:00:58,967 --> 00:01:01,363
+Tá, fui longe demais.
+A esquina fica aqui,
+
+22
+00:01:01,367 --> 00:01:03,263
+no novecentos
+e oitenta e quatro.
+
+23
+00:01:03,900 --> 00:01:05,863
+Agora sim.
+Posso até segurar o dedo
+
+24
+00:01:05,867 --> 00:01:07,597
+que ele para bem no cruzamento.
+
+25
+00:01:09,700 --> 00:01:11,997
+Pra sair do carro,
+eu preciso da dupla.
+
+26
+00:01:12,000 --> 00:01:14,263
+Cada quadradinho desse
+aqui é uma pose.
+
+27
+00:01:14,900 --> 00:01:16,830
+Essa é a Iara
+andando pra direita.
+
+28
+00:01:16,833 --> 00:01:19,063
+E esse aqui,
+de camisa verde, é o Davi.
+
+29
+00:01:19,733 --> 00:01:21,930
+Agora entram o trânsito,
+as calçadas,
+
+30
+00:01:21,933 --> 00:01:24,697
+o mapa e os sons.
+Eu separei tudo em arquivos.
+
+31
+00:01:25,367 --> 00:01:27,030
+E vou dar uma moral pra Iara.
+
+32
+00:01:27,033 --> 00:01:29,563
+O turbo dela agora dura
+quase três segundos.
+
+33
+00:01:30,233 --> 00:01:32,397
+Juntei as peças
+no arquivo principal
+
+34
+00:01:32,400 --> 00:01:34,530
+e apertei executar.
+Olha como ficou!
+
+35
+00:01:36,900 --> 00:01:39,030
+A Vértice quer
+derrubar o Cine Coral.
+
+36
+00:01:39,033 --> 00:01:41,263
+A pista pra barrar
+a obra tá na marina.
+
+37
+00:01:41,900 --> 00:01:44,363
+Aí dá pra ir a pé.
+Mas com esse conversível
+
+38
+00:01:44,367 --> 00:01:46,430
+me esperando,
+fica difícil resistir.
+
+39
+00:01:47,100 --> 00:01:48,563
+Peguei a avenida da praia.
+
+40
+00:01:48,567 --> 00:01:50,430
+Agora, sim,
+dá pra abrir o turbo.
+
+41
+00:01:53,967 --> 00:01:56,030
+Cheguei no arquivo.
+A Iara dirige bem,
+
+42
+00:01:56,033 --> 00:01:58,130
+mas quem sabe abrir
+isso aqui é o Davi.
+
+43
+00:01:58,800 --> 00:02:01,097
+Troquei de personagem,
+peguei o filme...
+
+44
+00:02:01,100 --> 00:02:02,630
+Ih, já vieram atrás de mim.
+
+45
+00:02:03,700 --> 00:02:05,797
+O Davi tem uma isca.
+Eu solto ela,
+
+46
+00:02:05,800 --> 00:02:08,063
+os caras vão atrás,
+e eu mudo de rua.
+
+47
+00:02:08,700 --> 00:02:10,397
+Se eu abrir
+distância por alguns
+
+48
+00:02:10,400 --> 00:02:12,230
+segundos, eles me
+perdem de vista.
+
+49
+00:02:13,167 --> 00:02:15,263
+Só falta devolver
+o filme no cinema.
+
+50
+00:02:15,267 --> 00:02:17,330
+Dessa vez eu vou
+estacionar direito.
+
+51
+00:02:19,433 --> 00:02:22,197
+E depois de salvar o cinema?
+Eu abro o mapa e vou
+
+52
+00:02:22,200 --> 00:02:24,797
+atrás dos cartões-postais
+que deixei pra trás.
+
+53
+00:02:25,833 --> 00:02:27,130
+Ah, e dá pra ir à praia.
+
+54
+00:02:27,133 --> 00:02:29,463
+Dessa vez eu vou descer
+do carro antes, né?
+
+55
+00:02:34,267 --> 00:02:36,263
+Mas e se a prova
+tiver afundado?
+
+56
+00:02:36,933 --> 00:02:38,763
+Na segunda versão, Maré Oculta,
+
+57
+00:02:38,767 --> 00:02:41,363
+eu abri o Solar2D e levei
+os dois pro canal.
+
+58
+00:02:42,033 --> 00:02:44,597
+Um detalhe que me pegou.
+O modelo vinha com outra
+
+59
+00:02:44,600 --> 00:02:47,397
+medida por dentro. Corrigi
+no arquivo de configuração.
+
+60
+00:02:48,067 --> 00:02:50,030
+Coloquei o porto
+no fundo, a lancha
+
+61
+00:02:50,033 --> 00:02:52,063
+por cima e criei
+um círculo na água.
+
+62
+00:02:54,667 --> 00:02:56,597
+A cada toque,
+o círculo começa bem
+
+63
+00:02:56,600 --> 00:02:58,330
+pequeno, cresce e vai sumindo.
+
+64
+00:02:59,400 --> 00:03:02,930
+Repara onde eu toco. A onda sai
+dali. Essa é a base do sonar.
+
+65
+00:03:05,967 --> 00:03:09,430
+E com esse barulhinho aqui...
+já muda tudo.
+
+66
+00:03:10,167 --> 00:03:11,830
+Agora a Iara tá de nadadeira.
+
+67
+00:03:11,833 --> 00:03:15,097
+Dá pra conferir o movimento
+antes mesmo de abrir o jogo.
+
+68
+00:03:15,733 --> 00:03:18,197
+Doze segundos pra mergulhar?
+Nem eu consegui
+
+69
+00:03:18,200 --> 00:03:20,563
+respirar direito.
+Vou deixar vinte e seis.
+
+70
+00:03:21,233 --> 00:03:23,430
+Juntei a cidade,
+o recife e a missão.
+
+71
+00:03:23,433 --> 00:03:24,863
+Agora o Davi é o piloto.
+
+72
+00:03:29,833 --> 00:03:32,030
+A lancha sai da marina.
+Eu quero passar
+
+73
+00:03:32,033 --> 00:03:34,230
+por baixo da ponte
+e achar o naufrágio.
+
+74
+00:03:35,667 --> 00:03:38,597
+Se eu soltar o dedo,
+ela ainda desliza um pouquinho.
+
+75
+00:03:38,600 --> 00:03:40,163
+Tem que fazer a curva antes.
+
+76
+00:03:40,833 --> 00:03:43,297
+Passei por baixo da ponte.
+É por aqui, ó.
+
+77
+00:03:44,067 --> 00:03:46,697
+Mandei um pulso.
+Se a onda alcançar o naufrágio,
+
+78
+00:03:46,700 --> 00:03:48,463
+a gente descobre
+onde mergulhar.
+
+79
+00:03:49,133 --> 00:03:50,697
+Achei! Agora é com a Iara.
+
+80
+00:03:51,767 --> 00:03:53,130
+Olha a mudança de câmera.
+
+81
+00:03:53,133 --> 00:03:55,597
+Aqui embaixo eu consigo
+ver o fundo do barco.
+
+82
+00:03:56,233 --> 00:03:57,663
+Tem pérola pelo caminho.
+
+83
+00:03:57,667 --> 00:04:00,830
+Dá vontade de pegar todas,
+só que olha o ar acabando.
+
+84
+00:04:01,467 --> 00:04:03,497
+Peguei a lata.
+Sobe, Iara, sobe!
+
+85
+00:04:05,867 --> 00:04:07,863
+De volta à lancha.
+Agora eu encosto
+
+86
+00:04:07,867 --> 00:04:09,897
+no píer e faço
+o último trecho a pé.
+
+87
+00:04:12,133 --> 00:04:14,663
+E o filme vai direto
+pra tela do Cine Coral.
+
+88
+00:04:16,533 --> 00:04:18,730
+E eu ainda posso voltar
+pro barco e sair
+
+89
+00:04:18,733 --> 00:04:20,597
+pela baía sem
+a pressão da missão.
+
+90
+00:04:22,000 --> 00:04:24,563
+Pra terceira versão,
+eu esperei anoitecer.
+
+91
+00:04:25,200 --> 00:04:28,730
+Frequência Pirata. Agora é
+MonoGame, com o código em C#.
+
+92
+00:04:29,367 --> 00:04:31,963
+Primeiro eu puxo o céu,
+os prédios e o drone.
+
+93
+00:04:31,967 --> 00:04:33,397
+Cada um fica numa camada.
+
+94
+00:04:34,033 --> 00:04:35,663
+O drone vai atrás do meu dedo.
+
+95
+00:04:35,667 --> 00:04:37,697
+Ele demora um pouquinho
+pra chegar lá.
+
+96
+00:04:38,367 --> 00:04:40,563
+Olha o fundo.
+Os prédios passam rápido
+
+97
+00:04:40,567 --> 00:04:42,330
+e a lua quase não sai do lugar.
+
+98
+00:04:44,700 --> 00:04:47,397
+Pra Iara, eu preciso
+de outras poses. Correndo,
+
+99
+00:04:47,400 --> 00:04:50,297
+pendurada no cabo e pulando
+de um prédio pro outro.
+
+100
+00:04:52,600 --> 00:04:55,197
+Aqui na rota eu ajusto
+a velocidade do drone.
+
+101
+00:04:55,200 --> 00:04:57,363
+Quero ter tempo
+de enquadrar as fotos.
+
+102
+00:04:58,033 --> 00:05:00,130
+Com os controles
+e a rádio ligados,
+
+103
+00:05:00,133 --> 00:05:01,563
+bora subir nos telhados.
+
+104
+00:05:03,133 --> 00:05:05,330
+A missão é fotografar
+três documentos
+
+105
+00:05:05,333 --> 00:05:07,363
+e mandar tudo
+pra rádio da cidade.
+
+106
+00:05:08,033 --> 00:05:10,697
+A Iara tem um salto duplo.
+Se eu der o segundo
+
+107
+00:05:10,700 --> 00:05:12,997
+pulo lá em cima,
+alcanço o outro prédio.
+
+108
+00:05:13,667 --> 00:05:16,930
+Cheguei na base. Troco pro Davi
+e mando o drone até a janela.
+
+109
+00:05:17,567 --> 00:05:20,263
+Vou parar a mira bem no meio...
+aí! Primeira foto.
+
+110
+00:05:20,933 --> 00:05:22,230
+Agora o cabo tá livre.
+
+111
+00:05:22,233 --> 00:05:24,997
+A Iara consegue atravessar
+sem descer pra rua.
+
+112
+00:05:25,633 --> 00:05:27,330
+Olha o disco ali. Tem quatro
+
+113
+00:05:27,333 --> 00:05:29,330
+desses espalhados
+pelos telhados.
+
+114
+00:05:29,967 --> 00:05:31,863
+Mais uma janela,
+mais uma prova.
+
+115
+00:05:31,867 --> 00:05:34,463
+Pra última eu vou ter
+que subir até a torre.
+
+116
+00:05:37,267 --> 00:05:40,497
+Peguei o último disco! Agora,
+cuidado com esse vão aqui.
+
+117
+00:05:43,600 --> 00:05:47,063
+Tá aí a terceira foto. Agora
+falta colocar a denúncia no ar.
+
+118
+00:05:48,533 --> 00:05:50,430
+Cheguei na antena.
+Tem que acertar
+
+119
+00:05:50,433 --> 00:05:52,363
+a estação e segurar
+por um segundo.
+
+120
+00:05:54,067 --> 00:05:57,663
+Noventa e sete vírgula três.
+Foi! Porto Coral inteira ouviu.
+
+121
+00:05:59,500 --> 00:06:01,397
+Pra guardar o jogo,
+voltei na tela
+
+122
+00:06:01,400 --> 00:06:03,497
+inicial e exportei
+o projeto inteiro.
+
+123
+00:06:04,200 --> 00:06:06,063
+Deixei as três
+versões e aqueles
+
+124
+00:06:06,067 --> 00:06:07,797
+primeiros testes na descrição.
+
+125
+00:06:09,667 --> 00:06:12,297
+E aí, qual dos três você
+quer explorar primeiro?
+
+126
+00:06:12,300 --> 00:06:14,197
+Eu ainda vou pegar
+aquelas pérolas.

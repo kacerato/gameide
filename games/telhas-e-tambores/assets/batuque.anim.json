@@ -1,0 +1,74 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/batuque.atlas.json",
+  "clips": [
+    {
+      "name": "parado",
+      "frames": [
+        "parado_0",
+        "parado_1",
+        "parado_2",
+        "parado_3",
+        "parado_4",
+        "parado_5",
+        "parado_6",
+        "parado_7"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    },
+    {
+      "name": "correr",
+      "frames": [
+        "correr_0",
+        "correr_1",
+        "correr_2",
+        "correr_3",
+        "correr_4",
+        "correr_5",
+        "correr_6",
+        "correr_7"
+      ],
+      "fps": 13,
+      "mode": "loop"
+    },
+    {
+      "name": "salto",
+      "frames": [
+        "salto_0",
+        "salto_1",
+        "salto_2",
+        "salto_3"
+      ],
+      "fps": 8,
+      "mode": "loop"
+    },
+    {
+      "name": "cair",
+      "frames": [
+        "cair_0",
+        "cair_1",
+        "cair_2",
+        "cair_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "festa",
+      "frames": [
+        "festa_0",
+        "festa_1",
+        "festa_2",
+        "festa_3",
+        "festa_4",
+        "festa_5",
+        "festa_6",
+        "festa_7"
+      ],
+      "fps": 10,
+      "mode": "loop"
+    }
+  ]
+}

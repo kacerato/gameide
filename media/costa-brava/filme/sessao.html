@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101224">
+<title>Costa Brava • Cine Coral</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--creme:#fff1d2;--noite:#101224;--borda:#39384d;--cinza:#c4c7d9;--sol:#ffcb68;--coral:#ff7559;--agua:#68ecd1}
+body{margin:0;background:var(--noite);font:16px Arial,sans-serif;color:var(--creme)}
+main{min-height:100svh;display:grid;align-items:center;justify-content:center;grid-template-columns:min(42vw,50svh,506px) min(44vw,494px);gap:clamp(28px,6vw,100px);padding:24px 0}
+figure{width:100%;margin:0;position:relative;background:#050716;aspect-ratio:9/16;outline:1px solid #343750;box-shadow:7px 7px #06101a}
+video{display:block;width:100%;height:100%;object-fit:contain;position:absolute}
+video::cue{background:#090d23f5;color:white;font:500 97% Arial}
+b,strong,h1,h2,p,section{margin:0}
+button,a{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-decoration:none;font:inherit}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--agua);outline-offset:3px}
+header,header b,.seletores,.lista,.acoes,footer,.salto,nav{display:flex;align-items:center}
+header{justify-content:space-between;color:var(--coral);font:700 12px monospace;letter-spacing:1.8px}
+header b{gap:9px;font-size:15px}
+svg{vertical-align:middle;width:22px;height:22px}
+h1{font:italic 1000 clamp(42px,5vw,70px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.078em;margin:18px 0 11px;text-transform:uppercase;transform:skewX(-5deg);width:fit-content}
+h1 span{color:var(--coral)}
+p{color:var(--cinza);line-height:1.46;max-width:440px}
+.seletores{gap:22px;margin:23px 0 2px;border-bottom:1px solid var(--borda)}
+.seletores button{height:43px;color:var(--cinza);font-weight:700;border-bottom:3px solid transparent}
+.seletores button[aria-pressed=true]{color:var(--sol);border-color:var(--sol)}
+.seletores button:hover,nav button:hover,.acoes a:hover,footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+time{font:13px monospace;letter-spacing:.1px}
+.lista{border-bottom:1px solid var(--borda);padding:12px 0;gap:16px}
+.lista img{width:56px;height:86px;object-fit:cover;object-position:top;display:block}
+.lista:nth-child(2){--tinta:var(--agua)}
+.lista:nth-child(3){--tinta:#bbafff}
+.lista:first-child{--tinta:var(--coral)}
+.lista>div{flex:1}
+h2{font-size:21px;letter-spacing:-.55px;margin:3px 0 6px}
+.framework{font:700 12px monospace;letter-spacing:1.4px;color:var(--tinta);text-transform:uppercase}
+.acoes,nav{flex-wrap:wrap;gap:12px}
+.acoes button,.acoes a,nav button{min-height:32px;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.acoes button[aria-current=true],.acoes button:hover{color:var(--tinta)}
+.acoes button[aria-current=true] time,.acoes button:hover time{color:var(--tinta);border-color:currentColor}
+.acoes time{color:var(--cinza);padding:3px 5px;border:1px solid var(--borda)}
+.acoes a{color:var(--cinza);margin-left:auto}
+.acoes a svg{width:16px}
+nav{justify-content:space-between;margin:8px 0 12px;color:var(--cinza)}
+nav button{min-height:39px}
+nav button[aria-current=true]{color:var(--sol)}
+nav button[aria-current=true]::after{content:"●";font-size:10px}
+#cc[aria-pressed=true]{color:var(--agua)}
+footer{gap:20px;justify-content:space-between}
+footer a{font-size:14px;font-weight:bold}
+footer a:first-child{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:var(--sol);color:var(--noite);padding:0 18px;min-height:49px;font-size:16px}
+footer a:first-child:hover{color:var(--noite);background:#ffe2aa}
+#erro{font-size:15px;font-weight:700;color:var(--coral)}
+@media(max-width:860px){
+ main{display:block;width:min(100%,540px);margin:auto;padding:0}
+ figure{margin:auto;width:min(100%,43svh);box-shadow:none}
+ article{padding:22px 19px 32px}
+ h1{font-size:clamp(39px,12vw,62px)}
+ .seletores{margin-top:15px}
+ .acoes button,.acoes a{min-height:40px}
+ .acoes{gap:3px 10px}
+ .lista{gap:12px}
+ .lista img{height:98px;width:55px}
+ footer{gap:9px}
+ footer a:first-child{font-size:14px;padding:0 12px}
+ .acoes a{margin-left:0}
+}
+@media(max-width:405px){.acoes a{font-size:0;gap:0;min-width:23px;justify-content:center;margin-left:auto}.acoes button{font-size:13px}.acoes{gap:6px}.acoes time{font-size:11px}header{letter-spacing:.65px}.lista img{width:46px;height:82px}.seletores{gap:14px}.seletores button{font-size:15px}nav{gap:5px}}
+@media(max-width:357px){.acoes a{display:none}.acoes button{font-size:12px}.acoes time{padding:2px 3px}.acoes{gap:4px}}
+</style>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="baixar" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5" stroke="currentColor" stroke-width="2.3" fill="none"/></symbol></svg>
+<main>
+<figure><video id="tela" playsinline controls preload="metadata" poster="Costa-Brava.png" aria-label="Costa Brava na GameIDE"></video></figure>
+<article>
+<header><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 0 0 0 24h12v-2h-5A12 12 0 0 0 12 0M9 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0m0 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0m-6-6a3 3 0 1 0 6 0 3 3 0 1 0-6 0m12 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>CINE CORAL</b>PORTO CORAL · BR</header>
+<h1>Costa <span>Brava</span></h1>
+<p>Iara e Davi têm até a última sessão pra salvar o cinema. Veja como a mesma história virou três jogos na GameIDE.</p>
+<p id="erro" role="alert" hidden>Extraia a pasta completa para ver os vídeos.</p>
+<div class="seletores"><button data-filme="costa">Filme <time>06:17</time></button><button data-filme="chamada">Teaser <time>00:46</time></button><button id="cc" aria-pressed="false">Legendas</button></div>
+<section aria-label="Capítulos do filme">@CENAS@</section>
+<nav aria-label="Partidas sem narração"><button data-filme="asfalto">▶ Partida 01</button><button data-filme="mare">▶ Partida 02</button><button data-filme="frequencia">▶ Partida 03</button></nav>
+<footer><a download href="Materiais-Costa-Brava.zip"><svg aria-hidden="true"><use href="#baixar"/></svg>Jogos e oficina</a><a href="Costa-Brava-GameIDE.mp4" download id="videoLink">Baixar vídeo ↓</a></footer>
+</article>
+</main>
+<script>
+const player=document.getElementById("tela"),cc=document.getElementById("cc"),dados=@DADOS@;
+const seletores=[...document.querySelectorAll('[data-filme]')],botoes=[...document.querySelectorAll('[data-tempo]')];
+let atual,legendar=false,legenda;
+function atualizar(){
+ const corrente=botoes.filter(b=>Number(b.dataset.tempo)<=player.currentTime+.02).at(-1);
+ for (const b of botoes)b.setAttribute('aria-current',String(atual==='costa'&&corrente===b));
+}
+function sincronizar(){
+ if(!legenda)return;
+ legenda.mode=legendar?'showing':'hidden';
+ cc.setAttribute('aria-pressed',String(legendar));
+}
+function selecionar(id,inicio,assistir=true){
+ if(atual!==id){
+   const fonte=dados[id];
+   atual=id;
+   document.getElementById('erro').hidden=true;
+   player.src=fonte.mp4;
+   document.getElementById('videoLink').href=fonte.mp4;
+   if(!legenda)legenda=player.addTextTrack("captions","Português","pt-BR");
+   legenda.mode="hidden";
+   while(legenda.cues.length)legenda.removeCue(legenda.cues[0]);
+   for(const item of fonte.cues){
+     const cue=new VTTCue(...item);
+     cue.snapToLines=false;
+     cue.line=69;
+     legenda.addCue(cue);
+   }
+   cc.hidden=!fonte.cues.length;
+   sincronizar();
+   for(const b of seletores)b.setAttribute(b.parentNode.tagName==='NAV'?'aria-current':'aria-pressed',String(b.dataset.filme===id));
+ }
+ if(inicio!=null)player.currentTime=inicio;
+ if(assistir){
+   player.play().catch(e=>{if(e.name!=='AbortError')console.warn(e)});
+   if(matchMedia('(max-width:860px)').matches)player.scrollIntoView({block:'start'});
+ }
+ atualizar();
+}
+cc.onclick=()=>{legendar=!legendar;sincronizar()};
+player.textTracks.onchange=()=>{if(legenda&&!cc.hidden){legendar=legenda.mode==='showing';cc.setAttribute('aria-pressed',String(legendar))}};
+player.onerror=()=>{document.getElementById('erro').hidden=false};
+player.ontimeupdate=atualizar;
+for(const b of seletores)b.onclick=()=>selecionar(b.dataset.filme,0);
+for(const b of botoes)b.onclick=()=>selecionar('costa',Number(b.dataset.tempo));
+selecionar('costa',null,false);
+</script>
+</html>

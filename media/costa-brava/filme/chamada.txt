@@ -1,0 +1,15 @@
+# Costa Brava
+s1|A:8.85:12.9|Eu só queria dar uma volta de carro.
+s2|asfalto_previa:5.8:8.5|Olha onde eu estacionei!
+s3|capa|Esse é Costa Brava. Dois protagonistas. Três jogos.
+s4|asfalto_novo asfalto_frota|Eu comecei na GameIDE, com uma cidade e oito carros.
+s5|A:24.4:29.2|Com a Iara eu piso fundo. Com o Davi eu despisto os caras.
+s6|agua|Aí bateu a curiosidade.
+s7|M:12.4:16.6|E se eu trocasse a rua por um canal?
+s8|mare_previa:3:7|Fiz um sonar no Solar2D.
+s9|M:21:27.7|E mandei a Iara buscar um filme dentro de um navio afundado.
+s10|noite|À noite, a dupla vai pro telhado.
+s11|F:4:6.9 F:8.6:11.4|No MonoGame, um salto duplo e um drone viram a chave da missão.
+s12|F:24:27.25 F:30.2:33.2|A gente fotografa as provas e foge pela tirolesa.
+s13|triplo|Três caminhos pra salvar o mesmo cinema. Qual você escolheria?
+fim|capa|O vídeo completo mostra como eu fiz os três.

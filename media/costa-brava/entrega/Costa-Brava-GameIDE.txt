@@ -1,0 +1,18 @@
+Criei três jogos de mundo aberto em 2D com a mesma dupla | Costa Brava na GameIDE
+
+Iara e Davi têm um problema. A Vértice quer demolir o Cine Coral. A gente vai montar três versões dessa história na GameIDE e explorar Porto Coral pelas ruas, pelos canais e por cima dos prédios.
+
+00:00 Um cinema, duas pessoas e três jogos
+00:24 Asfalto Quente · LÖVE
+01:36 Pela avenida até a marina
+02:34 Maré Oculta · Solar2D
+03:29 O naufrágio e a volta ao Cine Coral
+04:21 Frequência Pirata · MonoGame
+05:02 Nos telhados de Porto Coral
+05:59 Os projetos
+
+A oficina inclui os três jogos, os arquivos de arte e som e os testes de carro, sonar e drone. Para jogar, use Importar na tela inicial da GameIDE e escolha um dos ZIPs da pasta Projetos.
+
+Jogos originais em LÖVE, Solar2D e MonoGame. Gravação da interface da GameIDE e de partidas reais. Narração sintética em português brasileiro. Ilustrações de capa geradas por IA.
+
+#GameIDE #CostaBrava #GameDev #PixelArt

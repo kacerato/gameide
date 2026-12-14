@@ -1,0 +1,73 @@
+{
+  "format": "gameide-atlas",
+  "version": 1,
+  "image": "assets/frota.png",
+  "mode": "slice",
+  "grid": {
+    "cellW": 32,
+    "cellH": 52,
+    "margin": 0,
+    "spacing": 0
+  },
+  "sources": [],
+  "padding": 0,
+  "pot": false,
+  "frames": [
+    {
+      "name": "modelos_0",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_1",
+      "x": 32,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_2",
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_3",
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_4",
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_5",
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_6",
+      "x": 192,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    },
+    {
+      "name": "modelos_7",
+      "x": 224,
+      "y": 0,
+      "w": 32,
+      "h": 52
+    }
+  ]
+}

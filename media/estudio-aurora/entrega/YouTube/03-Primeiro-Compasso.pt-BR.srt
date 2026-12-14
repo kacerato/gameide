@@ -1,0 +1,399 @@
+1
+00:00:00,633 --> 00:00:02,788
+Uma nota, um salto. Parece fácil?
+
+2
+00:00:04,133 --> 00:00:07,255
+Agora tenta fazer isso oito vezes no
+tempo certo.
+
+3
+00:00:08,600 --> 00:00:11,764
+Hoje você vai construir esse jogo de
+ritmo na GameIDE,
+
+4
+00:00:11,776 --> 00:00:13,588
+começando com um projeto vazio.
+
+5
+00:00:16,067 --> 00:00:20,788
+Na tela inicial, toque em Novo projeto.
+Escolha LÖVE e comece pelo modelo vazio.
+
+6
+00:00:21,600 --> 00:00:23,963
+Vou chamar o jogo de Primeiro Compasso.
+
+7
+00:00:23,975 --> 00:00:27,921
+Use novecentos e sessenta por quinhentos
+e quarenta, em paisagem.
+
+8
+00:00:28,733 --> 00:00:32,694
+Descompacte a pasta de arte e som da
+aula. No painel de arquivos,
+
+9
+00:00:32,706 --> 00:00:35,321
+importe as sete imagens e o som de uma
+vez.
+
+10
+00:00:36,100 --> 00:00:38,981
+Em Assets, filtre por imagens e procure
+o Batuque.
+
+11
+00:00:38,993 --> 00:00:42,221
+Essa folha já traz todas as poses da
+corrida e do salto.
+
+12
+00:00:43,000 --> 00:00:46,511
+Na pasta da aula há quatro versões
+completas de main.lua.
+
+13
+00:00:46,523 --> 00:00:48,797
+A cada etapa, substitua o conteúdo do
+
+14
+00:00:48,809 --> 00:00:51,455
+arquivo pela versão correspondente e
+salve.
+
+15
+00:00:53,967 --> 00:00:57,630
+Na primeira, a função love.load prepara
+a janela e carrega cada
+
+16
+00:00:57,642 --> 00:01:01,655
+imagem uma vez. Confira as letras dos
+nomes, inclusive as maiúsculas.
+
+17
+00:01:02,467 --> 00:01:05,675
+Vamos desenhar em uma grade menor. Cada
+ponto da nossa
+
+18
+00:01:05,687 --> 00:01:08,955
+rua ocupa três pixels na horizontal e
+três na vertical.
+
+19
+00:01:09,733 --> 00:01:12,124
+A ordem importa. Desenhe primeiro o céu,
+
+20
+00:01:12,136 --> 00:01:15,488
+depois os morros. Por cima vêm a vila e
+as bandeirinhas.
+
+21
+00:01:16,267 --> 00:01:19,762
+A vila anda dezoito pixels por segundo.
+Assim que um pedaço
+
+22
+00:01:19,774 --> 00:01:23,388
+sai pela esquerda, uma segunda cópia já
+cobre o lado direito.
+
+23
+00:01:24,167 --> 00:01:27,730
+As telhas correm bem mais depressa. O
+truque é deslocar os
+
+24
+00:01:27,742 --> 00:01:31,121
+retângulos e repetir o desenho a cada
+dezesseis pixels.
+
+25
+00:01:31,900 --> 00:01:35,488
+Toque em Executar. Repare na distância
+entre as casas e o chão.
+
+26
+00:01:36,300 --> 00:01:37,990
+Tudo se move para a esquerda,
+
+27
+00:01:38,002 --> 00:01:41,688
+mas o que está perto passa mais rápido.
+É o efeito de paralaxe.
+
+28
+00:01:44,200 --> 00:01:46,328
+Pare o jogo e cole a segunda versão.
+
+29
+00:01:46,340 --> 00:01:49,121
+O cenário continua lá. A novidade é o
+corredor.
+
+30
+00:01:49,933 --> 00:01:53,419
+Veja a segunda fileira. Cada quadrado
+mede trinta e dois
+
+31
+00:01:53,431 --> 00:01:56,855
+pixels de lado e mostra uma parte
+diferente da passada.
+
+32
+00:01:57,667 --> 00:02:00,613
+A função newQuad escolhe um retângulo da
+imagem.
+
+33
+00:02:00,625 --> 00:02:04,988
+Para ir de uma pose à próxima, some
+trinta e dois à posição horizontal.
+
+34
+00:02:05,767 --> 00:02:07,877
+Agora multiplique o tempo por treze.
+
+35
+00:02:07,889 --> 00:02:11,355
+Pegue só a parte inteira e use o resto
+da divisão por oito.
+
+36
+00:02:12,133 --> 00:02:15,079
+Depois do índice sete, o resultado volta
+a zero.
+
+37
+00:02:15,091 --> 00:02:17,421
+E assim as oito poses formam um ciclo.
+
+38
+00:02:18,200 --> 00:02:21,555
+Execute de novo. O Batuque corre sem
+sair do lugar.
+
+39
+00:02:22,367 --> 00:02:25,096
+A altura dos pés é a mesma em todos os
+quadros.
+
+40
+00:02:25,108 --> 00:02:27,955
+É o movimento da rua que dá a sensação
+de avanço.
+
+41
+00:02:30,467 --> 00:02:32,888
+Na terceira versão, vamos transformar
+essa
+
+42
+00:02:32,900 --> 00:02:35,321
+animação em um jogo que responde ao
+toque.
+
+43
+00:02:36,133 --> 00:02:38,991
+O chão fica na altura cento e quarenta e
+cinco.
+
+44
+00:02:39,003 --> 00:02:43,755
+Só vamos aceitar um novo salto quando os
+pés estiverem exatamente nessa linha.
+
+45
+00:02:44,567 --> 00:02:47,824
+A posição vertical cresce de cima para
+baixo. Por isso,
+
+46
+00:02:47,836 --> 00:02:50,855
+para subir, o impulso começa com um
+valor negativo.
+
+47
+00:02:51,667 --> 00:02:54,592
+A gravidade aumenta a velocidade a cada
+instante.
+
+48
+00:02:54,604 --> 00:02:58,188
+Ela passa por zero no alto do salto, e o
+gato começa a cair.
+
+49
+00:02:59,000 --> 00:03:02,462
+Dentro de love.update, usamos o tempo
+entre dois quadros.
+
+50
+00:03:02,474 --> 00:03:05,388
+Esse intervalo é o que a variável dt
+representa.
+
+51
+00:03:06,200 --> 00:03:10,155
+O toque na tela, o clique e a barra de
+espaço chamam a mesma função.
+
+52
+00:03:10,167 --> 00:03:12,488
+A regra do salto fica em um único lugar.
+
+53
+00:03:13,300 --> 00:03:15,830
+Teste duas vezes. Se tocar de novo no
+ar,
+
+54
+00:03:15,842 --> 00:03:19,488
+o gato deve completar a curva antes de
+aceitar outro salto.
+
+55
+00:03:22,000 --> 00:03:24,943
+Falta um motivo para saltar. Cole a
+quarta versão,
+
+56
+00:03:24,955 --> 00:03:27,188
+que adiciona a nota, o som e o placar.
+
+57
+00:03:27,967 --> 00:03:30,055
+Carregue o som junto com as imagens.
+
+58
+00:03:30,067 --> 00:03:33,788
+Como a nota é curta e se repete, o áudio
+fica pronto na memória.
+
+59
+00:03:34,567 --> 00:03:38,433
+Aqui fazemos duas perguntas. A nota está
+perto do centro do gato?
+
+60
+00:03:38,445 --> 00:03:40,521
+E ele já saiu do chão o suficiente?
+
+61
+00:03:41,300 --> 00:03:44,476
+A diferença horizontal deve ser menor
+que dezessete.
+
+62
+00:03:44,488 --> 00:03:47,174
+Na vertical, a posição dos pés precisa
+ficar
+
+63
+00:03:47,186 --> 00:03:49,688
+abaixo de cento e vinte e dois no
+código.
+
+64
+00:03:50,467 --> 00:03:53,518
+Entre uma nota e a próxima há cento e
+oitenta pixels.
+
+65
+00:03:53,530 --> 00:03:57,621
+A cento e vinte por segundo, isso dá um
+intervalo de um segundo e meio.
+
+66
+00:03:58,433 --> 00:04:02,583
+Quando o jogador acerta, o som toca e
+oito faíscas se abrem em círculo.
+
+67
+00:04:02,595 --> 00:04:05,221
+O brilho desaparece em uma fração de
+segundo.
+
+68
+00:04:06,033 --> 00:04:09,759
+Cada quadradinho da faixa inferior
+representa uma tentativa.
+
+69
+00:04:09,771 --> 00:04:13,621
+O amarelo marca o acerto e o vermelho
+mostra uma nota perdida.
+
+70
+00:04:14,433 --> 00:04:16,951
+Depois da oitava nota, um novo toque
+zera a
+
+71
+00:04:16,963 --> 00:04:19,421
+pontuação e traz a primeira nota de
+volta.
+
+72
+00:04:21,933 --> 00:04:24,393
+Vamos conferir. Espere a nota passar
+sobre a
+
+73
+00:04:24,405 --> 00:04:26,921
+marca amarela do telhado e toque para
+saltar.
+
+74
+00:04:27,700 --> 00:04:30,388
+Para guardar o projeto, volte à tela
+inicial.
+
+75
+00:04:30,400 --> 00:04:33,688
+Abra as opções de Primeiro Compasso e
+escolha exportar.
+
+76
+00:04:34,500 --> 00:04:36,588
+Agora vem o teste que eu mais gosto.
+
+77
+00:04:36,600 --> 00:04:40,321
+Importei o arquivo em uma sessão limpa e
+abri o projeto de novo.
+
+78
+00:04:41,100 --> 00:04:44,388
+Pronto. A primeira nota vem aí. Olhe
+para a marca amarela.
+
+79
+00:04:46,100 --> 00:04:50,455
+Mantenha o intervalo entre os saltos.
+Seis acertos já garantem a vitória.
+
+80
+00:04:51,733 --> 00:04:54,788
+Sete... e oito! Todas as notas, na mesma
+partida.
+
+81
+00:04:57,067 --> 00:05:02,088
+Agora mude a distância entre as notas no
+código e experimente um ritmo diferente.
+
+82
+00:05:02,900 --> 00:05:05,381
+O projeto, as quatro etapas e os
+arquivos
+
+83
+00:05:05,393 --> 00:05:07,388
+de arte e som estão na descrição.

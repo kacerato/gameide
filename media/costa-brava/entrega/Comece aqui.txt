@@ -1,0 +1,34 @@
+COSTA BRAVA    /    GameIDE
+Porto Coral, Brasil
+
+Extraia este pacote. Abra a GameIDE e use Importar na tela inicial.
+Escolha um dos ZIPs de Projetos e toque em Executar. Segure o celular em pé.
+As três versões são independentes e começam com a dupla tentando salvar o Cine Coral.
+
+01    Asfalto Quente    /    LÖVE
+Entre no conversível com o botão de ação e arraste o direcional.
+Iara tem turbo. Toque no retrato para mudar para Davi, abrir o arquivo e despistar a perseguição.
+Se você já usa LÖVE no computador, também pode abrir Asfalto-Quente.love.
+
+02    Maré Oculta    /    Solar2D
+Vá até o píer. Davi pilota e usa o sonar. No naufrágio, troque para Iara.
+Mergulhe, recupere o filme e volte antes de o ar acabar.
+
+03    Frequência Pirata    /    MonoGame
+Toque duas vezes em Pulo para alcançar o telhado. Nas estações, Davi controla o drone.
+Enquadre os documentos. Iara usa os cabos até a torre da rádio.
+
+OFICINA
+Para acompanhar a criação, importe também os ZIPs da pasta Oficina, um por vez.
+Os arquivos soltos são o mesmo código principal, para consulta ou colagem no editor.
+
+Avenida.zip    /    LÖVE
+Segure a tela para dirigir até a esquina. Toque de novo para reiniciar.
+
+Sonar.zip    /    Solar2D
+Toque em diferentes pontos da água para criar a onda do sonar.
+
+Drone.zip    /    MonoGame
+Arraste no céu e observe como cada camada acompanha o drone.
+
+Os desenhos e sons dos jogos têm licença CC0. Os ZIPs de Projetos incluem o código, os geradores e as licenças dos respectivos arquivos.

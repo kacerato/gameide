@@ -20,3 +20,9 @@ media/claude-producao/build/
 media/claude-producao/capturas/
 media/claude-producao/saida/*.mp4
 media/claude-producao/tools/pydeps/
+
+# material pesado de produção (vai para as Releases do GitHub)
+media/*/lab/
+media/*/entrega/**/*.mp4
+media/*/entrega/**/*.zip
+luac.out

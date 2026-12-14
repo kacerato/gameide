@@ -1,0 +1,11 @@
+{
+  "name": "Costa Brava • Asfalto Quente",
+  "framework": "love2d",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "resolution": {"width": 540, "height": 960},
+  "orientation": "portrait",
+  "settings": {"repoGame": "costa-brava-asfalto"},
+  "dependencies": {},
+  "build": {"exclude": ["tools/**", "**/*.md", "!ASSETS_LICENSES.md"]}
+}

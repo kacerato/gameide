@@ -1,0 +1,11 @@
+{
+  "name": "Maré de Cores",
+  "framework": "solar2d",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "resolution": { "width": 960, "height": 540 },
+  "orientation": "landscape",
+  "settings": { "repoGame": "mare-de-cores" },
+  "dependencies": {},
+  "build": { "exclude": ["tools/**", "builds/**", "README.md", "**/*.sfx.json"] }
+}

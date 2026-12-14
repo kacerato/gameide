@@ -1,0 +1,11 @@
+{
+  "name": "Costa Brava • Maré Oculta",
+  "framework": "solar2d",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "resolution": { "width": 540, "height": 960 },
+  "orientation": "portrait",
+  "settings": { "repoGame": "costa-brava-mare" },
+  "dependencies": {},
+  "build": { "exclude": ["tools/**","builds/**","README.md"] }
+}

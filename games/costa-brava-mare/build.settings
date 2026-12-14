@@ -1,0 +1,5 @@
+settings = {
+    orientation = {default="portrait",supported={"portrait"}},
+    android = {versionCode="1"},
+    iphone = {plist={UIStatusBarHidden=true}}
+}

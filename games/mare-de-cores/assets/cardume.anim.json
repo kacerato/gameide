@@ -1,0 +1,73 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/cardume.atlas.json",
+  "clips": [
+    {
+      "name": "palhaco",
+      "frames": [
+        "palhaco_0",
+        "palhaco_1",
+        "palhaco_2",
+        "palhaco_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "baiacu",
+      "frames": [
+        "baiacu_0",
+        "baiacu_1",
+        "baiacu_2",
+        "baiacu_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "anjo",
+      "frames": [
+        "anjo_0",
+        "anjo_1",
+        "anjo_2",
+        "anjo_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "beta",
+      "frames": [
+        "beta_0",
+        "beta_1",
+        "beta_2",
+        "beta_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "cirurgiao",
+      "frames": [
+        "cirurgiao_0",
+        "cirurgiao_1",
+        "cirurgiao_2",
+        "cirurgiao_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "mandarin",
+      "frames": [
+        "mandarin_0",
+        "mandarin_1",
+        "mandarin_2",
+        "mandarin_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    }
+  ]
+}

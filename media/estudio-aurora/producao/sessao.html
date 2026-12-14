@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>GameIDE • Estúdio Aurora</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101320;color:#f3f6ff;font:16px/1.48 "Segoe UI",Arial,sans-serif;margin:0}
+header,main{width:min(1472px,93%);margin:auto}
+header{display:flex;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid #323a51}
+header img{height:50px;width:50px;image-rendering:pixelated}
+header strong{font-size:24px;letter-spacing:-.8px;margin-left:-14px}
+header span{color:#b6bfd4;font-size:17px;border-left:1px solid #40485d;padding-left:18px}
+button,a{touch-action:manipulation;font:inherit;cursor:pointer;color:inherit;text-decoration:none}
+button{background:none;border:0;text-align:left}
+a,button{font-weight:600}
+a:hover,button:hover{color:#82f1c8}
+:focus-visible{outline:3px solid #ffbe66;outline-offset:3px}
+header a{margin-left:auto;display:flex;align-items:center;min-height:44px;gap:10px;color:#101320;background:#5ef2be;padding:0 20px;border-radius:5px}
+header a:hover{background:#adffe3;color:#101320}
+main{display:grid;grid-template-columns:minmax(0,2.54fr) minmax(300px,1fr);gap:28px;padding:26px 0 48px}
+video{display:block;width:100%;aspect-ratio:16 / 9;background:#080a13;object-fit:contain;max-height:73vh}
+h1{font-size:clamp(22px,2vw,31px);line-height:1.2;letter-spacing:-.6px;margin:19px 0 11px}
+h2{font-size:21px;line-height:1.25;margin:0 0 15px}
+p{color:#c2cbe0;margin:8px 0;max-width:82ch}
+nav{padding:10px 0;display:flex;gap:4px 24px;flex-wrap:wrap;border-bottom:1px solid #323a51}
+nav a,#kit a{display:inline-flex;align-items:center;min-height:46px;color:#7eeac6}
+nav a:hover,#kit a:hover{text-decoration:underline}
+#lista{display:flex;flex-direction:column;gap:5px}
+#lista button{display:grid;grid-template-columns:39% auto;grid-template-rows:1fr 1fr;gap:0 14px;padding:10px 10px 10px 12px;border-left:4px solid transparent;align-items:center}
+#lista button:hover{background:#1a2031}
+#lista button[aria-current=true]{background:#202942;border-color:#5ef2be}
+#lista img{grid-row:span 2;width:100%;aspect-ratio:16/9;object-fit:contain;background:#090c15}
+#lista b{font-size:17px;line-height:1.25;align-self:end}
+small{font-size:14px;font-weight:400;color:#bdc8e4;align-self:start;padding-top:4px}
+#pontos{padding-top:20px}
+#pontos button{padding:10px 0;border-bottom:1px solid #2b3247;display:flex;gap:14px;width:100%;align-items:center;min-height:44px}
+time{font-variant-numeric:tabular-nums;color:#ffbe66}
+#kit{border-top:1px solid #323a51;margin-top:22px;padding-top:20px}
+#kit a{display:flex;justify-content:space-between;color:#ecf2ff}
+#kit small{align-self:center;padding:0}
+#kit p{font-size:15px}
+@media(max-width:930px){main{display:flex;flex-direction:column;gap:22px}#lista{display:grid;grid-template-columns:1fr 1fr}video{max-height:none}header span{display:none}}
+@media(max-width:600px){main,header{width:94%}header{gap:13px;padding:9px 0}header a{font-size:14px;padding:0 9px}header strong{font-size:20px}main{padding:13px 0 35px}#lista{display:flex}#lista button{grid-template-columns:115px auto}video.vertical{aspect-ratio:9 / 13;max-height:70vh}h1{margin-top:15px}nav{gap:0 17px}}
+</style>
+</head>
+<body>
+<header><img alt="" src="data:image/png;base64,@@ICON@@"><strong>GameIDE</strong><span>Estúdio Aurora</span><a href="Materiais-GameIDE.zip" download>Baixar jogos e aula</a></header>
+<main>
+<section aria-label="Reprodutor">
+<video id="filme" controls playsinline preload="metadata"></video>
+<h1 id="titulo"></h1><p id="descricao"></p>
+<nav aria-label="Arquivos do vídeo" id="arquivos"></nav>
+<div id="pontos"></div>
+</section>
+<aside>
+<h2>Vídeos da série</h2>
+<div id="lista"></div>
+<div id="kit"><h2>Projetos para abrir na IDE</h2>
+<a href="Projetos/telhas-e-tambores.zip" download>Telhas e Tambores <small>LÖVE</small></a>
+<a href="Projetos/mare-de-cores.zip" download>Maré de Cores <small>Solar2D</small></a>
+<a href="Projetos/orbita-de-mel.zip" download>Órbita de Mel <small>MonoGame</small></a>
+<a href="Oficina/Primeiro-Compasso.zip" download>Primeiro Compasso <small>Oficina</small></a>
+<p>Na tela inicial, escolha Importar e selecione o ZIP de um jogo.</p>
+</div></aside>
+</main>
+<script>
+const data=@@FILMES@@;
+const get=id=>document.getElementById(id);
+const video=get('filme');
+const playlist=get('lista');
+const dir=f=>'YouTube/'+f;
+let active=0,trackUrl;
+function selecionar(i){
+ active=i;
+ const f=data[i];
+ video.pause();
+ video.poster=dir(f.file+'.jpg');
+ video.src=dir(f.file+'.mp4');
+ video.classList.toggle('vertical',i===3);
+ if(trackUrl) URL.revokeObjectURL(trackUrl);
+ trackUrl=URL.createObjectURL(new Blob([f.vtt],{type:'text/vtt'}));
+ const track=document.createElement('track');
+ track.kind='captions';track.label='Português';track.srclang='pt-BR';track.src=trackUrl;
+ video.replaceChildren(track);
+ video.load();
+ get('titulo').textContent=f.title;
+ get('descricao').textContent=f.intro;
+ const downloads=get('arquivos');
+ downloads.replaceChildren();
+ for(const [format,text] of [['mp4','Vídeo MP4'],['jpg','Capa'],['pt-BR.srt','Legendas'],['txt','Título e descrição']]){
+  const a=document.createElement('a');
+  a.download=f.file+'.'+format;a.href=dir(a.download);a.textContent=text;downloads.append(a)
+ }
+ const chapters=get('pontos');
+ chapters.replaceChildren();
+ const h=document.createElement('h2');
+ if(f.chapters.length>1){
+  h.textContent='Capítulos'; chapters.append(h);
+  for(const [seconds,code,text] of f.chapters){
+   const b=document.createElement('button'), t=document.createElement('time');
+   t.textContent=code; b.append(t,document.createTextNode(text));
+   b.onclick=()=>{video.currentTime=seconds;video.play();video.scrollIntoView({block:'nearest'})};
+   chapters.append(b);
+  }
+ }
+ Array.from(playlist.children).forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
+}
+data.forEach((f,i)=>{
+ const b=document.createElement('button'),im=new Image(),s=document.createElement('small'),title=document.createElement('b');
+ im.src=dir(f.file+'.jpg');im.alt='';s.textContent=f.time+'  ·  '+f.size;
+ title.textContent=f.name;b.append(im,title,s);b.onclick=()=>{selecionar(i);video.scrollIntoView({block:'nearest'})};playlist.append(b);
+});
+selecionar(0);
+</script></body></html>

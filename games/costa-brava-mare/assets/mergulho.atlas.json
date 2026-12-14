@@ -1,0 +1,89 @@
+{
+  "format": "gameide-atlas",
+  "version": 1,
+  "image": "assets/mergulho.png",
+  "mode": "slice",
+  "grid": {
+    "cellW": 56,
+    "cellH": 32,
+    "margin": 0,
+    "spacing": 0
+  },
+  "sources": [],
+  "padding": 0,
+  "pot": false,
+  "frames": [
+    {
+      "name": "iara_0",
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_1",
+      "x": 56,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_2",
+      "x": 112,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_3",
+      "x": 168,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_4",
+      "x": 224,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_5",
+      "x": 280,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_6",
+      "x": 336,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    },
+    {
+      "name": "iara_7",
+      "x": 392,
+      "y": 0,
+      "w": 56,
+      "h": 32,
+      "pivotX": 0.5,
+      "pivotY": 0.5
+    }
+  ]
+}

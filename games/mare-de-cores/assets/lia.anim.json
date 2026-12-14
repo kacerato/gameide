@@ -1,0 +1,22 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/lia.atlas.json",
+  "clips": [
+    {
+      "name": "mergulho",
+      "frames": [
+        "mergulho_0",
+        "mergulho_1",
+        "mergulho_2",
+        "mergulho_3",
+        "mergulho_4",
+        "mergulho_5",
+        "mergulho_6",
+        "mergulho_7"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    }
+  ]
+}

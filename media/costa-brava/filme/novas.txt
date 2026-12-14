@@ -1,0 +1,5 @@
+a23|A:45.4:49.0 A:49.0:53.6|E depois de salvar o cinema? Eu abro o mapa e vou atrás dos cartões-postais que deixei pra trás.
+a24|A:53.6:64.4|Ah, e dá pra ir à praia. Dessa vez eu vou descer do carro antes, né?
+m11b|M:12.0:16.15|Passei por baixo da ponte. É por aqui, ó.
+m19|M:50:57|E eu ainda posso voltar pro barco e sair pela baía sem a pressão da missão.
+f14b|F:31.8:39.9|Peguei o último disco! Agora, cuidado com esse vão aqui.

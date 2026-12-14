@@ -1,0 +1,52 @@
+# Um jogo de ritmo
+partida:1.9:5.7:full|Primeiro Compasso|Uma nota, um salto. Parece fácil?
+partida:5.7:10.2:full||Agora tenta fazer isso oito vezes no tempo certo.
+capa|Primeiro Compasso|Hoje você vai construir esse jogo de ritmo na GameIDE, começando com um projeto vazio.
+# O projeto e os arquivos
+criar|LÖVE   /   Projeto vazio|Na tela inicial, toque em Novo projeto. Escolha LÖVE e comece pelo modelo vazio.
+configurar|960 × 540   /   Paisagem|Vou chamar o jogo de Primeiro Compasso. Use novecentos e sessenta por quinhentos e quarenta, em paisagem.
+importar|7 imagens   +   1 som|Descompacte a pasta de arte e som da aula. No painel de arquivos, importe as sete imagens e o som de uma vez.
+galeria|Batuque|Em Assets, filtre por imagens e procure o Batuque. Essa folha já traz todas as poses da corrida e do salto.
+etapa0|01   /   Cenário|Na pasta da aula há quatro versões completas de main.lua. A cada etapa, substitua o conteúdo do arquivo pela versão correspondente e salve.
+# Duas velocidades para uma rua
+luaload|love.load|Na primeira, a função love.load prepara a janela e carrega cada imagem uma vez. Confira as letras dos nomes, inclusive as maiúsculas.
+luadraw|320 × 180|Vamos desenhar em uma grade menor. Cada ponto da nossa rua ocupa três pixels na horizontal e três na vertical.
+luarua|Do fundo para a frente|A ordem importa. Desenhe primeiro o céu, depois os morros. Por cima vêm a vila e as bandeirinhas.
+luarua|18 px por segundo|A vila anda dezoito pixels por segundo. Assim que um pedaço sai pela esquerda, uma segunda cópia já cobre o lado direito.
+luachao|120 px por segundo|As telhas correm bem mais depressa. O truque é deslocar os retângulos e repetir o desenho a cada dezesseis pixels.
+rodar0||Toque em Executar. Repare na distância entre as casas e o chão.
+rodar0:1.0:3.25:full|Paralaxe|Tudo se move para a esquerda, mas o que está perto passa mais rápido. É o efeito de paralaxe.
+# O ciclo de corrida
+etapa1|02   /   Corrida|Pare o jogo e cole a segunda versão. O cenário continua lá. A novidade é o corredor.
+pixels:1.1:5.4|8 poses   /   32 × 32|Veja a segunda fileira. Cada quadrado mede trinta e dois pixels de lado e mostra uma parte diferente da passada.
+luaposes|newQuad|A função newQuad escolhe um retângulo da imagem. Para ir de uma pose à próxima, some trinta e dois à posição horizontal.
+luacorrer|13 quadros por segundo|Agora multiplique o tempo por treze. Pegue só a parte inteira e use o resto da divisão por oito.
+luacorrer|0  1  2  3  4  5  6  7|Depois do índice sete, o resultado volta a zero. E assim as oito poses formam um ciclo.
+rodar1|Corrida|Execute de novo. O Batuque corre sem sair do lugar.
+rodar1:1.05:3.25:full||A altura dos pés é a mesma em todos os quadros. É o movimento da rua que dá a sensação de avanço.
+# Como funciona o salto
+etapa2|03   /   Salto|Na terceira versão, vamos transformar essa animação em um jogo que responde ao toque.
+luapulo|Um salto por vez|O chão fica na altura cento e quarenta e cinco. Só vamos aceitar um novo salto quando os pés estiverem exatamente nessa linha.
+luafisica|Impulso   /   −245|A posição vertical cresce de cima para baixo. Por isso, para subir, o impulso começa com um valor negativo.
+luafisica|Gravidade   /   +620|A gravidade aumenta a velocidade a cada instante. Ela passa por zero no alto do salto, e o gato começa a cair.
+luadt|love.update|Dentro de love.update, usamos o tempo entre dois quadros. Esse intervalo é o que a variável dt representa.
+luateclas|Toque   /   Clique   /   Espaço|O toque na tela, o clique e a barra de espaço chamam a mesma função. A regra do salto fica em um único lugar.
+rodar2||Teste duas vezes. Se tocar de novo no ar, o gato deve completar a curva antes de aceitar outro salto.
+# A regra das oito notas
+etapa3|04   /   Melodia|Falta um motivo para saltar. Cole a quarta versão, que adiciona a nota, o som e o placar.
+luasons|Som curto|Carregue o som junto com as imagens. Como a nota é curta e se repete, o áudio fica pronto na memória.
+luaregras|A distância do alvo|Aqui fazemos duas perguntas. A nota está perto do centro do gato? E ele já saiu do chão o suficiente?
+luaregras|17 px   /   y < 122|A diferença horizontal deve ser menor que dezessete. Na vertical, a posição dos pés precisa ficar abaixo de cento e vinte e dois no código.
+luacontador|180 ÷ 120 = 1,5 s|Entre uma nota e a próxima há cento e oitenta pixels. A cento e vinte por segundo, isso dá um intervalo de um segundo e meio.
+luaefeito|O sinal do acerto|Quando o jogador acerta, o som toca e oito faíscas se abrem em círculo. O brilho desaparece em uma fração de segundo.
+luaplacar|Oito tentativas|Cada quadradinho da faixa inferior representa uma tentativa. O amarelo marca o acerto e o vermelho mostra uma nota perdida.
+luarepetir|Recomeçar|Depois da oitava nota, um novo toque zera a pontuação e traz a primeira nota de volta.
+# O teste e a exportação
+rodar3|Teste a marca|Vamos conferir. Espere a nota passar sobre a marca amarela do telhado e toque para saltar.
+exportar|Exportar .zip|Para guardar o projeto, volte à tela inicial. Abra as opções de Primeiro Compasso e escolha exportar.
+reabrir|Importar|Agora vem o teste que eu mais gosto. Importei o arquivo em uma sessão limpa e abri o projeto de novo.
+partida:0.0:5.0||Pronto. A primeira nota vem aí. Olhe para a marca amarela.
+partida:5.0:10.65:full||Mantenha o intervalo entre os saltos. Seis acertos já garantem a vitória.
+partida:10.65:16.0:full||Sete... e oito! Todas as notas, na mesma partida.
+partida:14.55:17.38|Sua vez|Agora mude a distância entre as notas no código e experimente um ritmo diferente.
+fim|Primeiro Compasso|O projeto, as quatro etapas e os arquivos de arte e som estão na descrição.

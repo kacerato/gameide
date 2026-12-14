@@ -1,0 +1,73 @@
+{
+  "format": "gameide-atlas",
+  "version": 1,
+  "image": "assets/lia.png",
+  "mode": "slice",
+  "grid": {
+    "cellW": 80,
+    "cellH": 64,
+    "margin": 0,
+    "spacing": 0
+  },
+  "sources": [],
+  "padding": 0,
+  "pot": false,
+  "frames": [
+    {
+      "name": "mergulho_0",
+      "x": 0,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_1",
+      "x": 80,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_2",
+      "x": 160,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_3",
+      "x": 240,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_4",
+      "x": 320,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_5",
+      "x": 400,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_6",
+      "x": 480,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    },
+    {
+      "name": "mergulho_7",
+      "x": 560,
+      "y": 0,
+      "w": 80,
+      "h": 64
+    }
+  ]
+}

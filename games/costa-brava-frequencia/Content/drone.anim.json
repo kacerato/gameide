@@ -1,0 +1,20 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "Content/drone.atlas.json",
+  "clips": [
+    {
+      "name": "voar",
+      "frames": [
+        "voar_0",
+        "voar_1",
+        "voar_2",
+        "voar_3",
+        "voar_4",
+        "voar_5"
+      ],
+      "fps": 17,
+      "mode": "loop"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/rua.atlas.json",
+  "clips": [
+    {
+      "name": "luz_sul",
+      "fps": 9,
+      "frames": [
+        "luz_sul_0",
+        "luz_sul_1",
+        "luz_sul_2",
+        "luz_sul_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "luz_leste",
+      "fps": 9,
+      "frames": [
+        "luz_leste_0",
+        "luz_leste_1",
+        "luz_leste_2",
+        "luz_leste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "luz_norte",
+      "fps": 9,
+      "frames": [
+        "luz_norte_0",
+        "luz_norte_1",
+        "luz_norte_2",
+        "luz_norte_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "luz_oeste",
+      "fps": 9,
+      "frames": [
+        "luz_oeste_0",
+        "luz_oeste_1",
+        "luz_oeste_2",
+        "luz_oeste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "mila_sul",
+      "fps": 9,
+      "frames": [
+        "mila_sul_0",
+        "mila_sul_1",
+        "mila_sul_2",
+        "mila_sul_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "mila_leste",
+      "fps": 9,
+      "frames": [
+        "mila_leste_0",
+        "mila_leste_1",
+        "mila_leste_2",
+        "mila_leste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "mila_norte",
+      "fps": 9,
+      "frames": [
+        "mila_norte_0",
+        "mila_norte_1",
+        "mila_norte_2",
+        "mila_norte_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "mila_oeste",
+      "fps": 9,
+      "frames": [
+        "mila_oeste_0",
+        "mila_oeste_1",
+        "mila_oeste_2",
+        "mila_oeste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "caio_sul",
+      "fps": 9,
+      "frames": [
+        "caio_sul_0",
+        "caio_sul_1",
+        "caio_sul_2",
+        "caio_sul_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "caio_leste",
+      "fps": 9,
+      "frames": [
+        "caio_leste_0",
+        "caio_leste_1",
+        "caio_leste_2",
+        "caio_leste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "caio_norte",
+      "fps": 9,
+      "frames": [
+        "caio_norte_0",
+        "caio_norte_1",
+        "caio_norte_2",
+        "caio_norte_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "caio_oeste",
+      "fps": 9,
+      "frames": [
+        "caio_oeste_0",
+        "caio_oeste_1",
+        "caio_oeste_2",
+        "caio_oeste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "gil_sul",
+      "fps": 9,
+      "frames": [
+        "gil_sul_0",
+        "gil_sul_1",
+        "gil_sul_2",
+        "gil_sul_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "gil_leste",
+      "fps": 9,
+      "frames": [
+        "gil_leste_0",
+        "gil_leste_1",
+        "gil_leste_2",
+        "gil_leste_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "gil_norte",
+      "fps": 9,
+      "frames": [
+        "gil_norte_0",
+        "gil_norte_1",
+        "gil_norte_2",
+        "gil_norte_3"
+      ],
+      "mode": "loop"
+    },
+    {
+      "name": "gil_oeste",
+      "fps": 9,
+      "frames": [
+        "gil_oeste_0",
+        "gil_oeste_1",
+        "gil_oeste_2",
+        "gil_oeste_3"
+      ],
+      "mode": "loop"
+    }
+  ]
+}

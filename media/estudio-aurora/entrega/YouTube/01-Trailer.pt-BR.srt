@@ -1,0 +1,61 @@
+1
+00:00:00,633 --> 00:00:02,321
+O que um gato percussionista,
+
+2
+00:00:02,867 --> 00:00:04,188
+um cardume perdido
+
+3
+00:00:04,800 --> 00:00:07,021
+e uma abelha astronauta têm em comum?
+
+4
+00:00:07,600 --> 00:00:09,821
+Os três ganharam vida na GameIDE.
+
+5
+00:00:10,400 --> 00:00:13,255
+Aqui, uma folha de desenhos vira a
+corrida do Batuque.
+
+6
+00:00:13,867 --> 00:00:16,088
+O mapa decide onde ele vai pisar.
+
+7
+00:00:16,700 --> 00:00:18,921
+E cada tambor muda a altura do salto.
+
+8
+00:00:19,500 --> 00:00:22,555
+Em Maré de Cores, troque os telhados
+pelo fundo do mar.
+
+9
+00:00:23,133 --> 00:00:25,788
+Ligue os peixes iguais, sem cruzar os
+caminhos.
+
+10
+00:00:26,367 --> 00:00:29,088
+Em Órbita de Mel, espere a mira ficar
+verde.
+
+11
+00:00:29,667 --> 00:00:31,555
+Um toque... e a galáxia floresce.
+
+12
+00:00:32,133 --> 00:00:33,852
+Quer fazer o seu primeiro jogo?
+
+13
+00:00:33,864 --> 00:00:36,588
+Vamos construir um juntos, desde a
+primeira tela.
+
+14
+00:00:37,167 --> 00:00:42,021
+Abra a aula de Primeiro Compasso. A arte
+e o código já estão separados pra você.

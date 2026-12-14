@@ -1,0 +1,22 @@
+{
+  "name": "Telhas e Tambores",
+  "framework": "love2d",
+  "version": "1.0.0",
+  "entry": "main.lua",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "orientation": "landscape",
+  "settings": {
+    "repoGame": "telhas-e-tambores"
+  },
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "tools/**",
+      "**/*.md",
+      "!ASSETS_LICENSES.md"
+    ]
+  }
+}

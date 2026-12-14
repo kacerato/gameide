@@ -1,0 +1,15 @@
+Crie um jogo de ritmo do zero na GameIDE | Lua e LÖVE passo a passo
+
+Faça o Batuque acertar oito notas no telhado. Comece pelo modelo vazio de LÖVE e experimente o jogo usando o toque, o clique ou a barra de espaço. A oficina inclui arte, som e quatro versões progressivas do código.
+
+00:00 Um jogo de ritmo
+00:14 O projeto e os arquivos
+00:51 Duas velocidades para uma rua
+01:42 O ciclo de corrida
+02:28 Como funciona o salto
+03:19 A regra das oito notas
+04:19 O teste e a exportação
+
+Arte, jogos e trilhas originais do Estúdio Aurora. Narração sintética em português do Brasil com Kokoro.
+
+#GameIDE #GameDev #PixelArt

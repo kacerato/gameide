@@ -1,0 +1,74 @@
+1
+00:00:00,467 --> 00:00:02,663
+Eu só queria dar
+uma volta de carro.
+
+2
+00:00:03,100 --> 00:00:04,597
+Olha onde eu estacionei!
+
+3
+00:00:05,033 --> 00:00:08,097
+Esse é Costa Brava.
+Dois protagonistas. Três jogos.
+
+4
+00:00:08,533 --> 00:00:11,730
+Eu comecei na GameIDE,
+com uma cidade e oito carros.
+
+5
+00:00:12,167 --> 00:00:15,430
+Com a Iara eu piso fundo. Com
+o Davi eu despisto os caras.
+
+6
+00:00:15,867 --> 00:00:17,530
+Aí bateu a curiosidade.
+
+7
+00:00:17,967 --> 00:00:20,030
+E se eu trocasse
+a rua por um canal?
+
+8
+00:00:20,467 --> 00:00:22,430
+Fiz um sonar no Solar2D.
+
+9
+00:00:22,867 --> 00:00:26,163
+E mandei a Iara buscar um filme
+dentro de um navio afundado.
+
+10
+00:00:26,600 --> 00:00:28,630
+À noite, a dupla
+vai pro telhado.
+
+11
+00:00:29,067 --> 00:00:30,597
+No MonoGame, um salto duplo
+
+12
+00:00:30,600 --> 00:00:32,597
+e um drone viram
+a chave da missão.
+
+13
+00:00:33,000 --> 00:00:36,097
+A gente fotografa as provas
+e foge pela tirolesa.
+
+14
+00:00:36,533 --> 00:00:38,830
+Três caminhos pra salvar
+o mesmo cinema.
+
+15
+00:00:38,833 --> 00:00:40,030
+Qual você escolheria?
+
+16
+00:00:40,467 --> 00:00:43,130
+O vídeo completo mostra
+como eu fiz os três.

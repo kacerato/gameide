@@ -1,0 +1,241 @@
+{
+  "format": "gameide-atlas",
+  "version": 1,
+  "image": "assets/dupla.png",
+  "mode": "slice",
+  "grid": {
+    "cellW": 20,
+    "cellH": 28,
+    "margin": 0,
+    "spacing": 0
+  },
+  "sources": [],
+  "padding": 0,
+  "pot": false,
+  "frames": [
+    {
+      "name": "iara_sul_0",
+      "x": 0,
+      "y": 0,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_sul_1",
+      "x": 20,
+      "y": 0,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_sul_2",
+      "x": 40,
+      "y": 0,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_sul_3",
+      "x": 60,
+      "y": 0,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_leste_0",
+      "x": 0,
+      "y": 28,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_leste_1",
+      "x": 20,
+      "y": 28,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_leste_2",
+      "x": 40,
+      "y": 28,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_leste_3",
+      "x": 60,
+      "y": 28,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_norte_0",
+      "x": 0,
+      "y": 56,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_norte_1",
+      "x": 20,
+      "y": 56,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_norte_2",
+      "x": 40,
+      "y": 56,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_norte_3",
+      "x": 60,
+      "y": 56,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_oeste_0",
+      "x": 0,
+      "y": 84,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_oeste_1",
+      "x": 20,
+      "y": 84,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_oeste_2",
+      "x": 40,
+      "y": 84,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "iara_oeste_3",
+      "x": 60,
+      "y": 84,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_sul_0",
+      "x": 0,
+      "y": 112,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_sul_1",
+      "x": 20,
+      "y": 112,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_sul_2",
+      "x": 40,
+      "y": 112,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_sul_3",
+      "x": 60,
+      "y": 112,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_leste_0",
+      "x": 0,
+      "y": 140,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_leste_1",
+      "x": 20,
+      "y": 140,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_leste_2",
+      "x": 40,
+      "y": 140,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_leste_3",
+      "x": 60,
+      "y": 140,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_norte_0",
+      "x": 0,
+      "y": 168,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_norte_1",
+      "x": 20,
+      "y": 168,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_norte_2",
+      "x": 40,
+      "y": 168,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_norte_3",
+      "x": 60,
+      "y": 168,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_oeste_0",
+      "x": 0,
+      "y": 196,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_oeste_1",
+      "x": 20,
+      "y": 196,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_oeste_2",
+      "x": 40,
+      "y": 196,
+      "w": 20,
+      "h": 28
+    },
+    {
+      "name": "davi_oeste_3",
+      "x": 60,
+      "y": 196,
+      "w": 20,
+      "h": 28
+    }
+  ]
+}

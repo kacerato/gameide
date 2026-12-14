@@ -1,0 +1,27 @@
+{
+  "name": "Costa Brava • Frequência Pirata",
+  "framework": "monogame",
+  "version": "1.0.0",
+  "entry": "Game1.cs",
+  "resolution": {
+    "width": 540,
+    "height": 960
+  },
+  "orientation": "portrait",
+  "settings": {
+    "platform": "DesktopGL",
+    "targetFramework": "net8.0",
+    "namespace": "FrequenciaPirata",
+    "repoGame": "costa-brava-frequencia"
+  },
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "bin/**",
+      "obj/**",
+      "builds/**",
+      "ferramentas/**",
+      "README.md"
+    ]
+  }
+}

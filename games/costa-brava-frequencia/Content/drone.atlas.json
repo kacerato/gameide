@@ -1,0 +1,59 @@
+{
+  "format": "gameide-atlas",
+  "version": 1,
+  "image": "Content/drone.png",
+  "mode": "slice",
+  "grid": {
+    "cellW": 38,
+    "cellH": 26,
+    "margin": 0,
+    "spacing": 0
+  },
+  "sources": [],
+  "padding": 0,
+  "pot": false,
+  "frames": [
+    {
+      "name": "voar_0",
+      "x": 0,
+      "y": 0,
+      "w": 38,
+      "h": 26
+    },
+    {
+      "name": "voar_1",
+      "x": 38,
+      "y": 0,
+      "w": 38,
+      "h": 26
+    },
+    {
+      "name": "voar_2",
+      "x": 76,
+      "y": 0,
+      "w": 38,
+      "h": 26
+    },
+    {
+      "name": "voar_3",
+      "x": 114,
+      "y": 0,
+      "w": 38,
+      "h": 26
+    },
+    {
+      "name": "voar_4",
+      "x": 152,
+      "y": 0,
+      "w": 38,
+      "h": 26
+    },
+    {
+      "name": "voar_5",
+      "x": 190,
+      "y": 0,
+      "w": 38,
+      "h": 26
+    }
+  ]
+}

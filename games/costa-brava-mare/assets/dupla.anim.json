@@ -1,0 +1,95 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/dupla.atlas.json",
+  "clips": [
+    {
+      "name": "iara_sul",
+      "frames": [
+        "iara_sul_0",
+        "iara_sul_1",
+        "iara_sul_2",
+        "iara_sul_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "iara_leste",
+      "frames": [
+        "iara_leste_0",
+        "iara_leste_1",
+        "iara_leste_2",
+        "iara_leste_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "iara_norte",
+      "frames": [
+        "iara_norte_0",
+        "iara_norte_1",
+        "iara_norte_2",
+        "iara_norte_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "iara_oeste",
+      "frames": [
+        "iara_oeste_0",
+        "iara_oeste_1",
+        "iara_oeste_2",
+        "iara_oeste_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "davi_sul",
+      "frames": [
+        "davi_sul_0",
+        "davi_sul_1",
+        "davi_sul_2",
+        "davi_sul_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "davi_leste",
+      "frames": [
+        "davi_leste_0",
+        "davi_leste_1",
+        "davi_leste_2",
+        "davi_leste_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "davi_norte",
+      "frames": [
+        "davi_norte_0",
+        "davi_norte_1",
+        "davi_norte_2",
+        "davi_norte_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    },
+    {
+      "name": "davi_oeste",
+      "frames": [
+        "davi_oeste_0",
+        "davi_oeste_1",
+        "davi_oeste_2",
+        "davi_oeste_3"
+      ],
+      "fps": 9,
+      "mode": "loop"
+    }
+  ]
+}

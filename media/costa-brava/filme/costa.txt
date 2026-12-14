@@ -1,0 +1,78 @@
+# Um cinema, duas pessoas e três jogos
+h1|A:9.3:12.4|Olha a Iara dando uma volta de carro.
+h2|M:24:28|Agora, olha onde eu fui parar com ela.
+h3|F:8.25:11.1|E o Davi? Tá lá em cima, pilotando um drone.
+h4|capa asfalto_rua:3.8:5.22|Eu peguei a ideia de dois protagonistas num mundo aberto, tipo GTA, e trouxe pra uma cidade de praia.
+h5|triplo|Só que eu fiz três jogos. Cada um com um jeito bem diferente de explorar Porto Coral.
+h6|sol|Bora ver como isso saiu do papel?
+# Asfalto Quente · LÖVE
+a1|asfalto_novo|Abri a GameIDE, escolhi LÖVE e comecei com o projeto vazio.
+a2|asfalto_nome|Vou chamar de Asfalto Quente. Coloquei a tela em pé pra jogar com o celular na mão.
+a3|asfalto_importar|Aqui eu crio a pasta das artes e puxo só duas imagens. A cidade e os carros.
+a4|asfalto_frota|Olha essa garagem. Eu vou ficar com o primeiro, o laranjinha.
+a5|rua_base|No main.lua, eu colo a primeira parte. Se eu segurar o dedo na tela, o carro anda.
+a6|asfalto_logica|O truque é deixar o carro no meio e puxar a rua pro outro lado.
+a7|asfalto_previa|Bora testar. Saiu do cinema, passou da esquina... e estacionou no coqueiro.
+a8|rua_curva|Tá, fui longe demais. A esquina fica aqui, no novecentos e oitenta e quatro.
+a9|rua_certa|Agora sim. Posso até segurar o dedo que ele para bem no cruzamento.
+a10|asfalto_arte|Pra sair do carro, eu preciso da dupla. Cada quadradinho desse aqui é uma pose.
+a11|asfalto_anim|Essa é a Iara andando pra direita. E esse aqui, de camisa verde, é o Davi.
+a12|asfalto_modulos asfalto_arquivos|Agora entram o trânsito, as calçadas, o mapa e os sons. Eu separei tudo em arquivos.
+a13|asfalto_ajuste|E vou dar uma moral pra Iara. O turbo dela agora dura quase três segundos.
+a14|asfalto_final asfalto_rodar|Juntei as peças no arquivo principal e apertei executar. Olha como ficou!
+a15|A:0:3.4|A Vértice quer derrubar o Cine Coral. A pista pra barrar a obra tá na marina.
+a16|A:3.4:8.8|Aí dá pra ir a pé. Mas com esse conversível me esperando, fica difícil resistir.
+a17|A:8.8:17.6|Peguei a avenida da praia. Agora, sim, dá pra abrir o turbo.
+a18|A:17.6:22.7|Cheguei no arquivo. A Iara dirige bem, mas quem sabe abrir isso aqui é o Davi.
+a19|A:22.7:27.1|Troquei de personagem, peguei o filme... Ih, já vieram atrás de mim.
+a20|A:27.1:31.7|O Davi tem uma isca. Eu solto ela, os caras vão atrás, e eu mudo de rua.
+a21|A:31.7:37.4|Se eu abrir distância por alguns segundos, eles me perdem de vista.
+a22|A:37.4:45.4|Só falta devolver o filme no cinema. Dessa vez eu vou estacionar direito.
+a23|A:45.4:49.0 A:49.0:53.6|E depois de salvar o cinema? Eu abro o mapa e vou atrás dos cartões-postais que deixei pra trás.
+a24|A:53.6:64.4|Ah, e dá pra ir à praia. Dessa vez eu vou descer do carro antes, né?
+# Maré Oculta · Solar2D
+m0|agua|Mas e se a prova tiver afundado?
+m1|mare_novo mare_nome|Na segunda versão, Maré Oculta, eu abri o Solar2D e levei os dois pro canal.
+m2|mare_config|Um detalhe que me pegou. O modelo vinha com outra medida por dentro. Corrigi no arquivo de configuração.
+m3|mare_importar mare_montar|Coloquei o porto no fundo, a lancha por cima e criei um círculo na água.
+m4|mare_logica|A cada toque, o círculo começa bem pequeno, cresce e vai sumindo.
+m5|mare_previa|Repara onde eu toco. A onda sai dali. Essa é a base do sonar.
+m6|mare_som|E com esse barulhinho aqui... já muda tudo.
+m7|mare_anim|Agora a Iara tá de nadadeira. Dá pra conferir o movimento antes mesmo de abrir o jogo.
+m8|mare_ajuste|Doze segundos pra mergulhar? Nem eu consegui respirar direito. Vou deixar vinte e seis.
+m9|mare_arquivos mare_final mare_rodar|Juntei a cidade, o recife e a missão. Agora o Davi é o piloto.
+m10|M:0:7.45|A lancha sai da marina. Eu quero passar por baixo da ponte e achar o naufrágio.
+m11|M:7.45:12.0|Se eu soltar o dedo, ela ainda desliza um pouquinho. Tem que fazer a curva antes.
+m11b|M:12.0:16.15|Passei por baixo da ponte. É por aqui, ó.
+m12|M:16.15:18.85|Mandei um pulso. Se a onda alcançar o naufrágio, a gente descobre onde mergulhar.
+m13|M:18.85:20.4|Achei! Agora é com a Iara.
+m14|M:20.4:24.6|Olha a mudança de câmera. Aqui embaixo eu consigo ver o fundo do barco.
+m15|M:24.6:29.25|Tem pérola pelo caminho. Dá vontade de pegar todas, só que olha o ar acabando.
+m16|M:29.25:34.9|Peguei a lata. Sobe, Iara, sobe!
+m17|M:34.9:42.9|De volta à lancha. Agora eu encosto no píer e faço o último trecho a pé.
+m18|M:42.9:46.9|E o filme vai direto pra tela do Cine Coral.
+m19|M:50:57|E eu ainda posso voltar pro barco e sair pela baía sem a pressão da missão.
+# Frequência Pirata · MonoGame
+f0|noite|Pra terceira versão, eu esperei anoitecer.
+f1|frequencia_novo frequencia_nome|Frequência Pirata. Agora é MonoGame, com o código em C#.
+f2|frequencia_importar frequencia_montar|Primeiro eu puxo o céu, os prédios e o drone. Cada um fica numa camada.
+f3|frequencia_logica|O drone vai atrás do meu dedo. Ele demora um pouquinho pra chegar lá.
+f4|drone|Olha o fundo. Os prédios passam rápido e a lua quase não sai do lugar.
+f5|frequencia_arte frequencia_anim|Pra Iara, eu preciso de outras poses. Correndo, pendurada no cabo e pulando de um prédio pro outro.
+f6|frequencia_ajuste|Aqui na rota eu ajusto a velocidade do drone. Quero ter tempo de enquadrar as fotos.
+f7|frequencia_modulos frequencia_final|Com os controles e a rádio ligados, bora subir nos telhados.
+f8|F:0:3.6|A missão é fotografar três documentos e mandar tudo pra rádio da cidade.
+f9|F:3.6:7.25|A Iara tem um salto duplo. Se eu der o segundo pulo lá em cima, alcanço o outro prédio.
+f10|F:7.25:10.15|Cheguei na base. Troco pro Davi e mando o drone até a janela.
+f11|F:10.15:13.65|Vou parar a mira bem no meio... aí! Primeira foto.
+f12|F:13.65:18.1|Agora o cabo tá livre. A Iara consegue atravessar sem descer pra rua.
+f13|F:18.1:22.45|Olha o disco ali. Tem quatro desses espalhados pelos telhados.
+f14|F:22.45:31.8|Mais uma janela, mais uma prova. Pra última eu vou ter que subir até a torre.
+f14b|F:31.8:39.9|Peguei o último disco! Agora, cuidado com esse vão aqui.
+f15|F:39.9:46.2|Tá aí a terceira foto. Agora falta colocar a denúncia no ar.
+f16|F:46.2:53.3|Cheguei na antena. Tem que acertar a estação e segurar por um segundo.
+f17|F:53.3:59.8|Noventa e sete vírgula três. Foi! Porto Coral inteira ouviu.
+# Os projetos
+x1|asfalto_exportar|Pra guardar o jogo, voltei na tela inicial e exportei o projeto inteiro.
+x2|triplo|Deixei as três versões e aqueles primeiros testes na descrição.
+x3|M:61:65 capa|E aí, qual dos três você quer explorar primeiro? Eu ainda vou pegar aquelas pérolas.

@@ -1,0 +1,14 @@
+# Três jogos
+t:2.25:4.95|Telhas e Tambores|O que um gato percussionista,
+m:3:5.6|Maré de Cores|um cardume perdido
+o:3:5.7|Órbita de Mel|e uma abelha astronauta têm em comum?
+capa|Três jogos. Uma IDE.|Os três ganharam vida na GameIDE.
+pixels:1.3:5.4 animar:2.6:6.5|Pixel art   /   Animação|Aqui, uma folha de desenhos vira a corrida do Batuque.
+mapa pintar|Tilemap|O mapa decide onde ele vai pisar.
+t:13.2:17.7|LÖVE|E cada tambor muda a altura do salto.
+cardume:1.7:5.4 espuma:7.75:10.39|Solar2D|Em Maré de Cores, troque os telhados pelo fundo do mar.
+m:8:15|Ligue os pares|Ligue os peixes iguais, sem cruzar os caminhos.
+abelha:1.9:5.8 o:14.7:18|MonoGame|Em Órbita de Mel, espere a mira ficar verde.
+o:28.2:31.65|Pouso perfeito|Um toque... e a galáxia floresce.
+etapa2 rodar2:1.2:5.6|Do código ao jogo|Quer fazer o seu primeiro jogo? Vamos construir um juntos, desde a primeira tela.
+fim|Primeiro Compasso|Abra a aula de Primeiro Compasso. A arte e o código já estão separados pra você.

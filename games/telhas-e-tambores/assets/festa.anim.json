@@ -1,0 +1,62 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/festa.atlas.json",
+  "clips": [
+    {
+      "name": "tambor",
+      "frames": [
+        "tambor_0",
+        "tambor_1",
+        "tambor_2",
+        "tambor_3"
+      ],
+      "fps": 12,
+      "mode": "loop"
+    },
+    {
+      "name": "nota",
+      "frames": [
+        "nota_0",
+        "nota_1",
+        "nota_2",
+        "nota_3"
+      ],
+      "fps": 6,
+      "mode": "loop"
+    },
+    {
+      "name": "bia",
+      "frames": [
+        "bia_0",
+        "bia_1",
+        "bia_2",
+        "bia_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "dora",
+      "frames": [
+        "dora_0",
+        "dora_1",
+        "dora_2",
+        "dora_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "tito",
+      "frames": [
+        "tito_0",
+        "tito_1",
+        "tito_2",
+        "tito_3"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    }
+  ]
+}

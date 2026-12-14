@@ -1,0 +1,545 @@
+1
+00:00:00,633 --> 00:00:04,921
+Como fazer o jogador perceber o próximo
+salto antes de tocar no tambor?
+
+2
+00:00:05,700 --> 00:00:08,988
+Como distinguir dois peixes, mesmo
+quando a cor não ajuda?
+
+3
+00:00:09,800 --> 00:00:12,988
+E como mostrar a hora de saltar de um
+planeta para outro?
+
+4
+00:00:13,800 --> 00:00:17,403
+Hoje vamos abrir três jogos na GameIDE e
+ver como a arte,
+
+5
+00:00:17,415 --> 00:00:20,955
+o código e os testes ajudam a responder
+essas perguntas.
+
+6
+00:00:23,467 --> 00:00:26,299
+Começo importando o arquivo de Telhas e
+Tambores.
+
+7
+00:00:26,311 --> 00:00:30,188
+O gato se chama Batuque e precisa reunir
+os músicos para o cortejo.
+
+8
+00:00:30,967 --> 00:00:33,815
+Na lupa, digite parte do nome de um
+arquivo.
+
+9
+00:00:33,827 --> 00:00:36,155
+Aqui, o ponto de partida é main.lua.
+
+10
+00:00:36,967 --> 00:00:40,249
+O painel de configurações reúne o
+arquivo de entrada,
+
+11
+00:00:40,261 --> 00:00:43,855
+a resolução e a orientação. Este projeto
+abre em paisagem.
+
+12
+00:00:44,633 --> 00:00:48,021
+Em Extensões, veja o que está disponível
+para cada motor.
+
+13
+00:00:48,033 --> 00:00:49,989
+A edição de arte é compartilhada,
+
+14
+00:00:50,001 --> 00:00:53,388
+mas cada um tem seu próprio jeito de
+executar e exportar.
+
+15
+00:00:54,200 --> 00:00:56,609
+Para conhecer o editor, abra um
+tutorial.
+
+16
+00:00:56,621 --> 00:01:00,388
+A primeira atividade acontece dentro do
+próprio arquivo do jogo.
+
+17
+00:01:02,867 --> 00:01:05,393
+Vamos começar pelo menor desenho. Em
+Assets,
+
+18
+00:01:05,405 --> 00:01:09,488
+crie uma tela de dezesseis por dezesseis
+e ligue a simetria horizontal.
+
+19
+00:01:10,300 --> 00:01:14,161
+Desenhe metade do coração. O editor
+espelha cada traço. Depois,
+
+20
+00:01:14,173 --> 00:01:17,788
+escolha outra cor e preencha a parte de
+dentro com o balde.
+
+21
+00:01:18,600 --> 00:01:22,510
+No projeto do Batuque, o filtro separa
+imagens, animações e mapas.
+
+22
+00:01:22,522 --> 00:01:26,255
+Busque o nome do personagem para
+encontrar a folha de desenhos.
+
+23
+00:01:27,033 --> 00:01:29,912
+Aqui estão todos os movimentos. Cada
+linha guarda
+
+24
+00:01:29,924 --> 00:01:32,921
+uma ação diferente, como correr, pular e
+comemorar.
+
+25
+00:01:33,733 --> 00:01:36,963
+No atlas, confira o tamanho das células
+antes de fatiar.
+
+26
+00:01:36,975 --> 00:01:41,188
+Uma coluna deslocada já faria a orelha
+do gato aparecer no quadro errado.
+
+27
+00:01:42,000 --> 00:01:45,380
+Agora abra a animação. Troque a pose
+parada pela corrida e
+
+28
+00:01:45,392 --> 00:01:48,888
+espelhe o personagem para conferir a
+silhueta do outro lado.
+
+29
+00:01:49,700 --> 00:01:53,555
+Aumentar a taxa de quadros encurta a
+passada. Dá para sentir a
+
+30
+00:01:53,567 --> 00:01:57,421
+diferença na prévia e depois escolher o
+formato de exportação.
+
+31
+00:01:58,233 --> 00:02:02,488
+Para fazer o recorte no código, procure
+newQuad na documentação.
+
+32
+00:02:02,500 --> 00:02:05,821
+Os argumentos e um exemplo de uso
+aparecem juntos.
+
+33
+00:02:06,633 --> 00:02:10,042
+Também dá para testar uma fonte com o
+título real do jogo.
+
+34
+00:02:10,054 --> 00:02:13,521
+Compare os tamanhos antes de gerar as
+letras em uma imagem.
+
+35
+00:02:16,033 --> 00:02:19,087
+Na primeira ladeira, separei os vasos
+das fachadas.
+
+36
+00:02:19,099 --> 00:02:23,355
+Assim posso mudar a decoração sem mexer
+na superfície onde o gato pisa.
+
+37
+00:02:24,167 --> 00:02:27,852
+Escolha um vaso na paleta. Dois toques
+colocam o par no telhado.
+
+38
+00:02:27,864 --> 00:02:30,221
+Desligue a grade para conferir o
+desenho.
+
+39
+00:02:31,033 --> 00:02:33,700
+Já as notas são objetos. Posso conferir
+suas
+
+40
+00:02:33,712 --> 00:02:36,988
+coordenadas no mapa ou abrir a mesma
+fase na aba Cena.
+
+41
+00:02:37,767 --> 00:02:40,659
+Para montar uma composição do zero, crie
+uma cena,
+
+42
+00:02:40,671 --> 00:02:43,855
+adicione um sprite e escolha a arte de
+capa do Batuque.
+
+43
+00:02:44,667 --> 00:02:47,149
+A barra de ferramentas dá acesso ao
+colisor.
+
+44
+00:02:47,161 --> 00:02:50,721
+O comando Gerar mostra o trecho em Lua
+que liga a cena ao jogo.
+
+45
+00:02:51,533 --> 00:02:53,757
+Agora, a resposta à primeira pergunta.
+
+46
+00:02:53,769 --> 00:02:57,288
+Repare na linha de notas que sobe antes
+do telhado seguinte.
+
+47
+00:02:58,067 --> 00:03:01,049
+O arco antecipa o salto. Quando o gato
+toca no tambor,
+
+48
+00:03:01,061 --> 00:03:04,488
+ele ganha altura e segue o caminho que
+as notas já desenharam.
+
+49
+00:03:05,300 --> 00:03:07,328
+O ouvido também orienta o jogador.
+
+50
+00:03:07,340 --> 00:03:10,988
+Aqui eu seleciono o fim da gravação e
+suavizo a saída do som.
+
+51
+00:03:11,800 --> 00:03:15,755
+O som curto confirma a coleta. O grave
+do tambor marca o impulso.
+
+52
+00:03:18,267 --> 00:03:20,085
+Em Maré de Cores, a regra muda.
+
+53
+00:03:20,097 --> 00:03:23,688
+Aqui a gente desenha caminhos para
+reunir os pares no recife.
+
+54
+00:03:24,467 --> 00:03:27,484
+Repare nas diferenças entre o baiacu e o
+mandarim.
+
+55
+00:03:27,496 --> 00:03:32,088
+O formato do corpo e das nadadeiras
+ajuda a localizar os pares, além da cor.
+
+56
+00:03:32,900 --> 00:03:36,658
+O mesmo editor de animações gera a
+sequência para Solar2D.
+
+57
+00:03:36,670 --> 00:03:39,388
+Não é preciso cortar a folha toda de
+novo.
+
+58
+00:03:40,167 --> 00:03:43,760
+Toque num peixe, passe pelas casas
+vizinhas e termine no par.
+
+59
+00:03:43,772 --> 00:03:47,188
+Uma curva bem colocada deixa espaço para
+a próxima trilha.
+
+60
+00:03:47,967 --> 00:03:50,710
+Resolvi primeiro a lateral. Agora sobram
+duas
+
+61
+00:03:50,722 --> 00:03:53,221
+curvas por dentro, e o cardume pode
+sair.
+
+62
+00:03:54,033 --> 00:03:57,981
+No editor de efeitos sonoros, compare a
+bolha com uma predefinição
+
+63
+00:03:57,993 --> 00:04:01,521
+de moeda. Desfaça a troca para recuperar
+o timbre original.
+
+64
+00:04:02,300 --> 00:04:05,624
+A espuma nasce de pequenas partículas.
+Teste uma rajada,
+
+65
+00:04:05,636 --> 00:04:09,555
+arraste o ponto de emissão e compare o
+movimento com outro efeito.
+
+66
+00:04:10,333 --> 00:04:13,699
+Para mudar os próprios pixels da imagem,
+abra um shader.
+
+67
+00:04:13,711 --> 00:04:17,921
+O editor combina o código, a prévia e
+modelos para diferentes motores.
+
+68
+00:04:18,733 --> 00:04:22,205
+Nos recifes maiores, comece pelos
+caminhos mais apertados.
+
+69
+00:04:22,217 --> 00:04:24,788
+Deixe o peixe com mais opções para o
+final.
+
+70
+00:04:27,300 --> 00:04:29,596
+Nosso terceiro jogo é Órbita de Mel.
+
+71
+00:04:29,608 --> 00:04:33,955
+O código agora é escrito em C#, e a
+missão é polinizar três jardins.
+
+72
+00:04:34,767 --> 00:04:37,852
+O fluxo continua familiar. Abra a folha
+de animação,
+
+73
+00:04:37,864 --> 00:04:41,188
+confira as asas e escolha o clipe que
+quer experimentar.
+
+74
+00:04:41,967 --> 00:04:44,896
+Pelo menu de exportação, abra o exemplo
+de MonoGame
+
+75
+00:04:44,908 --> 00:04:47,721
+e veja como o código escolhe a região da
+textura.
+
+76
+00:04:48,533 --> 00:04:52,374
+A abelha acompanha a borda da flor.
+Quando a trajetória fica verde,
+
+77
+00:04:52,386 --> 00:04:55,421
+um toque lança a abelha na direção da
+próxima pétala.
+
+78
+00:04:56,200 --> 00:04:59,221
+O último jardim troca as posições e a
+velocidade.
+
+79
+00:04:59,233 --> 00:05:03,988
+Espere a linha voltar para a flor, solte
+no instante certo e observe o pouso.
+
+80
+00:05:04,800 --> 00:05:06,955
+Doze voos. Três jardins em flor.
+
+81
+00:05:09,433 --> 00:05:12,700
+De volta ao Batuque, o mapa de controles
+reúne teclado,
+
+82
+00:05:12,712 --> 00:05:16,455
+toque e controle físico. Teste uma ação
+antes de salvar o mapa.
+
+83
+00:05:17,267 --> 00:05:21,221
+Na prévia, escolha um celular com câmera
+central. As linhas mostram
+
+84
+00:05:21,233 --> 00:05:25,188
+a área segura. Ative o controle virtual
+e veja quanto espaço sobra.
+
+85
+00:05:26,000 --> 00:05:29,691
+A lista de resoluções permite comparar
+celulares e tablets.
+
+86
+00:05:29,703 --> 00:05:32,955
+Depois, vale repetir o teste no aparelho
+de verdade.
+
+87
+00:05:33,767 --> 00:05:36,768
+Aqui, o preview remoto abriu em outra
+janela local.
+
+88
+00:05:36,780 --> 00:05:39,721
+Para testar no celular, use uma rede de
+confiança.
+
+89
+00:05:40,500 --> 00:05:44,085
+O assistente também tem atalhos locais.
+Aqui pedi uma linha
+
+90
+00:05:44,097 --> 00:05:47,621
+de registro e posso conferir a diferença
+antes de aplicar.
+
+91
+00:05:48,400 --> 00:05:51,093
+Em Problemas, a análise percorre os
+arquivos.
+
+92
+00:05:51,105 --> 00:05:55,121
+Nenhum aviso nesta versão. Agora vamos
+conferir o jogo em execução.
+
+93
+00:05:55,900 --> 00:05:58,632
+Marque a linha onde o estado da partida
+é criado.
+
+94
+00:05:58,644 --> 00:06:01,488
+Ao executar, o programa para ali, antes
+de avançar.
+
+95
+00:06:02,267 --> 00:06:04,653
+Em Depurar, avance uma linha de cada
+vez.
+
+96
+00:06:04,665 --> 00:06:08,688
+Assim dá para acompanhar as variáveis e
+localizar onde o valor mudou.
+
+97
+00:06:09,467 --> 00:06:12,717
+Se o problema aparece durante o
+movimento, abra o Profiler.
+
+98
+00:06:12,729 --> 00:06:16,421
+Compare o tempo de cada quadro, a
+memória e as chamadas de desenho.
+
+99
+00:06:18,933 --> 00:06:22,906
+A aba Comunidade traz modelos e
+bibliotecas. Filtre por nome e
+
+100
+00:06:22,918 --> 00:06:26,955
+leia o exemplo de integração antes de
+instalar uma dependência.
+
+101
+00:06:27,767 --> 00:06:31,190
+Com o Git, guarde um ponto de retorno.
+Selecione as mudanças,
+
+102
+00:06:31,202 --> 00:06:34,288
+escreva o que ficou pronto e confira o
+histórico local.
+
+103
+00:06:35,100 --> 00:06:38,607
+No painel Build, observe quais destinos
+estão disponíveis
+
+104
+00:06:38,619 --> 00:06:42,188
+no aplicativo e quais precisam de um
+servidor configurado.
+
+105
+00:06:43,000 --> 00:06:44,839
+Escolhi o pacote local de LÖVE.
+
+106
+00:06:44,851 --> 00:06:48,421
+A barra terminou e o arquivo já está
+disponível para baixar.
+
+107
+00:06:49,233 --> 00:06:52,319
+Os três projetos estão na descrição.
+Abra um deles,
+
+108
+00:06:52,331 --> 00:06:54,688
+mude uma parte pequena e teste de novo.
+
+109
+00:06:55,500 --> 00:06:58,226
+Se quiser começar do zero, na próxima
+aula vamos
+
+110
+00:06:58,238 --> 00:07:01,021
+transformar o salto do Batuque num jogo
+de ritmo.
+
+111
+00:07:01,800 --> 00:07:05,621
+Separei as imagens, o som e o código em
+quatro etapas. Até lá!

@@ -1,0 +1,27 @@
+{
+  "name": "Órbita de Mel",
+  "framework": "monogame",
+  "version": "1.0.0",
+  "entry": "Game1.cs",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "orientation": "landscape",
+  "settings": {
+    "platform": "DesktopGL",
+    "targetFramework": "net8.0",
+    "namespace": "OrbitaDeMel",
+    "repoGame": "orbita-de-mel"
+  },
+  "dependencies": {},
+  "build": {
+    "exclude": [
+      "bin/**",
+      "obj/**",
+      "builds/**",
+      "ferramentas/**",
+      "README.md"
+    ]
+  }
+}

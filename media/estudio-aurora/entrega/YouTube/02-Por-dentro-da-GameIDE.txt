@@ -1,0 +1,16 @@
+Por dentro da GameIDE | Como fazer jogos 2D com LÖVE, Solar2D e MonoGame
+
+Acompanhe três projetos jogáveis, dos primeiros pixels ao arquivo .love. Veja o mesmo editor de animação com Lua e C#, explore o mapa por camadas e acompanhe o teste das mecânicas.
+
+00:00 Três jogos, três perguntas
+00:21 O projeto por dentro
+01:00 Do primeiro pixel à corrida
+02:14 A ladeira do Batuque
+03:16 Maré de Cores e Solar2D
+04:25 Órbita de Mel e MonoGame
+05:07 Controles, tela e diagnóstico
+06:16 Versões e distribuição
+
+Arte, jogos e trilhas originais do Estúdio Aurora. Narração sintética em português do Brasil com Kokoro.
+
+#GameIDE #GameDev #PixelArt

@@ -1,0 +1,52 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "Content/abelha.atlas.json",
+  "clips": [
+    {
+      "name": "orbitar",
+      "frames": [
+        "orbitar_0",
+        "orbitar_1",
+        "orbitar_2",
+        "orbitar_3",
+        "orbitar_4",
+        "orbitar_5",
+        "orbitar_6",
+        "orbitar_7"
+      ],
+      "fps": 12,
+      "mode": "loop"
+    },
+    {
+      "name": "voar",
+      "frames": [
+        "voar_0",
+        "voar_1",
+        "voar_2",
+        "voar_3",
+        "voar_4",
+        "voar_5",
+        "voar_6",
+        "voar_7"
+      ],
+      "fps": 18,
+      "mode": "loop"
+    },
+    {
+      "name": "festejar",
+      "frames": [
+        "festejar_0",
+        "festejar_1",
+        "festejar_2",
+        "festejar_3",
+        "festejar_4",
+        "festejar_5",
+        "festejar_6",
+        "festejar_7"
+      ],
+      "fps": 12,
+      "mode": "loop"
+    }
+  ]
+}

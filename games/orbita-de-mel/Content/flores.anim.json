@@ -1,0 +1,82 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "Content/flores.atlas.json",
+  "clips": [
+    {
+      "name": "hibisco",
+      "frames": [
+        "hibisco_0",
+        "hibisco_1",
+        "hibisco_2",
+        "hibisco_3",
+        "hibisco_4",
+        "hibisco_5",
+        "hibisco_6",
+        "hibisco_7"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    },
+    {
+      "name": "iris",
+      "frames": [
+        "iris_0",
+        "iris_1",
+        "iris_2",
+        "iris_3",
+        "iris_4",
+        "iris_5",
+        "iris_6",
+        "iris_7"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    },
+    {
+      "name": "lima",
+      "frames": [
+        "lima_0",
+        "lima_1",
+        "lima_2",
+        "lima_3",
+        "lima_4",
+        "lima_5",
+        "lima_6",
+        "lima_7"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    },
+    {
+      "name": "sol",
+      "frames": [
+        "sol_0",
+        "sol_1",
+        "sol_2",
+        "sol_3",
+        "sol_4",
+        "sol_5",
+        "sol_6",
+        "sol_7"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    },
+    {
+      "name": "dormindo",
+      "frames": [
+        "dormindo_0",
+        "dormindo_1",
+        "dormindo_2",
+        "dormindo_3",
+        "dormindo_4",
+        "dormindo_5",
+        "dormindo_6",
+        "dormindo_7"
+      ],
+      "fps": 4,
+      "mode": "loop"
+    }
+  ]
+}

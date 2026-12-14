@@ -1,0 +1,66 @@
+# Três jogos, três perguntas
+t:2.45:8.4|Telhas e Tambores|Como fazer o jogador perceber o próximo salto antes de tocar no tambor?
+m:4.7:9.8|Maré de Cores|Como distinguir dois peixes, mesmo quando a cor não ajuda?
+o:13:17.8|Órbita de Mel|E como mostrar a hora de saltar de um planeta para outro?
+capa|Por dentro da GameIDE|Hoje vamos abrir três jogos na GameIDE e ver como a arte, o código e os testes ajudam a responder essas perguntas.
+# O projeto por dentro
+abrirt|01   /   LÖVE|Começo importando o arquivo de Telhas e Tambores. O gato se chama Batuque e precisa reunir os músicos para o cortejo.
+buscar|Comandos e arquivos|Na lupa, digite parte do nome de um arquivo. Aqui, o ponto de partida é main.lua.
+ajustes|Configurações|O painel de configurações reúne o arquivo de entrada, a resolução e a orientação. Este projeto abre em paisagem.
+extensoes|Extensões|Em Extensões, veja o que está disponível para cada motor. A edição de arte é compartilhada, mas cada um tem seu próprio jeito de executar e exportar.
+tutoriais|Tutoriais|Para conhecer o editor, abra um tutorial. A primeira atividade acontece dentro do próprio arquivo do jogo.
+# Do primeiro pixel à corrida
+icone:0.3:5.3|Pixel art   /   16 × 16|Vamos começar pelo menor desenho. Em Assets, crie uma tela de dezesseis por dezesseis e ligue a simetria horizontal.
+desenhar|Simetria e preenchimento|Desenhe metade do coração. O editor espelha cada traço. Depois, escolha outra cor e preencha a parte de dentro com o balde.
+acervo|Biblioteca de assets|No projeto do Batuque, o filtro separa imagens, animações e mapas. Busque o nome do personagem para encontrar a folha de desenhos.
+pixels|Uma folha, várias poses|Aqui estão todos os movimentos. Cada linha guarda uma ação diferente, como correr, pular e comemorar.
+atlas|Atlas   /   32 × 32|No atlas, confira o tamanho das células antes de fatiar. Uma coluna deslocada já faria a orelha do gato aparecer no quadro errado.
+animar|Clipes de animação|Agora abra a animação. Troque a pose parada pela corrida e espelhe o personagem para conferir a silhueta do outro lado.
+cadencia|Ritmo da passada|Aumentar a taxa de quadros encurta a passada. Dá para sentir a diferença na prévia e depois escolher o formato de exportação.
+docs|Documentação   /   newQuad|Para fazer o recorte no código, procure newQuad na documentação. Os argumentos e um exemplo de uso aparecem juntos.
+tipo|Tipografia|Também dá para testar uma fonte com o título real do jogo. Compare os tamanhos antes de gerar as letras em uma imagem.
+# A ladeira do Batuque
+mapa|Camadas do mapa|Na primeira ladeira, separei os vasos das fachadas. Assim posso mudar a decoração sem mexer na superfície onde o gato pisa.
+pintar|Pincel de tiles|Escolha um vaso na paleta. Dois toques colocam o par no telhado. Desligue a grade para conferir o desenho.
+objetos cenas|Objetos e cenas|Já as notas são objetos. Posso conferir suas coordenadas no mapa ou abrir a mesma fase na aba Cena.
+montar|Uma cena nova|Para montar uma composição do zero, crie uma cena, adicione um sprite e escolha a arte de capa do Batuque.
+colisor|Colisão e código|A barra de ferramentas dá acesso ao colisor. O comando Gerar mostra o trecho em Lua que liga a cena ao jogo.
+executar|Executar|Agora, a resposta à primeira pergunta. Repare na linha de notas que sobe antes do telhado seguinte.
+t:10.2:17.85|O arco das notas|O arco antecipa o salto. Quando o gato toca no tambor, ele ganha altura e segue o caminho que as notas já desenharam.
+onda:0:4.95|Edição de áudio|O ouvido também orienta o jogador. Aqui eu seleciono o fim da gravação e suavizo a saída do som.
+t:21.2:27.3||O som curto confirma a coleta. O grave do tambor marca o impulso.
+# Maré de Cores e Solar2D
+abrirm|02   /   Solar2D|Em Maré de Cores, a regra muda. Aqui a gente desenha caminhos para reunir os pares no recife.
+cardume|Um peixe de cada vez|Repare nas diferenças entre o baiacu e o mandarim. O formato do corpo e das nadadeiras ajuda a localizar os pares, além da cor.
+cardume:5.4:9.77|Exportar para Solar2D|O mesmo editor de animações gera a sequência para Solar2D. Não é preciso cortar a folha toda de novo.
+arrastar:0.4:7.6|Teste por arrasto|Toque num peixe, passe pelas casas vizinhas e termine no par. Uma curva bem colocada deixa espaço para a próxima trilha.
+arrastar:7.6:16|Sem cruzar os caminhos|Resolvi primeiro a lateral. Agora sobram duas curvas por dentro, e o cardume pode sair.
+bolha|Síntese de som|No editor de efeitos sonoros, compare a bolha com uma predefinição de moeda. Desfaça a troca para recuperar o timbre original.
+espuma|Partículas|A espuma nasce de pequenas partículas. Teste uma rajada, arraste o ponto de emissão e compare o movimento com outro efeito.
+shader|Shader   /   Solar2D|Para mudar os próprios pixels da imagem, abra um shader. O editor combina o código, a prévia e modelos para diferentes motores.
+m:16.8:23.8||Nos recifes maiores, comece pelos caminhos mais apertados. Deixe o peixe com mais opções para o final.
+# Órbita de Mel e MonoGame
+abriro|03   /   MonoGame|Nosso terceiro jogo é Órbita de Mel. O código agora é escrito em C#, e a missão é polinizar três jardins.
+abelha|Animação da abelha|O fluxo continua familiar. Abra a folha de animação, confira as asas e escolha o clipe que quer experimentar.
+exemplo:1.1:7.7|Exemplo em C#|Pelo menu de exportação, abra o exemplo de MonoGame e veja como o código escolhe a região da textura.
+o:2.5:9.7|O momento de partir|A abelha acompanha a borda da flor. Quando a trajetória fica verde, um toque lança a abelha na direção da próxima pétala.
+o:23.7:31.45|Três jardins|O último jardim troca as posições e a velocidade. Espere a linha voltar para a flor, solte no instante certo e observe o pouso.
+o:30.1:34.45||Doze voos. Três jardins em flor.
+# Controles, tela e diagnóstico
+controles:0:2.9 testar|Mapa de controles|De volta ao Batuque, o mapa de controles reúne teclado, toque e controle físico. Teste uma ação antes de salvar o mapa.
+aparelho|Moldura do aparelho|Na prévia, escolha um celular com câmera central. As linhas mostram a área segura. Ative o controle virtual e veja quanto espaço sobra.
+gamepad:2.3:5.9|Simulação de resolução|A lista de resoluções permite comparar celulares e tablets. Depois, vale repetir o teste no aparelho de verdade.
+remoto:0:3.5 cliente|Preview remoto|Aqui, o preview remoto abriu em outra janela local. Para testar no celular, use uma rede de confiança.
+assistente|Assistente   /   Modo offline|O assistente também tem atalhos locais. Aqui pedi uma linha de registro e posso conferir a diferença antes de aplicar.
+problemas|Analisar projeto|Em Problemas, a análise percorre os arquivos. Nenhum aviso nesta versão. Agora vamos conferir o jogo em execução.
+debug:0:3.52|Ponto de parada|Marque a linha onde o estado da partida é criado. Ao executar, o programa para ali, antes de avançar.
+seguir|Depurar   /   Por cima|Em Depurar, avance uma linha de cada vez. Assim dá para acompanhar as variáveis e localizar onde o valor mudou.
+perfil|Profiler|Se o problema aparece durante o movimento, abra o Profiler. Compare o tempo de cada quadro, a memória e as chamadas de desenho.
+# Versões e distribuição
+comunidade|Comunidade|A aba Comunidade traz modelos e bibliotecas. Filtre por nome e leia o exemplo de integração antes de instalar uma dependência.
+git commit:0:4.95 linha|Git   /   Histórico local|Com o Git, guarde um ponto de retorno. Selecione as mudanças, escreva o que ficou pronto e confira o histórico local.
+build|Build   /   Alvos|No painel Build, observe quais destinos estão disponíveis no aplicativo e quais precisam de um servidor configurado.
+pacote|Arquivo .love|Escolhi o pacote local de LÖVE. A barra terminou e o arquivo já está disponível para baixar.
+m:26:30 t:30.6:34|Projetos abertos|Os três projetos estão na descrição. Abra um deles, mude uma parte pequena e teste de novo.
+partida:2.9:8.6:full|Próximo vídeo|Se quiser começar do zero, na próxima aula vamos transformar o salto do Batuque num jogo de ritmo.
+fim|Primeiro Compasso|Separei as imagens, o som e o código em quatro etapas. Até lá!

@@ -1,0 +1,5 @@
+settings = {
+    orientation = {default = "landscapeRight", supported = {"landscapeLeft","landscapeRight"}},
+    android = {versionCode = "1"},
+    iphone = {plist = { UIStatusBarHidden = true }}
+}

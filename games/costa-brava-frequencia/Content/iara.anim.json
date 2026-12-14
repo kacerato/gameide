@@ -1,0 +1,72 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "Content/iara.atlas.json",
+  "clips": [
+    {
+      "name": "parado",
+      "frames": [
+        "parado_0",
+        "parado_1",
+        "parado_2",
+        "parado_3",
+        "parado_4",
+        "parado_5"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    },
+    {
+      "name": "correr",
+      "frames": [
+        "correr_0",
+        "correr_1",
+        "correr_2",
+        "correr_3",
+        "correr_4",
+        "correr_5"
+      ],
+      "fps": 11,
+      "mode": "loop"
+    },
+    {
+      "name": "pular",
+      "frames": [
+        "pular_0",
+        "pular_1",
+        "pular_2",
+        "pular_3",
+        "pular_4",
+        "pular_5"
+      ],
+      "fps": 8,
+      "mode": "loop"
+    },
+    {
+      "name": "cabo",
+      "frames": [
+        "cabo_0",
+        "cabo_1",
+        "cabo_2",
+        "cabo_3",
+        "cabo_4",
+        "cabo_5"
+      ],
+      "fps": 7,
+      "mode": "loop"
+    },
+    {
+      "name": "radio",
+      "frames": [
+        "radio_0",
+        "radio_1",
+        "radio_2",
+        "radio_3",
+        "radio_4",
+        "radio_5"
+      ],
+      "fps": 5,
+      "mode": "loop"
+    }
+  ]
+}

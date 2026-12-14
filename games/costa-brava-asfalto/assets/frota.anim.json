@@ -1,0 +1,22 @@
+{
+  "format": "gameide-anim",
+  "version": 1,
+  "atlas": "assets/frota.atlas.json",
+  "clips": [
+    {
+      "name": "modelos",
+      "fps": 2,
+      "frames": [
+        "modelos_0",
+        "modelos_1",
+        "modelos_2",
+        "modelos_3",
+        "modelos_4",
+        "modelos_5",
+        "modelos_6",
+        "modelos_7"
+      ],
+      "mode": "loop"
+    }
+  ]
+}

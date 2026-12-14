@@ -1,0 +1,13 @@
+{
+  "format": "gameide-particles", "version": 1,
+  "texture": "assets/brilho.png", "pixelTexture": true,
+  "maxParticles": 24, "emissionRate": 116, "emitterLifetime": 0.12,
+  "lifetime": [0.4, 0.78], "speed": [54, 155],
+  "direction": -90, "spread": 300,
+  "gravity": {"x": 0, "y": 140},
+  "radialAcceleration": [0,0], "tangentialAcceleration": [0,0],
+  "linearDamping": 0.6, "sizes": [0.58,1.2,0.14], "sizeVariation": 0.4,
+  "rotation": [-25,25], "spin": [-115,115],
+  "colors": ["#fffbe5ff","#ffe67aff","#7bf8df00"],
+  "blend": "alpha", "area": {"distribution":"uniform","dx":8,"dy":8}
+}
