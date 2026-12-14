@@ -14,7 +14,7 @@ export default defineConfig({
   base: './',
   plugins: [previewRelay(), gamesBridge()],
   resolve: { alias: { '@core': resolve(import.meta.dirname, 'src/core') } },
-  server: { host: true, headers: isolation },
+  server: { host: true, headers: isolation, watch: { ignored: ['**/media/**', '**/games/*/builds/**', '**/games/_builds-android/**', '**/src-tauri/target/**'] } },
   preview: { headers: isolation },
   // wasmoon is UMD: let Vite pre-bundle it (CJS interop). Code passes the
   // wasm URL explicitly via 'wasmoon/dist/glue.wasm?url'.
