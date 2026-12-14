@@ -2,7 +2,7 @@ import type { BuildContext, RunnerService } from '../../../core/types';
 import { runnerById } from './catalog';
 import { fingerprint, debugKey, loadKeystore } from './keys';
 import { icns, packAndroid, packDesktop } from './package';
-import { getRunner } from './cache';
+import { downloadAsset, getRunner } from './cache';
 import { replaceExeIcon } from './pe-icon';
 import type { SigningKey } from './sign';
 
@@ -51,6 +51,7 @@ export function runnerService(ctx: Omit<BuildContext, 'runners'>, mirror: string
     icns,
     fetch: (id) => getRunner(id, io),
     exeIcon: replaceExeIcon,
+    download: (url) => downloadAsset(url, io),
     async android(job) {
       const packageId = androidPackage(o.packageId || m.packageId, m.name);
       const versionCode = Math.max(1, Math.floor(Number(o.versionCode) || 1));

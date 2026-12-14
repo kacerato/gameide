@@ -239,28 +239,26 @@ const runnerWindows: BuildTarget = {
 const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `solar2d-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
   label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
-  requirements: ['Nenhum: usa o runner Solar2D 2026.3739 pronto (baixado uma vez)', 'Plugins do build.settings não entram (use o modo Avançado)'],
+  requirements: ['Nenhum: usa o runner Solar2D 2026.3739 pronto (baixado uma vez)', 'Plugins nativos e Lua do build.settings entram; plugins Java/AAR exigem o modo Avançado'],
   options: format === 'apk' ? [ABI_OPTION, ...runnerSignOpts] : runnerSignOpts,
   async build(ctx) {
     if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
     ctx.progress(0.02, 'Lendo o projeto');
-    const files = await projectFiles(ctx.project);
-    await validate(ctx, files);
-    const lua: { name: string; data: Uint8Array }[] = [];
-    const assets: Record<string, Uint8Array> = {};
-    for (const [path, data] of files) {
-      if (path === 'build.settings') continue;
-      if (/\.lua$/i.test(path)) lua.push({ name: carName(path), data });
-      else assets['assets/' + path] = data;
-    }
-    // como o CoronaBuilder: main.lu e config.lu por último
-    const last = (n: string) => n === 'main.lu' ? 1 : n === 'config.lu' ? 2 : 0;
-    lua.sort((a, b) => last(a.name) - last(b.name) || a.name.localeCompare(b.name));
-    assets['assets/resource.car'] = makeCar(lua);
-    ctx.log(`resource.car: ${lua.length} scripts Lua; ${Object.keys(assets).length - 1} arquivos em assets/`);
+    const { files, other } = await splitProject(ctx, false);
     const settings = files.get('build.settings');
     const src = settings ? new TextDecoder().decode(settings) : '';
-    if (/plugins\s*=\s*\{\s*\[/.test(src)) ctx.log('build.settings declara plugins: o runner não os inclui. Use o alvo Android do modo Avançado se o jogo precisar deles.', 'warn');
+    // plugins do build.settings: nativos e Lua entram; Java/AAR precisam do Gradle (modo Avançado)
+    const { pluginFiles } = await import('./plugins');
+    const plugins = await pluginFiles(ctx, src);
+    for (const s of plugins.skipped) ctx.log(`Plugin não incluído: ${s}. O require dele vai falhar no aparelho; use o alvo Android do modo Avançado (CoronaBuilder).`, 'warn');
+    const lua: { name: string; data: Uint8Array }[] = [...plugins.lua];
+    for (const [path, data] of files) if (path !== 'build.settings' && /\.lua$/i.test(path)) lua.push({ name: carName(path), data });
+    const last = (n: string) => n === 'main.lu' ? 1 : n === 'config.lu' ? 2 : 0;
+    lua.sort((a, b) => last(a.name) - last(b.name) || a.name.localeCompare(b.name));
+    const assets: Record<string, Uint8Array> = { ...plugins.libs };
+    for (const [p, d] of Object.entries(other)) assets['assets/' + p] = d;
+    assets['assets/resource.car'] = makeCar(lua);
+    ctx.log(`resource.car: ${lua.length} scripts Lua; ${Object.keys(other).length} arquivos em assets/`);
     const orientation = settingsOrientation(src);
     const art = await ctx.runners.android({
       runner: `solar2d-android-${format}`, files: assets, orientation,

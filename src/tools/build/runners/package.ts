@@ -60,6 +60,7 @@ export async function packAndroid(job: AndroidJob, io: RunnerIO): Promise<BuildA
   if (job.abi && !aab) {
     if (!abis.includes(job.abi)) throw new Error(`O runner não tem bibliotecas para ${job.abi}. Disponíveis: ${abis.join(', ')}`);
     entries = entries.filter((e) => !/^lib\/[^/]+\//.test(e.name) || e.name.startsWith(`lib/${job.abi}/`));
+    for (const k of [...add.keys()]) if (/^lib\/[^/]+\//.test(k) && !k.startsWith(`lib/${job.abi}/`)) add.delete(k);
     io.log(`APK menor: só ${job.abi} (o runner traz ${abis.join(', ')})`);
   } else io.log(`Processadores (ABIs): ${abis.join(', ')}${aab ? '' : ' (APK universal)'}`);
 

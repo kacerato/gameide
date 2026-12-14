@@ -383,6 +383,8 @@ export interface RunnerService {
   icon(): Promise<Blob | null>;
   /** bytes de um runner do catálogo (baixado uma vez, conferido e guardado em cache) */
   fetch(id: string): Promise<Uint8Array>;
+  /** baixa (com cache) um asset de release do GitHub, ex.: plugin do Solar2D */
+  download(url: string): Promise<Uint8Array>;
   /** troca o ícone de um .exe (recurso PE) pela imagem */
   exeIcon(exe: Uint8Array, image: Blob): Promise<Uint8Array>;
   /** .icns (macOS) a partir de uma imagem */

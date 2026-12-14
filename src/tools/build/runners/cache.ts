@@ -132,3 +132,31 @@ export async function importRunner(file: Blob): Promise<RunnerInfo> {
   await store(r, data);
   return r;
 }
+
+/**
+ * Download de um asset de release do GitHub (ex.: plugins do Solar2D), com cache por URL.
+ * Mesmas rotas dos runners: app nativo, proxy do servidor de desenvolvimento, URL direta.
+ */
+export async function downloadAsset(url: string, io: RunnerIO): Promise<Uint8Array> {
+  const m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/releases\/download\/([\w.-]+)\/([\w.-]+)$/.exec(url);
+  if (!m) throw new Error(`Só assets de releases do GitHub podem ser baixados: ${url}`);
+  const key = 'url:' + url;
+  const hit = await tx<Blob | undefined>('readonly', (s) => s.get(key)).catch(() => undefined);
+  if (hit) return new Uint8Array(await hit.arrayBuffer());
+  const tries: [string, () => Promise<Uint8Array>][] = [];
+  if (isTauri()) tries.push(['app nativo', async () => {
+    const { invoke } = await import('@tauri-apps/api/core');
+    return new Uint8Array(await invoke<ArrayBuffer>('http_download', { url }));
+  }]);
+  if (location.protocol.startsWith('http')) tries.push(['servidor local', () => fetchBytes(new URL(`_gameide/gh/${m[1]}/${m[2]}/${m[3]}/${m[4]}`, location.href).href, () => {}, io.signal)]);
+  tries.push(['GitHub', () => fetchBytes(url, () => {}, io.signal)]);
+  const errors: string[] = [];
+  for (const [label, run] of tries) {
+    try {
+      const data = await run();
+      await tx('readwrite', (s) => s.put(new Blob([data as BlobPart]), key)).catch(() => {});
+      return data;
+    } catch (e) { errors.push(`${label}: ${(e as Error).message}`); }
+  }
+  throw new Error(`Não foi possível baixar ${url}\n${errors.join('\n')}`);
+}
