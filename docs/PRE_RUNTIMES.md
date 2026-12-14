@@ -2,48 +2,47 @@
 
 O modo **Rápido** do painel Build gera o pacote final do jogo dentro da própria IDE,
 no navegador, no app desktop ou no APK da IDE no celular. Não precisa de Gradle,
-CoronaBuilder, .NET nem de servidor de build. O servidor e as ferramentas locais
-continuam disponíveis no grupo **Avançado** do mesmo painel.
+CoronaBuilder, .NET SDK nem de servidor de build. O servidor e as ferramentas locais
+continuam no grupo **Avançado** do mesmo painel.
 
 Um **runner** é o motor já compilado para uma plataforma, com um jogo de exemplo no
 lugar do jogo real. Para exportar, a IDE:
 
 1. baixa o runner uma vez (Release [`runners-v1`](https://github.com/kacerato/gameide/releases/tag/runners-v1)),
    confere tamanho e SHA-256 e guarda no IndexedDB;
-2. empacota o jogo (`.love` no LÖVE, `resource.car` + `assets/` no Solar2D);
+2. empacota o jogo (LÖVE: arquivos do jogo; Solar2D: `resource.car` + assets; MonoGame: `game.dll`
+   compilado na própria IDE + assets);
 3. injeta o jogo no APK/AAB/ZIP do runner sem recomprimir o resto;
-4. ajusta o manifesto: pacote, nome, versão, versionCode, minSdk, orientação e ícone;
+4. ajusta o manifesto (pacote, nome, versão, versionCode, minSdk, orientação) e o ícone (Android, `.exe`, `.icns`);
 5. realinha o APK e assina (v1 + v2) em TypeScript, sem `apksigner`.
 
 ## Situação por motor e plataforma
 
-| Motor | Plataforma | Formato | Situação |
-|---|---|---|---|
-| LÖVE 11.5 | Android | APK | pronto, verificado com `apksigner` (v1+v2) |
-| LÖVE 11.5 | Android | AAB | pronto, validado com `bundletool validate` e `jarsigner` |
-| LÖVE 11.5 | Windows | .exe fundido (zip com DLLs) | pronto, o .exe abre o jogo no Windows |
-| LÖVE 11.5 | Linux x86_64 | tar.gz (AppImage + .love + lançador) | pronto, não testado em Linux real |
-| LÖVE 11.5 | macOS | .app (zip) | pronto, não testado em Mac; sem assinatura Apple |
-| Solar2D 2026.3739 | Android | APK | pronto, verificado com `apksigner` (v1+v2) |
-| Solar2D 2026.3739 | Android | AAB | pronto, validado com `bundletool validate` e `jarsigner` |
-| Solar2D | Windows/macOS/Linux/HTML5 | | sem runner (ver limites) |
-| MonoGame | todas | | sem runner (ver a seção MonoGame) |
+"Testado" quer dizer: exportado pela IDE no navegador e aberto de verdade (tela do jogo capturada).
+
+| Motor | Android APK | Android AAB | Windows | Linux x86_64 | macOS |
+|---|---|---|---|---|---|
+| LÖVE 11.5 | testado: `apksigner` v1+v2 e aberto no Android 14 (x86_64) | testado: `bundletool` valida, gera o APK universal e ele abre no Android 14 | testado: `.exe` fundido abre, ícone do jogo | testado: AppImage + `.love` no Ubuntu 24.04 (WSLg) | gerado, sem teste (ver "Impossível aqui") |
+| Solar2D 2026.3739 | testado: `apksigner` e aberto no Android 14; plugins nativos testados | testado: `bundletool` valida, gera o APK universal e ele abre | testado: `.exe` Win32 abre, ícone do jogo | testado: template oficial 2024.3711 no Ubuntu 24.04 (WSLg) | gerado, sem teste (ver "Impossível aqui") |
+| MonoGame 3.8.2 | testado: Guardiões do Moinho e Coroa de Ferrugem abertos no Android 14 | testado: `bundletool` valida, gera o APK universal e ele abre | testado: os dois jogos abrem | testado: Guardiões no Ubuntu 24.04 (WSLg) | gerado, sem teste (ver "Impossível aqui") |
+
+O celular de teste (Xiaomi, ARM) ficou fora do adb durante este trabalho; os APKs foram abertos
+num emulador Android 14 x86_64. Os APKs são universais (ABIs abaixo), então o mesmo arquivo roda em ARM.
 
 ## Processadores (ABIs)
 
-O APK é **universal** por padrão: leva as bibliotecas nativas de todas as ABIs do runner e
-roda em celulares de 64 e de 32 bits. A opção **APK menor (só um tipo de processador)** do alvo
-APK remove as outras pastas `lib/<abi>/` antes de assinar. O AAB sempre leva todas, e a Play
-Store entrega a cada aparelho só a sua.
+O APK é **universal** por padrão e roda em celulares de 64 e de 32 bits. A opção
+**APK menor (só um tipo de processador)** remove as outras pastas `lib/<abi>/` antes de assinar
+(inclusive as de plugins). O AAB sempre leva todas.
 
 | Runner | ABIs |
 |---|---|
 | LÖVE 11.5 (`love-11.5-android-r2`) | arm64-v8a, armeabi-v7a, x86, x86_64 |
 | Solar2D 2026.3739 | arm64-v8a, armeabi-v7a, x86, x86_64 |
+| MonoGame 3.8.2 (`monogame-3.8.2-android-r2`) | arm64-v8a, armeabi-v7a, x86, x86_64 |
 
-O love-android publica só ARM no release; o runner `-r2` liga x86 e x86_64 no `abiFilters`
-(o LuaJIT dele já traz essas ABIs). Os arquivos sem `-r2` na Release são a primeira versão,
-só ARM, mantidos para builds antigos da IDE.
+O love-android publica só ARM no release; o runner `-r2` liga x86 e x86_64 no `abiFilters`.
+Arquivos sem `-r2` na Release são versões anteriores, mantidos para builds antigos da IDE.
 
 ## Desenho
 
@@ -51,126 +50,105 @@ Código em `src/tools/build/runners/`:
 
 | Arquivo | Papel |
 |---|---|
-| `catalog.ts` | lista dos runners: arquivo, tamanho, SHA-256, pacote do runner, PNGs do ícone, licença |
-| `cache.ts` | download, conferência do checksum, cache no IndexedDB e importação manual |
-| `zip.ts` | leitura/escrita de zip copiando os dados comprimidos como estão; alinha entradas STORE (4 bytes, `.so` em 16 KiB); preserva atributos Unix e links simbólicos |
-| `axml.ts` | edição do `AndroidManifest.xml` binário (AXML) do APK |
-| `protoxml.ts` | edição do manifesto em protobuf do AAB (`base/manifest/AndroidManifest.xml`) |
-| `sign.ts` | assinatura v1 (JAR: MANIFEST.MF, .SF, PKCS#7) e v2 (APK Signing Block), RSA PKCS#1 v1.5 + SHA-256 com WebCrypto |
-| `keys.ts` | keystore PKCS#12 (inclui o `.jks` moderno do keytool), JKS antigo, ou chave de depuração gerada uma vez e guardada no cofre de segredos |
-| `package.ts` | monta APK/AAB e pacotes desktop (zip/tar.gz), redimensiona o ícone, gera `.icns` |
+| `catalog.ts` | runners: arquivo, tamanho, SHA-256, pacote do runner, PNGs do ícone, licença |
+| `cache.ts` | download, checksum, cache no IndexedDB, importação manual; `downloadAsset` para plugins |
+| `zip.ts` | zip copiando os dados comprimidos como estão; alinha entradas STORE (4 bytes, `.so` em 16 KiB); preserva atributos Unix e links simbólicos |
+| `axml.ts` / `protoxml.ts` | manifesto binário do APK (AXML) e em protobuf do AAB |
+| `sign.ts` | assinatura v1 (JAR, PKCS#7) e v2 (APK Signing Block), RSA PKCS#1 v1.5 + SHA-256 com WebCrypto |
+| `keys.ts` | PKCS#12 (inclui `.jks` moderno), JKS antigo ou chave de depuração da instalação |
+| `pe-icon.ts` | troca o ícone de um `.exe`: reconstrói `RT_ICON`/`RT_GROUP_ICON` numa seção nova |
+| `package.ts` | monta APK/AAB e pacotes desktop (zip/tar.gz), ícones e `.icns` |
 | `index.ts` | `RunnerService` entregue aos alvos em `BuildContext.runners` |
 
 Contrato no core (`src/core/types.ts`, retrocompatível): `BuildContext.runners?: RunnerService`
-e `BuildTarget.tier?: 'fast' | 'advanced'`. As extensões só descrevem o que vai no pacote:
+e `BuildTarget.tier?: 'fast' | 'advanced'`. As extensões só descrevem o que vai no pacote.
 
-```ts
-await ctx.runners.android({ runner: 'love-android-apk', files: { 'assets/game.love': love } });
-```
+### Manifesto e assinatura
+- **Pacote**: toda string que começa com o ID do runner (`org.gameide.runner.*`) é trocada, inclusive
+  `authorities` de providers. Strings novas entram no fim do pool; nenhum índice existente muda.
+- **Nome**: `android:label` do app e da activity principal vira texto literal.
+- **Versão**: `versionCode`, `versionName`; `minSdkVersion` só sobe (padrão 21; o host .NET já pede 23).
+- **APK**: v1 + v2. Sem keystore, chave de depuração da instalação (guardada no cofre, para atualizar por cima).
+- **AAB**: assinatura JAR, a que a Play Console pede para a chave de upload.
 
-O serviço lê das opções do build o nome, o ID do pacote, a versão, o versionCode, o ícone e a keystore.
-
-### Manifesto
-- **Pacote**: toda string que começa com o ID do runner (`org.gameide.runner.love`,
-  `org.gameide.runner.solar2d`) é trocada, inclusive `authorities` de providers e permissões
-  dinâmicas. As strings novas entram no fim do pool, então nenhum índice existente muda.
-- **Nome**: `android:label` do `<application>` e da activity principal vira texto literal.
-- **Versão**: `versionCode`, `versionName` e `minSdkVersion` (padrão 21; mínimo 18, ver limites).
-- **Orientação**: `screenOrientation` da activity; no Solar2D também o meta-data `requestedDefaultOrientation`.
-- **Ícone**: os PNGs do ícone listados no catálogo são substituídos pelo ícone do jogo
-  redimensionado (vizinho mais próximo ao ampliar, para pixel art).
-
-### Assinatura
-- APK: v1 + v2. Sem keystore, a IDE usa uma chave de depuração própria da instalação
-  (RSA 2048, 30 anos), guardada no cofre de segredos para que as atualizações instalem por cima.
-- AAB: assinatura JAR (como o `jarsigner`), que é o que a Play Console pede para a chave de upload.
-- Keystores aceitas: PKCS#12 (`.p12`, `.pfx` e `.jks` criados pelo keytool moderno) e JKS antigo.
-  JCEKS não é aceito.
-
-### Download dos runners
-Os downloads de Release do GitHub não mandam cabeçalhos CORS, então o navegador não consegue
-baixá-los direto. A IDE tenta, nesta ordem:
-1. app nativo (Tauri): comando Rust `http_download` (`src-tauri/src/http.rs`, só HTTPS em hosts do GitHub);
-2. espelho em `build.runnersMirror` (qualquer URL que sirva os mesmos arquivos com CORS);
-3. proxy do servidor de desenvolvimento: `/_gameide/runners/<tag>/<arquivo>` (`scripts/runner-proxy.ts`);
-4. a URL da Release, caso o GitHub passe a mandar CORS.
-
-Se nada funcionar, **Build > Runners > Importar arquivo** aceita o arquivo baixado à mão; ele é
-identificado pelo SHA-256. Cada versão do runner tem sua própria chave no cache.
+### Download
+O GitHub não manda CORS nos downloads de Release. A IDE tenta: comando Rust `http_download` (app
+nativo), espelho em `build.runnersMirror`, proxy do servidor de desenvolvimento
+(`/_gameide/runners/...` e `/_gameide/gh/...`, em `scripts/runner-proxy.ts`), e a URL direta.
+Sem rede: **Build > Runners > Importar arquivo**, identificado pelo SHA-256.
 
 ## LÖVE
-
-- **Android**: love-android 11.5 (4 ABIs), sabor `embedNoRecord`, compilado com `assets/game.love`
-  de exemplo e pacote `org.gameide.runner.love`. O love-android lê `assets/game.love` direto do
-  APK (o arquivo vai sem compressão). Recursos com nomes encurtados pelo AGP; o catálogo
-  guarda onde fica o ícone (`drawable/love`).
-- **Windows**: o zip oficial `love-11.5-win64.zip`. O executável é `love.exe` com o `.love`
-  concatenado no fim (o LÖVE procura o jogo no próprio executável), ao lado das DLLs.
-- **Linux**: o AppImage oficial, com `game.love` ao lado e um script lançador. Fundir o jogo
-  dentro do AppImage exigiria regravar o squashfs; não vale o custo.
-- **macOS**: o `love.app` oficial renomeado, com `game.love` em `Contents/Resources`,
-  `Info.plist` ajustado (ID, nome, versão; sem associação com arquivos `.love`, como manda a
-  wiki do LÖVE) e, com ícone, um `.icns` novo.
+- **Android**: love-android 11.5 (`embedNoRecord`). O jogo vai **solto em `assets/`**: o sabor embed
+  do love-android 11.5 só copia `assets/game.love` quando o jogo chega por intent, então no
+  lançamento normal ele monta a pasta `assets/` (é o formato que funciona).
+- **Windows**: `love.exe` + `.love` concatenados, com o ícone do jogo no recurso PE.
+- **Linux**: AppImage oficial + `game.love` + lançador.
+- **macOS**: `love.app` oficial com `game.love`, `Info.plist` ajustado e `.icns` do jogo.
 
 ## Solar2D
+- `resource.car` gerado pela IDE (`src/extensions/solar2d/car.ts`, idêntico byte a byte ao do
+  CoronaBuilder para os mesmos dados). Os scripts vão como **código-fonte Lua** (o Lua do Solar2D
+  inclui o parser); no desktop o `build.settings` também entra no `.car`, como o Simulator faz.
+- **Android**: template 2026.3739. **Windows**: template Win32 do Simulator 2026.3739.
+- **Linux**: o template 2026.3739 vem **vazio** (`linuxtemplate_x64.tgz` com 0 byte no `.msi` e no `.dmg`
+  oficiais); o último publicado é o do snap 2024.3711, usado aqui com SDL2, OpenSSL 1.1, libjpeg8,
+  OpenAL e sndio do mesmo snap em `lib/` (o binário foi feito para Ubuntu 20.04). Usa o `libcurl.so.4`
+  do sistema.
+- **macOS**: `OSXAppTemplate.zip` de dentro do `.dmg` 2026.3739; o jogo vai em `Contents/Resources/Corona/`.
+- **Plugins** (`build.settings`): a IDE consulta `plugins.solar2d.com/plugins.json`, baixa o pacote
+  Android de cada plugin (com cache) e põe as bibliotecas nativas em `lib/<abi>/` e os scripts Lua no
+  `.car`. Testado com `plugin.utf8` e `plugin.zip`.
 
-- **Android**: template oficial do Solar2D 2026.3739 gerado pelo CoronaBuilder com um
-  `main.lua` de exemplo e pacote `org.gameide.runner.solar2d`.
-- O `resource.car` é gerado pela IDE (`src/extensions/solar2d/car.ts`); o formato foi
-  conferido byte a byte contra um `.car` do CoronaBuilder. Os scripts vão como
-  **código-fonte Lua**, não como bytecode: o `liblua.so` do runner inclui o parser, e
-  `luaL_loadbuffer` aceita texto. Os outros arquivos do projeto vão em `assets/`.
+## MonoGame
+- **Compilador na IDE**: Roslyn 4.14 em WebAssembly (runtime .NET 8 browser-wasm), runner
+  `monogame-compiler` (8,4 MB, baixado na primeira exportação e guardado em cache; nunca entra no
+  bundle principal). Roda num Web Worker e compila os `.cs` contra os assemblies de referência do
+  net8.0 e o `MonoGame.Framework` 3.8.2. Os erros vão para o painel **Problemas** com arquivo e linha.
+  Fonte: `native/monogame-runner/compiler/`.
+- **Hosts**: `native/monogame-runner/` (DesktopGL win-x64, linux-x64 e osx-x64 self-contained; Android
+  net8.0-android sem AOT e sem corte da BCL). Carregam `game.dll`, acham a classe que herda de `Game`
+  e a executam.
+- **Conteúdo sem MGCB**: o host troca o `ContentManager` por um que, sem `.xnb`, carrega o original:
+  PNG/JPG/BMP/GIF (`Texture2D`, com color key e alfa pré-multiplicado como o TextureProcessor), WAV
+  (`SoundEffect`), OGG/MP3/WAV (`Song`). Os `.spritefont` são rasterizados pela IDE na exportação
+  (Canvas, 96 dpi) num atlas PNG + JSON que o host transforma em `SpriteFont`. Testado com textura,
+  fonte com acentos e som, no Windows e no Android.
+- Tempo de compilação medido: 21 arquivos (Guardiões do Moinho) em 7,3 s na primeira compilação e
+  3 s nas seguintes, no navegador desktop. `game.dll` de ~95 KB.
 
-## MonoGame: o que é viável
+## Limites que continuam (com o motivo)
 
-Um jogo MonoGame é C# compilado. Um runner precisa receber esse código de algum jeito:
+| Limite | Por quê |
+|---|---|
+| Plugins **Java/AAR** do Solar2D (ex.: `plugin.notifications.v2`) | O pacote traz `.aar` + `corona.gradle`: precisa compilar bytecode JVM para dex (`d8`) e mesclar recursos e manifesto (`aapt2`). Essas ferramentas só existem para JVM/nativo. A IDE avisa o nome do plugin e indica o modo Avançado. |
+| Efeitos `.fx` e modelos 3D do MGCB | Compilar shaders exige o MGFX (ferramenta nativa do MonoGame com compilador HLSL); modelos exigem o importador Assimp. A IDE lista os itens e avisa. |
+| Reflexão em tipos do jogo por nome de assembly | O jogo vira `game.dll` (nome do assembly vem do `.csproj`); `Type.GetType("X, OutroNome")` com nome fixo falha. |
+| APK MonoGame ~36 MB | O host leva a BCL inteira (o jogo pode usar qualquer API) e 4 ABIs. A opção "APK menor" reduz. |
+| Permissões Android fixas | Vêm do runner (LÖVE: INTERNET, VIBRATE, BLUETOOTH; Solar2D: INTERNET, VIBRATE; MonoGame: VIBRATE). Mudar exige refazer o runner. |
+| Código Lua visível no Solar2D | Os scripts vão como texto no `.car` (o LÖVE sempre foi assim). |
 
-1. **Host pré-compilado + assembly do jogo** (o caminho com desempenho real). Um host
-   DesktopGL ou Android com MonoGame carregaria `game.dll` com `Assembly.Load`. Funciona em
-   Windows, Linux, macOS e Android em modo JIT (o iOS proíbe JIT). O problema é produzir o
-   `game.dll` sem toolchain: seria preciso o Roslyn rodando em WebAssembly dentro da IDE
-   (dezenas de MB de runtime .NET + compilador) e trocar o pipeline de conteúdo (`.mgcb` → `.xnb`,
-   que depende de ferramentas nativas) por carregamento direto de PNG/WAV. Possível, mas é um
-   projeto à parte.
-2. **Interpretador C# da IDE** (`src/extensions/monogame/runtime/csharp/`) dentro de um runner
-   WebView (APK com WebView, ou shell desktop). Não precisa compilar nada: o runner seria o
-   próprio preview web empacotado. Porém roda o subconjunto de C# e da API MonoGame que o
-   interpretador cobre, com desempenho de interpretador. Serve para protótipos e game jams,
-   não para um jogo MonoGame completo.
-
-Nesta versão não há runner MonoGame. Os alvos MonoGame continuam no modo Avançado
-(`dotnet publish` local ou servidor). Recomendação: fazer primeiro a opção 2 como "player"
-de protótipos, e avaliar a opção 1 quando houver Roslyn/wasm estável no app.
-
-## Limites conhecidos
-
-- **minSdk 18 ou mais**: a assinatura v1 usa SHA-256, que o Android só aceita a partir da API 18.
-  O padrão é 21.
-- **Plugins do Solar2D** declarados no `build.settings` não entram no runner. Use o modo Avançado.
-- **Permissões** são as do runner: LÖVE (INTERNET, VIBRATE, BLUETOOTH, WRITE_EXTERNAL_STORAGE até a API 18)
-  e Solar2D (INTERNET, VIBRATE). Não há como acrescentar permissões sem refazer o runner.
-- **Ícone do .exe** continua o do LÖVE (trocar exige editar recursos PE).
-- **macOS**: sem assinatura nem notarização Apple. No Mac: Ctrl+clique > Abrir, ou `xattr -cr`.
-- **Linux**: o AppImage precisa de FUSE, ou `APPIMAGE_EXTRACT_AND_RUN=1`.
-- **Solar2D desktop/HTML5**: o template Linux desta instalação veio vazio, e o Win32/macOS dependem do
-  fluxo de build do Simulator. O HTML5 tem template (`webtemplate.zip`) e é o próximo candidato.
-- **Código Lua visível**: no Solar2D os scripts vão como texto no `resource.car` (no LÖVE o `.love`
-  sempre foi texto).
-- **APK da IDE no celular**: o comando `http_download` precisa de um novo build do APK da IDE.
-  Até lá, no celular, use **Build > Runners > Importar arquivo** com o arquivo baixado da Release.
+### Impossível aqui
+- **Testar os pacotes macOS**: não há Mac nesta máquina, e a licença do macOS só permite rodá-lo
+  (inclusive em máquina virtual) em hardware Apple. Os `.app` são montados com os templates oficiais
+  (LÖVE e Solar2D, que já vêm assinados) e com o host .NET osx-x64 (MonoGame).
+- **Assinatura e notarização Apple**: exigem conta Apple Developer paga e as ferramentas da Apple
+  (`codesign`, `notarytool`). Sem isso o usuário abre com Ctrl+clique > Abrir. No MonoGame o host é
+  x64 de propósito: código x86_64 roda sem assinatura (nativo nos Macs Intel e pelo Rosetta 2 nos
+  Apple Silicon), enquanto um executável arm64 sem assinatura é bloqueado pelo sistema.
 
 ## Licenças dos runners
 
 | Runner | Licença | Componentes |
 |---|---|---|
-| LÖVE 11.5 (todos) | zlib/libpng | LuaJIT (MIT), SDL2 (zlib), OpenAL Soft (LGPL 2.1, biblioteca dinâmica separada), mpg123 (LGPL 2.1, dinâmica), FreeType (FTL), libmodplug (domínio público), Box2D (zlib), PhysFS (zlib) |
+| LÖVE 11.5 | zlib/libpng | LuaJIT (MIT), SDL2 (zlib), OpenAL Soft e mpg123 (LGPL 2.1, bibliotecas dinâmicas separadas), FreeType (FTL), Box2D, PhysFS (zlib) |
 | love-android 11.5 | zlib | + AndroidX (Apache 2.0) |
-| Solar2D 2026.3739 | MIT | Lua 5.1 (MIT), OpenAL Soft (LGPL 2.1, `libopenal.so` separada), mpg123 (LGPL 2.1, `libmpg123.so`), AndroidX (Apache 2.0) |
+| Solar2D | MIT | Lua 5.1 (MIT), OpenAL Soft e mpg123 (LGPL 2.1, separadas); Linux: SDL2 (zlib), OpenSSL 1.1 (OpenSSL/SSLeay), libjpeg-turbo (IJG/BSD), sndio (ISC) |
+| MonoGame 3.8.2 | Ms-PL | .NET 8 (MIT), SDL2 (zlib), OpenAL Soft (LGPL 2.1, separada) |
+| Compilador C# | MIT | Roslyn (Microsoft.CodeAnalysis, MIT), runtime .NET 8 browser-wasm (MIT) |
 
-As bibliotecas LGPL ficam como `.so`/`.dll` separadas dentro do pacote, o que permite trocá-las,
-como a LGPL pede. Os textos de licença do LÖVE vão no pacote Windows (`license.txt`) e no `.app`.
+As bibliotecas LGPL ficam como `.so`/`.dll`/`.dylib` separadas, o que permite trocá-las, como a LGPL pede.
 
 ## Como regenerar os runners
 
-Ver `scripts/runners/README.md`. Ao publicar uma versão nova: nova tag (`runners-v2`),
-`RUNNER_TAG` e os SHA-256/tamanhos em `catalog.ts`.
+Ver `scripts/runners/README.md`. Ao trocar um arquivo, publique com nome novo (sufixo `-rN`) e
+atualize `size`/`sha256` em `catalog.ts`: builds antigos da IDE continuam apontando para os antigos.
