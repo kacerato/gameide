@@ -95,6 +95,8 @@ export function renderDoc(d: ApiDoc | string): HTMLElement {
 const KIND_TYPE: Record<string, string> = { function: 'function', method: 'method', variable: 'variable', constant: 'constant', class: 'class', module: 'namespace', property: 'property', keyword: 'keyword', snippet: 'text', event: 'function', enum: 'enum', type: 'type', field: 'property' };
 
 /** savedText is LF-normalized (CodeMirror's doc always is); eol is the file's original line ending, restored on save */
+const touchDevice = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+
 interface FileState { path: string; state: EditorState; savedText: string; language: string; scroll?: number; eol: '\n' | '\r\n' }
 const eolOf = (t: string): '\n' | '\r\n' => (/\r\n/.test(t) ? '\r\n' : '\n');
 const lf = (t: string) => t.replace(/\r\n?/g, '\n');
@@ -123,7 +125,12 @@ export class CodeEditor {
       const file = this.current;
       if (!file || pos == null || !v.state.wordAt(pos)) return;
       const doc = await langFacade.hover(this.language(), {file, text:v.state.doc.toString(), offset:pos, project:project.context()});
-      if (doc && file === this.current && parent.offsetWidth) sheet('Documentação').body.append(renderDoc(doc));
+      if (doc && file === this.current && parent.offsetWidth) {
+        // no toque, a folha substitui a seleção nativa do Android (sem alças de seleção junto)
+        getSelection()?.removeAllRanges();
+        v.dispatch({ selection: { anchor: pos } });
+        sheet('Documentação').body.append(renderDoc(doc));
+      }
     });
     events.on('debug:breakpoints', () => this.refreshBreakpoints());
     events.on('debug:state', () => this.refreshExecLine());
@@ -219,7 +226,8 @@ export class CodeEditor {
         }],
       }),
       tooltips({tooltipSpace: view => view.dom.getBoundingClientRect()}),
-      hoverTooltip(async (view, pos) => {
+      // telas de toque usam a folha do toque longo; o balão de hover duplicaria a documentação
+      touchDevice ? [] : hoverTooltip(async (view, pos) => {
         const d = await langFacade.hover(language, { file: path, text: view.state.doc.toString(), offset: pos, project: project.context() });
         if (!d) return null;
         return { pos, above: true, create: () => ({ dom: renderDoc(d) }) };

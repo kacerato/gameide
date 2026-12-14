@@ -120,16 +120,32 @@ export const previewPanel: PanelContribution = {
       fitDevice();
     };
 
+    /*
+     * Fullscreen: the Fullscreen API when the platform allows it; otherwise
+     * (Android WebView, iOS) the stage covers the whole app with CSS and a
+     * floating button exits. Either way fitDevice() re-measures the stage.
+     */
+    const exitBtn = h('button', { class: 'pv-exit-full tb-btn', title: 'Sair da tela cheia', 'aria-label': 'Sair da tela cheia', onclick: () => void fullscreen() }, icon('close'));
+    stage.append(exitBtn);
+    const setPseudo = (on: boolean) => {
+      stage.classList.toggle('pv-pseudo-full', on);
+      document.documentElement.classList.toggle('pv-pseudo-full-on', on);
+      requestAnimationFrame(fitDevice);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && stage.classList.contains('pv-pseudo-full')) setPseudo(false); };
+    addEventListener('keydown', onKey);
     const fullscreen = async () => {
-      const target = stage as any;
+      if (stage.classList.contains('pv-pseudo-full')) { setPseudo(false); return; }
+      if (document.fullscreenElement) { await document.exitFullscreen().catch(() => {}); requestAnimationFrame(fitDevice); return; }
       try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else {
-          await target.requestFullscreen?.({ navigationUI: 'hide' });
-          const r = preview.effectiveResolution();
-          await (screen.orientation as any)?.lock?.(r.width > r.height ? 'landscape' : 'portrait').catch(() => {});
-        }
-      } catch { ctx.notify.warn('Tela cheia indisponível neste dispositivo'); }
+        if (!document.fullscreenEnabled || !(stage as any).requestFullscreen) throw new Error('sem API');
+        await (stage as any).requestFullscreen({ navigationUI: 'hide' });
+      } catch {
+        setPseudo(true);
+      }
+      const r = preview.effectiveResolution();
+      await (screen.orientation as any)?.lock?.(r.width > r.height ? 'landscape' : 'portrait').catch(() => {});
+      requestAnimationFrame(fitDevice);
     };
 
     const info = async () => {
@@ -219,6 +235,7 @@ export const previewPanel: PanelContribution = {
     return { dispose: () => {
       toolbarObserver.disconnect();
       stageObserver.disconnect();
+      removeEventListener('keydown', onKey);
       subs.forEach(s => s.dispose());
     } };
   },

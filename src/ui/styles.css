@@ -193,3 +193,8 @@ label.radio small { display: block; color: var(--muted); }
 
 /* breakpoint gutter: bigger touch target on phones */
 @media (pointer: coarse) { .cm-bp-gutter { width: 26px; } .cm-bp-gutter .cm-gutterElement { padding-left: 6px; } }
+
+/* preview: tela cheia por CSS quando a Fullscreen API não existe (WebView Android/iOS) */
+.pv-stage.pv-pseudo-full { position: fixed; inset: 0; z-index: 500; background: #000; }
+.pv-exit-full { position: absolute; top: calc(8px + var(--safe-top)); right: 8px; z-index: 2; display: none; background: rgba(10, 12, 18, .72); color: #fff; }
+.pv-stage.pv-pseudo-full .pv-exit-full, .pv-stage:fullscreen .pv-exit-full { display: inline-flex; }
