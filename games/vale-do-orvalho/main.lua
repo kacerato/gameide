@@ -21,4 +21,5 @@ function love.gamepadreleased(j, b) App.input('gamepadreleased', j, b) end
 function love.gamepadaxis(j, a, v) App.input('gamepadaxis', j, a, v) end
 function love.joystickadded(j) App.input('joystickadded', j) end
 function love.focus(f) if not f then App.input('reset') end end
+function love.visible(v) if not v then App.input('reset') end end
 function love.quit() return App.quit() end

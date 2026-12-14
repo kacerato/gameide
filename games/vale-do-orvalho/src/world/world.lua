@@ -81,6 +81,7 @@ function W.enter(mapId, entrada, x, y, dir)
   local g = State.current
   local st = State.mapa(mapId)
   if not st.gerado then Res.populate(map, 1, ocupadoPorObjeto(map)) end
+  Res.cleanPaths(map)
   if map.props.mina then
     Mine.hideLadder(map)
     Mine.addLadder(map)
@@ -177,6 +178,24 @@ function W.hurtPlayer(dano, fx, fy)
   FX.float(W.player.x, W.player.y - 18, '-' .. dano, { 0.91, 0.27, 0.22 })
   Events.emit('som', 'dano')
   if g.vida <= 0 then Events.emit('desmaio_mina') end
+end
+
+--- deslocamento lateral até alinhar com uma porta próxima na direção do movimento (ou 0,0)
+function W.doorNudge(p, dx, dy)
+  local R = 22
+  for _, d in ipairs(W.map.portas) do
+    local cx, cy = d.x + d.width / 2, d.y + d.height / 2
+    if dy ~= 0 and d.width <= 48 then
+      local ahead = (dy > 0 and cy > p.y - 4 and cy - p.y < 26) or (dy < 0 and cy < p.y and p.y - cy < 30)
+      local off = cx - p.x
+      if ahead and math.abs(off) > 1 and math.abs(off) < R then return off, 0 end
+    elseif dx ~= 0 and d.height <= 48 then
+      local ahead = (dx > 0 and cx > p.x and cx - p.x < 26) or (dx < 0 and cx < p.x and p.x - cx < 26)
+      local off = (cy + 4) - p.y
+      if ahead and math.abs(off) > 1 and math.abs(off) < R then return 0, off end
+    end
+  end
+  return 0, 0
 end
 
 -- portas -----------------------------------------------------------------------
@@ -284,6 +303,19 @@ function W.draw(font)
   local map = W.map
   local bg = map.background
   love.graphics.clear(tonumber(bg:sub(2, 3), 16) / 255, tonumber(bg:sub(4, 5), 16) / 255, tonumber(bg:sub(6, 7), 16) / 255, 1)
+  -- Azulejos escuros atrás das casas pequenas. Mantêm o limite transitável visível.
+  if map.props.interior and (map.pw < Screen.w or map.ph < Screen.h) then
+    local g = love.graphics
+    g.setColor(0.19, 0.14, 0.20)
+    for y = 8, Screen.h, 24 do
+      for x = 8 + (y % 48 < 24 and 12 or 0), Screen.w, 24 do
+        g.rectangle('fill', x, y - 2, 1, 5)
+        g.rectangle('fill', x - 2, y, 5, 1)
+        g.rectangle('fill', x + 9, y + 9, 2, 2)
+      end
+    end
+    g.setColor(1, 1, 1)
+  end
   Cam.apply()
   map:drawGround()
   Placed.drawFloor(map.id)

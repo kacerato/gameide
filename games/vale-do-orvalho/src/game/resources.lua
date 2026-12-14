@@ -31,8 +31,16 @@ function R.isSolid(mapId, tx, ty)
   return r and R.TIPOS[r.tipo].solido
 end
 
+-- terrenos onde nada nasce (caminhos ficam sempre livres)
+local CAMINHOS = { ['terra-batida'] = true, ['caminho-de-pedra'] = true, paralelepipedo = true, calcada = true, ponte = true, trilhos = true, ['piso-de-madeira'] = true, ['piso-de-pedra'] = true, tapete = true }
+function R.isPath(map, tx, ty)
+  local k = map.terrainAt and map:terrainAt(tx, ty)
+  return k ~= nil and CAMINHOS[k] == true
+end
+
 local function freeTile(map, mapId, tx, ty, ocupado)
   if map:isSolid(tx, ty) or map:isWater(tx, ty) then return false end
+  if R.isPath(map, tx, ty) then return false end
   local st = State.mapa(mapId)
   local k = key(tx, ty)
   if st.recursos[k] or st.solo[k] or st.colocados[k] then return false end
@@ -98,6 +106,15 @@ function R.pick(mapId, tx, ty)
   for id, chance in pairs(T.raro or {}) do if love.math.random() < chance then drops = { { id, 1 } } end end
   if T.solido then r.colhido = true else State.mapa(mapId).recursos[key(tx, ty)] = nil end
   return drops, T
+end
+
+--- remove recursos que estejam em caminhos (saves antigos)
+function R.cleanPaths(map)
+  local st = State.mapa(map.id)
+  for k in pairs(st.recursos) do
+    local x, y = parse(k)
+    if R.isPath(map, x, y) then st.recursos[k] = nil end
+  end
 end
 
 function R.newDay(map, ocupado)

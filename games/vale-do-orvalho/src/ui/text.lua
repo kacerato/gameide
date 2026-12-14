@@ -8,8 +8,8 @@ T.C = {
   tinta = { 0.25, 0.15, 0.19 },       -- #3F2631
   branco = { 1, 1, 1 },
   creme = { 0.97, 0.76, 0.51 },
-  apagado = { 0.55, 0.45, 0.42 },
-  verde = { 0.15, 0.58, 0.42 },
+  apagado = { 0.43, 0.32, 0.33 },
+  verde = { 0.10, 0.39, 0.28 },
   vermelho = { 0.77, 0.29, 0.21 },
   ouro = { 0.99, 0.75, 0.33 },
   sombra = { 0.25, 0.15, 0.19 },
@@ -38,6 +38,17 @@ end
 function T.printc(s, cx, y, c, a) T.print(s, cx - math.floor(T.width(s) / 2), y, c, a) end
 function T.printr(s, rx, y, c, a) T.print(s, rx - T.width(s), y, c, a) end
 
+-- Rótulos de uma linha. Remove sempre um caractere UTF-8 inteiro.
+function T.fit(s, maxw)
+  if T.width(s) <= maxw then return s end
+  local out = ''
+  for _, ch in ipairs(U.utf8chars(s)) do
+    if T.width(out .. ch .. '...') > maxw then break end
+    out = out .. ch
+  end
+  return out .. '...'
+end
+
 --- quebra em linhas de largura máxima
 function T.wrap(s, maxw)
   local lines = {}
@@ -45,7 +56,19 @@ function T.wrap(s, maxw)
     local line = ''
     for word in para:gmatch('%S+') do
       local cand = line == '' and word or (line .. ' ' .. word)
-      if T.width(cand) > maxw and line ~= '' then lines[#lines + 1] = line line = word else line = cand end
+      if T.width(cand) <= maxw then
+        line = cand
+      else
+        if line ~= '' then lines[#lines + 1] = line end
+        line = ''
+        for _, ch in ipairs(U.utf8chars(word)) do
+          if T.width(line .. ch) > maxw and line ~= '' then
+            lines[#lines + 1] = line
+            line = ''
+          end
+          line = line .. ch
+        end
+      end
     end
     lines[#lines + 1] = line
   end

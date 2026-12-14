@@ -73,13 +73,14 @@ function F.start(World, UI)
   g.energia = g.energia - F.CUSTO
   local loc = F.localDe(World.map)
   local p = World.player
-  local L = { kind = 'pesca', fase = 'lancar', t = 0, bx = alvo[1] * 16 + 8, by = alvo[2] * 16 + 10, loc = loc }
+  local L = { kind = 'pesca', tela = true, fase = 'lancar', t = 0, bx = alvo[1] * 16 + 8, by = alvo[2] * 16 + 10, loc = loc }
   L.espera = 1.5 + love.math.random() * 4
   p.actor:play('lancar_' .. p.dir, true)
   p.actor.forceOnce = true
   Events.emit('som', 'pesca_lancar')
 
   local function fim(msg, icon)
+    print('[pesca] ' .. tostring(msg))
     p.actor.forceOnce = false
     p.actor:play('parada_' .. p.dir, true)
     UI.pop(L)
@@ -112,7 +113,7 @@ function F.start(World, UI)
         self.largura = 0.34 - d * 0.16
         self.forca = 0
         self.picos = 0
-      elseif self.t > 0.9 then
+      elseif self.t > (Input.touchMode and 1.4 or 0.9) then -- toque tem mais latência que teclado
         fim('O peixe escapou... Aperte assim que ele morder.')
         Events.emit('som', 'pesca_escapou')
       end
@@ -166,9 +167,9 @@ function F.start(World, UI)
       if self.fase == 'fisgou' then Text.shadow('!', sx - 1, sy - 22, Text.C.ouro) end
     end
     if self.fase == 'mini' then
-      local x, y, w = 60, 112, 200
+      local x, y, w = math.floor(Screen.w / 2 - 100), Screen.h - Screen.safe.b - 72, 200
       Panel.draw('madeira', x, y, w, 34)
-      Text.print('Tensão', x + 6, y + 4, Text.C.creme)
+      Text.print('Tensão', x + 6, y + 4, Text.C.tinta)
       -- barra
       local bx, bw = x + 8, w - 16
       love.graphics.setColor(0.25, 0.15, 0.19) love.graphics.rectangle('fill', bx, y + 14, bw, 8)
@@ -182,9 +183,9 @@ function F.start(World, UI)
       love.graphics.setColor(0.25, 0.15, 0.19) love.graphics.rectangle('fill', bx, y + 26, bw, 3)
       love.graphics.setColor(0.6, 0.85, 0.97) love.graphics.rectangle('fill', bx, y + 26, bw * self.progresso, 3)
       love.graphics.setColor(1, 1, 1, 1)
-      Text.printr(Input.touchMode and 'Segure para puxar' or 'Segure Espaço para puxar', x + w - 6, y + 4, Text.C.creme)
+      Text.printr(Input.touchMode and 'Segure para puxar' or 'Segure Espaço para puxar', x + w - 6, y + 4, Text.C.tinta)
     elseif self.fase == 'esperar' then
-      Text.shadow('Esperando...', 160 - Text.width('Esperando...') / 2, 104, Text.C.creme, 0.8)
+      Text.shadow('Esperando...', math.floor(Screen.w / 2 - Text.width('Esperando...') / 2), 104, Text.C.creme, 0.8)
     end
   end
   UI.push(L)

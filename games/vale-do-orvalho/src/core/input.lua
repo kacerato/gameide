@@ -109,6 +109,7 @@ end
 -- botões virtuais ----------------------------------------------------------
 function I.setButton(id, x, y, r, action, visible)
   local b = I.buttons[id] or { id = id }
+  b.w, b.h = nil, nil
   b.x, b.y, b.r, b.action, b.visible = x, y, r, action, visible ~= false
   I.buttons[id] = b
   return b
@@ -117,14 +118,18 @@ end
 local function hitButton(vx, vy)
   for _, b in pairs(I.buttons) do
     if b.visible then
-      local dx, dy = vx - b.x, vy - b.y
-      if dx * dx + dy * dy <= (b.r + 3) * (b.r + 3) then return b end
+      if b.w then
+        if math.abs(vx - b.x) <= b.w / 2 and math.abs(vy - b.y) <= b.h / 2 then return b end
+      else
+        local dx, dy = vx - b.x, vy - b.y
+        if dx * dx + dy * dy <= b.r * b.r then return b end
+      end
     end
   end
 end
 
 -- área do joystick: metade esquerda da tela, abaixo do HUD
-function I.joyZone(vx, vy) return vx < Screen.w * 0.45 and vy > 40 end
+function I.joyZone(vx, vy) return vx >= Screen.safe.l and vx < Screen.w * 0.40 and vy > 44 and vy < Screen.h - Screen.safe.b - 34 end
 I.joyEnabled = true -- desligado quando um menu está aberto
 
 local function pointerDown(id, vx, vy)
@@ -135,6 +140,8 @@ local function pointerDown(id, vx, vy)
     press(b.action)
     return
   end
+  -- joystick órfão (o dedo que o criou já não está na tela): libera
+  if I.joy and not I.touches[I.joy.id] then I.joy = nil end
   if I.touchMode and I.joyEnabled and not I.joy and I.joyZone(vx, vy) then
     I.joy = { id = id, ox = vx, oy = vy, x = vx, y = vy }
     I.touches[id] = { kind = 'joy', sx = vx, sy = vy, t = love.timer.getTime() }
@@ -158,6 +165,11 @@ end
 local function pointerUp(id, vx, vy)
   local t = I.touches[id]
   I.touches[id] = nil
+  -- nenhum dedo na tela: nada pode continuar pressionado
+  if next(I.touches) == nil then
+    if I.joy and (not t or t.kind ~= 'joy') then I.joy = nil end
+    for _, b in pairs(I.buttons) do if b.held and (not t or t.button ~= b) then b.held = false release(b.action) end end
+  end
   if not t then return end
   if t.kind == 'button' then
     t.button.held = false

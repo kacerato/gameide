@@ -11,7 +11,7 @@ Festival das Lanternas (dia 24 do verão) e saves em 3 espaços.
 ## Rodar
 - Na GameIDE: `gameide.shell.runCommand('repo.open', 'vale-do-orvalho')` e **Executar** (preview web).
 - Nativo: `love games/vale-do-orvalho` (`--novo` começa direto num jogo novo).
-- Teste automático dos sistemas: `lovec games/vale-do-orvalho --teste` (109 verificações).
+- Teste automático dos sistemas: `lovec games/vale-do-orvalho --teste` (115 verificações).
 - Capturas: `lovec games/vale-do-orvalho --prints` → diretório de save do LÖVE em `prints/` (copiadas para `docs/prints/`).
 
 ## Controles

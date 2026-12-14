@@ -99,6 +99,15 @@ Chuva, neve e folhas usam quadros da arte de clima (`mundo/clima_pesca`). O edit
 ### 16. Terrenos antigos continuam listados no editor (B)
 Depois de converter os mapas, o tileset provisório segue no mapa (paredes internas, capacho e decoração ainda não têm arte final), então o painel Terreno lista "Grama/Terra/Água (16)" ao lado de "Grama/Terra batida/Água rasa (47)". Sugestão: esconder terrenos de tilesets sem `terrainRules` usadas ou marcar "provisório".
 
+### 17. Celular de teste compartilhado sem trava (A)
+O aparelho por adb é usado por várias sessões (os 3 jogos e o agente de design). Duas vezes outra sessão abriu o próprio jogo por cima do Vale no meio do teste: os toques foram para o app errado, e as capturas saíram de outro jogo. O registro manual (`docs/android/USO_DO_APARELHO.md`) não impede isso. Sugestão: uma trava de verdade na ferramenta de dispositivo da IDE (quem está usando, até quando) e um aviso antes de `am start`/`install` quando outro processo detém a trava.
+
+### 18. Unidades de tela do LÖVE no Android confundem cálculos de dp (M)
+No Android, `love.graphics.getDimensions()` vem em unidades já escaladas pela densidade, e não em pixels físicos. O tamanho mínimo de toque (48 dp) calculado com `getDimensions` saiu ~3× maior (botões enormes). O certo é `getPixelHeight()` com `getDPIScale()`. Sugestão: o kit mobile da IDE oferecer `dp()`/`safeArea()` prontos e um preview com densidade de celular (o preview web sempre usa DPI 1 e não mostra isso).
+
+### 19. Lint não avisa sobre retorno múltiplo cortado no meio dos argumentos (M)
+`FX.fly(icone, wx, wy, UI.hotbarPoint(id), Cam)` passou duas rodadas sem erro: como `hotbarPoint` não é o último argumento, o Lua guarda só o `x` e o `sy` vira a tabela da câmera. O jogo travava ao coletar qualquer item, e só apareceu no aparelho (o `--teste` não desenhava os ícones voando). Sugestão: o lint Lua da IDE marcar chamadas de função de vários retornos fora da última posição quando a função declara `return a, b`.
+
 ---
 
 ## O que funcionou bem

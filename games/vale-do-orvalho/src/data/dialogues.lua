@@ -41,6 +41,8 @@ D.iara = {
 }
 
 D.bento = {
+  -- entrega única: a vara de pesca (inclusive para quem já conhecia o Bento num save antigo)
+  daItem = { item = 'vara', flag = 'vara_recebida', fala = '[feliz]Tome, leve esta vara velha minha. Lance na água e puxe quando o peixe morder!' },
   presentes = {
     ama = '[feliz]Ora, ora! Isso aqui é presente de rei! Muito obrigado, menina.',
     gosta = '[feliz]Hehe, isso cai bem. Valeu!',

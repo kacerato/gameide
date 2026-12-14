@@ -147,6 +147,11 @@ function P.script(App)
   World.player.x, World.player.y = 14 * 16, 11 * 16
   wait(20)
   shot('15-controles-toque')
+  -- botão de contexto em pílula (rótulo inteiro)
+  World.enter('casa', 'cama')
+  World.player.x, World.player.y, World.player.dir = 8 * 16 + 8, 4 * 16 + 14, 'leste'
+  wait(15)
+  shot('15b-botao-contexto')
   UI.opcoes.toque = 'auto'
   UI.stack = {}
   -- M7: mina

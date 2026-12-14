@@ -120,6 +120,10 @@ function T.run()
   check(c and c.id == 'conhecer', 'primeira conversa com Iara é a apresentação')
   NPCs.iniciouConversa('iara', c)
   check(NPCs.amizade('iara').pontos == 15, 'amizade +15 ao conversar')
+  local antesVara = Inv.count('vara')
+  local dado = NPCs.iniciouConversa('bento', NPCs.conversa('bento'))
+  check(dado and dado.item == 'vara' and Inv.count('vara') == antesVara + 1, 'Bento entrega a vara de pesca')
+  check(NPCs.iniciouConversa('bento', NPCs.conversa('bento')) == nil, 'a vara é entregue só uma vez')
   local gosto = NPCs.presentear('iara', 'flor_silvestre')
   check(gosto == 'ama', 'Iara ama flor silvestre')
   -- NPCs andam pela rotina
@@ -141,6 +145,25 @@ function T.run()
   check(State.current.amizade.iara.pontos > 0, 'amizade restaurada')
   Save.delete(3)
   g = State.current -- o save/load acima trocou a tabela do estado
+  -- caminhos ficam livres de mato/tocos/pedras
+  World.enter('fazenda', 'casa')
+  local noCaminho = 0
+  for k in pairs(State.mapa('fazenda').recursos) do local x, y = Res.parse(k) if Res.isPath(World.map, x, y) then noCaminho = noCaminho + 1 end end
+  check(noCaminho == 0, 'nenhum recurso em caminho (' .. noCaminho .. ')')
+  -- toque: ímã de porta (empurrar para baixo perto da porta da casa alinha e sai)
+  World.enter('casa', 'porta')
+  local porta = World.map.portas[1]
+  local px0 = porta.x + porta.width / 2
+  World.player.x, World.player.y = px0 + 18, 8 * 16 + 12
+  for _ = 1, 90 do World.player:moveAxis(World, 0, 1) end
+  check(World.player.y >= porta.y + 4, 'ímã de porta leva a Lia até a porta (desvio ' .. math.floor(World.player.x - px0) .. ')')
+  -- escada da gruta: chegando por baixo, aparece "Descer"
+  World.enter('caverna', nil, 11 * 16 + 8, 5 * 16 + 14, 'norte')
+  for _ = 1, 60 do World.player:moveAxis(World, 0, -1) end
+  World.player.dir = 'norte'
+  local lbl = Actions.contextLabel()
+  local f = World.facing()
+  check(lbl == 'Descer', 'botão Descer na escada da gruta (' .. tostring(lbl) .. ', y=' .. math.floor(World.player.y) .. ', alvo ' .. f.tx .. ',' .. f.ty .. ')')
   -- M7: mina
   local Mine = require 'src.game.mine'
   local ok2, err2 = pcall(World.enter, 'mina_1', 'entrada')
@@ -201,6 +224,11 @@ function T.run()
   check(naPraca == 6, 'os 6 moradores na praça (' .. naPraca .. ')')
   check(NPCs.conversa('bento').id:match('^festival'), 'fala especial do festival')
   local FXm = require 'src.fx.fx'
+  -- ícone que voa até a barra: destino em números (antes virava a tabela da câmera e travava no aparelho)
+  require('src.game.actions')._give({ { 'pedra', 1 } }, World.player.x, World.player.y)
+  local fl = FXm.flyers[#FXm.flyers]
+  check(fl and type(fl.sx) == 'number' and type(fl.sy) == 'number', 'item coletado voa até a barra sem travar')
+  if fl then FXm.drawScreen(require('src.world.camera')) end
   FXm.particles('lanternas', World.player.x, World.player.y - 16, 14)
   frame(30)
   check(#FXm.systems == 1 and FXm.systems[1].sys.ps:getCount() > 0, 'lanternas sobem (' .. #FXm.systems .. ')')

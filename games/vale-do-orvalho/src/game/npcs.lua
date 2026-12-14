@@ -283,6 +283,13 @@ function N.iniciouConversa(id, c)
   g.flags['conheceu_' .. id] = true
   if not a.falouHoje then a.falouHoje = true N.addPontos(id, 15) end
   N.byId[id].falando = 0.5
+  -- item que o morador entrega uma vez (ex.: Bento dá a vara de pesca)
+  local dar = DIALOGS[id].daItem
+  if dar and not g.flags[dar.flag] then
+    g.flags[dar.flag] = true
+    require('src.game.inventory').add(dar.item, 1)
+    return dar
+  end
 end
 
 function N.novoDia()

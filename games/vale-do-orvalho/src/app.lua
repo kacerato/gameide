@@ -55,10 +55,22 @@ function App.load(args)
   Events.on('titulo', function() Audio.stopMusic() setScene(Title) end)
   -- atalho de desenvolvimento: love . --novo (começa direto no jogo)
   local quick = false
+  -- simular outra tela no PC: --tela=1386x640 (ex.: celular 21:9)
+  for _, a in ipairs(args or {}) do
+    local tw, th = tostring(a):match('^%-%-tela=(%d+)x(%d+)$')
+    if tw then love.window.setMode(tonumber(tw), tonumber(th), { resizable = true }) Screen.resize(love.graphics.getDimensions()) end
+  end
   for _, a in ipairs(args or {}) do
     if a == '--novo' then quick = true end
     if a == '--prints' then
       require('src.dev.prints').start(App)
+      setScene(Title)
+      return
+    end
+    if a == '--teste-ui' or a == '--capturas-ui' then
+      local ok, result = xpcall(function() return require('src.dev.teste_ui').run(a == '--capturas-ui') end, debug.traceback)
+      if not ok then print(result) end
+      love.event.quit(ok and result and 0 or 1)
       setScene(Title)
       return
     end
@@ -92,7 +104,12 @@ end
 function App.resize(w, h) Screen.resize(w, h) end
 
 function App.input(name, ...)
-  if name == 'reset' then Input.reset() return end
+  if name == 'reset' then
+    -- app em segundo plano: solta toques/teclas presos e pausa o jogo
+    Input.reset()
+    Events.emit('segundo_plano')
+    return
+  end
   local fn = Input[name]
   if fn then fn(...) end
 end

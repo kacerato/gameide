@@ -41,10 +41,15 @@ local function give(drops, wx, wy)
   for _, d in ipairs(drops or {}) do
     local id, n = d[1], d[2]
     local left = Inv.add(id, n, d[3])
-    if left < n then FX.fly(ITEMS[id].icone, wx, wy, UI.hotbarPoint(id), Cam) end
+    if left < n then
+      -- hotbarPoint devolve x, y: guardar antes, senão Lua corta para um valor só
+      local sx, sy = UI.hotbarPoint(id)
+      FX.fly(ITEMS[id].icone, wx, wy, sx, sy, Cam)
+    end
     if left > 0 then UI.toast('Mochila cheia! ' .. left .. ' ' .. ITEMS[id].nome .. ' ficaram para trás.') end
   end
 end
+A._give = give -- usado pelo --teste
 
 local function cx(tx) return tx * 16 + 8 end
 local function cy(ty) return ty * 16 + 8 end
@@ -402,9 +407,16 @@ function A.talk(n)
   end
   local c = NPCs.conversa(n.id)
   local antes = NPCs.coracoes(n.id)
-  NPCs.iniciouConversa(n.id, c)
-  UI.say(n.id, c.falas, function()
+  local dado = NPCs.iniciouConversa(n.id, c)
+  local falas = c.falas
+  if dado then
+    falas = {}
+    for _, f in ipairs(c.falas) do falas[#falas + 1] = f end
+    falas[#falas + 1] = dado.fala
+  end
+  UI.say(n.id, falas, function()
     n.falando = 0.5
+    if dado then UI.toast('Você ganhou: ' .. ITEMS[dado.item].nome .. '!', ITEMS[dado.item].icone) Events.emit('som', 'presente') end
     if c.receita then UI.toast('Nova receita: ' .. ITEMS[c.receita].nome .. '!', ITEMS[c.receita].icone) end
     if NPCs.coracoes(n.id) > antes then UI.toast(def.nome .. ': ' .. NPCs.coracoes(n.id) .. ' coração(ões)!', 'icones:status_coracao') Events.emit('som', 'coracao') end
   end)

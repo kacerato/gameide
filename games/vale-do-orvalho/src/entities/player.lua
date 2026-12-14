@@ -83,10 +83,21 @@ function Player:moveAxis(world, dx, dy)
   local nx, ny = self.x + dx, self.y + dy
   if not world.collides(self, nx, ny) then self.x, self.y = nx, ny return end
   -- tentar escorregar em quinas (até 4 px)
-  for off = 1, 4 do
+  -- tolerância generosa: no joystick de toque é difícil alinhar com portas de 1 tile
+  for off = 1, 8 do
     for _, s in ipairs({ off, -off }) do
       if dx ~= 0 and not world.collides(self, nx, ny + s) and not world.collides(self, self.x, self.y + s) then self.x, self.y = nx, ny + s * 0.5 return end
       if dy ~= 0 and not world.collides(self, nx + s, ny) and not world.collides(self, self.x + s, self.y) then self.x, self.y = nx + s * 0.5, ny return end
+    end
+  end
+  -- ímã de porta: empurrando contra a parede com uma porta perto, desliza até alinhar com ela
+  if world.doorNudge then
+    local ox, oy = world.doorNudge(self, dx, dy)
+    if ox ~= 0 or oy ~= 0 then
+      local step = math.max(math.abs(dx), math.abs(dy))
+      local mx = ox ~= 0 and (ox > 0 and math.min(ox, step) or math.max(ox, -step)) or 0
+      local my = oy ~= 0 and (oy > 0 and math.min(oy, step) or math.max(oy, -step)) or 0
+      if not world.collides(self, self.x + mx, self.y + my) then self.x, self.y = self.x + mx, self.y + my end
     end
   end
 end
