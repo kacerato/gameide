@@ -85,6 +85,18 @@ export const RUNNERS: RunnerInfo[] = [
     engine: 'solar2d', platform: 'windows', format: 'zip', engineVersion: '2026.3739', license: S2D_LICENSE,
   },
   {
+    // template Linux oficial (o 2026.3739 sai vazio no .msi e no .dmg; o último publicado é o do snap 2024.3711)
+    // + SDL2, OpenSSL 1.1, libjpeg8, OpenAL e sndio do mesmo snap, para rodar em distros atuais
+    id: 'solar2d-linux', file: 'solar2d-2024.3711-linux-x64.zip', size: 5872501,
+    sha256: '851a7bdc3e233eaad19ec0f961e2a5d0ae51973d85efe7b4ba165d264d4096ff',
+    engine: 'solar2d', platform: 'linux', format: 'zip', engineVersion: '2024.3711', license: S2D_LICENSE + ' SDL2 (zlib), OpenSSL 1.1 (licença OpenSSL/SSLeay), libjpeg-turbo (IJG/BSD).',
+  },
+  {
+    id: 'solar2d-macos', file: 'solar2d-2026.3739-macos.zip', size: 3393336,
+    sha256: '0a5a5d3c10d6645fcc2670e6c85655f83c4edc4565dac6deff30aee57bb9fb3a',
+    engine: 'solar2d', platform: 'macos', format: 'zip', engineVersion: '2026.3739', license: S2D_LICENSE,
+  },
+  {
     id: 'monogame-compiler', file: 'monogame-compiler-8.0-roslyn-4.14.zip', size: 8842647,
     sha256: 'f5de6cdf6565d8cad740f53712ad809c0a5ae8b97badca674e8fb8053a5a59a3',
     engine: 'monogame', platform: 'any', format: 'zip', engineVersion: 'Roslyn 4.14 / .NET 8 wasm',

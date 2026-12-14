@@ -236,6 +236,54 @@ const runnerWindows: BuildTarget = {
   },
 };
 
+const baseName = (ctx: BuildContext) => (ctx.project.manifest.name || 'Jogo').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Jogo';
+
+const runnerLinux: BuildTarget = {
+  id: 'solar2d-runner-linux', tier: 'fast', mode: 'in-app', platform: 'linux', format: 'tar.gz', label: 'Linux x86_64',
+  requirements: ['Nenhum: usa o runner Linux oficial do Solar2D (2024.3711) pronto', 'No Linux: libcurl4 e OpenGL (presentes nas distros desktop)'],
+  async build(ctx) {
+    if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
+    const { car, scripts, other } = await splitProject(ctx, true);
+    const base = baseName(ctx);
+    const script = `#!/bin/sh\n# ${ctx.project.manifest.name}: Solar2D com as bibliotecas em lib/\nDIR="$(dirname "$(readlink -f "$0")")"\nexport LD_LIBRARY_PATH="$DIR/lib\${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "$DIR/${base}" "$@"\n`;
+    const art = await ctx.runners.desktop({
+      runner: 'solar2d-linux', output: 'tar.gz', root: base,
+      map: (p) => p === 'Solar2D' ? base : p,
+      add: [{ path: 'Resources/resource.car', data: car }, { path: `${base}.sh`, data: new TextEncoder().encode(script), mode: 0o755 },
+        ...Object.entries(other).map(([p, data]) => ({ path: 'Resources/' + p, data }))],
+    });
+    ctx.log(`${art.name}: ${scripts} scripts. Extraia com "tar xzf" e rode ./${base}/${base}.sh`);
+    return [art];
+  },
+};
+
+const runnerMac: BuildTarget = {
+  id: 'solar2d-runner-macos', tier: 'fast', mode: 'in-app', platform: 'macos', format: 'zip', label: 'macOS (.app)',
+  requirements: ['Nenhum: usa o template OS X do Solar2D 2026.3739', 'Sem assinatura Apple: no Mac, Ctrl+clique > Abrir'],
+  async build(ctx) {
+    if (!ctx.runners) throw new Error('Esta versão do painel Build não oferece runners prontos.');
+    const { car, scripts, other } = await splitProject(ctx, true);
+    const m = ctx.project.manifest;
+    const name = m.name || 'Jogo';
+    const id = String(ctx.options.packageId || m.packageId || `com.gameide.${baseName(ctx).toLowerCase().replace(/[^a-z0-9]/g, '')}`);
+    const version = String(ctx.options.version || m.version || '1.0.0');
+    const icon = await ctx.runners.icon();
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const plist = (data: Uint8Array) => {
+      let x = new TextDecoder().decode(data);
+      const set = (k: string, v: string) => { x = x.replace(new RegExp(`(<key>${k}</key>\\s*<string>)[^<]*(</string>)`), `$1${esc(v)}$2`); };
+      set('CFBundleIdentifier', id); set('CFBundleName', name);
+      if (!x.includes('CFBundleShortVersionString')) x = x.replace('<key>CFBundleSignature</key>', `<key>CFBundleShortVersionString</key>\n\t<string>${esc(version)}</string>\n\t<key>CFBundleSignature</key>`);
+      return new TextEncoder().encode(x);
+    };
+    const add = [{ path: 'Contents/Resources/Corona/resource.car', data: car }, ...Object.entries(other).map(([p, data]) => ({ path: 'Contents/Resources/Corona/' + p, data }))];
+    if (icon) add.push({ path: 'Contents/Resources/Icon-osx.icns', data: await ctx.runners.icns(icon) });
+    const art = await ctx.runners.desktop({ runner: 'solar2d-macos', output: 'zip', root: `${name}.app`, edit: { 'Contents/Info.plist': plist }, add });
+    ctx.log(`${art.name}: ${name}.app com ${scripts} scripts (sem assinatura Apple; no Mac: Ctrl+clique > Abrir, ou xattr -cr)`);
+    return [art];
+  },
+};
+
 const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
   id: `solar2d-runner-${format}`, tier: 'fast', mode: 'in-app', platform: 'android', format,
   label: format === 'apk' ? 'Android APK' : 'Android App Bundle (AAB)',
@@ -271,7 +319,7 @@ const runnerAndroid = (format: 'apk' | 'aab'): BuildTarget => ({
 });
 
 export const buildTargets: BuildTarget[] = [
-  runnerAndroid('apk'), runnerAndroid('aab'), runnerWindows,
+  runnerAndroid('apk'), runnerAndroid('aab'), runnerWindows, runnerLinux, runnerMac,
   {
     id: 'solar2d-android-apk', tier: 'advanced', label: 'Android APK (CoronaBuilder)', platform: 'android', format: 'apk', mode: 'server',
     requirements: requirements(['Keystore para publicar (debug.keystore só para testes)']), options: androidOpts,
