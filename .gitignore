@@ -30,3 +30,4 @@ luac.out
 # runners MonoGame: saídas de build
 native/monogame-runner/**/bin/
 native/monogame-runner/**/obj/
+src-tauri/gen/android/.kotlin/
