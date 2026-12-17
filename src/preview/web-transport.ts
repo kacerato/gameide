@@ -34,7 +34,7 @@ export class WebTransport implements PreviewTransport {
           this.options({ scaleMode: settings.get('preview.scaleMode'), gamepad: settings.get('preview.virtualGamepad') });
           const files: Record<string, Uint8Array> = {};
           for (const [k, v] of req.files) files[k] = v;
-          iframe.contentWindow!.postMessage({ type: 'boot', framework: req.framework, files, manifest: req.manifest, resolution: req.resolution, breakpoints: req.breakpoints, debug: req.debug, stopOnEntry: req.stopOnEntry }, '*');
+          iframe.contentWindow!.postMessage({ type: 'boot', framework: req.framework, files, manifest: req.manifest, resolution: req.resolution, safeInsets: req.safeInsets, breakpoints: req.breakpoints, debug: req.debug, stopOnEntry: req.stopOnEntry }, '*');
           resolve();
         } else if (d?.type === 'runtime' || d?.type === 'response') host.onMessage(d);
       };

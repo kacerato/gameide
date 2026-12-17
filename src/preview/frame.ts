@@ -5,11 +5,12 @@ import { pixelSvg } from '../ui/pixel-icons';
  */
 import { runtimeLoaderFor } from '../core/registry';
 import type { PreviewCommand, PreviewMessage } from '../core/preview-protocol';
+import { NO_PREVIEW_INSETS, type PreviewInsets } from '../core/preview-safe-area';
 import type { GameRuntime, ProjectManifest, Resolution, RuntimeEvent, Breakpoint } from '../core/types';
 
 interface BootMsg {
   type: 'boot'; framework: string; files: Record<string, Uint8Array>; manifest: ProjectManifest;
-  resolution: Resolution; breakpoints: Breakpoint[]; debug: boolean; stopOnEntry: boolean;
+  resolution: Resolution; safeInsets?: PreviewInsets; breakpoints: Breakpoint[]; debug: boolean; stopOnEntry: boolean;
 }
 type FrameOptions = { type: 'frame:options'; scaleMode?: 'fit' | 'pixel' | 'native'; gamepad?: boolean };
 
@@ -17,6 +18,7 @@ const canvas = document.getElementById('game') as HTMLCanvasElement;
 const msg = document.getElementById('msg')!;
 const pad = document.getElementById('pad')!;
 let runtime: GameRuntime | null = null;
+let safeInsets: Readonly<PreviewInsets> = NO_PREVIEW_INSETS;
 let resolution: Resolution = { width: 800, height: 600 };
 let scaleMode: 'fit' | 'pixel' | 'native' = 'fit';
 
@@ -68,6 +70,7 @@ for (const b of PAD) {
 
 async function boot(m: BootMsg) {
   resolution = m.resolution;
+  safeInsets = m.safeInsets ?? NO_PREVIEW_INSETS;
   layout();
   const loader = runtimeLoaderFor(m.framework);
   if (!loader) { msg.textContent = `Sem runtime web para "${m.framework}".`; emit({ type: 'error', message: `Sem runtime web para ${m.framework}`, fatal: true }); return; }
@@ -84,7 +87,7 @@ async function boot(m: BootMsg) {
       breakpoints: m.breakpoints,
       debug: m.debug,
       stopOnEntry: m.stopOnEntry,
-      host: { emit, assetBase: new URL('./', location.href).href },
+      host: { emit, assetBase: new URL('./', location.href).href, previewSafeInsets: () => safeInsets },
     });
   } catch (e: any) {
     msg.textContent = 'Erro ao iniciar:\n' + (e?.message ?? e);
@@ -113,7 +116,7 @@ async function command(c: PreviewCommand) {
       emit({ type: 'hotReloaded', ok });
       break;
     }
-    case 'resize': resolution = c.resolution; layout(); r?.resize?.(c.resolution); break;
+    case 'resize': resolution = c.resolution; safeInsets = c.safeInsets ?? NO_PREVIEW_INSETS; layout(); r?.resize?.(c.resolution); break;
     case 'input': keyEvent(c.down ? 'keydown' : 'keyup', c.name, c.name); break;
     case 'getScopes': await reply(c.id, () => r?.getScopes?.(c.frameId)); break;
     case 'getVariables': await reply(c.id, () => r?.getVariables?.(c.ref)); break;

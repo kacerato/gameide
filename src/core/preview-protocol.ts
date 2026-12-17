@@ -1,3 +1,4 @@
+import type { PreviewInsets } from './preview-safe-area';
 import type { Breakpoint, ProjectManifest, Resolution, RuntimeEvent } from './types';
 
 /** Everything needed to boot a game, regardless of transport. */
@@ -6,6 +7,8 @@ export interface BootRequest {
   files: Map<string, Uint8Array>;
   manifest: ProjectManifest;
   resolution: Resolution;
+  /** Synthetic bezel geometry for web adapters; not native device insets. */
+  safeInsets?: PreviewInsets;
   breakpoints: Breakpoint[];
   debug: boolean;
   stopOnEntry: boolean;
@@ -18,7 +21,7 @@ export type PreviewCommand =
   | { type: 'step'; kind: 'over' | 'into' | 'out' }
   | { type: 'setBreakpoints'; breakpoints: Breakpoint[] }
   | { type: 'hotReload'; changed: { path: string; data: Uint8Array }[] }
-  | { type: 'resize'; resolution: Resolution }
+  | { type: 'resize'; resolution: Resolution; safeInsets?: PreviewInsets }
   | { type: 'input'; device: 'key' | 'gamepad'; name: string; down: boolean }
   | { type: 'getScopes'; frameId: number; id: number }
   | { type: 'getVariables'; ref: number; id: number }

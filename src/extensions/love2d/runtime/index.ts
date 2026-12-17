@@ -55,7 +55,7 @@ class LoveRuntime implements GameRuntime {
     save.setIdentity(opts.manifest.name || 'love');
     this.env = {
       h: this.h, gfx: this.gfx, audio: this.audio, input: this.input, physics: this.physics,
-      vm: () => this.vm!, files: opts.files, canvas, save,
+      vm: () => this.vm!, files: opts.files, canvas, save, previewSafeInsets: opts.host.previewSafeInsets,
       timer: { last: performance.now(), dt: 0, fps: 0, frames: 0, fpsTime: performance.now(), avg: [], start: performance.now(), updateMs: 0, drawMs: 0, win: { frames: 0, update: 0, draw: 0 } },
       title: opts.manifest.name, fullscreen: false,
       quit: (s) => this.quit(s), restart: () => void this.restartGame(),

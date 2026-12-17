@@ -230,6 +230,8 @@ export interface RuntimeHost {
   emit(ev: RuntimeEvent): void;
   /** absolute base URL for static runtime assets (wasm, fonts) */
   assetBase: string;
+  /** Web preview only: simulated insets in backing resolution units. */
+  previewSafeInsets?(): { left: number; top: number; right: number; bottom: number };
 }
 
 export interface RuntimeStartOptions {

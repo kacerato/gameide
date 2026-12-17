@@ -1087,7 +1087,7 @@ dependencies = [
 
 [[package]]
 name = "gameide"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "dirs 6.0.0",
  "full_moon",

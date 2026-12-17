@@ -188,7 +188,10 @@ function colliderSection(ed: SceneEditor, o: SceneObject, f: Fields): HTMLElemen
   parts.push(row(f.check('Sensor', () => c.sensor, (v) => { c.sensor = v; }), f.check('Rotação fixa', () => c.fixedRotation, (v) => { c.fixedRotation = v; })));
   parts.push(row(f.num('Atrito', () => c.friction ?? 0.5, (v) => { c.friction = v; }, { step: 0.05, min: 0 }), f.num('Restit.', () => c.restitution ?? 0, (v) => { c.restitution = v; }, { step: 0.05, min: 0 })));
   parts.push(row(f.num('Densid.', () => c.density ?? 1, (v) => { c.density = v; }, { step: 0.1, min: 0 })));
-  parts.push(row(f.num('Categoria', () => c.category, (v) => { c.category = v || undefined; }, { min: 0, placeholder: '1' }), f.num('Máscara', () => c.mask, (v) => { c.mask = v || undefined; }, { min: 0, placeholder: 'todas' })));
+  parts.push(row(f.num('Categoria (bits)', () => c.category, (v) => { c.category = Math.round(v); }, { min: 0, max: 65535, placeholder: '1' }),
+    f.num('Máscara (bits)', () => c.mask, (v) => { c.mask = Math.round(v); }, { min: 0, max: 65535, placeholder: '65535' }),
+    btn('Padrão', () => s.edit(() => { delete c.category; delete c.mask; }, 'structure'), 'Restaurar filtro padrão')));
+  parts.push(h('small', { class: 'muted' }, 'Bits 1, 2, 4, 8… combinam categorias. Máscara 0 não detecta nenhuma.'));
   parts.push(row(btn('Editar na vista', () => { s.tool = 'collider'; ed.refreshToolbar(); s.emit('view'); }, undefined, '', 'collider'),
     btn('Ajustar ao objeto', () => s.edit(() => { const [w, hh] = ed.viewport.size(o); const n = defaultCollider(o, w, hh, c.shape); Object.assign(c, { width: n.width, height: n.height, radius: n.radius, points: n.points, offsetX: n.offsetX, offsetY: n.offsetY }); }, 'structure')),
     btn('Remover', () => s.edit(() => { delete o.collider; }, 'structure'), undefined, 'danger', 'trash')));
@@ -201,6 +204,7 @@ function scriptSection(ed: SceneEditor, o: SceneObject): HTMLElement {
   const exts = fw?.sourceExtensions ?? ['.lua'];
   const re = new RegExp('(' + exts.map((e) => e.replace('.', '\\.')).join('|') + ')$', 'i');
   return sec('script', 'Script / comportamento', !!o.script,
+    fw?.id === 'monogame' ? h('small', { class: 'muted' }, 'O gerador grava propriedades em SceneNode.Props. O comportamento C# associado precisa ser chamado pelo jogo.') : null,
     assetRow(ed, 'Script', () => o.script ?? '', (v) => { o.script = v || undefined; }, re, 'Script do objeto'),
     row(btn('Novo script', () => void ed.newScript(o), undefined, '', 'plus'), o.script ? btn('Desassociar', () => s.edit(() => { delete o.script; }, 'structure')) : null));
 }
