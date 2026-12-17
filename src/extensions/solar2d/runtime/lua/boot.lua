@@ -50,12 +50,12 @@ end
 __solar_touch = function(phase, x, y, id, time) S.touch(phase, x, y, id, time) end
 __solar_mouse = function(x, y, a, b, c, sx, sy) S.mouse(x, y, a, b, c, sx, sy) end
 __solar_key = function(phase, name, code, shift, ctrl, alt, cmd) return S.key(phase, name, code, shift, ctrl, alt, cmd) and true or false end
-__solar_event = function(kind, a, b, c, d)
+__solar_event = function(kind, a, b, c, d, e, f)
   if kind == "net" then S.netResult(a, b, c, d)
   elseif kind == "alert" then S.alertResult(a, b)
   elseif kind == "audio" then S.audioDone(a, b)
   elseif kind == "resize" then
-    S.computeScaling(a, b)
+    S.computeScaling(a, b, c, d, e, f)
     Runtime:dispatchEvent({ name = "resize" })
   elseif kind == "system" then Runtime:dispatchEvent({ name = "system", type = a })
   elseif kind == "accel" then
@@ -69,9 +69,9 @@ __solar_isScene = function(name)
 end
 
 -- prepara config e escala antes de main.lua (chamado pelo JS)
-__solar_init = function(sw, sh)
+__solar_init = function(sw, sh, left, top, right, bottom)
   S.loadConfig()
-  S.computeScaling(sw, sh)
+  S.computeScaling(sw, sh, left, top, right, bottom)
   local bg = S.defaults.background
   N.setBackground(bg[1], bg[2], bg[3], bg[4])
   N.setFps(display.fps or 30)

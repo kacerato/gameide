@@ -3,6 +3,7 @@ import { project } from './project';
 import { registry } from './registry';
 import { settings } from './settings';
 import type { BootRequest, PreviewCommand, PreviewMessage, PreviewTransport } from './preview-protocol';
+import { frameInsets } from './preview-safe-area';
 import type { Disposable, Resolution, RuntimeEvent } from './types';
 
 export type PreviewStatus = 'idle' | 'booting' | 'running' | 'paused' | 'stopped' | 'error';
@@ -35,6 +36,7 @@ export class PreviewController {
   transports: PreviewTransport[] = [];
   active: PreviewTransport | null = null;
   resolution: Resolution | null = null; // null = project resolution
+  private frameMargins?: { height: number; top: number; bottom: number };
   landscape: boolean | null = null; // null = project orientation
   debugMode = true;
   private host: HTMLElement | null = null;
@@ -85,6 +87,7 @@ export class PreviewController {
       files: await project.snapshot(),
       manifest: project.manifest!,
       resolution: this.effectiveResolution(),
+      safeInsets: this.frameMargins && frameInsets(this.effectiveResolution(), this.frameMargins),
       breakpoints: (await import('./debug')).debug.allBreakpoints(),
       debug: this.debugMode,
       stopOnEntry: !!opts.stopOnEntry,
@@ -155,10 +158,14 @@ export class PreviewController {
     else if (settings.get('preview.autoRestart')) await this.restart();
   }
 
-  setResolution(r: Resolution | null) {
+  clearFrameMargins() { this.frameMargins = undefined; }
+
+  setResolution(r: Resolution | null, margins?: { height: number; top: number; bottom: number }) {
     this.resolution = r;
-    if (this.active) this.send({ type: 'resize', resolution: this.effectiveResolution() });
-    events.emit('preview:resolution', this.effectiveResolution());
+    this.frameMargins = margins;
+    const resolution = this.effectiveResolution();
+    if (this.active) this.send({ type: 'resize', resolution, safeInsets: margins && frameInsets(resolution, margins) });
+    events.emit('preview:resolution', resolution);
   }
 
   private setStatus(s: PreviewStatus) {

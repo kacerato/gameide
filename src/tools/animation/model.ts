@@ -1,5 +1,7 @@
 import { luaRequire } from '../asset-kit/codegen';
 import type { AtlasFile } from '../atlas/model';
+import { resolveClipFrames } from './frames';
+export { resolveClipFrames } from './frames';
 
 export type PlayMode = 'loop' | 'once' | 'pingpong';
 export interface AnimClip { name: string; frames: string[]; fps: number; mode: PlayMode }
@@ -12,7 +14,7 @@ export function newAnim(atlas = ''): AnimFile {
 export function normalizeAnim(a: Partial<AnimFile>): AnimFile {
   return {
     format: 'gameide-anim', version: 1, atlas: a.atlas ?? '',
-    clips: (a.clips ?? []).map((c) => ({ name: String(c.name), frames: (c.frames ?? []).map(String), fps: +c.fps || 8, mode: (['loop', 'once', 'pingpong'].includes(c.mode) ? c.mode : 'loop') as PlayMode })),
+    clips: (a.clips ?? []).map((c) => ({ name: String(c.name), frames: (c.frames ?? []).map(String), fps: c.fps == null ? 8 : Number(c.fps), mode: (['loop', 'once', 'pingpong'].includes(c.mode) ? c.mode : 'loop') as PlayMode })),
   };
 }
 
@@ -28,9 +30,21 @@ export function frameAt(clip: AnimClip, t: number): number {
   return k < n ? k : period - k;
 }
 
+export function validateAnimation(a: AnimFile, atlas: AtlasFile): void {
+  if (!a.clips.length) throw new Error('A animação está sem clipes.');
+  const names = new Set<string>();
+  for (const clip of a.clips) {
+    if (!clip.name.trim() || names.has(clip.name)) throw new Error(`Nome de clipe inválido ou duplicado: "${clip.name}".`);
+    if (!Number.isFinite(clip.fps) || clip.fps <= 0) throw new Error(`Clipe "${clip.name}": FPS precisa ser positivo.`);
+    names.add(clip.name);
+    resolveClipFrames(clip, atlas.frames);
+  }
+}
+
 const s = (x: string) => JSON.stringify(x);
 
-export function exportLoveAnim(a: AnimFile, src: string, quadsModule: string): string {
+export function exportLoveAnim(a: AnimFile, src: string, quadsModule: string, atlas: AtlasFile): string {
+  validateAnimation(a, atlas);
   return `-- Gerado pelo GameIDE a partir de ${src}. Edite o .anim.json, não este arquivo.
 local atlas = require(${s(luaRequire(quadsModule))})
 
@@ -90,11 +104,12 @@ return M
 
 /** Solar2D sequenceData (frames are indices into the exported image sheet) */
 export function exportSolarSequences(a: AnimFile, atlas: AtlasFile, src: string): string {
+  validateAnimation(a, atlas);
   const index = new Map(atlas.frames.map((f, i) => [f.name, i + 1]));
   return `-- Gerado pelo GameIDE a partir de ${src}.
 -- uso: display.newSprite(sheet, require("<este módulo>"))
 return {
-${a.clips.map((c) => `  { name = ${s(c.name)}, frames = { ${c.frames.map((f) => index.get(f) ?? 1).join(', ')} }, time = ${Math.round((c.frames.length / c.fps) * 1000)}, loopCount = ${c.mode === 'once' ? 1 : 0}${c.mode === 'pingpong' ? ', loopDirection = "bounce"' : ''} },`).join('\n')}
+${a.clips.map((c) => `  { name = ${s(c.name)}, frames = { ${c.frames.map((f) => index.get(f)!.toString()).join(', ')} }, time = ${Math.round((c.frames.length / c.fps) * 1000)}, loopCount = ${c.mode === 'once' ? 1 : 0}${c.mode === 'pingpong' ? ', loopDirection = "bounce"' : ''} },`).join('\n')}
 }
 `;
 }

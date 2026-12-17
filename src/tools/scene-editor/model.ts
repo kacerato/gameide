@@ -124,7 +124,16 @@ export function isAncestor(anc: SceneObject, id: string): boolean {
 /** deep clone with fresh ids */
 export function cloneFresh(o: SceneObject): SceneObject {
   const c: SceneObject = JSON.parse(JSON.stringify(o));
-  walk([c], (x) => { x.id = uid(); });
+  const copied = new Map<string, string>();
+  walk([c], (x) => { const old = x.id; x.id = uid(); copied.set(old, x.id); });
+  walk([c], (x) => {
+    const prefab = (x as SceneObject & { prefab?: { ids?: Record<string, string> } }).prefab;
+    if (prefab?.ids) prefab.ids = Object.fromEntries(
+      Object.entries(prefab.ids).flatMap(([model, original]) => {
+        const id = copied.get(original);
+        return id ? [[model, id]] : [];
+      }));
+  });
   return c;
 }
 

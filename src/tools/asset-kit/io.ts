@@ -1,6 +1,7 @@
 import { VFS } from '../../core/fs';
 import type { ExtensionContext } from '../../core/types';
 import { h } from '../../ui/dom';
+export { AutoSaver } from './autosave';
 
 export const IMAGE_RE = /\.(png|jpe?g|gif|bmp|webp)$/i;
 export const AUDIO_RE = /\.(wav|ogg|mp3|flac|m4a)$/i;
@@ -42,44 +43,6 @@ export async function listProject(ctx: ExtensionContext, filter: (rel: string) =
   if (!ctx.project.root) return [];
   const root = ctx.project.root;
   return (await ctx.fs.walk(root)).map((p) => VFS.relative(root, p)).filter(filter);
-}
-
-/**
- * Debounced autosave. Custom editors have no "save" button in the shell, so
- * every change is persisted shortly after it happens and flushed on dispose.
- */
-export class AutoSaver {
-  private timer: number | undefined;
-  private pending = false;
-  private busy: Promise<void> = Promise.resolve();
-  onSaved?: () => void;
-  /** live savers, flushed when the page is hidden or unloaded (reload, app switch on mobile) */
-  private static live = new Set<AutoSaver>();
-  private static hooked = false;
-  constructor(private save: () => Promise<void>, private ms = 700, private onError?: (e: unknown) => void) {
-    AutoSaver.live.add(this);
-    if (!AutoSaver.hooked) {
-      AutoSaver.hooked = true;
-      const all = () => { for (const s of AutoSaver.live) void s.flush(); };
-      window.addEventListener('pagehide', all);
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') all(); });
-    }
-  }
-  /** flush and stop tracking (call from the editor's dispose) */
-  async close(): Promise<void> { await this.flush(); AutoSaver.live.delete(this); }
-  touch(): void {
-    this.pending = true;
-    clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => void this.flush(), this.ms);
-  }
-  get dirty(): boolean { return this.pending; }
-  async flush(): Promise<void> {
-    clearTimeout(this.timer);
-    if (!this.pending) return this.busy;
-    this.pending = false;
-    this.busy = this.busy.then(this.save).then(() => this.onSaved?.(), (e) => { this.onError?.(e); console.error(e); });
-    return this.busy;
-  }
 }
 
 /* -------------------------------------------------------------- images */

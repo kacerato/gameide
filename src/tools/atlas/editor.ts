@@ -2,7 +2,9 @@ import type { Disposable, ExtensionContext } from '../../core/types';
 import { fill, h } from '../../ui/dom';
 import { exported } from '../asset-kit/codegen';
 import { History } from '../asset-kit/history';
-import { AutoSaver, IMAGE_RE, baseOf, canvasToPng, copyText, imageToCanvas, listProject, loadImage, newCanvas, pickProjectFile, readJSON, stem, writeFile } from '../asset-kit/io';
+import { jsonAutoSaver, pendingJson } from '../asset-kit/drafts';
+import { atlasRenameReferences, renamedFrameNames } from './references';
+import { IMAGE_RE, baseOf, canvasToPng, copyText, imageToCanvas, listProject, loadImage, newCanvas, pickProjectFile, readText, stem, writeFile } from '../asset-kit/io';
 import { btn, codeBlock, iconBtn, injectStyles, intField, section, sep, smallBtn, textField, token } from '../asset-kit/ui';
 import { CanvasView, drawChecker, type ToolHandler } from '../asset-kit/view';
 import {
@@ -22,8 +24,9 @@ export function openAtlasEditor(el: HTMLElement, file: string, ctx: ExtensionCon
   let side: Side = 'frames';
   let loaded = false;
   const history = new History<string>(60);
-  const saver = new AutoSaver(async () => { if (loaded) await writeFile(ctx, file, JSON.stringify(atlas, null, 2)); }, 600,
-    (e) => ctx.notify.error(`Erro ao salvar: ${String(e)}`));
+  const saver = jsonAutoSaver(ctx, file, () => atlas);
+  let disposed = false;
+  let checkingRename = false;
 
   const root = h('div', { class: 'ak-root' });
   const topBar = h('div', { class: 'ak-bar' });
@@ -258,7 +261,7 @@ export function openAtlasEditor(el: HTMLElement, file: string, ctx: ExtensionCon
   function framesSec(): HTMLElement {
     const f = atlas.frames[selected];
     const edit = f && h('div', null,
-      textField('Nome', () => f.name, (v) => { snapshot(); f.name = v.trim() || f.name; changed(); }),
+      textField('Nome', () => f.name, (v) => void renameFrames(atlas.frames.map((x) => x === f ? v.trim() : x.name))),
       h('div', { class: 'ak-row' },
         ...(['x', 'y', 'w', 'h'] as const).map((k) => h('div', { class: 'ak-grow', style: { minWidth: '70px' } }, intField(k.toUpperCase(), () => f[k], (v) => { snapshot(); f[k] = v; changed(); }, k === 'w' || k === 'h' ? 1 : 0)))),
       h('div', { class: 'ak-row', style: { margin: '6px 0' } },
@@ -277,10 +280,50 @@ export function openAtlasEditor(el: HTMLElement, file: string, ctx: ExtensionCon
 
   async function renameAll() {
     const p = await ctx.notify.prompt('Prefixo (frames viram prefixo_0, prefixo_1…)', stem(atlas.image || file));
-    if (!p) return;
-    snapshot();
-    atlas.frames.forEach((f, i) => { f.name = `${p}_${i}`; });
-    changed();
+    if (!p?.trim()) return;
+    await renameFrames(atlas.frames.map((_, i) => `${p.trim()}_${i}`));
+  }
+
+  async function renameFrames(next: string[]) {
+    if (!loaded || disposed || checkingRename) return;
+    const before = atlas.frames.map((f) => f.name);
+    const frames = [...atlas.frames];
+    const project = ctx.project.root;
+    checkingRename = true;
+    try {
+      const renamed = renamedFrameNames(before, next);
+      if (!renamed.size) return;
+      const refs: string[] = [];
+      const candidates = await listProject(ctx, (p) => !p.startsWith('.git/') && /\.(anim|scene)\.json$/i.test(p));
+      for (const rel of candidates) {
+        if (disposed || ctx.project.root !== project) return;
+        try {
+          const disk = await readText(ctx, rel);
+          const draft = pendingJson(ctx, rel);
+          for (const text of new Set([disk, draft ?? disk])) refs.push(...atlasRenameReferences(rel, text, file, renamed));
+        } catch (e) {
+          throw new Error(`Não foi possível verificar ${rel}: ${String(e)}`);
+        }
+      }
+      if (disposed || ctx.project.root !== project) return;
+      if (frames.length !== atlas.frames.length || frames.some((f, i) => f !== atlas.frames[i] || f.name !== before[i]))
+        throw new Error('Atlas alterado durante a verificação. Tente novamente.');
+      if (refs.length) {
+        ctx.workbench.sheet('Quadros em uso', (body) => body.append(
+          h('p', null, 'Nada foi renomeado. Troque as referências abaixo antes de mudar os nomes no atlas.'),
+          h('ul', null, ...[...new Set(refs)].map((ref) => h('li', null, ref))),
+        ));
+        return;
+      }
+      snapshot();
+      atlas.frames.forEach((f, i) => { f.name = next[i]; });
+      changed();
+    } catch (e) {
+      if (!disposed) ctx.notify.warn(e instanceof Error ? e.message : String(e));
+    } finally {
+      checkingRename = false;
+      if (!disposed) refreshSide();
+    }
   }
 
   function sliceSec(): HTMLElement {
@@ -354,14 +397,16 @@ export function openAtlasEditor(el: HTMLElement, file: string, ctx: ExtensionCon
   renderTop(); refreshSide();
   (async () => {
     try {
-      atlas = normalizeAtlas(await readJSON<Partial<AtlasFile>>(ctx, file, newAtlas));
+      atlas = normalizeAtlas(await saver.load<Partial<AtlasFile>>(newAtlas));
+      if (disposed) return;
       loaded = true;
       refreshSide();
       await loadSheet();
     } catch (e: any) {
+      if (disposed) return;
       fill(stage, h('div', { class: 'ak-empty' }, h('b', null, 'JSON inválido'), h('span', { class: 'ak-err' }, String(e?.message ?? e))));
     }
   })();
 
-  return { dispose() { void saver.close(); view.dispose(); root.remove(); } };
+  return { dispose() { disposed = true; void saver.close(); view.dispose(); root.remove(); } };
 }

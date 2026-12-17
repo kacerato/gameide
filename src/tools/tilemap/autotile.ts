@@ -59,7 +59,7 @@ export interface TerrainDef {
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'tileset';
 export const tilesetKey = (ts: Tileset) => ts.id ?? slug(ts.name);
 
-export function terrainDefs(map: TilemapFile): TerrainDef[] {
+export function terrainDefs(map: Pick<TilemapFile, 'tilesets'>): TerrainDef[] {
   const out: TerrainDef[] = [];
   for (const ts of map.tilesets) {
     const id = tilesetKey(ts);
@@ -79,7 +79,7 @@ export function terrainDefs(map: TilemapFile): TerrainDef[] {
 
 type Family = { def: TerrainDef; cardinal: number[]; corners?: Map<number, number>; fills?: Set<number> };
 
-export function terrainIndex(map: TilemapFile) {
+export function terrainIndex(map: Pick<TilemapFile, 'tilesets'>) {
   const byId = new Map<number, Family>();
   for (const def of terrainDefs(map)) {
     const ts = def.ts;

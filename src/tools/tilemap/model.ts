@@ -1,5 +1,5 @@
 import { relativeTo, resolveFrom } from '../asset-kit/io';
-import { retileAll, type TerrainRules } from './autotile';
+import { retileAll, terrainIndex, type TerrainRules } from './autotile';
 
 export interface Tileset {
   name: string;
@@ -83,21 +83,27 @@ export function normalizeTilemap(m: Partial<TilemapFile>): TilemapFile {
   };
 }
 
-/** effective properties of a gid: tileset < terrain < tile */
-export function tileProps(map: TilemapFile, gid: number): Record<string, PropValue> {
-  const ts = tilesetFor(map, gid);
-  if (!ts) return {};
-  const local = gid - ts.firstGid;
-  let terrain: Record<string, PropValue> | undefined;
-  if (ts.terrainProperties) {
-    for (const [k, rule] of Object.entries(ts.terrainRules ?? {})) if (rule?.includes(local) && ts.terrainProperties[k]) { terrain = ts.terrainProperties[k]; break; }
-  }
-  return { ...(ts.properties ?? {}), ...(terrain ?? {}), ...(ts.tileProperties?.[local] ?? {}) };
+type TerrainIndex = ReturnType<typeof terrainIndex>;
+
+function inheritedTileProps(ts: Tileset, gid: number, index: TerrainIndex): Record<string, PropValue> {
+  const family = index.get(gid)?.def;
+  const terrain = family?.ts === ts ? ts.terrainProperties?.[family.rule] : undefined;
+  return { ...ts.properties, ...terrain };
 }
 
-/** true when some visible-or-not drawable tile layer has a solid tile at cell index k */
-export function solidCell(map: TilemapFile, k: number): boolean {
-  for (const l of map.layers) if (l.type === 'tile' && !l.collision && l.data[k] && tileProps(map, l.data[k]).solid === true) return true;
+/** Effective properties: tileset < terrain (including blob variants and frames) < individual tile. */
+export function tileProps(map: TilemapFile, gid: number, index?: TerrainIndex): Record<string, PropValue> {
+  const ts = tilesetFor(map, gid);
+  if (!ts) return {};
+  return {
+    ...(ts.terrainProperties ? inheritedTileProps(ts, gid, index ?? terrainIndex(map)) : ts.properties),
+    ...ts.tileProperties?.[gid - ts.firstGid],
+  };
+}
+
+/** True when some visible-or-not drawable tile layer has a solid tile at cell index k. */
+export function solidCell(map: TilemapFile, k: number, index?: TerrainIndex): boolean {
+  for (const l of map.layers) if (l.type === 'tile' && !l.collision && l.data[k] && tileProps(map, l.data[k], index).solid === true) return true;
   return false;
 }
 
@@ -173,14 +179,27 @@ function tiledProps(p: Record<string, PropValue>): { name: string; type: string;
   return Object.entries(p).map(([name, value]) => ({ name, type: typeof value === 'boolean' ? 'bool' : typeof value === 'number' ? (Number.isInteger(value) ? 'int' : 'float') : 'string', value }));
 }
 
-/** local tiles that carry terrain- or tile-level properties (tileset-wide ones go on the tileset) */
-function tilePropEntries(map: TilemapFile, ts: Tileset): [number, Record<string, PropValue>][] {
+const GAMEIDE_MAP = 'gameide:autotile:v1';
+const GAMEIDE_TERRAIN = 'gameide:terrain:v1';
+
+function tilesetExportProperties(ts: Tileset): Record<string, PropValue> {
+  const { id, blob, terrainRules, terrainNames, terrainProperties } = ts;
+  if (id == null && !blob && !terrainRules && !terrainNames && !terrainProperties) return ts.properties ?? {};
+  // The public tile values remain authoritative if edited in Tiled. Keep only which were explicit.
+  const overrides = Object.fromEntries(Object.entries(ts.tileProperties ?? {}).map(([i, props]) => [i, Object.keys(props)]));
+  return {
+    ...ts.properties,
+    [GAMEIDE_TERRAIN]: JSON.stringify({ id, blob, terrainRules, terrainNames, terrainProperties, overrides }),
+  };
+}
+
+/** Standard properties for other Tiled readers, plus individual overrides to preserve inheritance. */
+function tilePropEntries(map: TilemapFile, ts: Tileset, index: TerrainIndex): [number, Record<string, PropValue>][] {
   const out: [number, Record<string, PropValue>][] = [];
   if (!ts.terrainProperties && !ts.tileProperties) return out;
   for (let i = 0; i < ts.tileCount; i++) {
-    const all = tileProps(map, ts.firstGid + i);
-    const own: Record<string, PropValue> = {};
-    for (const [k, v] of Object.entries(all)) if (ts.properties?.[k] !== v) own[k] = v;
+    const all = inheritedTileProps(ts, ts.firstGid + i, index);
+    const own = { ...Object.fromEntries(Object.entries(all).filter(([k, v]) => ts.properties?.[k] !== v)), ...ts.tileProperties?.[i] };
     if (Object.keys(own).length) out.push([i, own]);
   }
   return out;
@@ -188,23 +207,28 @@ function tilePropEntries(map: TilemapFile, ts: Tileset): [number, Record<string,
 
 /** Tiled JSON map object (images relative to `mapRel`) */
 export function toTiled(map: TilemapFile, mapRel: string): any {
+  const index = terrainIndex(map);
   return {
     type: 'map', version: '1.10', tiledversion: '1.10.2', orientation: 'orthogonal', renderorder: 'right-down', infinite: false,
     width: map.width, height: map.height, tilewidth: map.tileWidth, tileheight: map.tileHeight,
     backgroundcolor: map.background, nextlayerid: map.nextLayerId, nextobjectid: map.nextObjectId, compressionlevel: -1,
-    properties: tiledProps(map.properties),
-    tilesets: map.tilesets.map((ts) => ({
-      firstgid: ts.firstGid, name: ts.name, image: relativeTo(mapRel, ts.image), imagewidth: ts.imageWidth, imageheight: ts.imageHeight,
-      tilewidth: ts.tileWidth, tileheight: ts.tileHeight, margin: ts.margin, spacing: ts.spacing, columns: ts.columns, tilecount: ts.tileCount,
-      ...(ts.properties ? { properties: tiledProps(ts.properties) } : {}),
-      ...(tilePropEntries(map, ts).length ? { tiles: tilePropEntries(map, ts).map(([id, p]) => ({ id, properties: tiledProps(p) })) } : {}),
-    })),
+    properties: tiledProps(map.autotile ? { ...map.properties, [GAMEIDE_MAP]: JSON.stringify(map.autotile) } : map.properties),
+    tilesets: map.tilesets.map((ts) => {
+      const entries = tilePropEntries(map, ts, index);
+      const properties = tiledProps(tilesetExportProperties(ts));
+      return {
+        firstgid: ts.firstGid, name: ts.name, image: relativeTo(mapRel, ts.image), imagewidth: ts.imageWidth, imageheight: ts.imageHeight,
+        tilewidth: ts.tileWidth, tileheight: ts.tileHeight, margin: ts.margin, spacing: ts.spacing, columns: ts.columns, tilecount: ts.tileCount,
+        ...(properties.length ? { properties } : {}),
+        ...(entries.length ? { tiles: entries.map(([id, p]) => ({ id, properties: tiledProps(p) })) } : {}),
+      };
+    }),
     layers: map.layers.map((l) => l.type === 'tile'
       ? {
         id: l.id, name: l.name, type: 'tilelayer', x: 0, y: 0, width: map.width, height: map.height, opacity: l.opacity, visible: l.visible,
         // collision cells store 1; give them the first tile so engines see a solid cell
         data: l.collision ? l.data.map((v) => (v ? 1 : 0)) : l.data,
-        properties: l.collision ? [{ name: 'collision', type: 'bool', value: true }] : l.above ? [{ name: 'above', type: 'bool', value: true }] : [],
+        properties: tiledProps({ collision: l.collision, ...(l.above === undefined ? {} : { above: l.above }) }),
       }
       : {
         id: l.id, name: l.name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: l.opacity, visible: l.visible, color: l.color,
@@ -239,7 +263,7 @@ export function toTiledLua(map: TilemapFile, mapRel: string): string {
     version: '1.10', luaversion: '5.1', tiledversion: '1.10.2', class: '', orientation: 'orthogonal', renderorder: 'right-down',
     width: t.width, height: t.height, tilewidth: t.tilewidth, tileheight: t.tileheight, nextlayerid: t.nextlayerid, nextobjectid: t.nextobjectid,
     properties: propsObj(t.properties),
-    tilesets: t.tilesets.map((ts: any) => ({ ...ts, class: '', objectalignment: 'unspecified', tilerendersize: 'tile', fillmode: 'stretch', tileoffset: { x: 0, y: 0 }, grid: { orientation: 'orthogonal', width: ts.tilewidth, height: ts.tileheight }, properties: {}, wangsets: [], tilecount: ts.tilecount, tiles: [] })),
+    tilesets: t.tilesets.map((ts: any) => ({ ...ts, class: '', objectalignment: 'unspecified', tilerendersize: 'tile', fillmode: 'stretch', tileoffset: { x: 0, y: 0 }, grid: { orientation: 'orthogonal', width: ts.tilewidth, height: ts.tileheight }, properties: propsObj(ts.properties ?? []), wangsets: [], tilecount: ts.tilecount, tiles: (ts.tiles ?? []).map((tile: any) => ({ ...tile, properties: propsObj(tile.properties ?? []) })) })),
     layers: t.layers.map((l: any) => l.type === 'tilelayer'
       ? { ...l, class: '', offsetx: 0, offsety: 0, parallaxx: 1, parallaxy: 1, encoding: 'lua', properties: propsObj(l.properties) }
       : { ...l, class: '', offsetx: 0, offsety: 0, parallaxx: 1, parallaxy: 1, objects: l.objects.map((o: any) => ({ ...o, shape: 'rectangle', properties: propsObj(o.properties) })), properties: {} }),
@@ -249,11 +273,17 @@ export function toTiledLua(map: TilemapFile, mapRel: string): string {
 
 export function toTmx(map: TilemapFile, mapRel: string): string {
   const t = toTiled(map, mapRel);
-  const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/\r/g, '&#13;').replace(/\n/g, '&#10;').replace(/\t/g, '&#9;');
   const props = (arr: { name: string; type: string; value: PropValue }[], ind: string) => arr.length ? `${ind}<properties>\n${arr.map((p) => `${ind} <property name="${esc(p.name)}"${p.type !== 'string' ? ` type="${p.type}"` : ''} value="${esc(String(p.value))}"/>`).join('\n')}\n${ind}</properties>\n` : '';
-  let x = `<?xml version="1.0" encoding="UTF-8"?>\n<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="${t.width}" height="${t.height}" tilewidth="${t.tilewidth}" tileheight="${t.tileheight}" infinite="0" backgroundcolor="${t.backgroundcolor}" nextlayerid="${t.nextlayerid}" nextobjectid="${t.nextobjectid}">\n`;
+  let x = `<?xml version="1.0" encoding="UTF-8"?>\n<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="${t.width}" height="${t.height}" tilewidth="${t.tilewidth}" tileheight="${t.tileheight}" infinite="0" backgroundcolor="${esc(t.backgroundcolor)}" nextlayerid="${t.nextlayerid}" nextobjectid="${t.nextobjectid}">\n`;
   x += props(t.properties, ' ');
-  for (const ts of t.tilesets) x += ` <tileset firstgid="${ts.firstgid}" name="${esc(ts.name)}" tilewidth="${ts.tilewidth}" tileheight="${ts.tileheight}" spacing="${ts.spacing}" margin="${ts.margin}" tilecount="${ts.tilecount}" columns="${ts.columns}">\n  <image source="${esc(ts.image)}" width="${ts.imagewidth}" height="${ts.imageheight}"/>\n </tileset>\n`;
+  for (const ts of t.tilesets) {
+    x += ` <tileset firstgid="${ts.firstgid}" name="${esc(ts.name)}" tilewidth="${ts.tilewidth}" tileheight="${ts.tileheight}" spacing="${ts.spacing}" margin="${ts.margin}" tilecount="${ts.tilecount}" columns="${ts.columns}">\n`;
+    x += props(ts.properties ?? [], '  ');
+    x += `  <image source="${esc(ts.image)}" width="${ts.imagewidth}" height="${ts.imageheight}"/>\n`;
+    for (const tile of ts.tiles ?? []) x += `  <tile id="${tile.id}">\n${props(tile.properties, '   ')}  </tile>\n`;
+    x += ' </tileset>\n';
+  }
   for (const l of t.layers) {
     if (l.type === 'tilelayer') {
       x += ` <layer id="${l.id}" name="${esc(l.name)}" width="${l.width}" height="${l.height}"${l.visible ? '' : ' visible="0"'}${l.opacity !== 1 ? ` opacity="${l.opacity}"` : ''}>\n${props(l.properties, '  ')}  <data encoding="csv">\n`;
@@ -261,7 +291,7 @@ export function toTmx(map: TilemapFile, mapRel: string): string {
       for (let r = 0; r < l.height; r++) rows.push(l.data.slice(r * l.width, (r + 1) * l.width).join(','));
       x += rows.join(',\n') + '\n</data>\n </layer>\n';
     } else {
-      x += ` <objectgroup id="${l.id}" name="${esc(l.name)}" color="${l.color}"${l.visible ? '' : ' visible="0"'}>\n`;
+      x += ` <objectgroup id="${l.id}" name="${esc(l.name)}" color="${esc(l.color)}"${l.visible ? '' : ' visible="0"'}${l.opacity !== 1 ? ` opacity="${l.opacity}"` : ''}>\n`;
       for (const o of l.objects) x += `  <object id="${o.id}" name="${esc(o.name)}" type="${esc(o.type)}" x="${o.x}" y="${o.y}" width="${o.width}" height="${o.height}"${o.properties.length ? `>\n${props(o.properties, '   ')}  </object>\n` : '/>\n'}`;
       x += ' </objectgroup>\n';
     }
@@ -276,7 +306,8 @@ export interface ImportIO {
   imageSize(rel: string): Promise<{ w: number; h: number }>;
 }
 
-const GID_MASK = 0x1fffffff;
+// Tiled uses the upper four bits for orientation flags; GameIDE stores only the base GID.
+const GID_MASK = 0x0fffffff;
 
 async function inflate(bytes: Uint8Array, kind: 'zlib' | 'gzip'): Promise<Uint8Array> {
   if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não descompacta camadas zlib/gzip');
@@ -300,43 +331,107 @@ async function decodeData(raw: string | number[], encoding?: string, compression
   throw new Error(`Codificação "${encoding}" não suportada`);
 }
 
+function dataRecord(x: unknown): x is Record<string, unknown> {
+  return !!x && typeof x === 'object' && !Array.isArray(x);
+}
+
+function scalarProps(p: unknown): Record<string, PropValue> {
+  return Object.fromEntries(Object.entries(dataRecord(p) ? p : {}).filter((e): e is [string, PropValue] =>
+    typeof e[1] === 'string' || typeof e[1] === 'boolean' || (typeof e[1] === 'number' && Number.isFinite(e[1]))));
+}
+
 function propsFromTiled(p: any): Record<string, PropValue> {
-  const out: Record<string, PropValue> = {};
-  if (Array.isArray(p)) for (const x of p) out[x.name] = x.value;
-  else if (p && typeof p === 'object') Object.assign(out, p);
-  return out;
+  return scalarProps(Array.isArray(p) ? Object.fromEntries(p.map((x) => [x.name, x.value])) : p);
 }
 
-function propsFromXml(el: Element | null): Record<string, PropValue> {
-  const out: Record<string, PropValue> = {};
-  if (!el) return out;
-  for (const p of Array.from(el.querySelectorAll(':scope > properties > property'))) {
+// Use direct children: XML's :scope selectors are not reliably supported in WebViews.
+const xmlChildren = (el: Element | null | undefined, tag: string) => Array.from(el?.children ?? []).filter(e => e.localName === tag);
+const xmlChild = (el: Element | null | undefined, tag: string) => xmlChildren(el, tag)[0];
+
+function propsFromXml(el: Element | undefined): Record<string, PropValue> {
+  return scalarProps(Object.fromEntries(xmlChildren(xmlChild(el, 'properties'), 'property').map(p => {
     const type = p.getAttribute('type'), v = p.getAttribute('value') ?? p.textContent ?? '';
-    out[p.getAttribute('name')!] = type === 'bool' ? v === 'true' : type === 'int' || type === 'float' ? Number(v) : v;
-  }
-  return out;
+    return [p.getAttribute('name') ?? '', type === 'bool' ? (v === 'true' || v === '1') : type === 'int' || type === 'float' ? Number(v) : v];
+  })));
 }
 
-async function finishTileset(ts: Partial<Tileset> & { image: string }, io: ImportIO): Promise<Tileset> {
+function privateProps(props: Record<string, PropValue>, name: string): Record<string, unknown> | undefined {
+  const raw = props[name];
+  if (typeof raw !== 'string') return;
+  let data: unknown;
+  try { data = JSON.parse(raw); } catch { return; }
+  if (!dataRecord(data)) return;
+  delete props[name];
+  return data;
+}
+
+type ImportedTileset = Partial<Tileset> & { image: string };
+async function finishTileset(ts: ImportedTileset, io: ImportIO): Promise<Tileset> {
   let iw = ts.imageWidth ?? 0, ih = ts.imageHeight ?? 0;
   if (!iw || !ih) { try { const s = await io.imageSize(ts.image); iw = s.w; ih = s.h; } catch { /* missing image */ } }
   const base = { imageWidth: iw, imageHeight: ih, tileWidth: ts.tileWidth ?? 16, tileHeight: ts.tileHeight ?? 16, margin: ts.margin ?? 0, spacing: ts.spacing ?? 0 };
   const grid = computeTilesetGrid(base);
-  return { name: ts.name ?? 'tiles', image: ts.image, ...base, columns: ts.columns || grid.columns, tileCount: ts.tileCount || grid.tileCount, firstGid: ts.firstGid ?? 1 };
+  const result: Tileset = { name: ts.name ?? 'tiles', image: ts.image, ...base, columns: ts.columns || grid.columns, tileCount: ts.tileCount || grid.tileCount, firstGid: ts.firstGid ?? 1 };
+  const props = { ...ts.properties };
+  const metadata = privateProps(props, GAMEIDE_TERRAIN);
+  if (Object.keys(props).length) result.properties = props;
+  if (metadata) {
+    if (typeof metadata.id === 'string') result.id = metadata.id;
+    if (dataRecord(metadata.terrainNames)) result.terrainNames = Object.fromEntries(Object.entries(metadata.terrainNames).filter((e): e is [string, string] => typeof e[1] === 'string'));
+    if (dataRecord(metadata.terrainProperties)) result.terrainProperties = Object.fromEntries(Object.entries(metadata.terrainProperties).map(([name, p]) => [name, scalarProps(p)]));
+    if (dataRecord(metadata.terrainRules)) result.terrainRules = Object.fromEntries(Object.entries(metadata.terrainRules).filter((e): e is [string, number[]] => Array.isArray(e[1]) && e[1].length === 16 && e[1].every(Number.isInteger)));
+    const b = metadata.blob;
+    if (dataRecord(b) && typeof b.type === 'string' && typeof b.frames === 'number' && Number.isInteger(b.frames) && b.frames > 0
+      && typeof b.fps === 'number' && Number.isFinite(b.fps) && dataRecord(b.indices) && Array.isArray(b.fills)) {
+      result.blob = {
+        type: b.type, frames: b.frames, fps: b.fps,
+        indices: Object.fromEntries(Object.entries(b.indices).filter((e): e is [string, number] => Number.isInteger(e[1]))),
+        fills: b.fills.filter(Number.isInteger),
+      };
+    }
+  }
+  // Remove only values flattened from terrain inheritance, so future terrain changes still propagate.
+  const index = terrainIndex({ tilesets: [result] });
+  const overrides = dataRecord(metadata?.overrides) ? metadata.overrides : {};
+  for (const [id, p] of Object.entries(ts.tileProperties ?? {})) {
+    const local = Number(id);
+    if (!Number.isInteger(local) || local < 0 || local >= result.tileCount) continue;
+    const inherited = inheritedTileProps(result, result.firstGid + local, index);
+    const explicit = overrides[id];
+    const own = Object.fromEntries(Object.entries(p).filter(([k, v]) => !metadata || v !== inherited[k] || (Array.isArray(explicit) && explicit.includes(k))));
+    if (Object.keys(own).length) (result.tileProperties ??= {})[local] = own;
+  }
+  return result;
 }
 
-function xmlTileset(el: Element, baseRel: string): Partial<Tileset> & { image: string } {
-  const img = el.querySelector('image');
+function tileOverrides<T>(tiles: T[], id: (tile: T) => number, properties: (tile: T) => Record<string, PropValue>) {
+  return Object.fromEntries(tiles.map(tile => [id(tile), properties(tile)]));
+}
+
+function jsonTileset(t: any, baseRel: string, firstGid: number): ImportedTileset {
+  if (typeof t.image !== 'string' || !t.image) throw new Error(`Tileset "${t.name}" usa imagens individuais (coleção), não suportado`);
+  return { name: t.name, image: resolveFrom(baseRel, t.image), imageWidth: t.imagewidth, imageHeight: t.imageheight,
+    tileWidth: t.tilewidth, tileHeight: t.tileheight, margin: t.margin, spacing: t.spacing, columns: t.columns,
+    tileCount: t.tilecount, firstGid, properties: propsFromTiled(t.properties),
+    tileProperties: tileOverrides(t.tiles ?? [], (tile: any) => tile.id, (tile: any) => propsFromTiled(tile.properties)) };
+}
+
+function xmlTileset(el: Element, baseRel: string): ImportedTileset {
+  const img = xmlChild(el, 'image');
+  if (el.localName !== 'tileset' || !img) throw new Error(`Tileset "${el.getAttribute('name') ?? baseRel}" inválido ou usa imagens individuais (coleção)`);
   const num = (a: string, d = 0) => Number(el.getAttribute(a) ?? d);
   return {
-    name: el.getAttribute('name') ?? 'tiles', image: img ? resolveFrom(baseRel, img.getAttribute('source') ?? '') : '',
-    imageWidth: Number(img?.getAttribute('width') ?? 0), imageHeight: Number(img?.getAttribute('height') ?? 0),
+    name: el.getAttribute('name') ?? 'tiles', image: resolveFrom(baseRel, img.getAttribute('source') ?? ''),
+    imageWidth: Number(img.getAttribute('width') ?? 0), imageHeight: Number(img.getAttribute('height') ?? 0),
     tileWidth: num('tilewidth', 16), tileHeight: num('tileheight', 16), margin: num('margin'), spacing: num('spacing'),
-    columns: num('columns'), tileCount: num('tilecount'),
+    columns: num('columns'), tileCount: num('tilecount'), properties: propsFromXml(el),
+    tileProperties: tileOverrides(xmlChildren(el, 'tile'), tile => Number(tile.getAttribute('id') ?? NaN), propsFromXml),
   };
 }
 
-const LAYER_COLLISION = (name: string, props: Record<string, PropValue>) => props.collision === true || /^(colis[aã]o|collision|collide|solid)/i.test(name);
+const LAYER_COLLISION = (name: string, props: Record<string, PropValue>) => typeof props.collision === 'boolean' ? props.collision : /^(colis[aã]o|collision|collide|solid)/i.test(name);
+const layerAbove = (props: Record<string, PropValue>, name: string, collision: boolean) =>
+  typeof props.above === 'boolean' ? { above: props.above } : !collision && ABOVE_NAME.test(name) ? { above: true } : {};
 
 /** Imports a Tiled map (.tmx XML or .tmj/.json). `mapRel` is the project-relative source path. */
 export async function fromTiled(text: string, mapRel: string, io: ImportIO): Promise<TilemapFile> {
@@ -344,11 +439,23 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
   const m = newTilemap(1, 1);
   m.layers = [];
   let nextId = 1;
+  let layerCounter = 1, objectCounter = 1;
+  const usedIds = new Set<number>();
+  const layerId = (requested: number) => {
+    if (Number.isInteger(requested) && requested > 0 && !usedIds.has(requested)) {
+      usedIds.add(requested);
+      return requested;
+    }
+    while (usedIds.has(nextId)) nextId++;
+    usedIds.add(nextId);
+    return nextId++;
+  };
   if (!isXml) {
     const j = JSON.parse(text);
     if (j.orientation && j.orientation !== 'orthogonal') throw new Error('Apenas mapas ortogonais são suportados');
     if (j.infinite) throw new Error('Mapas infinitos não são suportados');
     Object.assign(m, { width: j.width, height: j.height, tileWidth: j.tilewidth, tileHeight: j.tileheight, background: j.backgroundcolor ?? m.background, properties: propsFromTiled(j.properties) });
+    layerCounter = j.nextlayerid ?? 1; objectCounter = j.nextobjectid ?? 1;
     for (const t of j.tilesets ?? []) {
       if (t.source) {
         const tsxRel = resolveFrom(mapRel, t.source);
@@ -358,11 +465,10 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
           m.tilesets.push(await finishTileset({ ...xmlTileset(el, tsxRel), firstGid: t.firstgid }, io));
         } else {
           const tj = JSON.parse(src);
-          m.tilesets.push(await finishTileset({ name: tj.name, image: resolveFrom(tsxRel, tj.image), imageWidth: tj.imagewidth, imageHeight: tj.imageheight, tileWidth: tj.tilewidth, tileHeight: tj.tileheight, margin: tj.margin, spacing: tj.spacing, columns: tj.columns, tileCount: tj.tilecount, firstGid: t.firstgid }, io));
+          m.tilesets.push(await finishTileset(jsonTileset(tj, tsxRel, t.firstgid), io));
         }
       } else {
-        if (!t.image) throw new Error(`Tileset "${t.name}" usa imagens individuais (coleção), não suportado`);
-        m.tilesets.push(await finishTileset({ name: t.name, image: resolveFrom(mapRel, t.image), imageWidth: t.imagewidth, imageHeight: t.imageheight, tileWidth: t.tilewidth, tileHeight: t.tileheight, margin: t.margin, spacing: t.spacing, columns: t.columns, tileCount: t.tilecount, firstGid: t.firstgid }, io));
+        m.tilesets.push(await finishTileset(jsonTileset(t, mapRel, t.firstgid), io));
       }
     }
     const walk = async (layers: any[]) => {
@@ -372,10 +478,10 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
         if (l.type === 'tilelayer') {
           const data = await decodeData(l.data, l.encoding, l.compression);
           const collision = LAYER_COLLISION(l.name, props);
-          m.layers.push({ id: nextId++, name: l.name, type: 'tile', visible: l.visible !== false, opacity: l.opacity ?? 1, collision, data: collision ? data.map((g) => (g ? 1 : 0)) : data });
+          m.layers.push({ id: layerId(l.id), name: l.name, type: 'tile', visible: l.visible !== false, opacity: l.opacity ?? 1, collision, ...layerAbove(props, l.name, collision), data: collision ? data.map((g) => (g ? 1 : 0)) : data });
         } else if (l.type === 'objectgroup') {
           m.layers.push({
-            id: nextId++, name: l.name, type: 'object', visible: l.visible !== false, opacity: l.opacity ?? 1, color: l.color ?? '#4fa3ff',
+            id: layerId(l.id), name: l.name, type: 'object', visible: l.visible !== false, opacity: l.opacity ?? 1, color: l.color ?? '#4fa3ff',
             objects: (l.objects ?? []).map((o: any) => ({ id: o.id, name: o.name ?? '', type: o.type ?? o.class ?? '', x: o.x, y: o.y, width: o.width || 0, height: o.height || 0, properties: propsFromTiled(o.properties) })),
           });
         }
@@ -390,7 +496,8 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
     if (map.getAttribute('infinite') === '1') throw new Error('Mapas infinitos não são suportados');
     const num = (el: Element, a: string, d = 0) => Number(el.getAttribute(a) ?? d);
     Object.assign(m, { width: num(map, 'width'), height: num(map, 'height'), tileWidth: num(map, 'tilewidth'), tileHeight: num(map, 'tileheight'), background: map.getAttribute('backgroundcolor') ?? m.background, properties: propsFromXml(map) });
-    for (const t of Array.from(map.querySelectorAll(':scope > tileset'))) {
+    layerCounter = num(map, 'nextlayerid', 1); objectCounter = num(map, 'nextobjectid', 1);
+    for (const t of xmlChildren(map, 'tileset')) {
       const first = num(t, 'firstgid', 1);
       const source = t.getAttribute('source');
       if (source) {
@@ -398,7 +505,6 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
         const el = new DOMParser().parseFromString(await io.readText(tsxRel), 'application/xml').documentElement;
         m.tilesets.push(await finishTileset({ ...xmlTileset(el, tsxRel), firstGid: first }, io));
       } else {
-        if (!t.querySelector(':scope > image')) throw new Error(`Tileset "${t.getAttribute('name')}" usa imagens individuais (coleção), não suportado`);
         m.tilesets.push(await finishTileset({ ...xmlTileset(t, mapRel), firstGid: first }, io));
       }
     }
@@ -409,18 +515,19 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
         const visible = l.getAttribute('visible') !== '0', opacity = Number(l.getAttribute('opacity') ?? 1);
         if (l.nodeName === 'group') await walk(l);
         else if (l.nodeName === 'layer') {
-          const d = l.querySelector(':scope > data')!;
+          const d = xmlChild(l, 'data');
+          if (!d) throw new Error(`Camada "${name}" sem dados`);
           if (d.querySelector('chunk')) throw new Error('Mapas infinitos (chunks) não são suportados');
           let data: number[];
-          const tiles = d.querySelectorAll(':scope > tile');
+          const tiles = xmlChildren(d, 'tile');
           if (!d.getAttribute('encoding') && tiles.length) data = Array.from(tiles).map((x) => (Number(x.getAttribute('gid') ?? 0) >>> 0) & GID_MASK);
           else data = await decodeData(d.textContent ?? '', d.getAttribute('encoding') ?? undefined, d.getAttribute('compression') ?? undefined);
           const collision = LAYER_COLLISION(name, props);
-          m.layers.push({ id: nextId++, name, type: 'tile', visible, opacity, collision, data: collision ? data.map((g) => (g ? 1 : 0)) : data });
+          m.layers.push({ id: layerId(num(l, 'id')), name, type: 'tile', visible, opacity, collision, ...layerAbove(props, name, collision), data: collision ? data.map((g) => (g ? 1 : 0)) : data });
         } else if (l.nodeName === 'objectgroup') {
           m.layers.push({
-            id: nextId++, name, type: 'object', visible, opacity, color: l.getAttribute('color') ?? '#4fa3ff',
-            objects: Array.from(l.querySelectorAll(':scope > object')).map((o) => ({
+            id: layerId(num(l, 'id')), name, type: 'object', visible, opacity, color: l.getAttribute('color') ?? '#4fa3ff',
+            objects: xmlChildren(l, 'object').map((o) => ({
               id: num(o, 'id'), name: o.getAttribute('name') ?? '', type: o.getAttribute('type') ?? o.getAttribute('class') ?? '',
               x: num(o, 'x'), y: num(o, 'y'), width: num(o, 'width'), height: num(o, 'height'), properties: propsFromXml(o),
             })),
@@ -432,8 +539,10 @@ export async function fromTiled(text: string, mapRel: string, io: ImportIO): Pro
   }
   const n = m.width * m.height;
   for (const l of m.layers) if (l.type === 'tile' && l.data.length !== n) l.data = [...l.data, ...new Array(Math.max(0, n - l.data.length)).fill(0)].slice(0, n);
-  m.nextLayerId = nextId;
-  m.nextObjectId = Math.max(1, ...m.layers.flatMap((l) => (l.type === 'object' ? l.objects.map((o) => o.id + 1) : [])));
+  const auto = privateProps(m.properties, GAMEIDE_MAP);
+  if (typeof auto?.edgeConnects === 'boolean') m.autotile = { edgeConnects: auto.edgeConnects };
+  m.nextLayerId = Math.max(Number.isInteger(layerCounter) ? layerCounter : 1, 1, ...m.layers.map(l => l.id + 1));
+  m.nextObjectId = Math.max(Number.isInteger(objectCounter) ? objectCounter : 1, 1, ...m.layers.flatMap((l) => (l.type === 'object' ? l.objects.map((o) => o.id + 1) : [])));
   return m;
 }
 
@@ -447,8 +556,9 @@ function luaPropsTable(map: TilemapFile): string {
   const used = new Set<number>();
   for (const l of map.layers) if (l.type === 'tile' && !l.collision) for (const g of l.data) if (g) used.add(g);
   const out: string[] = [];
+  const index = terrainIndex(map);
   for (const g of [...used].sort((a, b) => a - b)) {
-    const p = tileProps(map, g);
+    const p = tileProps(map, g, index);
     if (Object.keys(p).length) out.push(`  [${g}] = ${luaProps(p)},`);
   }
   return out.join('\n');

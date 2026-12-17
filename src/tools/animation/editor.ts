@@ -2,10 +2,11 @@ import type { Disposable, ExtensionContext } from '../../core/types';
 import { fill, h, onLongPress } from '../../ui/dom';
 import { exported } from '../asset-kit/codegen';
 import { History } from '../asset-kit/history';
-import { AutoSaver, baseOf, copyText, loadImage, newCanvas, pickProjectFile, readJSON, sibling, stem, writeFile } from '../asset-kit/io';
+import { jsonAutoSaver, pendingJson } from '../asset-kit/drafts';
+import { baseOf, copyText, loadImage, newCanvas, pickProjectFile, readJSON, sibling, stem, writeFile } from '../asset-kit/io';
 import { btn, codeBlock, injectStyles, numField, section, selectField, sep, smallBtn } from '../asset-kit/ui';
 import { exportLove, exportSolar, normalizeAtlas, type AtlasFile, type AtlasFrame } from '../atlas/model';
-import { exportLoveAnim, exportSolarSequences, frameAt, monoGameAnimExample, newAnim, normalizeAnim, type AnimClip, type AnimFile, type PlayMode } from './model';
+import { exportLoveAnim, exportSolarSequences, frameAt, monoGameAnimExample, newAnim, normalizeAnim, validateAnimation, type AnimClip, type AnimFile, type PlayMode } from './model';
 
 export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionContext): Disposable {
   injectStyles();
@@ -22,8 +23,9 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
   let t0 = performance.now();
   let raf = 0;
   const history = new History<string>(60);
-  const saver = new AutoSaver(async () => { if (loaded) await writeFile(ctx, file, JSON.stringify(anim, null, 2)); }, 600,
-    (e) => ctx.notify.error(`Erro ao salvar: ${String(e)}`));
+  const saver = jsonAutoSaver(ctx, file, () => anim);
+  let disposed = false;
+  let atlasLoadId = 0;
 
   const root = h('div', { class: 'ak-root' });
   const topBar = h('div', { class: 'ak-bar' });
@@ -72,25 +74,48 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
   /* ----------------------------------------------------------- editing */
   function snapshot() { history.push(JSON.stringify(anim)); }
   function changed() { saver.touch(); render(); }
-  function undo() { const s = history.undo(JSON.stringify(anim)); if (s) { anim = JSON.parse(s); clipIdx = Math.min(clipIdx, anim.clips.length - 1); changed(); } }
-  function redo() { const s = history.redo(JSON.stringify(anim)); if (s) { anim = JSON.parse(s); clipIdx = Math.min(clipIdx, anim.clips.length - 1); changed(); } }
+  function undo() { const s = history.undo(JSON.stringify(anim)); if (s) restore(s); }
+  function redo() { const s = history.redo(JSON.stringify(anim)); if (s) restore(s); }
+
+  function restore(text: string) {
+    const previous = anim.atlas;
+    anim = JSON.parse(text);
+    clipIdx = Math.max(0, Math.min(clipIdx, anim.clips.length - 1)); selFrame = -1;
+    changed();
+    if (anim.atlas !== previous) void loadAtlas();
+  }
 
   async function loadAtlas() {
-    atlas = null; img = null;
-    if (!anim.atlas) { render(); return; }
-    try {
-      atlas = normalizeAtlas(await readJSON<Partial<AtlasFile>>(ctx, anim.atlas, () => ({})));
-      if (atlas.image) img = await loadImage(ctx, atlas.image);
-    } catch (e) { ctx.notify.warn(`Não foi possível carregar ${anim.atlas}: ${String(e)}`); }
+    const id = ++atlasLoadId;
+    const path = anim.atlas;
+    let next: AtlasFile | null = null;
+    let bitmap: ImageBitmap | null = null;
+    if (path) {
+      try {
+        next = await readAtlas(path);
+        if (next.image) bitmap = await loadImage(ctx, next.image);
+      } catch (e) {
+        if (id === atlasLoadId && !disposed) ctx.notify.warn(`Não foi possível carregar ${path}: ${String(e)}`);
+      }
+    }
+    if (id !== atlasLoadId || disposed) { bitmap?.close(); return; }
+    img?.close();
+    atlas = next; img = bitmap;
     thumbCache.clear();
     render();
   }
 
   async function chooseAtlas() {
     const rel = await pickProjectFile(ctx, 'Atlas com os frames', (f) => f.endsWith('.atlas.json'));
-    if (!rel) return;
+    if (!rel || disposed || !loaded) return;
     snapshot(); anim.atlas = rel; changed();
     await loadAtlas();
+  }
+
+  async function readAtlas(path: string) {
+    return normalizeAtlas(await readJSON<Partial<AtlasFile>>(ctx, path, () => {
+      throw new Error('Atlas não encontrado');
+    }));
   }
 
   const thumbCache = new Map<string, HTMLCanvasElement>();
@@ -113,21 +138,40 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
 
   /* ------------------------------------------------------------ export */
   async function doExport(which: 'love' | 'solar') {
-    if (!atlas || !anim.atlas) { ctx.notify.warn('Escolha um atlas primeiro'); return; }
-    const done: string[] = [];
-    if (which === 'love') {
-      const quads = exported.atlasLove(anim.atlas);
-      await writeFile(ctx, quads, exportLove(atlas, anim.atlas)); done.push(quads);
-      const out = exported.animLove(file);
-      await writeFile(ctx, out, exportLoveAnim(anim, file, quads)); done.push(out);
-    } else {
-      const sheet = exported.atlasSolar(anim.atlas);
-      const size = img ? [img.width, img.height] : [0, 0];
-      await writeFile(ctx, sheet, exportSolar(atlas, anim.atlas, size[0], size[1], sheet)); done.push(sheet);
-      const out = sibling(file, `${stem(file)}_sequences.lua`);
-      await writeFile(ctx, out, exportSolarSequences(anim, atlas, file)); done.push(out);
-    }
-    ctx.notify.info(`Exportado: ${done.map(baseOf).join(', ')}`);
+    if (!loaded || disposed) return;
+    if (!anim.atlas) { ctx.notify.warn('Escolha um atlas primeiro'); return; }
+    const project = ctx.project.root;
+    const snapshot: AnimFile = JSON.parse(JSON.stringify(anim));
+    try {
+      // Validate the latest saved atlas before touching either output.
+      if (pendingJson(ctx, snapshot.atlas) !== undefined) throw new Error('O atlas ainda não foi salvo. Tente novamente depois de salvá-lo.');
+      const source = await readAtlas(snapshot.atlas);
+      validateAnimation(snapshot, source);
+      if (!source.image) throw new Error('O atlas está sem imagem.');
+      const bitmap = await loadImage(ctx, source.image);
+      let files: [string, string][];
+      try {
+        if (which === 'love') {
+          const quads = exported.atlasLove(snapshot.atlas);
+          files = [[quads, exportLove(source, snapshot.atlas)], [exported.animLove(file), exportLoveAnim(snapshot, file, quads, source)]];
+        } else {
+          const sheet = exported.atlasSolar(snapshot.atlas);
+          files = [[sheet, exportSolar(source, snapshot.atlas, bitmap.width, bitmap.height, sheet)],
+            [sibling(file, `${stem(file)}_sequences.lua`), exportSolarSequences(snapshot, source, file)]];
+        }
+      } finally { bitmap.close(); }
+      if (disposed || ctx.project.root !== project || JSON.stringify(anim) !== JSON.stringify(snapshot)) return;
+      if (!(await saver.flush())) throw new Error('Salve o rascunho antes de exportar.');
+      if (disposed || ctx.project.root !== project) return;
+      // If the atlas is still a draft, don't generate a different artifact than the saved source.
+      if (pendingJson(ctx, snapshot.atlas) !== undefined) throw new Error('O atlas ainda não foi salvo. Tente novamente depois de salvá-lo.');
+      if (JSON.stringify(await readAtlas(snapshot.atlas)) !== JSON.stringify(source) || JSON.stringify(anim) !== JSON.stringify(snapshot))
+        throw new Error('A animação ou o atlas mudou durante a exportação. Tente novamente.');
+      if (disposed || ctx.project.root !== project) return;
+      const out = files.map(([rel, text]) => [ctx.project.abs(rel), text] as const);
+      for (const [absolute, text] of out) await ctx.fs.write(absolute, text);
+      ctx.notify.info(`Exportado: ${out.map(([path]) => baseOf(path)).join(', ')}`);
+    } catch (e) { if (!disposed) ctx.notify.error(e instanceof Error ? e.message : String(e)); }
   }
 
   /* --------------------------------------------------------------- UI */
@@ -156,9 +200,11 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
     if (!c) { fill(body, h('div', { class: 'ak-empty' }, 'Crie um clipe')); return; }
     const strip = c.frames.map((n, i) => h('div', { class: 'ak-thumb' + (i === selFrame ? ' on' : ''), style: { width: '56px', height: '56px' }, onclick: () => { selFrame = selFrame === i ? -1 : i; if (selFrame >= 0) playing = false; render(); } },
       thumb(n), h('small', null, String(i + 1))));
-    const frameTools = selFrame >= 0 && h('div', { class: 'ak-row', style: { marginTop: '6px' } },
+    const invalid = atlas && c.frames.filter((name) => atlas!.frames.filter((f) => f.name === name).length !== 1);
+    const frameTools = selFrame >= 0 && selFrame < c.frames.length && h('div', { class: 'ak-row', style: { marginTop: '6px' } },
       smallBtn('left', '', () => moveFrame(-1), { title: 'Mover para a esquerda' }),
       smallBtn('right', '', () => moveFrame(1), { title: 'Mover para a direita' }),
+      smallBtn('image', 'Trocar quadro', () => void replaceFrame(c, selFrame)),
       smallBtn('copy', 'Duplicar', () => { snapshot(); c.frames.splice(selFrame + 1, 0, c.frames[selFrame]); selFrame++; changed(); }),
       smallBtn('trash', 'Remover', () => { snapshot(); c.frames.splice(selFrame, 1); selFrame = Math.min(selFrame, c.frames.length - 1); changed(); }));
 
@@ -170,6 +216,8 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
         numField('FPS', () => c.fps, (v) => { c.fps = v; saver.touch(); }, { min: 1, max: 60 }),
         selectField<PlayMode>('Repetição', [{ value: 'loop', label: 'Loop' }, { value: 'once', label: 'Uma vez' }, { value: 'pingpong', label: 'Pingue-pongue' }], () => c.mode, (v) => { snapshot(); c.mode = v; t0 = performance.now(); changed(); })),
       section(`Frames do clipe (${c.frames.length})`,
+        invalid?.length ? h('p', { class: 'ak-err', role: 'status' },
+          `Quadro ausente ou ambíguo: ${[...new Set(invalid)].join(', ')}. Selecione e toque em “Trocar quadro”.`) : null,
         c.frames.length ? h('div', { class: 'ak-thumbs' }, ...strip) : h('p', { class: 'muted', style: { margin: '0', fontSize: '13px' } }, 'Toque nos frames do atlas abaixo para adicionar.'),
         frameTools),
       section('Frames do atlas',
@@ -179,6 +227,14 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
               h('button', { class: 'btn small', onclick: () => void addByPrefix() }, 'Adicionar por prefixo…'),
               h('button', { class: 'btn small', onclick: () => void ctx.workbench.openFile(anim.atlas) }, 'Abrir atlas')),
             h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } }, ...palette))));
+  }
+
+  async function replaceFrame(c: AnimClip, index: number) {
+    if (!atlas || index < 0 || index >= c.frames.length) return;
+    const names = atlas.frames.filter((f) => atlas?.frames.filter((x) => x.name === f.name).length === 1);
+    const next = await ctx.notify.pick('Trocar quadro', names.map((f) => ({ label: f.name, value: f.name })));
+    if (!next || disposed || c !== clip() || index >= c.frames.length) return;
+    snapshot(); c.frames[index] = next; changed();
   }
 
   function moveFrame(d: number) {
@@ -231,10 +287,14 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
   }
 
   /* -------------------------------------------------------------- load */
+  const changes = ctx.events.on('fs:changed', ({ path }: { path: string }) => {
+    if (!disposed && anim.atlas && path === ctx.project.abs(anim.atlas)) void loadAtlas();
+  });
   render();
   (async () => {
     try {
-      anim = normalizeAnim(await readJSON<Partial<AnimFile>>(ctx, file, () => newAnim()));
+      anim = normalizeAnim(await saver.load<Partial<AnimFile>>(() => newAnim()));
+      if (disposed) return;
       if (!anim.clips.length) anim.clips.push({ name: 'idle', frames: [], fps: 8, mode: 'loop' });
       loaded = true;
       if (!anim.atlas) {
@@ -244,9 +304,10 @@ export function openAnimEditor(el: HTMLElement, file: string, ctx: ExtensionCont
       }
       await loadAtlas();
     } catch (e: any) {
+      if (disposed) return;
       fill(body, h('div', { class: 'ak-empty' }, h('b', null, 'JSON inválido'), h('span', { class: 'ak-err' }, String(e?.message ?? e))));
     }
   })();
 
-  return { dispose() { cancelAnimationFrame(raf); void saver.close(); root.remove(); } };
+  return { dispose() { disposed = true; changes.dispose(); cancelAnimationFrame(raf); img?.close(); void saver.close(); root.remove(); } };
 }

@@ -909,7 +909,7 @@ function lw.getDPIScale() return 1 end
 function lw.getNativeDPIScale() return 1 end
 function lw.toPixels(v, v2) return v, v2 end
 function lw.fromPixels(v, v2) return v, v2 end
-function lw.getSafeArea() local w, h = J.g_dims() return 0, 0, w, h end
+function lw.getSafeArea() return J.win_safearea() end
 function lw.hasFocus() return J.win_hasfocus() end
 function lw.hasMouseFocus() return J.win_hasfocus() end
 function lw.isVisible() return true end
