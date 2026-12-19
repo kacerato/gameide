@@ -260,3 +260,19 @@ test('MonoGame: carrega C# gerado no preview real, resolve câmera por ID, lê P
   interp.callVirtual(sceneObject.f.Physics, 'Step', [1 / 60]);
   assert.equal(byId(a.id).f.Position.X, 0, 'sensor não empurra');
 });
+
+test('selected-scene preview launches generated scene without replacing project entry', async () => {
+  const { scenePreviewFiles } = await import('../src/tools/scene-editor/scene-preview.ts');
+  const path = 'scenes/Segunda sala.lua';
+  const generated = [{ path, content: 'return { load = function() end }' }];
+  const sceneFiles = scenePreviewFiles('love2d', generated);
+  const text = (files, path) => new TextDecoder().decode(files.get(path));
+  const original = new Map([['main.lua', new TextEncoder().encode('print("primeira sala")')]]);
+  const snapshot = new Map([...original, ...sceneFiles]);
+  assert.match(text(snapshot, 'main.lua'), /require\("scenes.Segunda sala"\)/);
+  assert.match(text(snapshot, 'main.lua'), /love\.draw/);
+  assert.equal(text(snapshot, path), generated[0].content);
+  assert.match(text(original, 'main.lua'), /primeira sala/);
+  assert.match(text(scenePreviewFiles('solar2d', generated), 'main.lua'), /composer\.gotoScene\("scenes.Segunda sala"\)/);
+  assert.throws(() => scenePreviewFiles('love2d', [{ path: 'main.lua', content: '' }]), /renomeie/);
+});
