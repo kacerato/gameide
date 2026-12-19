@@ -1,3 +1,5 @@
+import { colliderFilters } from '../../tools/scene-editor/collider-filters';
+import { resolveSceneClip } from '../../tools/scene-editor/scene-animation';
 import type { FileTemplate, ProjectContext, SceneCodegen, SceneDocument, SceneObject } from '../../core/types';
 
 /** serialize a JS value as a Lua literal */
@@ -60,16 +62,14 @@ const FONT_FILE = /\.(ttf|otf|fnt|woff2?)$/i;
 /** clip of an atlas animation: frame rects resolved from the atlas */
 async function animationClip(atlasPath: string, atlas: Atlas, clipName: string, assets: Assets) {
   const files = await assets.files();
-  const candidates = [dirOf(atlasPath) + stemOf(atlasPath) + '.anim.json', ...files.filter((f) => f.endsWith('.anim.json'))];
+  const candidates = new Set([dirOf(atlasPath) + stemOf(atlasPath) + '.anim.json', ...files.filter((f) => f.endsWith('.anim.json'))]);
+  const clips: AnimFile['clips'] = [];
   for (const f of candidates) {
-    const a = await assets.json<AnimFile>(f);
-    if (!a || (a.atlas && a.atlas !== atlasPath)) continue;
-    const clip = a.clips?.find((c) => c.name === clipName);
-    if (!clip) continue;
-    const rects = clip.frames.map((n) => atlas.frames.find((fr) => fr.name === n)).filter(Boolean).map((fr) => [fr!.x, fr!.y, fr!.w, fr!.h]);
-    if (rects.length) return { frames: rects, fps: clip.fps || 10, mode: clip.mode || 'loop' };
+    const anim = await assets.json<AnimFile>(f);
+    if (anim?.atlas === atlasPath && Array.isArray(anim.clips)) clips.push(...anim.clips);
   }
-  return null;
+  const { clip, frames } = resolveSceneClip(clips, clipName, atlas.frames);
+  return { frames: frames.map(fr => [fr.x, fr.y, fr.w, fr.h]), fps: clip.fps, mode: clip.mode };
 }
 
 async function convertObject(o: SceneObject, assets: Assets): Promise<Record<string, unknown>> {
@@ -120,7 +120,7 @@ async function convertObject(o: SceneObject, assets: Assets): Promise<Record<str
       blend: p.blend === 'add' ? 'add' : 'alpha', area: [p.area?.distribution ?? 'none', p.area?.dx ?? 0, p.area?.dy ?? 0],
     };
   }
-  if (o.collider) out.collider = { ...o.collider };
+  if (o.collider) out.collider = { ...o.collider, ...colliderFilters(o.collider, o.name) };
   if (o.children?.length) out.children = await Promise.all(o.children.map((c) => convertObject(c, assets)));
   return out;
 }
@@ -287,7 +287,7 @@ local function addCollider(o)
   fixture:setFriction(c.friction or 0.2)
   fixture:setRestitution(c.restitution or 0)
   fixture:setSensor(c.sensor or false)
-  if c.category then fixture:setCategory(c.category) end
+  fixture:setFilterData(c.category, c.mask, 0)
   if c.fixedRotation then body:setFixedRotation(true) end
   fixture:setUserData(o)
   body:setUserData(o)

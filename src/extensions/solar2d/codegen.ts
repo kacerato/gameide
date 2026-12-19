@@ -8,6 +8,8 @@
  * colisores -> physics.addBody; câmera (follow/bounds/zoom/parallax) atualizada
  * em enterFrame; sons -> audio.loadSound/loadStream (autoplay em show "did").
  */
+import { colliderFilters } from '../../tools/scene-editor/collider-filters';
+import { resolveSceneClip } from '../../tools/scene-editor/scene-animation';
 import type { FileTemplate, ProjectContext, SceneCodegen, SceneDocument, SceneObject } from '../../core/types';
 
 const q = (s: string) => JSON.stringify(s);
@@ -160,9 +162,11 @@ class Gen {
           const info = await this.atlas(s.asset);
           if (!info) { this.emit(ind, `local ${v} = display.newRect( ${parent}, 0, 0, ${n(w, 32)}, ${n(h, 32)} ) -- atlas inválido: ${s.asset}`); break; }
           const sheet = this.sheetVar(s.asset);
-          const clip = s.animation ? this.anims.find((a) => a.atlas === s.asset)?.clips.find((c) => c.name === s.animation) : undefined;
-          if (clip) {
-            const frames = clip.frames.map((fn) => info.frames.findIndex((f) => f.name === fn) + 1).filter((i) => i > 0);
+          if (s.animation) {
+            const clips = this.anims.filter(a => a.atlas === s.asset).flatMap(a => a.clips);
+            const result = resolveSceneClip(clips, s.animation, info.frames);
+            const clip = result.clip;
+            const frames = result.frames.map(frame => info.frames.indexOf(frame) + 1);
             const time = Math.round((frames.length / Math.max(1, clip.fps)) * 1000);
             const loop = clip.mode === 'once' ? 1 : 0;
             const dir = clip.mode === 'pingpong' ? 'bounce' : 'forward';
@@ -268,7 +272,8 @@ class Gen {
     const sx = Math.abs(obj.scaleX || 1), sy = Math.abs(obj.scaleY || 1);
     const parts = [`density = ${n(c.density, 1)}`, `friction = ${n(c.friction, 0.3)}`, `bounce = ${n(c.restitution, 0)}`];
     if (c.sensor) parts.push('isSensor = true');
-    if (c.category != null || c.mask != null) parts.push(`filter = { categoryBits = ${n(c.category, 1)}, maskBits = ${n(c.mask, 65535)} }`);
+    const { category, mask } = colliderFilters(c, obj.name);
+    parts.push(`filter = { categoryBits = ${category}, maskBits = ${mask} }`);
     const ox = (c.offsetX ?? 0) * sx, oy = (c.offsetY ?? 0) * sy;
     if (c.shape === 'circle') {
       if (ox || oy) this.warnings.push(`colisor circular com offset em "${obj.name}": Solar2D centraliza círculos no objeto`);

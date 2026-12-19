@@ -3,6 +3,7 @@ import { project } from './project';
 import { registry } from './registry';
 import { settings } from './settings';
 import type { BootRequest, PreviewCommand, PreviewMessage, PreviewTransport } from './preview-protocol';
+import { frameInsets } from './preview-safe-area';
 import type { Disposable, Resolution, RuntimeEvent } from './types';
 
 export type PreviewStatus = 'idle' | 'booting' | 'running' | 'paused' | 'stopped' | 'error';
@@ -30,11 +31,15 @@ export const RESOLUTION_PRESETS: ResolutionPreset[] = [
  * profiler) talks only to this controller; the controller talks to the
  * selected transport.
  */
+interface PreviewOptions { stopOnEntry?: boolean; transportId?: string; sceneFiles?: ReadonlyMap<string, Uint8Array> }
+
 export class PreviewController {
+  private sceneFiles?: PreviewOptions['sceneFiles'];
   status: PreviewStatus = 'idle';
   transports: PreviewTransport[] = [];
   active: PreviewTransport | null = null;
   resolution: Resolution | null = null; // null = project resolution
+  private frameMargins?: { height: number; top: number; bottom: number };
   landscape: boolean | null = null; // null = project orientation
   debugMode = true;
   private host: HTMLElement | null = null;
@@ -69,22 +74,26 @@ export class PreviewController {
     return r;
   }
 
-  async start(opts: { stopOnEntry?: boolean; transportId?: string } = {}): Promise<void> {
+  async start(opts: PreviewOptions = {}): Promise<void> {
     if (!project.isOpen) throw new Error('Nenhum projeto aberto');
     this.stop();
     const fw = project.manifest!.framework;
     const avail = await this.transportsFor(fw);
     const want = opts.transportId ?? this.preferredTransportId();
-    const t = avail.find((x) => x.id === want) ?? avail[0];
+    const t = opts.sceneFiles ? avail.find((x) => x.id === 'web') : (avail.find((x) => x.id === want) ?? avail[0]);
     if (!t) throw new Error(`Nenhum runtime disponível para ${registry.frameworks.get(fw)?.name ?? fw}`);
+    const files = await project.snapshot();
+    for (const [path, data] of opts.sceneFiles ?? []) files.set(path, data);
+    this.sceneFiles = opts.sceneFiles;
     this.active = t;
     this.setStatus('booting');
     events.emit('preview:starting', { transport: t.id });
     const req: BootRequest = {
       framework: fw,
-      files: await project.snapshot(),
-      manifest: project.manifest!,
+      files,
+      manifest: opts.sceneFiles ? { ...project.manifest!, entry: 'main.lua' } : project.manifest!,
       resolution: this.effectiveResolution(),
+      safeInsets: this.frameMargins && frameInsets(this.effectiveResolution(), this.frameMargins),
       breakpoints: (await import('./debug')).debug.allBreakpoints(),
       debug: this.debugMode,
       stopOnEntry: !!opts.stopOnEntry,
@@ -99,6 +108,7 @@ export class PreviewController {
   }
 
   stop(): void {
+    this.sceneFiles = undefined;
     if (!this.active) return;
     try { this.active.send({ type: 'stop' }); this.active.dispose(); } catch (e) { console.error(e); }
     this.active = null;
@@ -107,7 +117,7 @@ export class PreviewController {
     this.setStatus('stopped');
   }
 
-  async restart(): Promise<void> { await this.start({ transportId: this.active?.id }); }
+  async restart(): Promise<void> { await this.start({ transportId: this.active?.id, sceneFiles: this.sceneFiles }); }
 
   send(cmd: PreviewCommand): void { this.active?.send(cmd); }
   pause() { this.send({ type: 'pause' }); }
@@ -151,14 +161,19 @@ export class PreviewController {
     this.reloadQueue.clear();
     if (!changed.length || !this.active) return;
     const caps = registry.frameworks.get(project.manifest!.framework)?.runtime.capabilities;
+    if (this.sceneFiles) return; // Preserve the scene snapshot until explicitly tested again.
     if (caps?.hotReload && settings.get('preview.hotReload')) this.send({ type: 'hotReload', changed });
     else if (settings.get('preview.autoRestart')) await this.restart();
   }
 
-  setResolution(r: Resolution | null) {
+  clearFrameMargins() { this.frameMargins = undefined; }
+
+  setResolution(r: Resolution | null, margins?: { height: number; top: number; bottom: number }) {
     this.resolution = r;
-    if (this.active) this.send({ type: 'resize', resolution: this.effectiveResolution() });
-    events.emit('preview:resolution', this.effectiveResolution());
+    this.frameMargins = margins;
+    const resolution = this.effectiveResolution();
+    if (this.active) this.send({ type: 'resize', resolution, safeInsets: margins && frameInsets(resolution, margins) });
+    events.emit('preview:resolution', resolution);
   }
 
   private setStatus(s: PreviewStatus) {

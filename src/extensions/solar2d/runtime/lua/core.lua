@@ -829,7 +829,7 @@ display.DefaultStatusBar, display.HiddenStatusBar, display.TranslucentStatusBar,
 display.imageSuffix = nil
 
 S.scale = { sx = 1, sy = 1, ox = 0, oy = 0 }
-function S.computeScaling(sw, sh)
+function S.computeScaling(sw, sh, left, top, right, bottom)
   local app = S.config or {}
   local content = app.content or {}
   local cw, ch = content.width, content.height
@@ -854,8 +854,10 @@ function S.computeScaling(sw, sh)
   display.actualContentWidth, display.actualContentHeight = sw / sx, sh / sy
   display.contentCenterX, display.contentCenterY = cw / 2, ch / 2
   display.screenOriginX, display.screenOriginY = -ox / sx, -oy / sy
-  display.safeScreenOriginX, display.safeScreenOriginY = display.screenOriginX, display.screenOriginY
-  display.safeActualContentWidth, display.safeActualContentHeight = display.actualContentWidth, display.actualContentHeight
+  left, top, right, bottom = left or 0, top or 0, right or 0, bottom or 0
+  display.safeScreenOriginX, display.safeScreenOriginY = (left - ox) / sx, (top - oy) / sy
+  display.safeActualContentWidth = max(0, sw - left - right) / sx
+  display.safeActualContentHeight = max(0, sh - top - bottom) / sy
   display.contentScaleX, display.contentScaleY = 1 / sx, 1 / sy
   display.pixelWidth, display.pixelHeight = sw, sh
   display.fps = (app.content and app.content.fps) or 30

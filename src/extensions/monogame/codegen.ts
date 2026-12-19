@@ -4,6 +4,8 @@
  * (.atlas.json, .anim.json, .tilemap.json, .particles.json) e embute os dados no C#, para que o
  * código gerado não precise ler JSON em runtime (funciona igual no MonoGame real e no preview web).
  */
+import { colliderFilters } from '../../tools/scene-editor/collider-filters';
+import { resolveSceneClip } from '../../tools/scene-editor/scene-animation';
 import type { FileTemplate, ProjectContext, SceneCodegen, SceneDocument, SceneObject } from '../../core/types';
 import { SCENE_RUNTIME_PATH, sceneRuntimeCs } from './scene-runtime';
 
@@ -159,7 +161,28 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
   const layers = scene.layers.filter((l) => l.visible).map((l) => ({ layer: l, items: flatten(l.objects, null, l.opacity) }));
   const all = layers.flatMap((l) => l.items);
   const layerOf = new Map(layers.flatMap((l) => l.items.map((it) => [it.o, l.layer] as const)));
-  const key = (o: SceneObject) => str(o.name || o.id);
+  const key = (o: SceneObject) => str(o.id);
+  const ids = new Set<string>();
+  const counts = new Map<string, number>();
+  for (const { o } of all) {
+    if (!o.id || ids.has(o.id)) throw Error(`Objeto "${o.name}" sem ID de cena exclusivo.`);
+    ids.add(o.id);
+    counts.set(o.name, (counts.get(o.name) ?? 0) + 1);
+  }
+  const named = (name: string) => !!name && counts.get(name) === 1;
+  const follow = scene.camera.follow
+    ? all.find(({ o }) => o.id === scene.camera.follow)?.o
+      ?? (named(scene.camera.follow) ? all.find(({ o }) => o.name === scene.camera.follow)?.o : undefined)
+    : undefined;
+  if (!follow && scene.camera.follow) g.warnings.push('A câmera não segue um objeto válido e exclusivo desta cena.');
+  const names = new Set<string>();
+  const uniqueField = (stem: string) => {
+    let name = stem;
+    let suffix = 2;
+    while (names.has(name)) name = stem + '_' + suffix++;
+    names.add(name);
+    return name;
+  };
   const anims: AnimJson[] = [];
   for (const p of g.files.filter((x) => x.endsWith('.anim.json'))) { const a = await g.read<AnimJson>(p); if (a?.clips) anims.push(a); }
 
@@ -179,8 +202,8 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
     let src = '';
     const d: string[] = [];
     switch (o.type) {
-      case 'rect': tex = '_pixel'; d.push(`Nodes[${k}].DrawShape(spriteBatch);`); break;
-      case 'circle': tex = '_circle'; needCircle = true; d.push(`Nodes[${k}].DrawShape(spriteBatch);`); break;
+      case 'rect': tex = '_pixel'; d.push(`NodesById[${k}].DrawShape(spriteBatch);`); break;
+      case 'circle': tex = '_circle'; needCircle = true; d.push(`NodesById[${k}].DrawShape(spriteBatch);`); break;
       case 'sprite': {
         const asset = o.sprite?.asset ?? '';
         if (!asset) { d.push(`// ${o.name}: sprite sem imagem`); break; }
@@ -192,29 +215,30 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
           const frame = (typeof fr === 'number' ? atlas.frames[fr] : atlas.frames.find((x) => x.name === fr)) ?? atlas.frames[0];
           src = `new Rectangle(${frame.x}, ${frame.y}, ${frame.w}, ${frame.h})`;
           w = frame.w; h = frame.h;
-          const clip = o.sprite!.animation ? anims.find((a) => a.atlas === asset)?.clips.find((c) => c.name === o.sprite!.animation) : undefined;
-          if (o.sprite!.animation && !clip) g.warnings.push(`animação "${o.sprite!.animation}" não encontrada em nenhum .anim.json do atlas ${asset}`);
-          if (clip) {
-            const rects = clip.frames.map((n) => atlas.frames.find((x) => x.name === n)).filter((x): x is AtlasFrame => !!x).map((x) => `new Rectangle(${x.x}, ${x.y}, ${x.w}, ${x.h})`);
-            if (rects.length) after.push(`Nodes[${k}].Play(new Rectangle[] { ${rects.join(', ')} }, ${f(clip.fps)}, ${clip.mode === 'once' ? 1 : clip.mode === 'pingpong' ? 2 : 0});`);
+          if (o.sprite!.animation) {
+            const clips = anims.filter(a => a.atlas === asset).flatMap(a => a.clips);
+            const result = resolveSceneClip(clips, o.sprite!.animation, atlas.frames);
+            const clip = result.clip;
+            const rects = result.frames.map(x => `new Rectangle(${x.x}, ${x.y}, ${x.w}, ${x.h})`);
+            if (rects.length) after.push(`NodesById[${k}].Play(new Rectangle[] { ${rects.join(', ')} }, ${f(clip.fps)}, ${clip.mode === 'once' ? 1 : clip.mode === 'pingpong' ? 2 : 0});`);
           }
         } else tex = g.texture(asset);
-        if (o.sprite!.flipX || o.sprite!.flipY) after.push(`Nodes[${k}].Effects = ${o.sprite!.flipX ? 'SpriteEffects.FlipHorizontally' : 'SpriteEffects.FlipVertically'};`);
-        d.push(`Nodes[${k}].DrawSprite(spriteBatch);`);
+        if (o.sprite!.flipX || o.sprite!.flipY) after.push(`NodesById[${k}].Effects = ${o.sprite!.flipX ? 'SpriteEffects.FlipHorizontally' : 'SpriteEffects.FlipVertically'};`);
+        d.push(`NodesById[${k}].DrawSprite(spriteBatch);`);
         break;
       }
       case 'text': {
         const font = g.font(o.text?.font);
-        d.push(`{ var n = Nodes[${k}]; if (n.Visible) { var t = ${str(o.text?.value ?? '')}; spriteBatch.DrawString(${font}, t, n.Position, n.Tint, n.Rotation, ${font}.MeasureString(t) * n.Origin, n.Scale, SpriteEffects.None, 0f); } }`);
+        d.push(`{ var n = NodesById[${k}]; if (n.Visible) { var t = ${str(o.text?.value ?? '')}; spriteBatch.DrawString(${font}, t, n.Position, n.Tint, n.Rotation, ${font}.MeasureString(t) * n.Origin, n.Scale, SpriteEffects.None, 0f); } }`);
         break;
       }
       case 'tilemap': {
         const asset = o.tilemap?.asset ?? '';
         const map = asset ? await g.read<TilemapJson>(asset) : null;
         if (!map) { d.push(`// ${o.name}: tilemap sem arquivo`); break; }
-        const prop = 'Map' + ident(o.name || o.id);
+        const prop = uniqueField('Map' + ident(o.name || o.id));
         extraFields.push(`    public SceneTilemap ${prop};`);
-        after.push(`${prop} = new SceneTilemap { Node = Nodes[${k}], Width = ${map.width}, Height = ${map.height}, TileW = ${map.tileWidth}, TileH = ${map.tileHeight} };`);
+        after.push(`${prop} = new SceneTilemap { Node = NodesById[${k}], Width = ${map.width}, Height = ${map.height}, TileW = ${map.tileWidth}, TileH = ${map.tileHeight} };`);
         for (const ts of map.tilesets ?? []) {
           if (!ts.image) continue;
           after.push(`${prop}.Tilesets.Add(new SceneTileset { Texture = ${g.texture(ts.image)}, FirstGid = ${ts.firstGid}, Columns = ${Math.max(1, ts.columns)}, TileCount = ${ts.tileCount}, TileW = ${ts.tileWidth}, TileH = ${ts.tileHeight}, Margin = ${ts.margin ?? 0}, Spacing = ${ts.spacing ?? 0} });`);
@@ -236,7 +260,7 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
         const asset = o.emitter?.asset ?? '';
         const p = asset ? await g.read<Record<string, any>>(asset) : null;
         if (!p) { d.push(`// ${o.name}: emissor sem arquivo`); break; }
-        const v = 'Fx' + ident(o.name || o.id);
+        const v = uniqueField('Fx' + ident(o.name || o.id));
         extraFields.push(`    public SceneEmitter ${v};`);
         emitterVars.push(v);
         const r2 = (x: unknown, dflt: [number, number]) => (Array.isArray(x) ? x : dflt) as [number, number];
@@ -244,7 +268,7 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
         const cols = ((p.colors as string[]) ?? ['#ffffffff']).flatMap(rgba01);
         const area = { none: 0, uniform: 1, normal: 2, ellipse: 3 }[String(p.area?.distribution ?? 'none')] ?? 0;
         const [lmin, lmax] = r2(p.lifetime, [1, 1]), [smin, smax] = r2(p.speed, [50, 100]), [rmin, rmax] = r2(p.radialAcceleration, [0, 0]), [tmin, tmax] = r2(p.tangentialAcceleration, [0, 0]), [romin, romax] = r2(p.rotation, [0, 0]), [spmin, spmax] = r2(p.spin, [0, 0]);
-        after.push(`${v} = new SceneEmitter { Node = Nodes[${k}], Texture = ${texExpr}, Additive = ${p.blend === 'add'}, MaxParticles = ${i(p.maxParticles ?? 400)}, EmissionRate = ${f(p.emissionRate ?? 60)}, EmitterLifetime = ${f(p.emitterLifetime ?? -1)}, LifeMin = ${f(lmin)}, LifeMax = ${f(lmax)}, SpeedMin = ${f(smin)}, SpeedMax = ${f(smax)}, Direction = ${f(p.direction ?? -90)}, Spread = ${f(p.spread ?? 0)}, Gravity = new Vector2(${f(p.gravity?.x ?? 0)}, ${f(p.gravity?.y ?? 0)}), RadMin = ${f(rmin)}, RadMax = ${f(rmax)}, TanMin = ${f(tmin)}, TanMax = ${f(tmax)}, Damping = ${f(p.linearDamping ?? 0)}, SizeVariation = ${f(p.sizeVariation ?? 0)}, RotMin = ${f(romin)}, RotMax = ${f(romax)}, SpinMin = ${f(spmin)}, SpinMax = ${f(spmax)}, Area = ${area}, AreaX = ${f(p.area?.dx ?? 0)}, AreaY = ${f(p.area?.dy ?? 0)}, Sizes = new float[] { ${((p.sizes as number[]) ?? [1]).map(f).join(', ')} }, Colors = new float[] { ${cols.map(f).join(', ')} } };`);
+        after.push(`${v} = new SceneEmitter { Node = NodesById[${k}], Texture = ${texExpr}, Additive = ${p.blend === 'add'}, MaxParticles = ${i(p.maxParticles ?? 400)}, EmissionRate = ${f(p.emissionRate ?? 60)}, EmitterLifetime = ${f(p.emitterLifetime ?? -1)}, LifeMin = ${f(lmin)}, LifeMax = ${f(lmax)}, SpeedMin = ${f(smin)}, SpeedMax = ${f(smax)}, Direction = ${f(p.direction ?? -90)}, Spread = ${f(p.spread ?? 0)}, Gravity = new Vector2(${f(p.gravity?.x ?? 0)}, ${f(p.gravity?.y ?? 0)}), RadMin = ${f(rmin)}, RadMax = ${f(rmax)}, TanMin = ${f(tmin)}, TanMax = ${f(tmax)}, Damping = ${f(p.linearDamping ?? 0)}, SizeVariation = ${f(p.sizeVariation ?? 0)}, RotMin = ${f(romin)}, RotMax = ${f(romax)}, SpinMin = ${f(spmin)}, SpinMax = ${f(spmax)}, Area = ${area}, AreaX = ${f(p.area?.dx ?? 0)}, AreaY = ${f(p.area?.dy ?? 0)}, Sizes = new float[] { ${((p.sizes as number[]) ?? [1]).map(f).join(', ')} }, Colors = new float[] { ${cols.map(f).join(', ')} } };`);
         if (p.blend === 'add') d.push(`spriteBatch.End(); spriteBatch.Begin(blendState: BlendState.Additive, samplerState: SamplerState.PointClamp, transformMatrix: Transform(vp, {px}, {py})); ${v}.Draw(spriteBatch); spriteBatch.End(); spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: Transform(vp, {px}, {py}));`);
         else d.push(`${v}.Draw(spriteBatch);`);
         break;
@@ -257,7 +281,16 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
       }
       default: d.push(`// ${o.name || o.id} (${o.type}): sem desenho`);
     }
-    nodeInit.push(`Nodes[${k}] = new SceneNode { Name = ${k}, Position = new Vector2(${f(it.x)}, ${f(it.y)}), Scale = new Vector2(${f(it.sx)}, ${f(it.sy)}), Rotation = ${rad(it.rot)}, Origin = new Vector2(${f(o.originX)}, ${f(o.originY)}), Tint = ${color(o.color, it.alpha)}, Size = new Vector2(${f(w)}, ${f(h)})${tex ? `, Texture = ${tex}` : ''}${src ? `, Source = ${src}` : ''}${tags} };`);
+    nodeInit.push(`NodesById[${k}] = new SceneNode { Id = ${k}, Name = ${str(o.name)}, Position = new Vector2(${f(it.x)}, ${f(it.y)}), Scale = new Vector2(${f(it.sx)}, ${f(it.sy)}), Rotation = ${rad(it.rot)}, Origin = new Vector2(${f(o.originX)}, ${f(o.originY)}), Tint = ${color(o.color, it.alpha)}, Size = new Vector2(${f(w)}, ${f(h)})${tex ? `, Texture = ${tex}` : ''}${src ? `, Source = ${src}` : ''}${tags} };`);
+    if (named(o.name)) nodeInit.push(`Nodes[${str(o.name)}] = NodesById[${k}];`);
+    for (const [name, value] of Object.entries(o.props ?? {})) {
+      if (typeof value !== 'string' && typeof value !== 'boolean' && !(typeof value === 'number' && Number.isFinite(value))) {
+        throw Error(`Propriedade "${name}" inválida em "${o.name}". Use texto, número ou booleano.`);
+      }
+      const data = typeof value === 'string' ? str(value) : typeof value === 'number' ? String(value) + 'd' : String(value);
+      nodeInit.push(`NodesById[${k}].Props[${str(name)}] = ${data};`);
+    }
+    if (o.script) g.warnings.push(`${o.name}: o script associado ${o.script} não é chamado pelo gerador MonoGame; conecte o comportamento no jogo.`);
     // colisor: geometria local antes da escala, centrada no pivô + offset
     const c = o.collider;
     if (c) {
@@ -271,8 +304,10 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
         g.warnings.push(`${o.name}: colisor ${c.shape} aproximado por uma caixa`);
       }
       const r = (c.radius ?? Math.max(w, h) / 2) * Math.max(ax, ay);
+      const { category, mask } = colliderFilters(c, o.name);
+      if (c.density !== undefined && c.density !== 1) g.warnings.push(`${o.name}: densidade não é simulada pelo gerador MonoGame.`);
       const kind = c.body === 'static' ? 0 : c.body === 'kinematic' ? 2 : 1;
-      after.push(`Physics.Add(Nodes[${k}], ${kind}, ${!!c.sensor}, ${circle}, ${f(hw * ax)}, ${f(hh * ay)}, ${f(r)}, ${f((c.offsetX ?? 0) * it.sx)}, ${f((c.offsetY ?? 0) * it.sy)}, ${f(c.restitution ?? 0)}, ${f(c.friction ?? 0.5)});`);
+      after.push(`Physics.AddFiltered(NodesById[${k}], ${kind}, ${!!c.sensor}, ${circle}, ${f(hw * ax)}, ${f(hh * ay)}, ${f(r)}, ${f((c.offsetX ?? 0) * it.sx)}, ${f((c.offsetY ?? 0) * it.sy)}, ${f(c.restitution ?? 0)}, ${f(c.friction ?? 0.5)}, ${category}, ${mask});`);
     }
     draw.set(o, d);
   }
@@ -281,7 +316,7 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
   const P = (s = '') => L.push(s);
   P(`// Gerado pela GameIDE a partir da cena "${scene.name}". Não edite: será sobrescrito.`);
   P(`// Depende de ${SCENE_RUNTIME_PATH} (gerado junto).`);
-  const warns = [...new Set(g.warnings)];
+  const warns = [...new Set(g.warnings.map(w => w.replace(/[\r\n\u0085\u2028\u2029]+/g, ' ')))];
   for (const w2 of warns) P(`// AVISO: ${w2}`);
   for (const w2 of warns) P(`#warning ${w2.replace(/[\r\n]+/g, ' ')}`);
   P('using System.Collections.Generic;');
@@ -305,6 +340,9 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
   P('    /// <summary>Nó seguido pela câmera (null = câmera livre).</summary>');
   P('    public SceneNode CameraFollow;');
   P('    public ScenePhysics Physics = new ScenePhysics();');
+  P('    /// <summary>Índice autoritativo; chaves são IDs da cena.</summary>');
+  P('    public Dictionary<string, SceneNode> NodesById = new Dictionary<string, SceneNode>();');
+  P('    /// <summary>Atalho retrocompatível: só objetos com nomes exclusivos.</summary>');
   P('    public Dictionary<string, SceneNode> Nodes = new Dictionary<string, SceneNode>();');
   for (const x of extraFields) P(x);
   P('    private Vector2 _view = new Vector2(800, 480);');
@@ -314,6 +352,7 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
   for (const v of g.fonts.values()) P(`    private SpriteFont ${v};`);
   for (const v of g.sounds.values()) P(`    private SoundEffect ${v};`);
   P();
+  P('    public SceneNode NodeById(string id) => NodesById[id];');
   P('    public SceneNode Node(string name) => Nodes[name];');
   P('    public SceneBody Body(string name) => Nodes[name].Body;');
   P();
@@ -326,8 +365,7 @@ async function generate(scene: SceneDocument, ns: string, project: ProjectContex
   for (const x of g.loads) P('        ' + x);
   for (const x of nodeInit) P('        ' + x);
   for (const x of after) P('        ' + x);
-  const follow = scene.camera.follow ? all.find(({ o }) => o.id === scene.camera.follow || o.name === scene.camera.follow)?.o : null;
-  if (follow) P(`        CameraFollow = Nodes[${key(follow)}];`);
+  if (follow) P(`        CameraFollow = NodesById[${key(follow)}];`);
   P('    }');
   P();
   P('    /// <summary>Matriz da câmera para uma camada (parallax 1 = acompanha a câmera).</summary>');
@@ -406,6 +444,7 @@ private ${cls} ${v} = new ${cls}();
 
 // LoadContent()
 ${v}.LoadContent(Content, GraphicsDevice);
+// Quando o nome não for exclusivo, use NodeById. Campos exportados: SceneNode.Props.
 
 // Update(GameTime gameTime) — física, animações, partículas e câmera
 ${v}.Update(gameTime);

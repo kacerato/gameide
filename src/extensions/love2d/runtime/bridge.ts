@@ -17,6 +17,7 @@ export interface LoveEnv {
   vm: () => LuaVM;
   files: Map<string, Uint8Array>;
   canvas: HTMLCanvasElement;
+  previewSafeInsets?: () => { left: number; top: number; right: number; bottom: number };
   timer: { last: number; dt: number; fps: number; frames: number; fpsTime: number; avg: number[]; start: number; updateMs: number; drawMs: number; win: { frames: number; update: number; draw: number } };
   save: SaveFS;
   title: string;
@@ -149,6 +150,12 @@ export function createBridge(env: LoveEnv): Record<string, (...a: any[]) => unkn
 
     /* --- graphics state --- */
     g_dims: () => multi(...gfx.dims()),
+    win_safearea: () => {
+      const [w, h] = gfx.dims(), s = env.previewSafeInsets?.();
+      if (!s) return multi(0, 0, w, h);
+      const sx = w / (env.canvas.width || w || 1), sy = h / (env.canvas.height || h || 1);
+      return multi(s.left * sx, s.top * sy, Math.max(0, w - (s.left + s.right) * sx), Math.max(0, h - (s.top + s.bottom) * sy));
+    },
     g_setcolor: (r: number, g: number, b: number, a: number) => gfx.setColor(nz(r, 1), nz(g, 1), nz(b, 1), nz(a, 1)),
     g_getcolor: () => multi(...gfx.st.color),
     g_setbg: (r: number, g: number, b: number, a: number) => { gfx.st.bg = [nz(r), nz(g), nz(b), nz(a, 1)]; },

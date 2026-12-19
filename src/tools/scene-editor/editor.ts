@@ -2,6 +2,7 @@ import { VFS } from '../../core/fs';
 import type { Disposable, ExtensionContext, SceneCollider, SceneObject } from '../../core/types';
 import { h, icon } from '../../ui/dom';
 import { AssetCache, ATLAS_RE, AUDIO_RE, IMAGE_RE } from './assets';
+import { scenePreviewFiles, supportsScenePreview } from './scene-preview';
 import { generatedFiles, runCodegen, showUsage } from './codegen';
 import { Hierarchy, type DropTarget } from './hierarchy';
 import { alignButtons, renderInspector, renderLayers, renderScene } from './inspector';
@@ -210,7 +211,9 @@ export class SceneEditor implements Disposable {
       this.dataOnly
         ? b('code', 'Ler no jogo: loader de runtime', () => this.showLoader(), { text: 'Ler no jogo' })
         : b('code', 'Gerar código', () => void this.generate(true), { text: 'Gerar' }),
-      b('play', 'Testar cena', () => void this.test(), { text: 'Testar' }),
+      ...(!this.dataOnly && !this.tilemapMode && supportsScenePreview(this.ctx.project.manifest?.framework)
+        ? [b('play', 'Testar apenas esta cena no preview web', () => void this.testScene(), { text: 'Testar cena' })] : []),
+      b('play', 'Executar projeto (usa a entrada definida no jogo)', () => void this.runProject(), { text: 'Executar projeto' }),
     );
   }
 
@@ -336,13 +339,28 @@ export class SceneEditor implements Disposable {
     return r.usage;
   }
 
-  async test() {
-    await this.save(false);
-    const r = this.dataOnly ? null : await runCodegen(this.ctx, this.store.doc, this.path);
-    if (this.ctx.registry.panels.some((p) => p.id === 'preview')) this.ctx.workbench.showPanel('preview');
+  async testScene() {
     try {
+      const framework = this.ctx.project.manifest?.framework;
+      if (!supportsScenePreview(framework) || this.dataOnly || this.tilemapMode) return;
+      const r = await runCodegen(this.ctx, this.store.doc, this.path, false);
+      if (!r) return;
+      const files = scenePreviewFiles(framework, r.files);
+      this.ctx.workbench.showPanel('preview');
+      await this.ctx.preview.start({ sceneFiles: files });
+      this.ctx.notify.info('Prévia isolada da cena. Execute o projeto para testar a lógica da entrada original.');
+    } catch (e: any) { this.ctx.notify.error(e?.message ?? String(e)); }
+  }
+
+  async runProject() {
+    try {
+      await this.save(false);
+      const r = this.dataOnly ? null : await runCodegen(this.ctx, this.store.doc, this.path);
+      // Never launch an older generated scene after a generation error.
+      if (!this.dataOnly && !r) return;
+      if (this.ctx.registry.panels.some(p => p.id === 'preview')) this.ctx.workbench.showPanel('preview');
       await this.ctx.preview.start();
-      if (r) this.ctx.notify.info('Jogo iniciado. Para abrir nesta cena, carregue-a no seu código.', { label: 'Ver uso', run: () => showUsage(this.ctx, r) });
+      if (r) this.ctx.notify.info('Executando pela entrada do projeto. Ela decide qual cena abrir.', { label: 'Ver uso', run: () => showUsage(this.ctx, r) });
     } catch (e: any) { this.ctx.notify.error(e?.message ?? String(e)); }
   }
 

@@ -20,7 +20,9 @@ namespace ${ns};
 /// <summary>Objeto da cena. Position = pivô; Origin = pivô em fração (0..1) do tamanho.</summary>
 public class SceneNode
 {
+    public string Id;
     public string Name;
+    public Dictionary<string, object> Props = new Dictionary<string, object>();
     public Vector2 Position;
     public Vector2 Scale = Vector2.One;
     public float Rotation;
@@ -87,6 +89,7 @@ public class SceneBody
     public Vector2 Velocity;
     public float Restitution;
     public float Friction = 0.5f;
+    public int CategoryBits = 1, MaskBits = 65535;
     /// <summary>true quando apoiado em algo neste passo (normal apontando para cima)</summary>
     public bool Grounded;
     public bool IsDynamic => !IsStatic && !IsKinematic;
@@ -111,7 +114,12 @@ public class ScenePhysics
 
     public SceneBody Add(SceneNode node, int kind, bool sensor, bool circle, float halfW, float halfH, float radius, float offX, float offY, float restitution, float friction)
     {
-        var b = new SceneBody { Node = node, IsStatic = kind == 0, IsKinematic = kind == 2, IsSensor = sensor, IsCircle = circle, HalfW = halfW, HalfH = halfH, Radius = radius, Offset = new Vector2(offX, offY), Restitution = restitution, Friction = friction };
+        return AddFiltered(node, kind, sensor, circle, halfW, halfH, radius, offX, offY, restitution, friction, 1, 65535);
+    }
+
+    public SceneBody AddFiltered(SceneNode node, int kind, bool sensor, bool circle, float halfW, float halfH, float radius, float offX, float offY, float restitution, float friction, int category, int mask)
+    {
+        var b = new SceneBody { Node = node, IsStatic = kind == 0, IsKinematic = kind == 2, IsSensor = sensor, IsCircle = circle, HalfW = halfW, HalfH = halfH, Radius = radius, Offset = new Vector2(offX, offY), Restitution = restitution, Friction = friction, CategoryBits = category, MaskBits = mask };
         if (node != null) node.Body = b;
         Bodies.Add(b);
         return b;
@@ -147,19 +155,24 @@ public class ScenePhysics
                     if (b.IsSensor || (b.IsDynamic && j < i)) continue;
                     Vector2 n;
                     float depth;
-                    if (!Collide(a, b, out n, out depth)) continue;
+                    if (!CanTouch(a, b) || !Collide(a, b, out n, out depth)) continue;
                     Resolve(a, b, n, depth);
                 }
             }
         }
     }
 
-    /// <summary>true se os dois corpos se sobrepõem (útil para sensores/gatilhos).</summary>
+    public static bool CanTouch(SceneBody a, SceneBody b)
+    {
+        return (a.MaskBits & b.CategoryBits) != 0 && (b.MaskBits & a.CategoryBits) != 0;
+    }
+
+    /// <summary>Sobreposição entre corpos que podem interagir (inclui sensores).</summary>
     public bool Overlaps(SceneBody a, SceneBody b)
     {
         Vector2 n;
         float d;
-        return Collide(a, b, out n, out d);
+        return CanTouch(a, b) && Collide(a, b, out n, out d);
     }
 
     void Resolve(SceneBody a, SceneBody b, Vector2 n, float depth)

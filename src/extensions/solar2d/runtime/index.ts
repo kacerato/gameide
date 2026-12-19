@@ -125,7 +125,7 @@ class SolarRuntime implements GameRuntime {
     }
     this.vm.sealGlobals();
     this.fitCanvas();
-    if (this.check(this.vm.call('__solar_init', this.res.width, this.res.height)) !== 'done') return;
+    if (this.check(this.vm.call('__solar_init', this.res.width, this.res.height, ...this.safeInsets())) !== 'done') return;
     const entry = normalize(opts.manifest.entry || 'main.lua');
     if (!this.files.has(entry)) {
       host.emit({ type: 'error', message: `Arquivo de entrada "${entry}" não encontrado no projeto`, fatal: true });
@@ -559,10 +559,15 @@ class SolarRuntime implements GameRuntime {
   pause(): void { this.userPaused = true; this.audio?.suspend(); }
   resume(): void { this.userPaused = false; this.lastFrameT = 0; this.audio?.resumeAll(); }
 
+  private safeInsets(): [number, number, number, number] {
+    const s = this.host.previewSafeInsets?.();
+    return s ? [s.left, s.top, s.right, s.bottom] : [0, 0, 0, 0];
+  }
+
   resize(res: Resolution): void {
     this.res = { ...res };
     this.fitCanvas();
-    this.job('__solar_event', 'resize', res.width, res.height);
+    this.job('__solar_event', 'resize', res.width, res.height, ...this.safeInsets());
   }
 
   async hotReload(changed: { path: string; data: Uint8Array }[]): Promise<boolean> {

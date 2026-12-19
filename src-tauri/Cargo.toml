@@ -1,6 +1,6 @@
 [package]
 name = "gameide"
-version = "0.1.0"
+version = "0.1.2"
 description = "GameIDE — IDE mobile de jogos 2D (LÖVE2D, Solar2D, MonoGame)"
 edition = "2021"
 rust-version = "1.80"

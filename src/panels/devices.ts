@@ -32,7 +32,7 @@ export function deviceFrame(device: HTMLElement, refresh:()=>void) {
     const {body,close} = sheet('Moldura do aparelho');
     const pick = (model?:typeof active) => {
       active = model;
-      preview.setResolution(model ? {width:model.width,height:model.height} : null);
+      preview.setResolution(model ? {width:model.width,height:model.height} : null, model);
       paint(); refresh(); close();
     };
     const flag = (key:string,label:string,name:string) => h('label',{class:'set-row'},icon(name),h('span',null,label),
@@ -54,5 +54,5 @@ export function deviceFrame(device: HTMLElement, refresh:()=>void) {
         icon(active===m ? 'check':'right'))),
       h('button',{class:'btn ghost',onclick:()=>pick()},'Sem moldura'));
   }
-  return {choose,paint,reset(){active=undefined;paint();},get active(){return !!active;}};
+  return {choose,paint,reset(){active=undefined;preview.clearFrameMargins();paint();},get active(){return !!active;}};
 }

@@ -11,7 +11,7 @@ export interface CodegenResult { files: FileTemplate[]; usage: string; framework
  * generated files. Returns null (after telling the user) when the framework
  * has no generator or generation fails.
  */
-export async function runCodegen(ctx: ExtensionContext, scene: SceneDocument, scenePath: string): Promise<CodegenResult | null> {
+export async function runCodegen(ctx: ExtensionContext, scene: SceneDocument, scenePath: string, persist = true): Promise<CodegenResult | null> {
   const manifest = ctx.project.manifest;
   const pctx = ctx.project.context();
   if (!manifest || !pctx) { ctx.notify.warn('Nenhum projeto aberto'); return null; }
@@ -34,7 +34,7 @@ export async function runCodegen(ctx: ExtensionContext, scene: SceneDocument, sc
       for (const field of fields.get(o.script)!) o.props[field.key] ??= field.value;
     }
     const files = await cg.generate(clone, scenePath, pctx);
-    for (const f of files) {
+    if (persist) for (const f of files) {
       const rel = f.path.replace(/^\/+/, '');
       if (rel === scenePath) continue; // never let a generator clobber the scene itself
       await ctx.fs.write(ctx.project.abs(rel), f.content);
