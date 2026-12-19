@@ -114,6 +114,44 @@ try {
   await session.close();
   assert.equal(mock.get(absolute), '{"version":42}');
 
+  // A fresh fs identity simulates a new renderer using the same device storage.
+  const journal = new Map();
+  const scheduledTimer = window.setTimeout;
+  window.setTimeout = () => 0;
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: key => journal.get(key) ?? null,
+    setItem: (key, value) => journal.set(key, value),
+    removeItem: key => journal.delete(key),
+  } });
+  const restart = (pick) => jsonAutoSaver({ ...ctx, fs: { ...ctx.fs },
+    notify: { ...ctx.notify, pick } }, file, () => document, 10_000);
+  let reboot = restart();
+  document = { version: 77 };
+  assert.deepEqual(await reboot.load(() => null), { version: 42 });
+  reboot.touch();
+  assert.equal(journal.size, 1);
+  assert.equal(mock.get(absolute), '{"version":42}');
+  reboot = restart(async () => null);
+  await assert.rejects(reboot.load(() => null), /preservado/);
+  assert.equal(journal.size, 1);
+  reboot = restart(async () => 'restore');
+  assert.deepEqual(await reboot.load(() => null), { version: 77 });
+  assert.equal(mock.get(absolute), '{"version":42}');
+  await reboot.flush();
+  assert.equal(journal.size, 0);
+  document = { version: 88 };
+  reboot.touch();
+  mock.set(absolute, '{"version":99}');
+  reboot = restart(async (_, options) => {
+    assert.equal(options.some(o => o.value === 'restore'), false);
+    return 'discard';
+  });
+  assert.deepEqual(await reboot.load(() => null), { version: 99 });
+  assert.equal(journal.size, 0);
+  assert.equal(mock.get(absolute), '{"version":99}');
+
+  window.setTimeout = scheduledTimer;
+
   const frame = (name) => ({name, x:0, y:0, w:16, h:16});
   const atlas = {frames:[frame('start'), frame('middle'), frame('end')]};
   const clip = {name:'idle', frames:['start','middle','end'], fps:8, mode:'pingpong'};

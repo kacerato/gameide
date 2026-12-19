@@ -4,8 +4,22 @@ import { baseOf, copyText } from './io';
 
 interface Draft { base: string | null; text: string }
 
-/** Recover visual editor JSON when its tab closes with an unsuccessful write.
- * This is intentionally session memory, not a guarantee across app termination. */
+const journalPrefix = 'gameide.asset-json-draft.v1:';
+function readJournal(path: string): Draft | undefined {
+  try {
+    const d = JSON.parse(globalThis.localStorage.getItem(journalPrefix + path) ?? 'null');
+    if (d && (d.base === null || typeof d.base === 'string') && typeof d.text === 'string') return d;
+  } catch { /* Unavailable storage or unreadable record. */ }
+}
+function writeJournal(path: string, draft?: Draft): boolean {
+  try {
+    if (draft) globalThis.localStorage.setItem(journalPrefix + path, JSON.stringify(draft));
+    else globalThis.localStorage.removeItem(journalPrefix + path);
+    return true;
+  } catch { return false; }
+}
+
+/** Preserve edits in memory and, when available, in local device storage. */
 export class JsonDraftStore {
   private readonly pending = new Map<string, Draft>();
   private readonly closing = new Map<string, Promise<void>>();
@@ -14,14 +28,21 @@ export class JsonDraftStore {
   get(path: string) { return this.pending.get(path)?.text; }
 
   remember(path: string, base: string | null, text: string) {
-    this.pending.set(path, { base, text });
+    const draft = { base, text };
+    this.pending.set(path, draft);
+    return writeJournal(path, draft);
   }
 
   saved(path: string, text: string) {
     const pending = this.pending.get(path);
     if (!pending) return;
-    if (pending.text === text) this.pending.delete(path);
-    else pending.base = text;
+    if (pending.text === text) {
+      this.pending.delete(path);
+      writeJournal(path);
+    } else {
+      pending.base = text;
+      writeJournal(path, pending);
+    }
   }
 
   close(path: string, write: Promise<void>) {
@@ -30,15 +51,29 @@ export class JsonDraftStore {
     return waiting;
   }
 
-  async load(path: string, read: () => Promise<string | null>) {
+  async load(path: string, read: () => Promise<string | null>, decide: (draft: Draft, conflict: boolean) => Promise<'restore' | 'discard' | null>) {
     await this.closing.get(path);
     const current = await read();
     const pending = this.pending.get(path);
-    if (pending?.text === current) this.pending.delete(path);
+    if (pending?.text === current) { this.pending.delete(path); writeJournal(path); }
     else if (pending && pending.base === current) return { current, recovered: pending.text, conflict: this.conflicts.get(path) };
     else if (pending) {
       this.conflicts.set(path, pending.text);
       this.pending.delete(path);
+    }
+    else {
+      const draft = readJournal(path);
+      if (draft?.text === current) writeJournal(path);
+      else if (draft) {
+        const matched = draft.base === current;
+        const action = await decide(draft, !matched);
+        if (action === 'discard') {
+          if (!writeJournal(path)) throw new Error('Não foi possível descartar o rascunho local');
+        } else if (action === 'restore' && matched) {
+          this.pending.set(path, draft);
+          return { current, recovered: draft.text, conflict: this.conflicts.get(path) };
+        } else throw new Error('Abertura cancelada; rascunho local preservado');
+      }
     }
     return { current, conflict: this.conflicts.get(path) };
   }
@@ -67,6 +102,7 @@ export function jsonAutoSaver(ctx: ExtensionContext, file: string, snapshot: () 
     }
   };
   let closed = false;
+  let warned = false;
   const root = ctx.project.root;
   const saver = new AutoSaver(async () => {
     const text = store.get(path);
@@ -86,11 +122,32 @@ export function jsonAutoSaver(ctx: ExtensionContext, file: string, snapshot: () 
     get dirty() { return saver.dirty; },
     touch() {
       if (closed) return;
-      store.remember(path, base, JSON.stringify(snapshot(), null, 2));
+      const retained = store.remember(path, base, JSON.stringify(snapshot(), null, 2));
+      if (!retained && !warned && typeof window !== 'undefined' && 'document' in window) {
+        warned = true;
+        ctx.notify.warn('Não foi possível gravar o rascunho local. Salve antes de fechar o aplicativo.');
+      }
       saver.touch();
     },
     async load<T>(fallback: () => T): Promise<T> {
-      const { current, recovered, conflict } = await store.load(path, readDisk);
+      const { current, recovered, conflict } = await store.load(path, readDisk, async (draft, conflict) => {
+        const title = conflict
+          ? `${baseOf(file)} mudou. O rascunho local não pode substituir a versão salva.`
+          : `Rascunho local encontrado: ${baseOf(file)}`;
+        type Choice = 'restore' | 'copy' | 'discard';
+        while (!closed) {
+          const options: {label: string; value: Choice}[] = [
+            { label: 'Copiar rascunho (sem alterar o arquivo)', value: 'copy' },
+            { label: 'Descartar rascunho e abrir versão salva', value: 'discard' },
+          ];
+          if (!conflict) options.unshift({ label: 'Recuperar edição e retomar salvamento', value: 'restore' });
+          const choice = await ctx.notify.pick(title, options);
+          if (closed) return null;
+          if (choice === 'copy') { await copyText(ctx, draft.text, 'Rascunho copiado'); continue; }
+          return choice;
+        }
+        return null;
+      });
       if (closed) throw new Error('Aba fechada');
       base = current;
       if (conflict !== undefined) {
