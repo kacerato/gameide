@@ -21,11 +21,15 @@ function writeJournal(path: string, draft?: Draft): boolean {
 
 /** Preserve edits in memory and, when available, in local device storage. */
 export class JsonDraftStore {
+  private readonly ownPayload = new Map<string, string>();
   private readonly pending = new Map<string, Draft>();
   private readonly closing = new Map<string, Promise<void>>();
   private readonly conflicts = new Map<string, string>();
 
   get(path: string) { return this.pending.get(path)?.text; }
+
+  isOwnPayload(path: string, text: string | null) { return text !== null && this.ownPayload.get(path) === text; }
+  wrotePayload(path: string, text: string) { this.ownPayload.set(path, text); }
 
   remember(path: string, base: string | null, text: string) {
     const draft = { base, text };
@@ -34,6 +38,7 @@ export class JsonDraftStore {
   }
 
   saved(path: string, text: string) {
+    this.ownPayload.delete(path);
     const pending = this.pending.get(path);
     if (!pending) return;
     if (pending.text === text) {
@@ -51,19 +56,20 @@ export class JsonDraftStore {
     return waiting;
   }
 
-  async load(path: string, read: () => Promise<string | null>, decide: (draft: Draft, conflict: boolean) => Promise<'restore' | 'discard' | null>) {
+  async load(path: string, read: () => Promise<string | null>, durable: () => Promise<void>, decide: (draft: Draft, conflict: boolean) => Promise<'restore' | 'discard' | null>) {
     await this.closing.get(path);
     const current = await read();
     const pending = this.pending.get(path);
-    if (pending?.text === current) { this.pending.delete(path); writeJournal(path); }
-    else if (pending && pending.base === current) return { current, recovered: pending.text, conflict: this.conflicts.get(path) };
+    if (pending?.text === current) { await durable(); this.saved(path, current); }
+    else if (pending && (pending.base === current || this.isOwnPayload(path, current))) return { current, durableBase: pending.base, recovered: pending.text, conflict: this.conflicts.get(path) };
     else if (pending) {
+      this.ownPayload.delete(path);
       this.conflicts.set(path, pending.text);
       this.pending.delete(path);
     }
     else {
       const draft = readJournal(path);
-      if (draft?.text === current) writeJournal(path);
+      if (draft?.text === current) { await durable(); writeJournal(path); }
       else if (draft) {
         const matched = draft.base === current;
         const action = await decide(draft, !matched);
@@ -104,12 +110,16 @@ export function jsonAutoSaver(ctx: ExtensionContext, file: string, snapshot: () 
   let closed = false;
   let warned = false;
   const root = ctx.project.root;
+  // LightningFS acknowledges payload writes before persisting new paths.
+  // Unlike the background flush helper, this per-instance barrier rejects.
+  const durable = () => ctx.fs.p.flush();
   const saver = new AutoSaver(async () => {
     const text = store.get(path);
     if (text === undefined) return;
     const current = await readDisk();
-    if (current !== base && current !== text) throw new Error('O arquivo mudou fora desta aba');
-    if (current !== text) await ctx.fs.write(path, text);
+    if (current !== base && current !== text && !store.isOwnPayload(path, current)) throw new Error('O arquivo mudou fora desta aba');
+    if (current !== text) { await ctx.fs.write(path, text); store.wrotePayload(path, text); }
+    await durable();
     base = text;
     store.saved(path, text);
   }, ms, (e) => ctx.notify.error(`Não foi possível salvar ${baseOf(file)}. Rascunho mantido nesta sessão: ${String(e)}`,
@@ -130,7 +140,7 @@ export function jsonAutoSaver(ctx: ExtensionContext, file: string, snapshot: () 
       saver.touch();
     },
     async load<T>(fallback: () => T): Promise<T> {
-      const { current, recovered, conflict } = await store.load(path, readDisk, async (draft, conflict) => {
+      const { current, durableBase, recovered, conflict } = await store.load(path, readDisk, durable, async (draft, conflict) => {
         const title = conflict
           ? `${baseOf(file)} mudou. O rascunho local não pode substituir a versão salva.`
           : `Rascunho local encontrado: ${baseOf(file)}`;
@@ -149,7 +159,7 @@ export function jsonAutoSaver(ctx: ExtensionContext, file: string, snapshot: () 
         return null;
       });
       if (closed) throw new Error('Aba fechada');
-      base = current;
+      base = durableBase === undefined ? current : durableBase;
       if (conflict !== undefined) {
         ctx.notify.warn(`${baseOf(file)} mudou fora do editor. O rascunho não vai sobrescrever o arquivo.`,
           { label: 'Copiar rascunho', run: () => { void copyText(ctx, conflict, 'Rascunho copiado'); } });

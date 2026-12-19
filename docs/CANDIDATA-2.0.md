@@ -31,3 +31,7 @@ Comandos locais: `npm ci`, `npm run build`, `node scripts/test-gameide-reliabili
 4. Para as animações, oferecer antecipação, contato e recuperação com marcadores e âncoras por quadro. Primeiro validar exportação exata nos motores suportados.
 
 O [roadmap de funções](ROADMAP.md) continua como inventário. Este documento distingue o que entrou nesta candidata de propostas e critérios de aceitação.
+
+### Teste de interrupção de gravação
+
+Em Chromium com IndexedDB real, duas rejeições controladas da gravação dos metadados não apagaram o rascunho. Ao recarregar sem o arquivo novo, a última edição foi recuperada. A tentativa seguinte persistiu o arquivo; só então o rascunho local foi removido. O mesmo comportamento em Android ainda precisa ser medido.

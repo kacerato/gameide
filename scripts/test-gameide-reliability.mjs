@@ -76,9 +76,11 @@ try {
   const absolute = '/p/' + file;
   const mock = new Map([[absolute, '{"version":1}']]);
   let fail = true;
+  let flushFailure = false;
   const warnings = [];
   const ctx = {
     fs: {
+      p: { async flush() { if (flushFailure) throw injection; } },
       async readText(key) { return mock.get(key); },
       async write(key, text) { if (fail) throw injection; mock.set(key, text); },
     },
@@ -137,7 +139,18 @@ try {
   reboot = restart(async () => 'restore');
   assert.deepEqual(await reboot.load(() => null), { version: 77 });
   assert.equal(mock.get(absolute), '{"version":42}');
-  await reboot.flush();
+  flushFailure = true;
+  assert.equal(await reboot.flush(), false);
+  assert.equal(journal.size, 1);
+  assert.equal(reboot.dirty, true);
+  document = { version: 78 };
+  reboot.touch();
+  assert.equal(JSON.parse([...journal.values()][0]).base, '{\"version\":42}');
+  assert.equal(await reboot.flush(), false);
+  assert.equal(JSON.parse(mock.get(absolute)).version, 78);
+  assert.equal(journal.size, 1);
+  flushFailure = false;
+  assert.equal(await reboot.flush(), true);
   assert.equal(journal.size, 0);
   document = { version: 88 };
   reboot.touch();
@@ -149,6 +162,37 @@ try {
   assert.deepEqual(await reboot.load(() => null), { version: 99 });
   assert.equal(journal.size, 0);
   assert.equal(mock.get(absolute), '{"version":99}');
+
+  const rapidLog = [];
+  let releaseBarrier;
+  let enterBarrier;
+  const entered = new Promise(resolve => { enterBarrier = resolve; });
+  const held = new Promise(resolve => { releaseBarrier = resolve; });
+  let barrierCount = 0;
+  const rapidFs = { ...ctx.fs, p: { async flush() {
+    const turn = ++barrierCount;
+    rapidLog.push('flush ' + turn);
+    if (turn === 1) { enterBarrier(); await held; }
+  } }, async write(key, text) {
+    rapidLog.push('write ' + JSON.parse(text).version);
+    mock.set(key, text);
+  } };
+  const rapid = jsonAutoSaver({ ...ctx, fs: rapidFs }, file, () => document, 10_000);
+  await rapid.load(() => null);
+  document = { version: 100 }; rapid.touch();
+  const writing = rapid.flush();
+  await entered;
+  document = { version: 101 }; rapid.touch();
+  const queued = rapid.flush();
+  assert.equal(rapid.dirty, true);
+  assert.equal(journal.size, 1);
+  assert.deepEqual(rapidLog, ['write 100', 'flush 1']);
+  releaseBarrier();
+  await Promise.all([writing, queued]);
+  assert.deepEqual(rapidLog, ['write 100', 'flush 1', 'write 101', 'flush 2']);
+  assert.equal(rapid.dirty, false);
+  assert.equal(journal.size, 0);
+  assert.equal(JSON.parse(mock.get(absolute)).version, 101);
 
   window.setTimeout = scheduledTimer;
 
